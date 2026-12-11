@@ -2,9 +2,35 @@
 
 Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) Mobile da Estuda.com.
 
-**Etapa atual:** design system. Ainda não há código do app.
+**Etapa atual:** design system aprovado e protótipos das telas feitos no Claude Design (fora deste repositório). A
+próxima etapa é a spec, em `docs/spec/`. Ainda não há código do app.
 
 - [Design system](design-system/README.md)
 - [Requisitos do case](docs/REQUISITOS.md)
+- [Decisões (ADR)](ADR.md)
 - [Registro do uso de IA](AI_LOG.md)
 - [Regras para a IA](CLAUDE.md)
+
+## Escopo e extras
+
+O MVP cobre tudo o que o case pede, listado em [docs/REQUISITOS.md](docs/REQUISITOS.md). Ele é a entrega obrigatória e
+vem primeiro.
+
+Os extras abaixo foram escolha do Tiago para deixar o produto melhor. Ficam separados do núcleo e fora da entrega
+obrigatória:
+
+- **Social (seguir, ver o perfil de outro aluno, pesquisar):** estudar com companhia motiva mais. O ranking já é um
+  pouco social, e o social leva isso adiante.
+- **Mapa lo-fi, com baús e caminhada:** jogos aconchegantes lo-fi estão em alta, porque as pessoas querem fugir das redes
+  sociais. Para quem estuda pesado para o Enem, um joguinho dentro do app alivia a tensão.
+- **Roupas por nível:** recompensa visível de progresso.
+- **Animações do personagem**, como tapar os olhos quando o aluno digita a senha.
+
+Privacidade no social: há alunos menores de idade, então o perfil público mostra só apelido e personagem, sem dados
+pessoais.
+
+## Histórico
+
+Os primeiros commits, de 11/12/2026, foram refeitos uma vez: o `AI_LOG.md` perdeu menções a infraestrutura pessoal e
+ganhou prompts mais claros. Os outros arquivos, as mensagens e as datas ficaram iguais. Os commits com o mesmo horário
+foram criados em sequência, de uma vez. Daqui em diante, o histórico não é reescrito: um commit por passo, em português.
