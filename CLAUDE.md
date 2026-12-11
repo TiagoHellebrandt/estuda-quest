@@ -1,0 +1,54 @@
+# Estuda Quest
+
+Módulo de gamificação para o case de Desenvolvedor(a) Mobile da Estuda.com.
+Entrega: **segunda, 14/12/2026, às 12h (Brasília)**. Requisitos completos em `docs/REQUISITOS.md`; se algo aqui
+divergir de lá, vale lá.
+
+## Ordem do trabalho
+
+Cada etapa espera a aprovação do autor:
+
+1. Design system (`design-system/`)
+2. Protótipos das telas
+3. Spec em `docs/spec/`: funcional, técnica, arquitetura, telas, critérios de aceite testáveis, tarefas pequenas
+4. Implementação pelo devloop (ciclo de agentes guiado por spec, com teste primeiro)
+
+Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem no formato do devloop: `covers`,
+`dependsOn`, `touches`, `areas`, testes primeiro, `done when`.
+
+## Stack
+
+- Expo SDK 54 (`expo@~54.0.38`), que traz React Native 0.81.5 e React 19.1.0. Não subir: o case exige RN 0.81
+- TypeScript strict, sem `any`
+- React Navigation 7, TanStack Query v5 (servidor), Zustand (local), Zod, Reanimated
+- Jest, React Native Testing Library, MSW. GitHub Actions com lint, typecheck e testes
+- Instalar com `npx expo install`, para respeitar as versões do SDK. Só bibliotecas que rodam no Expo Go
+
+## Regras
+
+- Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash
+- Regra de negócio em função pura, testável sem renderizar
+- Toda resposta da API passa por Zod, inclusive as da IA, que também têm limites de negócio e alternativa padrão
+- Vale o servidor: otimista na tela, sem piscar na correção
+- Dia do streak em America/Sao_Paulo, com data do servidor em UTC. O relógio do aparelho não conta
+- `POST /answers` pode falhar depois de gravar: sempre com uuid v4 de idempotência
+- Access token só em memória; refresh token no Keychain/Keystore (`expo-secure-store`); uma renovação por vez
+- Nenhuma chave de IA no app. A dica não entrega a resposta antes de o aluno responder
+- Gamificação inteira atrás de feature flag
+- Error Boundary por tela, skeleton em vez de spinner, labels, toque de 48 dp, respeitar reduzir movimento
+
+## Design
+
+- Cores, medidas e fontes só pelos tokens de `design-system/tokens.json`, de preferência os `semantico.*`
+- Todo token novo diz a origem: observado, aproximado ou derivado. Não inventar valor e chamar de observado
+- Depois de mudar um token: `python3 design-system/gerar_preview.py`
+- Contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking
+- Certo e errado sempre com ícone e texto. Cor de disciplina nunca nas alternativas
+
+## Registro e limites
+
+- `AI_LOG.md` durante o trabalho: prompts principais, erros da IA e o que foi recusado. Só o que de fato aconteceu
+- `ADR.md` com até uma página, incluindo o motivo do Expo
+- app.estuda.com tem bloqueio antirrobô: não contornar
+- Fora do repo: logotipo, prints e PDF da Estuda.com, questões copiadas do site, dados pessoais, segredos
+- Textos, documentação e respostas em português simples

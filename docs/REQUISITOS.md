@@ -3,7 +3,7 @@
 Resumo do PDF, para conferência. Entrega: segunda, 14/12/2026, às 12h (Brasília), respondendo a todos no e-mail.
 
 ## Stack
-- [ ] React Native 0.81 (CLI), React 19, TypeScript strict sem `any`. Expo só com motivo no ADR
+- [ ] React Native 0.81 (CLI), React 19, TypeScript strict sem `any`. Expo só com motivo no ADR (decidido: Expo SDK 54)
 - [ ] React Navigation 7, TanStack Query v5 (servidor), Zustand (local)
 - [ ] Zod em todas as respostas da API, inclusive as da IA
 - [ ] Jest, React Native Testing Library, MSW. E2E com Maestro ou Detox é diferencial
