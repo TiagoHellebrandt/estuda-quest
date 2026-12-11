@@ -3,7 +3,9 @@
 Levantado e revisado em 11/12/2026 para o case de Desenvolvedor(a) Mobile da Estuda.com. Os valores estão em
 [`tokens.json`](tokens.json), no formato Design Tokens (DTCG 2025.10). A folha visual é
 [`preview.html`](preview.html) ([imagem](preview.png)), gerada dos tokens por `python3 design-system/gerar_preview.py`,
-que também falha se algum par de texto ficar abaixo do contraste mínimo.
+que também falha se um texto ficar abaixo de 4,5 (3 no texto grande) ou um contorno ou ícone de interface abaixo de 3.
+
+Aprovado pelo Tiago em 11/12/2026: texto marinho no botão azul, fonte Inter e contorno preto só na camada de jogo.
 
 ## De onde veio
 
@@ -19,7 +21,8 @@ Cada token diz a origem em `$extensions`:
 
 - **observado:** valor lido direto da fonte.
 - **aproximado:** medido em pixel de print, com erro de 1 a 2 dp.
-- **derivado:** decisão nossa, porque a fonte não mostra ou não passa em acessibilidade.
+- **derivado:** decisão nossa, porque a fonte não mostra ou não passa em acessibilidade. Inclui medidas arredondadas,
+  como os raios de 8,4 a 8,9 que viraram 10.
 
 ## Como as peças se juntam
 
@@ -30,7 +33,7 @@ página do banco de questões e aparece só em pontos, streak, missões, conquis
 |---|---|---|
 | Cor principal | azul `#00A3DE` sobre `#EFEFF7` | roxo `#8C3FFF`, amarelo `#FFE140`, laranja `#FF7240`, lima `#C5FF40` |
 | Fundo | `#EFEFF7` nas listas, branco na questão | cor cheia no cartão |
-| Borda | 1 dp cinza, ou nenhuma | 3 dp preta |
+| Borda | 1 dp cinza `#858585` nos controles, ou nenhuma | 3 dp preta |
 | Sombra | suave, `0 2 16` a 6% | dura, `3 3 0` ou `5 6 0` preta |
 | Raio | 10 chip, botão e cartão; 14 alternativa; 16 atalho | 10 selo, 20 cartão, 100 pílula |
 
@@ -53,7 +56,7 @@ Português (vermelho) e Biologia (verde) se confundem com errado e certo.
 |---|---|
 | Alternativa | altura mínima 70, raio 14, intervalo 16, letra em quadro de 40 com raio 10 |
 | Botão | altura 50, raio 10 |
-| Chip de disciplina | altura 44, raio 10, intervalo 6; ativo em azul, inativo em `#EFEFF7` |
+| Chip de disciplina | altura 48 (medido 44, elevado pela área de toque), raio 10, intervalo 6; ativo em azul, inativo em `#EFEFF7` |
 | Cartão de lista | raio 10, intervalo 16, margem lateral 12 |
 | Cabeçalho da questão | azul, com título, prova, disciplina e dificuldade |
 | Barra de abas | 5 itens, início destacado no centro |
@@ -72,7 +75,21 @@ O texto branco sobre o azul do app dá contraste de 2,88, abaixo do mínimo de 4
 | branco sobre roxo `#8C3FFF` | 4,92 |
 | marinho sobre laranja `#FF7240` | 5,55 |
 
+O amarelo do destaque sobre o roxo dá 3,77: passa só porque o destaque é texto grande (28/900), com mínimo 3.
+
+Contornos e ícones de interface precisam de 3 (WCAG 1.4.11):
+
+| Par | Contraste |
+|---|---|
+| contorno da alternativa `#858585` sobre branco | 3,69 |
+| aba inativa `#8F8F90` sobre a barra branca | 3,23 |
+
+O cinza observado no app, `#DCDCDC`, dá 1,37 e ficou só para divisórias decorativas.
+
 Certo e errado também levam ícone e texto, nunca só a cor. Área de toque mínima de 48 dp.
+
+O destaque usa uma sombra de texto dura (`sombra.textoDestaque`), sem contorno de texto, porque é o que o React Native
+desenha (`textShadow`).
 
 ## Limites
 

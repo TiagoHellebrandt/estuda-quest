@@ -2,7 +2,9 @@
 """Gera preview.html a partir de tokens.json e confere os contrastes.
 
 Uso: python3 design-system/gerar_preview.py
-Sai com erro se um par de texto ficar abaixo de 4,5 (WCAG AA) ou se uma referência não existir.
+Sai com erro se um par de texto ficar abaixo de 4,5 (WCAG 1.4.3), se um contorno ou ícone de interface ficar abaixo
+de 3 (WCAG 1.4.11) ou se uma referência não existir. Cores, raios, bordas, fontes e sombras da folha vêm só dos tokens;
+no script ficam apenas as medidas de layout da própria página.
 """
 import json
 import pathlib
@@ -38,6 +40,13 @@ def v(caminho):
     return x
 
 
+def sombra_texto(caminho):
+    """Sombra de texto: uma só, sem espalhamento, como o textShadow do React Native."""
+    x = no(caminho)["$value"]
+    px = " ".join(f"{x[k]['value']}px" for k in ("offsetX", "offsetY", "blur"))
+    return f"{px} {x['color']['hex']}"
+
+
 def fonte(nome):
     e = no(f"fonte.estilo.{nome}")
     x = e["$value"]
@@ -68,6 +77,18 @@ PARES = [
     ("Streak", "semantico.texto.principal", "semantico.quest.streak"),
     ("Ranking", "semantico.texto.principal", "semantico.quest.ranking"),
     ("Dica de IA", "semantico.texto.principal", "semantico.quest.dicaIa"),
+    # Texto grande (28/900): mínimo 3, também pelo WCAG 1.4.3.
+    ("Destaque no roxo (grande)", "cor.jogo.amarelo", "semantico.fundo.festa", 3.0),
+]
+
+# Elementos de interface: mínimo 3 (WCAG 1.4.11).
+PARES_UI = [
+    ("Contorno da alternativa", "semantico.borda.controle", "semantico.fundo.questao"),
+    ("Contorno da selecionada", "semantico.texto.link", "semantico.resposta.selecionada"),
+    ("Contorno da certa", "semantico.resposta.certaTexto", "semantico.resposta.certaFundo"),
+    ("Contorno da errada", "semantico.resposta.erradaTexto", "semantico.resposta.erradaFundo"),
+    ("Aba inativa na barra", "semantico.icone.inativo", "semantico.fundo.cartao"),
+    ("Contorno de jogo na tela", "semantico.borda.jogo", "semantico.fundo.tela"),
 ]
 
 
@@ -108,29 +129,29 @@ def tabela(linhas):
     return "<table>" + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in linhas) + "</table>"
 
 
-def pagina(contrastes):
+def pagina(contrastes, contrastes_ui):
     m, r = (lambda k: v(f"medida.{k}")), (lambda k: v(f"raio.{k}"))
     s = lambda k: v(f"semantico.{k}")
     css = f"""*{{box-sizing:border-box;margin:0}}body{{{fonte('corpo')};color:{s('texto.principal')};background:{s('fundo.tela')};padding:32px 16px}}
 main{{max-width:1120px;margin:auto;display:grid;gap:40px}}h1{{font-size:32px;line-height:1.2}}h2{{font-size:22px;margin-bottom:12px}}h3{{font-size:14px;margin:16px 0 8px}}
 p,td{{font-size:14px}}.ap{{color:{s('texto.secundario')};font-size:14px}}
-.sws{{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}}.sw i{{display:block;height:44px;border-radius:10px;border:1px solid #0002}}.sw b,.sw span{{display:block;font-size:12px;line-height:1.45}}
-.o{{width:max-content;padding:0 6px;border-radius:4px;background:#d9f2df}}.o.aproximado{{background:#ffeeb0}}.o.derivado{{background:#e6d9ff}}
+.sws{{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}}.sw i{{display:block;height:44px;border-radius:{r('chip')};border:{m('bordaCartao')} solid {v('cor.app.borda')}}}.sw b,.sw span{{display:block;font-size:12px;line-height:1.45}}
+.o{{width:max-content;padding:0 6px;border-radius:{r('chip')};background:{v('cor.suave.verde')}}}.o.aproximado{{background:{v('cor.jogo.amarelo')}}}.o.derivado{{background:{v('cor.suave.roxo')}}}
 .ds{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}.disc{{border-left:8px solid;border-radius:{r('cartaoApp')};padding:10px 12px;font-size:14px}}.disc span{{display:block;font-size:12px}}
 .cols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px;align-items:start}}.col{{display:grid;gap:16px;align-content:start}}
 .card{{background:{s('fundo.cartao')};border-radius:{r('cartaoApp')};padding:16px;box-shadow:{v('sombra.cartao')}}}
 .q{{background:{s('fundo.questao')};padding:0 0 20px;border-radius:{r('alternativa')};overflow:hidden;box-shadow:{v('sombra.cartao')}}}.q>div{{margin:16px {m('margemTela')} 0}}
 .q>.hd{{margin:0;background:{s('fundo.cabecalho')};color:{s('texto.sobreAzul')};padding:16px {m('margemTela')};border-radius:0 0 {r('alternativa')} {r('alternativa')};font-size:14px}}.hd b{{{fonte('subtitulo')};display:block}}
-.op{{display:flex;align-items:center;gap:20px;min-height:{m('alternativaAltura')};padding:12px 20px;background:#fff;border:{m('bordaCartao')} solid {v('cor.app.borda')};border-radius:{r('alternativa')}}}
-.op u{{width:{m('letra')};height:{m('letra')};border-radius:10px;background:{v('cor.app.letra')};display:grid;place-items:center;font-weight:700;text-decoration:none;flex:none}}.op em{{margin-left:auto;font:700 14px Inter}}
+.op{{display:flex;align-items:center;gap:20px;min-height:{m('alternativaAltura')};padding:12px 20px;background:{s('fundo.questao')};border:{m('bordaCartao')} solid {s('borda.controle')};border-radius:{r('alternativa')}}}
+.op u{{width:{m('letra')};height:{m('letra')};border-radius:{r('botao')};background:{v('cor.app.letra')};display:grid;place-items:center;font-weight:700;text-decoration:none;flex:none}}.op em{{margin-left:auto;{fonte('corpoForte')}}}
 .sel{{background:{s('resposta.selecionada')};border-color:{s('texto.link')}}}.ok{{background:{s('resposta.certaFundo')};border-color:{s('resposta.certaTexto')}}}.ok em{{color:{s('resposta.certaTexto')}}}.no{{background:{s('resposta.erradaFundo')};border-color:{s('resposta.erradaTexto')}}}.no em{{color:{s('resposta.erradaTexto')}}}
 .bt{{display:grid;place-items:center;min-height:{m('botaoAltura')};border-radius:{r('botao')};background:{s('acao.primaria')};color:{s('texto.sobreAzul')};{fonte('corpoForte')}}}
-.g{{border:{m('bordaJogo')} solid {v('cor.jogo.contorno')};box-shadow:{v('sombra.jogo')}}}.gg{{border-radius:{r('cartaoJogo')};box-shadow:{v('sombra.jogoForte')};padding:16px}}.pill{{border-radius:{r('pilula')};background:{s('acao.destaque')}}}
-.chs{{display:flex;flex-wrap:wrap;gap:6px}}.ch{{display:grid;place-items:center;height:{m('chipAltura')};padding:0 12px;border-radius:{r('chip')};background:{v('cor.app.fundo')};font:700 14px Inter}}.ch.a{{background:{s('acao.primaria')}}}
-.tags{{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:6px}}.tag{{border:{m('bordaJogo')} solid #000;border-radius:10px;box-shadow:{v('sombra.jogoForte')};padding:8px 12px;{fonte('selo')}}}
-.num{{{fonte('placar')}}}.dq{{{fonte('destaque')};text-transform:uppercase;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}}
-.bar{{height:16px;background:{s('acao.primaria')};border-radius:3px}}.rr{{display:flex;flex-wrap:wrap;gap:12px}}.rr div{{width:92px;height:64px;background:#fff;border:2px solid {s('texto.principal')};display:grid;place-items:center;font-size:12px;text-align:center;line-height:1.2}}
-table{{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden}}td{{padding:8px 12px;border-bottom:1px solid #eee;vertical-align:top}}td:last-child{{font-weight:700;text-align:right}}
+.g{{border:{m('bordaJogo')} solid {s('borda.jogo')};box-shadow:{v('sombra.jogo')}}}.gg{{border-radius:{r('cartaoJogo')};box-shadow:{v('sombra.jogoForte')};padding:16px}}.pill{{border-radius:{r('pilula')};background:{s('acao.destaque')}}}
+.chs{{display:flex;flex-wrap:wrap;gap:6px}}.ch{{display:grid;place-items:center;height:{m('chipAltura')};padding:0 12px;border-radius:{r('chip')};background:{v('cor.app.fundo')};{fonte('corpoForte')}}}.ch.a{{background:{s('acao.primaria')}}}
+.tags{{display:flex;flex-wrap:wrap;gap:16px;padding-bottom:6px}}.tag{{border:{m('bordaJogo')} solid {s('borda.jogo')};border-radius:{r('botao')};box-shadow:{v('sombra.jogoForte')};padding:8px 12px;{fonte('selo')}}}
+.num{{{fonte('placar')}}}.dq{{{fonte('destaque')};text-transform:uppercase;text-shadow:{sombra_texto('sombra.textoDestaque')}}}
+.bar{{height:16px;background:{s('acao.primaria')}}}.rr{{display:flex;flex-wrap:wrap;gap:12px}}.rr div{{width:92px;height:64px;background:{s('fundo.cartao')};border:{m('bordaCartao')} solid {s('texto.principal')};display:grid;place-items:center;font-size:12px;text-align:center;line-height:1.2}}
+table{{border-collapse:collapse;width:100%;background:{s('fundo.cartao')};border-radius:{r('cartaoApp')};overflow:hidden}}td{{padding:8px 12px;border-bottom:{m('bordaCartao')} solid {v('cor.app.borda')};vertical-align:top}}td:last-child{{font-weight:700;text-align:right}}
 .ab{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}"""
     esp = "".join(f'<div style="display:flex;gap:12px;align-items:center;font-size:14px"><span style="width:24px">{k}</span><div class=bar style="width:{v("espaco." + k)}"></div></div>' for k in T["espaco"] if k[0] != "$")
     raios = "".join(f'<div style="border-radius:{v("raio." + k)}">{k}<br>{no("raio." + k)["$value"]["value"]}</div>' for k in T["raio"] if k[0] != "$")
@@ -144,8 +165,8 @@ table{{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ov
 <div class="card chs"><span class="ch a">Matemática</span><span class=ch>Física</span><span class=ch>Química</span></div>
 <div class=card><b>Simulados TRI</b><br><span class=ap>Cartão de lista, raio 10</span></div></div>
 <div class=col><h2>Jogo: segue o banco de questões</h2>
-<div class=tags><span class=tag style="background:{s('quest.conquista')};color:#fff">Conquista</span><span class=tag style="background:{s('quest.pontos')}">+15 pontos</span><span class=tag style="background:{s('quest.streak')}">7 dias</span></div>
-<div class="g gg" style="background:{s('fundo.festa')};color:#fff"><div class=dq style="color:{v('cor.jogo.amarelo')}">Bloco perfeito</div><p style="margin-top:8px">Cinco de cinco na primeira tentativa.</p></div>
+<div class=tags><span class=tag style="background:{s('quest.conquista')};color:{s('texto.sobreRoxo')}">Conquista</span><span class=tag style="background:{s('quest.pontos')}">+15 pontos</span><span class=tag style="background:{s('quest.streak')}">7 dias</span></div>
+<div class="g gg" style="background:{s('fundo.festa')};color:{s('texto.sobreRoxo')}"><div class=dq style="color:{v('cor.jogo.amarelo')}">Bloco perfeito</div><p style="margin-top:8px">Cinco de cinco na primeira tentativa.</p></div>
 <div class="g gg" style="background:{s('quest.pontos')}"><div class=num>1.240</div>pontos na semana</div>
 <div class="g gg" style="background:{s('quest.ranking')};box-shadow:{v('sombra.jogo')}"><b>12º · Você</b><br>Sua linha no ranking</div>
 <div class=card style="background:{s('quest.dicaIa')}"><b>Dica da IA</b><br>Comece achando 10% do valor.</div>
@@ -154,26 +175,28 @@ table{{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;ov
 <h2>Espaços</h2><div>{esp}</div><h2>Raios</h2><div class=rr>{raios}</div></div></section>
 <section><h2>Disciplinas</h2><p class=ap>Cores dos cartões de disciplina do site. Cor na faixa, texto em marinho, e nunca nas alternativas: o vermelho de Português e o verde de Biologia parecem errado e certo.</p><div class=ds style="margin-top:12px">{disciplinas()}</div></section>
 <section><h2>Cores</h2>{grupo('Marca', 'marca')}{grupo('App atual', 'app')}{grupo('Jogo', 'jogo')}{grupo('Fundos suaves', 'suave')}{grupo('Neutros', 'neutro')}{grupo('Para texto', 'acessivel')}</section>
-<section class=cols><div><h2>Contraste (mínimo 4,50)</h2>{tabela(contrastes)}</div>
-<div class=col><h2>Para você decidir</h2><h3>1. Texto do botão azul</h3><div class=ab><div class=bt>Marinho · {br(contraste(s('texto.sobreAzul'), s('acao.primaria')))}</div><div class=bt style="color:#fff">Branco · {br(contraste('#ffffff', s('acao.primaria')))}</div></div><p>Proposta: marinho. O branco é o do app atual, mas não passa no mínimo.</p>
-<h3>2. Fonte</h3><p>Proposta: Inter, do site. O app nos prints usa Roboto.</p><h3>3. Camada de jogo</h3><p>Proposta: contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking. A questão fica limpa.</p></div></section></main></html>
+<section class=cols><div class=col><div><h2>Contraste de texto (mínimo 4,50; texto grande 3,00)</h2>{tabela(contrastes)}</div><div><h2>Contraste de interface (mínimo 3,00)</h2>{tabela(contrastes_ui)}</div></div>
+<div class=col><h2>Decisões aprovadas</h2><h3>1. Texto do botão azul: marinho</h3><div class=ab><div class=bt>Marinho · {br(contraste(s('texto.sobreAzul'), s('acao.primaria')))}</div><div class=bt style="color:{v('cor.neutro.branco')}">Branco · {br(contraste(v('cor.neutro.branco'), s('acao.primaria')))}</div></div><p>O branco é o do app atual, mas não passa no mínimo.</p>
+<h3>2. Fonte: Inter</h3><p>A do site. O app nos prints usa Roboto.</p><h3>3. Camada de jogo só no jogo</h3><p>Contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking. A questão fica limpa.</p></div></section></main></html>
 """
 
 
 def main():
     for caminho in re.findall(r'"\{([\w.]+)\}"', json.dumps(T)):
         no(caminho)
-    linhas, ruins = [], []
-    for nome, a, b in PARES:
-        c = contraste(v(a), v(b))
-        linhas.append((nome, br(c)))
-        if c < 4.5:
-            ruins.append(nome)
-    (PASTA / "preview.html").write_text(pagina(linhas))
-    for nome, c in linhas:
+    linhas, linhas_ui, ruins = [], [], []
+    for pares, padrao, saida in ((PARES, 4.5, linhas), (PARES_UI, 3.0, linhas_ui)):
+        for nome, a, b, *resto in pares:
+            minimo = resto[0] if resto else padrao
+            c = contraste(v(a), v(b))
+            saida.append((nome, br(c)))
+            if c < minimo:
+                ruins.append(f"{nome} ({br(c)} < {br(minimo)})")
+    (PASTA / "preview.html").write_text(pagina(linhas, linhas_ui))
+    for nome, c in linhas + linhas_ui:
         print(c, nome)
     if ruins:
-        sys.exit(f"Contraste abaixo de 4,5: {', '.join(ruins)}")
+        sys.exit(f"Contraste abaixo do mínimo: {', '.join(ruins)}")
 
 
 if __name__ == "__main__":
