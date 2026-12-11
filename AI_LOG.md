@@ -57,12 +57,19 @@ poder testar o app no celular pelo Expo Go.
 | 6 | Os fundos verde e vermelho foram anotados como se fossem de certo e errado no site, e as 13 cores de disciplina ficaram de fora. | No site eles são os fundos de Biologia e Português. | Origem corrigida, cores de disciplina incluídas e proibidas nas alternativas. |
 | 7 | Faltava dizer que o app dos prints usa Roboto e que a tela de questão tem fundo branco. | Prints abertos em tamanho cheio. | Os dois registrados; a fonte virou decisão para eu aprovar. |
 | 8 | A folha visual tinha os valores copiados à mão, sem ligação com os tokens. | Revisão do HTML. | `gerar_preview.py` monta a folha a partir dos tokens e confere os contrastes. |
+| 9 | No protótipo, as telas de pergunta ficaram escondidas atrás do baú. | Tiago, ao revisar o protótipo. | Corrigido no protótipo, a pedido dele. |
+| 10 | As trilhas do mapa eram diagonais e não combinavam com a caminhada em 4 direções. | Tiago, ao revisar o protótipo. | Trilhas retas em grade (decisão 5). |
 
-Todos foram percebidos pela própria IA ao conferir o resultado.
+Os erros 1 a 8 foram percebidos pela própria IA ao conferir o resultado. O 9 e o 10 foram percebidos pelo Tiago.
 
 ## O que foi recusado
 
-Nada ainda. O design system aguarda aprovação.
+O Tiago não recusou nenhuma sugestão inteira da IA. Ele pediu ajustes em várias:
+
+- Roupas por missão viraram roupas por nível, com o nível no perfil e as roupas bloqueadas em sombra.
+- As caixas de correio viraram baús com pergaminho.
+- "Ofensiva" virou "streak".
+- Correções e telas extras nos protótipos, entre elas os erros 9 e 10 acima.
 
 ## Decisões da IA para eu revisar
 
@@ -85,7 +92,7 @@ chegar ao aluno, e não no momento em que ele pede.
 ### 2. Onde o Zod valida o conteúdo
 
 **Decisão:** nas missões do dia, o Zod confere a estrutura e os limites de negócio; se falhar, entram as missões padrão.
-Na dica, valida só o envelope. Toda resposta da API simulada passa pelo Zod.
+Na dica, valida só o envelope: texto, tamanho máximo e id da questão. Toda resposta da API simulada passa pelo Zod.
 
 **Por quê:** as missões chegam da IA na hora e podem trazer campo fora do schema ou meta impossível, que o case manda
 simular. A dica já foi revisada no lote, e o texto livre não tem limite de negócio para conferir.

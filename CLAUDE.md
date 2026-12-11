@@ -28,7 +28,8 @@ Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem n
 
 - Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash
 - Regra de negócio em função pura, testável sem renderizar
-- Toda resposta da API passa por Zod, inclusive as da IA, que também têm limites de negócio e alternativa padrão
+- Toda resposta da API passa por Zod, inclusive as da IA. Missões do dia: estrutura e limites de negócio; se falhar,
+  missões padrão. Dica: só o envelope (texto, tamanho máximo, id da questão), porque o conteúdo é revisado no lote
 - Vale o servidor: otimista na tela, sem piscar na correção
 - Dia do streak em America/Sao_Paulo, com data do servidor em UTC. O relógio do aparelho não conta
 - `POST /answers` pode falhar depois de gravar: sempre com uuid v4 de idempotência
