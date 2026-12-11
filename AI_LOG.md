@@ -1,8 +1,11 @@
 # AI_LOG
 
-Ferramenta: Claude Code (modelo Claude Opus 5.5), com acesso ao Chrome. Registro feito durante o trabalho.
+Ferramentas: Claude Code (modelo Claude Opus 5.5), com acesso ao Chrome, e Claude Design para os protótipos. Registro
+feito durante o trabalho.
 
-Os prompts abaixo foram editados para ficarem claros e curtos: não são transcrições literais, mas o pedido é o mesmo.
+Os prompts 1 a 3 foram editados para ficarem claros e curtos: não são transcrições literais, mas o pedido é o mesmo. Nos
+prompts dos protótipos, o pedido do Tiago foi feito por voz e está resumido em uma frase; o prompt enviado à IA é trecho
+real, encurtado com "...".
 
 ## Prompts principais
 
@@ -45,6 +48,89 @@ e código.
 **Para quê:** só escrever código com escopo e critérios já aprovados, manter o teste primeiro visível no histórico e
 poder testar o app no celular pelo Expo Go.
 
+### 4. Protótipos: primeira versão (11/12/2026, Claude Design)
+
+**Pedido do Tiago:** telas de alto nível, com várias opções de personagem e animação, o personagem andando até a fase e
+as questões em cartas que abrem como modal.
+
+**Prompt enviado à IA:**
+
+> Cubra todas as telas e estados que as especificações do PDF exigem, e diga qual requisito cada tela atende; misture o
+> design system da Estuda.com com o estilo de jogo (personagem editável, trilha, coletar cartas)... texto do botão azul
+> em azul-marinho (contraste 2,88 < 4,5); fonte Inter; contorno com sombra dura só em elementos de jogo; transição base
+> 300 ms; cores de disciplina fora das alternativas.
+
+**Para quê:** ver todas as telas e estados exigidos pelo case, cada uma ligada ao seu requisito, já com o design system
+e a camada de jogo, antes de escrever a spec.
+
+### 6. Protótipos: caminhada, termos e telas que faltavam (11/12/2026, Claude Design)
+
+**Pedido do Tiago:** a caminhada parecia de lado, o termo devia ser o do PDF e faltavam telas.
+
+**Prompt enviado à IA:**
+
+> refazer a caminhada (ciclo de passos de frente/3/4); trocar 'ofensiva' pelo termo do PDF, 'sequência diária
+> (streak)'; faltam login, criar conta, recuperar senha, configurações, onboarding, conquistas, missões do dia...
+> confira o PDF para não faltar tela; perfil de outro usuário ao tocar no ranking, sem dados sensíveis; pesquisar e
+> seguir usuários.
+
+**Para quê:** corrigir a animação, usar o vocabulário do case e completar as telas que faltavam.
+
+### 7. Protótipos: mapa visto de cima com baús (11/12/2026, Claude Design)
+
+**Pedido do Tiago:** trocar as caixas de correio, porque pegar cartas dos outros soa estranho, por um mapa lo-fi visto de
+cima com baús e pergaminhos.
+
+**Prompt enviado à IA:**
+
+> mapa top-down, jogo aconchegante lo-fi, tocar no ponto para andar (sem joystick, prazo segunda 11h); caminhada em 4
+> direções conforme o movimento; cada fase é um baú: o personagem para, o baú abre, o pergaminho sobe e vira o cartão da
+> questão; baús bloqueados trancados.
+
+**Para quê:** trocar uma metáfora que soava estranha por uma que combina com o mapa e com a questão aberta como cartão.
+
+### 8. Protótipos: personagem tapa os olhos na senha (11/12/2026, Claude Design)
+
+**Pedido do Tiago:** o personagem tampar os olhos quando o aluno digita a senha.
+
+**Prompt enviado à IA:**
+
+> quando o campo de senha ganhar foco, o personagem tampa os olhos com as mãos; ao sair, abaixa; em 'mostrar senha',
+> espia entre os dedos; respeitar Reduzir movimento.
+
+**Para quê:** dar ao personagem uma reação no login que mostra que a senha é privada, sem atrapalhar quem desliga as
+animações.
+
+### 9. Protótipos: revisão de UX com usuários simulados (11/12/2026, Claude Design)
+
+**Pedido do Tiago:** revisar o protótipo contra o PDF como designer de produto e simular usuários reais para achar
+travas.
+
+**Prompt enviado à IA:**
+
+> revisão como designer de produto sênior das 22 telas: becos sem saída, falta de voltar/cancelar, estados vazios,
+> textos confusos, onboarding, conflitos com o PDF; rode pelo menos 2 subagentes simulando usuários (aluno de 15 anos
+> sem tutorial; aluno Freemium que fica offline e perde a sessão no meio do bloco); corrija o que for erro e traga o que
+> for escolha de produto.
+
+**Para quê:** achar travas de uso e conflitos com o case antes da spec, separando erro, que a IA corrige, de escolha de
+produto, que fica com o Tiago.
+
+**Resultado:** 6 travas corrigidas.
+
+### 10. Protótipos: estados da pergunta e anti-cola (11/12/2026, Claude Design)
+
+**Pedido do Tiago:** mostrar as telas da pergunta e tratar quem sai do app para colar.
+
+**Prompt enviado à IA:**
+
+> seção Pergunta com estados lado a lado: cronômetro cheio e 5 alternativas, selecionada, acertou rápido (+15), errou
+> com a correta marcada, dica em streaming com parar e 'Restam X de 3', dica padrão, dicas acabaram, tempo esgotado,
+> última questão; anti-cola sem acusar: cronômetro segue, perde o bônus de rapidez, aviso neutro, servidor registra o
+> evento.
+
+**Para quê:** ver todos os estados da questão sem precisar jogar e definir o anti-cola (decisão 3).
+
 ## Erros e invenções da IA
 
 | # | O que aconteceu | Como foi percebido | Correção |
@@ -57,7 +143,7 @@ poder testar o app no celular pelo Expo Go.
 | 6 | Os fundos verde e vermelho foram anotados como se fossem de certo e errado no site, e as 13 cores de disciplina ficaram de fora. | No site eles são os fundos de Biologia e Português. | Origem corrigida, cores de disciplina incluídas e proibidas nas alternativas. |
 | 7 | Faltava dizer que o app dos prints usa Roboto e que a tela de questão tem fundo branco. | Prints abertos em tamanho cheio. | Os dois registrados; a fonte virou decisão para eu aprovar. |
 | 8 | A folha visual tinha os valores copiados à mão, sem ligação com os tokens. | Revisão do HTML. | `gerar_preview.py` monta a folha a partir dos tokens e confere os contrastes. |
-| 9 | No protótipo, as telas de pergunta ficaram escondidas atrás do baú. | Tiago, ao revisar o protótipo. | Corrigido no protótipo, a pedido dele. |
+| 9 | No protótipo, as telas de pergunta ficaram escondidas atrás do baú. | Tiago, ao revisar o protótipo. | Seção "Pergunta" com os 10 estados visíveis sem jogar (prompt 10). |
 | 10 | As trilhas do mapa eram diagonais e não combinavam com a caminhada em 4 direções. | Tiago, ao revisar o protótipo. | Trilhas retas em grade (decisão 5). |
 
 Os erros 1 a 8 foram percebidos pela própria IA ao conferir o resultado. O 9 e o 10 foram percebidos pelo Tiago.
@@ -69,7 +155,9 @@ O Tiago não recusou nenhuma sugestão inteira da IA. Ele pediu ajustes em vári
 - Roupas por missão viraram roupas por nível, com o nível no perfil e as roupas bloqueadas em sombra.
 - As caixas de correio viraram baús com pergaminho.
 - "Ofensiva" virou "streak".
-- Correções e telas extras nos protótipos, entre elas os erros 9 e 10 acima.
+- Telas extras nos protótipos: boas-vindas, entrar, criar conta, recuperar senha, configurações, notificações, plano,
+  conquistas, missões do dia, perfil de outro aluno, pesquisar, seguir/seguidores e estados vazios.
+- Correções nos protótipos: os erros 9 e 10 acima.
 
 ## Decisões da IA para eu revisar
 
