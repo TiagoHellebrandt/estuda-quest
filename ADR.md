@@ -1,6 +1,6 @@
 # ADR: decisões do Estuda Quest
 
-Decisões tomadas em 11/12/2026. Os extras (6 e 7) estão fora da entrega obrigatória; ver o [README](README.md).
+Decisões tomadas em 11/12/2026. Os extras (6 a 8) estão fora da entrega obrigatória; ver o [README](README.md).
 
 ## 1. Design system
 
@@ -52,3 +52,16 @@ dão XP de nível, separado dos pontos, para não mexer no ranking semanal.
 ## 7. Extra: mapa visto de cima, em grade
 
 Trilhas retas em grade, para a caminhada em 4 direções ficar natural.
+
+## 8. Extra: privacidade no social
+
+**Risco:** o social com alunos menores de idade esbarra no ECA Digital (Lei 15.211/2025).
+
+**Descartado:** verificar a idade com uma API (por exemplo, Didit) e liberar o social só para maiores. Cortaria o
+público jovem, grande parte dos alunos de Enem, e a API tem custo.
+
+**Decisão:** o social é seguro pelo desenho. O aluno não envia foto: aparece só com apelido e personagem. Não há chat
+aberto, só reações prontas. Isso também reforça o motivo do avatar e do mapa.
+
+**Próximos passos, não implementados:** grupos por turma ou escola, controle dos pais, botão de denunciar e bloquear,
+filtro de apelidos.

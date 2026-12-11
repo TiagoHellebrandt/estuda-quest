@@ -26,8 +26,9 @@ obrigatória:
 - **Roupas por nível:** recompensa visível de progresso.
 - **Animações do personagem**, como tapar os olhos quando o aluno digita a senha.
 
-Privacidade no social: há alunos menores de idade, então o perfil público mostra só apelido e personagem, sem dados
-pessoais.
+Privacidade no social: como há alunos menores de idade, o social é seguro pelo desenho. O aluno aparece só com apelido
+e personagem, sem foto, e em vez de chat aberto há só reações prontas. Verificar a idade com uma API foi descartado,
+porque cortaria o público jovem e tem custo. Detalhes no [ADR](ADR.md), decisão 8.
 
 ## Histórico
 
