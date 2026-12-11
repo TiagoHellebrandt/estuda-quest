@@ -70,3 +70,44 @@ Nada ainda. O design system aguarda aprovação.
 - Texto marinho sobre o azul do app, e não branco como no app atual (contraste de 2,88 no original).
 - Camada de jogo com contorno preto e sombra dura, vinda da página do banco de questões.
 - Inter como fonte única, e não a Roboto do app atual nem a Montserrat do material do case.
+
+## Decisões de produto e técnica (11/12/2026)
+
+### 1. Dicas de IA pré-geradas em lote
+
+**Decisão:** uma dica por alternativa errada de cada questão, gerada em lote e revisada antes de ir ao ar: uma segunda
+IA confere que a dica não entrega a resposta. A API simulada serve a dica em streaming, com cancelamento, dica padrão
+quando falha e limite Freemium de 3 por dia.
+
+**Por quê:** troca a personalização em tempo real por custo menor e mais confiabilidade. A dica é conferida antes de
+chegar ao aluno, e não no momento em que ele pede.
+
+### 2. Onde o Zod valida o conteúdo
+
+**Decisão:** nas missões do dia, o Zod confere a estrutura e os limites de negócio; se falhar, entram as missões padrão.
+Na dica, valida só o envelope. Toda resposta da API simulada passa pelo Zod.
+
+**Por quê:** as missões chegam da IA na hora e podem trazer campo fora do schema ou meta impossível, que o case manda
+simular. A dica já foi revisada no lote, e o texto livre não tem limite de negócio para conferir.
+
+### 3. Anti-cola
+
+**Decisão:** se o aluno sai do app durante a questão, o cronômetro continua, a questão perde o bônus de rapidez, aparece
+um aviso neutro, sem acusar, e o servidor registra o evento.
+
+**Por quê:** sair do app não pausa o tempo nem rende bônus. O aviso não acusa porque sair pode ter motivo legítimo, como
+uma ligação, e o registro no servidor permite conferir depois sem depender do aparelho.
+
+### 4. Nível e roupas no perfil
+
+**Decisão:** cada nível libera uma roupa no perfil, numa coleção finita do nível 2 ao 8. As roupas ainda bloqueadas
+aparecem em sombra preta. As missões dão XP de nível, separado dos pontos do ranking.
+
+**Por quê:** a coleção finita dá uma meta clara, e a sombra mostra o que vem a seguir. Com o XP separado, as missões não
+mexem no ranking semanal, que continua medindo o desempenho nas questões.
+
+### 5. Mapa top-down em grade
+
+**Decisão:** mapa visto de cima, com trilhas retas em grade.
+
+**Por quê:** a caminhada em 4 direções fica natural, sem diagonais nem curvas.
