@@ -18,21 +18,55 @@ Os prompts abaixo foram editados para ficarem claros e curtos: não são transcr
 
 **Para quê:** ter uma base visual fiel à Estuda.com e revisá-la antes de qualquer protótipo de tela ou código.
 
+### 2. Revisar o design system (11/12/2026)
+
+**Pedido:**
+
+1. Conferir de novo o design system contra o site e a página do app na Play Store e corrigir o que estiver errado.
+   O app.estuda.com tem bloqueio antirrobô: não contornar, só registrar.
+2. Criar o `CLAUDE.md` com as regras do case.
+3. Registrar no `AI_LOG.md` o que a IA errou e o que foi corrigido.
+4. Mostrar o design system de forma visual.
+
+**Para quê:** corrigir os erros da primeira extração e decidir a aprovação vendo o resultado, ainda antes de protótipos
+e código.
+
+### 3. Planejar o case (11/12/2026)
+
+**Pedido:**
+
+1. Depois do design system, escrever a especificação completa (Spec Driven Development): funcional, técnica,
+   arquitetura, telas, critérios de aceite testáveis e tarefas pequenas, em arquivos no repositório.
+2. Esperar a minha aprovação do design system, dos protótipos e da spec antes de implementar.
+3. Preparar as tarefas para o devloop, um ciclo de agentes guiado por spec, com o commit do teste antes do commit da
+   regra.
+4. Usar Expo com TypeScript strict e confirmar a versão exata do SDK que traz o React Native 0.81, exigido pelo case.
+
+**Para quê:** só escrever código com escopo e critérios já aprovados, manter o teste primeiro visível no histórico e
+poder testar o app no celular pelo Expo Go.
+
 ## Erros e invenções da IA
 
 | # | O que aconteceu | Como foi percebido | Correção |
 |---|---|---|---|
 | 1 | A IA chutou nomes de pacote para achar o app na Play Store (`com.estuda.app`, `com.estuda`, `br.com.estuda`, `com.estudacom`). Nenhum existe. | A loja devolveu 404 nos quatro. | O pacote certo, `br.com.estudavest`, foi confirmado pelo link no próprio site. |
 | 2 | O filtro que a IA usou para baixar os prints da loja deixou de fora o da tela de questão, o mais importante para o case. As medidas iam sair sem ele. | Ao abrir a página no Chrome, apareceu um print que não estava entre os baixados. | Print incluído; alternativa, letra e botão foram medidos nele. |
+| 3 | O design system dizia que "não deu para medir animação" e trazia 250 ms e uma curva escolhidos pela IA. | Na revisão, o CSS do site mostrou a transição declarada em centenas de elementos. | 300 ms com `ease`, como observado. |
+| 4 | Raio do chip registrado como 6. | Nova medição nos prints deu 8,9. | Raio 10, igual a botão e cartão; altura de 44 incluída. |
+| 5 | A folha visual usava raio 20, do cartão do site, nos cartões da base, que deveria seguir o app. | O cartão do app mede de 8,4 a 10,1. | Tokens separados: `cartaoApp` 10 e `cartaoJogo` 20. |
+| 6 | Os fundos verde e vermelho foram anotados como se fossem de certo e errado no site, e as 13 cores de disciplina ficaram de fora. | No site eles são os fundos de Biologia e Português. | Origem corrigida, cores de disciplina incluídas e proibidas nas alternativas. |
+| 7 | Faltava dizer que o app dos prints usa Roboto e que a tela de questão tem fundo branco. | Prints abertos em tamanho cheio. | Os dois registrados; a fonte virou decisão para eu aprovar. |
+| 8 | A folha visual tinha os valores copiados à mão, sem ligação com os tokens. | Revisão do HTML. | `gerar_preview.py` monta a folha a partir dos tokens e confere os contrastes. |
 
-Os dois foram percebidos pela própria IA ao conferir o resultado.
+Todos foram percebidos pela própria IA ao conferir o resultado.
 
 ## O que foi recusado
 
-Nada ainda. O design system aguarda revisão.
+Nada ainda. O design system aguarda aprovação.
 
 ## Decisões da IA para eu revisar
 
+- Expo SDK 54 (React Native 0.81.5, React 19.1.0). O motivo do Expo vai no ADR.
 - Texto marinho sobre o azul do app, e não branco como no app atual (contraste de 2,88 no original).
 - Camada de jogo com contorno preto e sombra dura, vinda da página do banco de questões.
-- Inter como fonte única, e não a Montserrat do material do case.
+- Inter como fonte única, e não a Roboto do app atual nem a Montserrat do material do case.
