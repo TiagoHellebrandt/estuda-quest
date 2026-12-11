@@ -1,0 +1,30 @@
+# Dependências e build
+node_modules/
+.expo/
+dist/
+coverage/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+
+# Claude Code: só a configuração compartilhada entra
+/.claude/*
+!/.claude/settings.json
+CLAUDE.local.md
+
+# Material de terceiros usado só para medir (site, Play Store, PDF do case)
+/scratchpad/
+/referencias/
+*.pdf
+
+# Sistema
+.DS_Store
+*.log
