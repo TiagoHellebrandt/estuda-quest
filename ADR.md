@@ -24,9 +24,8 @@ IA confere que a dica não entrega a resposta. O backend simulado serve a dica e
 quando falha (timeout ou JSON quebrado) e limite Freemium de 3 por dia, com contador visível. **Motivo:** troca a
 personalização em tempo real por custo menor e mais confiabilidade.
 
-**Quando o aluno pede (proposta, falta o Tiago confirmar):** depois de marcar uma alternativa e antes de confirmar. Se a
-marcada for errada, vem a dica dela, sem dizer qual é a certa; se for a certa, uma dica neutra da questão, no mesmo tom,
-para não revelar se a escolha está certa.
+**Quando aparece:** só depois de o aluno errar, como o PDF pede ("Dica ao errar"). Vem a dica da alternativa
+marcada, sem dizer qual é a certa.
 
 ## 4. Onde o Zod valida o conteúdo
 

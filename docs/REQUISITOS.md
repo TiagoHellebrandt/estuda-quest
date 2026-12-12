@@ -31,7 +31,8 @@ Resumo do PDF, para conferência. Entrega: segunda, 14/12/2026, às 12h (Brasíl
 
 ## IA no produto
 - [ ] O app chama o backend, nunca o provedor; nenhuma chave no app
-- [ ] A dica não entrega a resposta antes de o aluno responder; streaming cancelável; dica padrão se falhar
+- [ ] Dica ao errar: só aparece depois de uma resposta errada e não entrega a resposta antes de o aluno responder;
+  streaming cancelável; dica padrão se falhar
 - [ ] Missões: saída da IA não confiável, Zod com limites de negócio, missões padrão se não passar
 - [ ] Limite diário por plano no app e no servidor, com contador visível
 

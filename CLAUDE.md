@@ -35,7 +35,7 @@ Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem n
 - Dia do streak em America/Sao_Paulo, com data do servidor em UTC. O relógio do aparelho não conta
 - `POST /answers` pode falhar depois de gravar: sempre com uuid v4 de idempotência
 - Access token só em memória; refresh token no Keychain/Keystore (`expo-secure-store`); uma renovação por vez
-- Nenhuma chave de IA no app. A dica não entrega a resposta antes de o aluno responder
+- Nenhuma chave de IA no app. A dica só aparece depois de o aluno errar, como o PDF pede ("Dica ao errar")
 - Gamificação inteira atrás de feature flag
 - Error Boundary por tela, skeleton em vez de spinner, labels, toque de 48 dp, respeitar reduzir movimento
 
