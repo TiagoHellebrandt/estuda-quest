@@ -100,3 +100,26 @@ export const socialText = {
   noFollowing: 'Ainda não segue ninguém',
   noFollowsHint: 'Pesquise alunos pelo apelido para seguir.',
 };
+
+export const settingsText = {
+  title: 'Configurações',
+  notificationsSection: 'Notificações',
+  streakReminder: 'Lembrete de streak',
+  streakReminderHint: 'Um aviso no fim do dia, se você ainda não respondeu.',
+  dailyMissions: 'Missões do dia',
+  dailyMissionsHint: 'Um aviso quando as missões novas chegam.',
+  appSection: 'App',
+  sounds: 'Sons',
+  soundsHint: 'Som ao acertar e ao abrir um baú.',
+  reduceMotionNote:
+    'As animações seguem o "reduzir movimento" do seu celular, nos ajustes de acessibilidade.',
+  accountSection: 'Conta',
+  plan: 'Plano e dicas da IA',
+  logout: 'Sair da conta',
+  notificationsTitle: 'Notificações',
+  markAllRead: 'Marcar todas como lidas',
+  noNotifications: 'Nada por aqui ainda',
+  noNotificationsHint: 'Avisos de streak, missões e novos seguidores aparecem aqui.',
+  notification: (n: { title: string; when: string; read: boolean }) =>
+    `${n.title}. ${n.when}${n.read ? '' : '. Não lida'}`,
+};
