@@ -1083,7 +1083,7 @@
     },
     {
       "id": "F10-T01",
-      "title": "Error Boundary por rota e reportError pronto para o Sentry",
+      "title": "Envolver cada rota com o ErrorBoundary do PR #4 (src/ui, feito no Mac), ligado ao reporter",
       "priority": 43,
       "passes": false,
       "spec": "docs/SDD.md",
@@ -1098,13 +1098,16 @@
         "app-nav"
       ],
       "touches": [
-        "src/app",
-        "src/ui"
+        "src/app"
       ],
       "acceptanceCriteria": [
-        "Teste primeiro: erro numa tela não derruba as outras"
+        "Teste primeiro: erro numa tela não derruba as outras e vai para o reporter",
+        "Não recriar src/ui/ErrorBoundary: usar o do PR #4"
       ],
-      "notes": ""
+      "notes": "",
+      "blockedOn": [
+        "PR4-merged"
+      ]
     },
     {
       "id": "F10-T02",
@@ -1159,7 +1162,7 @@
     },
     {
       "id": "F10-T04",
-      "title": "Painel de falhas (S24)",
+      "title": "Ligar o painel de falhas do PR #4 (S24, feito no Mac): toque longo do logo abre e cada chave liga a falha no mock",
       "priority": 46,
       "passes": false,
       "spec": "docs/SDD.md",
@@ -1173,13 +1176,18 @@
         "fault-panel"
       ],
       "touches": [
-        "src/features/faults",
+        "src/app",
+        "src/lib",
         "mock"
       ],
       "acceptanceCriteria": [
-        "Teste primeiro: cada chave liga a falha no mock"
+        "Teste primeiro: cada chave liga a falha no mock",
+        "Não recriar src/features/faults/screens/FaultPanelScreen: usar o do PR #4"
       ],
-      "notes": ""
+      "notes": "",
+      "blockedOn": [
+        "PR4-merged"
+      ]
     },
     {
       "id": "F10-T05",
