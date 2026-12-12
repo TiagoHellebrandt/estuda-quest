@@ -123,6 +123,11 @@ module.exports = defineConfig([
   },
   {
     files: ['**/*.ts', '**/*.tsx'],
-    rules: { '@typescript-eslint/no-explicit-any': 'error' },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      // Schema e tipo com o mesmo nome (`User` e `type User = z.infer<typeof User>`);
+      // o próprio TypeScript já barra redeclaração de verdade.
+      '@typescript-eslint/no-redeclare': 'off',
+    },
   },
 ]);
