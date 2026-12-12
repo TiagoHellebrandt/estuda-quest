@@ -237,3 +237,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F01-T01 Projeto Expo SDK 54, TypeScript strict, ESLint sem any, Prettier | `3cd8ae9` (vermelho) → `4afab42` (verde) | Erro 18: pacotes fora do SDK 54 e ferramentas nas dependências do app. | Nada |
 | F01-T02 Jest, RNTL e MSW | `4b9cd2e` (vermelho) → `c47b188` (verde) | Erro 19: MSW 3 só-ESM e tentativa de transformar dependências. | Nada |
 | F01-T03 CI no GitHub Actions | `2e3c685` (vermelho) → `eb5ae27` (verde); CI verde no GitHub | Erro 20: teste vermelho pelo motivo errado. | Nada |
+| F01 ajuste: padrões de [ARCHITECTURE.md](docs/ARCHITECTURE.md) no lint | Conferido com arquivos temporários que violavam cada regra (8 erros esperados, `src/theme` e `src/app` livres) e apagados depois | Nada | Nada |

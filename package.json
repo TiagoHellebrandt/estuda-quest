@@ -25,6 +25,7 @@
     "eslint": "^9.39.5",
     "eslint-config-expo": "~10.0.0",
     "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-native": "^5.0.0",
     "jest": "~29.7.0",
     "jest-expo": "~54.0.18",
     "msw": "2.10.5",
@@ -40,6 +41,7 @@
       "<rootDir>/jest.setup.ts"
     ],
     "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1",
       "^msw/node$": "<rootDir>/node_modules/msw/lib/node/index.js",
       "^yaml$": "<rootDir>/node_modules/yaml/dist/index.js"
     }
