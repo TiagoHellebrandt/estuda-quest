@@ -1,6 +1,6 @@
 # Requisitos do case
 
-Resumo do PDF, para conferência. Entrega: segunda, 14/12/2026, às 12h (Brasília), respondendo a todos no e-mail.
+Resumo do PDF, para conferência. Entrega: segunda, 14/12/2026, às 11h (Brasília), respondendo a todos no e-mail.
 
 ## Stack
 - [ ] React Native 0.81 (CLI), React 19, TypeScript strict sem `any`. Expo só com motivo no ADR (decidido: Expo SDK 54)

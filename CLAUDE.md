@@ -1,7 +1,7 @@
 # Estuda Quest
 
 Módulo de gamificação para o case de Desenvolvedor(a) Mobile da Estuda.com.
-Entrega: **segunda, 14/12/2026, às 12h (Brasília)**. Requisitos completos em `docs/REQUIREMENTS.md`; se algo aqui
+Entrega: **segunda, 14/12/2026, às 11h (Brasília)**. Requisitos completos em `docs/REQUIREMENTS.md`; se algo aqui
 divergir de lá, vale lá.
 
 ## Ordem do trabalho
