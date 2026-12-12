@@ -511,7 +511,7 @@
       "id": "F04-T01",
       "title": "Cliente HTTP com fetch injetável, Zod em toda resposta e erro code, message e fields",
       "priority": 20,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R09",
@@ -531,7 +531,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: resposta fora do schema vira erro tratado"
       ],
-      "notes": ""
+      "notes": "b163ba3 vermelho; 7a86a09 verde"
     },
     {
       "id": "F04-T02",

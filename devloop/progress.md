@@ -113,3 +113,8 @@
 - 30 questões originais em 6 blocos (química 2x, física, matemática, biologia, português), 4 alternativas cada
 - O teste confere que a dica não contém o texto da alternativa certa nem cita a letra dela; não substitui uma revisão humana das dicas
 - Fecha a F03
+
+## F04-T01 (2026-12-12)
+
+- src/api/httpClient.ts e src/lib/reporter.ts
+- A API não tem texto do aluno: a tela traduz o code do ApiError pelo src/content
