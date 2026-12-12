@@ -354,7 +354,7 @@
       "id": "F03-T01",
       "title": "mock/core com banco em memória, relógio do servidor e falhas com semente fixa",
       "priority": 14,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R12"
@@ -375,7 +375,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: mesma semente dá a mesma sequência"
       ],
-      "notes": ""
+      "notes": "e93cc50 vermelho; 458e302 verde"
     },
     {
       "id": "F03-T02",

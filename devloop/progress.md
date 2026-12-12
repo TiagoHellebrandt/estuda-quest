@@ -75,3 +75,9 @@
 
 - src/domain/totals.ts: TotalsState (confirmed + pending), addPending e confirmPending numa só atualização
 - Fecha a F02: 10 tarefas, 82 testes verdes
+
+## F03-T01 (2026-12-12)
+
+- mock/core: rng (mulberry32), clock (fixável), faults (auto, on, off; offline só pelo painel), db com 42 alunos
+- Pontos da semana em múltiplos de 6 e chegada em 5 horários, para haver empates e desempate pelo id
+- Aluno de demonstração aluno@estudaquest.test e premium@estudaquest.test, senha de demonstração só do mock

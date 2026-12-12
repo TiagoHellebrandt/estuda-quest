@@ -238,7 +238,7 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F01-T02 Jest, RNTL e MSW | `4b9cd2e` (vermelho) → `c47b188` (verde) | Erro 19: MSW 3 só-ESM e tentativa de transformar dependências. | Nada |
 | F01-T03 CI no GitHub Actions | `2e3c685` (vermelho) → `eb5ae27` (verde); CI verde no GitHub | Erro 20: teste vermelho pelo motivo errado. | Nada |
 | F01 ajuste: padrões de [ARCHITECTURE.md](docs/ARCHITECTURE.md) no lint | Conferido com arquivos temporários que violavam cada regra (8 erros esperados, `src/theme` e `src/app` livres) e apagados depois | Nada | Nada |
-| F02-T01 Schemas Zod do contrato | `fa70d25` (vermelho) → `73b264c` (verde) | Nada | Nada |
+| F02-T01 Schemas Zod do contrato | `fa70d25` (vermelho) → `73b264c` (verde) | O par schema e tipo com o mesmo nome deu 35 avisos de `no-redeclare` no lint; a regra saiu dos `.ts`, porque o TypeScript já barra redeclaração | Nada |
 | F02-T02 calculatePoints e clampElapsedMs | `f098da5` (vermelho) → `97bf26b` (verde) | Nada | Nada |
 | F02-T03 toSpDay, computeStreak e resolveAnswerInstant | `1a29d9e` (vermelho) → `5f6dfd7` (verde) | Nada | Nada |
 | F02-T04 newAchievements | `2032078` (vermelho) → `bdaa9a0` (verde) | Nada | Nada |
@@ -248,3 +248,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F02-T08 canRequestHint | `4169f00` (vermelho) → `545b3ed` (verde) | Nada | Nada |
 | F02-T09 queueReducer e nextRetryDelayMs | `5ca6868` (vermelho) → `bf15ebd` (verde) | Nada | Nada |
 | F02-T10 Total exibido e isNewerTotals | `9c79d1f` (vermelho) → `8b4845d` (verde) | Nada | Nada |
+| F03-T01 mock/core com banco, relógio e falhas | `e93cc50` (vermelho) → `458e302` (verde) | Nada | Nada |
