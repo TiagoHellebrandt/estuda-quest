@@ -12,6 +12,7 @@ import { flags, me, putAvatar } from './core/routes/progress';
 import { ranking } from './core/routes/ranking';
 import { invalid, type MockResult } from './core/routes/result';
 import { following, profile, searchUsers, setFollow } from './core/routes/social';
+import { isDeviceOnline } from './offline';
 
 // Endereço base da API simulada. Os mesmos handlers rodam no Jest e dentro do app (msw/native).
 export const API_URL = 'https://api.estudaquest.test';
@@ -54,76 +55,100 @@ const withUser =
     return result instanceof Response ? result : respond(result);
   };
 
-export const handlers = [
-  http.get(`${API_URL}/health`, () => HttpResponse.json({ ok: true })),
+type Resolver = (info: { request: StrictRequest<DefaultBodyType> }) => Response | Promise<Response>;
 
-  http.post(`${API_URL}/auth/login`, async ({ request }) =>
+/** Toda rota passa por aqui: sem rede no aparelho ou "Simular sem internet", falha como rede caída. */
+const route = (method: 'get' | 'post' | 'put' | 'delete', path: string, resolver: Resolver) =>
+  http[method](`${API_URL}${path}`, (info) =>
+    !isDeviceOnline() || core.faults.mode('offline') === 'on'
+      ? HttpResponse.error()
+      : resolver(info),
+  );
+
+export const handlers = [
+  route('get', `/health`, () => HttpResponse.json({ ok: true })),
+
+  route('post', `/auth/login`, async ({ request }) =>
     respond(login(core, await readJson(request))),
   ),
-  http.post(`${API_URL}/auth/refresh`, async ({ request }) =>
+  route('post', `/auth/refresh`, async ({ request }) =>
     respond(refresh(core, await readJson(request))),
   ),
-  http.post(`${API_URL}/auth/logout`, async ({ request }) =>
+  route('post', `/auth/logout`, async ({ request }) =>
     respond(logout(core, await readJson(request))),
   ),
 
-  http.get(
-    `${API_URL}/me`,
+  route(
+    'get',
+    `/me`,
     withUser((user) => me(core, user)),
   ),
-  http.get(
-    `${API_URL}/flags`,
+  route(
+    'get',
+    `/flags`,
     withUser(() => flags(core)),
   ),
-  http.put(
-    `${API_URL}/me/avatar`,
+  route(
+    'put',
+    `/me/avatar`,
     withUser(async (user, request) => putAvatar(core, user, await readJson(request))),
   ),
-  http.get(
-    `${API_URL}/blocks/next`,
+  route(
+    'get',
+    `/blocks/next`,
     withUser((user, _r, url) => nextBlock(core, user, url.searchParams.get('afterBlockId'))),
   ),
-  http.post(
-    `${API_URL}/answers`,
+  route(
+    'post',
+    `/answers`,
     withUser(async (user, request) => answer(core, user, await readJson(request))),
   ),
-  http.get(
-    `${API_URL}/ranking`,
+  route(
+    'get',
+    `/ranking`,
     withUser((user, _r, url) => ranking(core, user, url.searchParams)),
   ),
-  http.get(
-    `${API_URL}/missions/today`,
+  route(
+    'get',
+    `/missions/today`,
     withUser(() => missionsToday(core)),
   ),
-  http.post(
-    `${API_URL}/missions/claim`,
+  route(
+    'post',
+    `/missions/claim`,
     withUser(async (user, request) => claim(core, user, await readJson(request))),
   ),
 
-  http.post(
-    `${API_URL}/ai/hint`,
+  route(
+    'post',
+    `/ai/hint`,
     withUser(async (user, request) => hintResponse(user, request)),
   ),
 
   // extras sociais (P2)
-  http.get(
-    `${API_URL}/users`,
+  route(
+    'get',
+    `/users`,
     withUser((user, _r, url) => searchUsers(core, user, url.searchParams)),
   ),
-  http.get(
-    `${API_URL}/me/following`,
+  route(
+    'get',
+    `/me/following`,
     withUser((user, _r, url) => following(core, user, url.searchParams)),
   ),
-  http.get(
-    `${API_URL}/users/:id`,
+  route(
+    'get',
+    `/users/:id`,
     withUser((user, _r, url) => profile(core, user, url.pathname.split('/')[2])),
   ),
-  http.put(
-    `${API_URL}/users/:id/follow`,
+  route(
+    'put',
+    `/users/:id/follow`,
     withUser((user, _r, url) => setFollow(core, user, url.pathname.split('/')[2], true)),
   ),
-  http.delete(
-    `${API_URL}/users/:id/follow`,
+  route(
+    'delete',
+    `/users/:id/follow`,
     withUser((user, _r, url) => setFollow(core, user, url.pathname.split('/')[2], false)),
   ),
 ];
