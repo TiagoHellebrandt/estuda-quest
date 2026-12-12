@@ -13,11 +13,11 @@ import { blockKey, useBlock } from './useBlock';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 
-const wrapperFor =
-  (services: TestServices) =>
-  ({ children }: { children: ReactNode }) => (
-    <TestProviders services={services}>{children}</TestProviders>
-  );
+function wrapperFor(services: TestServices) {
+  return function Wrapper({ children }: { children: ReactNode }) {
+    return <TestProviders services={services}>{children}</TestProviders>;
+  };
+}
 
 beforeEach(() => {
   resetMock({ seed: 2026, now: NOW, faults: 'off' });

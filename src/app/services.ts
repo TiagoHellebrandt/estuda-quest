@@ -3,6 +3,7 @@ import { API_URL } from '@/api/config';
 import { createHttpClient, type FetchFn } from '@/api/httpClient';
 import { systemClock, systemTimer, type Clock, type SetTimer } from '@/lib/clock';
 import type { Network } from '@/lib/network';
+import { createQueryClient, createQueryPersistOptions } from '@/lib/queryPersistence';
 import type { Reporter } from '@/lib/reporter';
 import type { SecureStorage } from '@/lib/secureStorage';
 import type { Services } from '@/lib/services';
@@ -22,6 +23,8 @@ export type ServiceDeps = {
   clock?: Clock;
   setTimer?: SetTimer;
   baseUrl?: string;
+  queryRetry?: number;
+  persistThrottleMs?: number;
 };
 
 /** Raiz de composição: monta os serviços reais ou os de teste, a partir das portas. */
@@ -49,6 +52,8 @@ export function createServices(deps: ServiceDeps): Services {
     reporter: deps.reporter,
     setTimer: deps.setTimer ?? systemTimer,
   });
+  const queryClient = createQueryClient({ retry: deps.queryRetry });
+  const queryPersist = createQueryPersistOptions(queryClient, deps.storage, deps.persistThrottleMs);
   return {
     http,
     auth,
@@ -58,5 +63,7 @@ export function createServices(deps: ServiceDeps): Services {
     network: deps.network,
     clock,
     reporter: deps.reporter,
+    queryClient,
+    queryPersist,
   };
 }

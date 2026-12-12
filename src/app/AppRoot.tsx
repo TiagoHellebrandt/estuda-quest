@@ -1,23 +1,12 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
-import {
-  initialWindowMetrics,
-  SafeAreaProvider,
-  type Metrics,
-} from 'react-native-safe-area-context';
 
-import { ServicesProvider, type Services } from '@/lib/services';
-import { ThemeProvider } from '@/theme';
+import type { Services } from '@/lib/services';
 
 import { OfflineGate } from './OfflineGate';
+import { Providers } from './Providers';
 import { RootNavigator } from './RootNavigator';
-
-// Sem medidas do aparelho (no Jest, por exemplo), a área segura começa zerada.
-const FALLBACK_METRICS: Metrics = {
-  frame: { x: 0, y: 0, width: 390, height: 844 },
-  insets: { top: 0, left: 0, right: 0, bottom: 0 },
-};
 
 /** Providers e navegação. Recebe os serviços prontos: o App passa os reais, o teste os de teste. */
 export function AppRoot({ services }: { services: Services }) {
@@ -45,16 +34,12 @@ export function AppRoot({ services }: { services: Services }) {
   }, [services]);
 
   return (
-    <SafeAreaProvider initialMetrics={initialWindowMetrics ?? FALLBACK_METRICS}>
-      <ThemeProvider>
-        <ServicesProvider value={services}>
-          <OfflineGate>
-            <NavigationContainer>
-              <RootNavigator />
-            </NavigationContainer>
-          </OfflineGate>
-        </ServicesProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <Providers services={services}>
+      <OfflineGate>
+        <NavigationContainer>
+          <RootNavigator />
+        </NavigationContainer>
+      </OfflineGate>
+    </Providers>
   );
 }

@@ -1,3 +1,4 @@
+import type { QueryClient } from '@tanstack/react-query';
 import { createContext, useContext, type ReactNode } from 'react';
 
 import type { Auth } from '@/api/auth';
@@ -8,6 +9,7 @@ import type { SessionStore } from '@/store/session';
 
 import type { Clock } from './clock';
 import type { Network } from './network';
+import type { createQueryPersistOptions } from './queryPersistence';
 import type { Reporter } from './reporter';
 
 /**
@@ -23,6 +25,8 @@ export type Services = {
   network: Network;
   clock: Clock;
   reporter: Reporter;
+  queryClient: QueryClient;
+  queryPersist: ReturnType<typeof createQueryPersistOptions>;
 };
 
 const ServicesContext = createContext<Services | null>(null);

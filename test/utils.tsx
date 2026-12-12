@@ -1,42 +1,37 @@
 import { render } from '@testing-library/react-native';
-import type { ReactElement } from 'react';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import type { ReactElement, ReactNode } from 'react';
 
+import { Providers } from '../src/app/Providers';
 import { createServices, type Services } from '../src/app/services';
 import { createManualNetwork, type ManualNetwork } from '../src/lib/network';
 import { createMemorySecureStorage, type SecureStorage } from '../src/lib/secureStorage';
-import { ServicesProvider } from '../src/lib/services';
-import { createMemoryStorage } from '../src/lib/storage';
-import { ThemeProvider } from '../src/theme';
+import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
 
 // Utilitários de teste de tela: serviços com portas em memória e o mock do MSW como servidor.
 
 export type TestServices = Services & { network: ManualNetwork };
 
-export function createTestServices(options: { secure?: SecureStorage } = {}): TestServices {
+export function createTestServices(
+  options: { secure?: SecureStorage; storage?: KeyValueStorage } = {},
+): TestServices {
   const network = createManualNetwork(true);
   const services = createServices({
     fetch: (url, init) => fetch(url, init),
     secure: options.secure ?? createMemorySecureStorage(),
-    storage: createMemoryStorage(),
+    storage: options.storage ?? createMemoryStorage(),
     network,
     reporter: { report: jest.fn() },
     setTimer: () => () => undefined,
+    queryRetry: 0,
+    persistThrottleMs: 0,
   });
   return { ...services, network };
 }
 
-const metrics = {
-  frame: { x: 0, y: 0, width: 390, height: 844 },
-  insets: { top: 0, left: 0, right: 0, bottom: 0 },
-};
+export function TestProviders({ services, children }: { services: Services; children: ReactNode }) {
+  return <Providers services={services}>{children}</Providers>;
+}
 
 export function renderWithServices(ui: ReactElement, services: Services = createTestServices()) {
-  return render(
-    <SafeAreaProvider initialMetrics={metrics}>
-      <ThemeProvider>
-        <ServicesProvider value={services}>{ui}</ServicesProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>,
-  );
+  return render(<TestProviders services={services}>{ui}</TestProviders>);
 }
