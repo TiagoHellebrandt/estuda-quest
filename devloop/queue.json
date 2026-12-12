@@ -349,6 +349,163 @@
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
       "notes": "9c79d1f vermelho; 8b4845d verde"
+    },
+    {
+      "id": "F03-T01",
+      "title": "mock/core com banco em memória, relógio do servidor e falhas com semente fixa",
+      "priority": 14,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F02-T10"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/rng.ts",
+        "mock/core/clock.ts",
+        "mock/core/faults.ts",
+        "mock/core/db.ts",
+        "mock/core/core.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: mesma semente dá a mesma sequência"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T02",
+      "title": "Handlers MSW das 12 rotas e das 4 sociais",
+      "priority": 15,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T01"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/msw.ts",
+        "mock/core/routes.ts",
+        "mock/msw.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toda resposta passa no schema do contrato"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T03",
+      "title": "Falhas do PDF: 500 depois de gravar, empates e troca entre páginas, 401 na 3ª resposta, missões inválidas",
+      "priority": 16,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/routes.ts",
+        "mock/faults.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um teste por falha"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T04",
+      "title": "Gerador hintLines em NDJSON: atraso, parada, JSON quebrado, 429 e devolução de cota",
+      "priority": 17,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R10",
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/hint.ts",
+        "mock/core/hint.test.ts",
+        "mock/msw.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um teste por caso"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T05",
+      "title": "MSW no app (msw/native, polyfills de URL e TextEncoder) e handler de offline pelo NetInfo",
+      "priority": 18,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06",
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/native.ts",
+        "mock/offline.ts",
+        "mock/offline.test.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: sem rede, a chamada falha como rede caída"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T06",
+      "title": "Dados do mock: blocos com dificuldade e gabarito, dica por alternativa errada, missões padrão e catálogo de roupas",
+      "priority": 19,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R10",
+        "R11",
+        "R15"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/data.ts",
+        "mock/core/data.test.ts",
+        "src/content/pt-BR.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toda questão passa no schema e toda alternativa errada tem dica"
+      ],
+      "notes": ""
     }
   ]
 }
