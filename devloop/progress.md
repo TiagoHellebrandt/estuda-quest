@@ -118,3 +118,9 @@
 
 - src/api/httpClient.ts e src/lib/reporter.ts
 - A API não tem texto do aluno: a tela traduz o code do ApiError pelo src/content
+
+## F04-T02 (2026-12-12)
+
+- createAuth recebe SecureStorage, SessionStore e onSessionExpired; attach(http) fecha o ciclo cliente/renovação
+- Rede caída na renovação sobe como NETWORK_ERROR e não desloga (offline continua)
+- expo-secure-store isolado em src/lib/expoSecureStorage.ts, fora dos testes

@@ -537,7 +537,7 @@
       "id": "F04-T02",
       "title": "Access token em memória, refresh no SecureStore e refreshOnce",
       "priority": 21,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R09"
@@ -559,7 +559,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: duas chamadas com 401 renovam uma vez"
       ],
-      "notes": ""
+      "notes": "ca9fc24 vermelho; f7b3cba verde"
     },
     {
       "id": "F04-T03",
