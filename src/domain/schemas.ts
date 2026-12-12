@@ -270,3 +270,31 @@ export const ClaimResponse = z.object({
   alreadyClaimed: z.boolean(),
 });
 export type ClaimResponse = z.infer<typeof ClaimResponse>;
+
+// social (extra P2): o DATA-API lista as rotas; os schemas seguem o mesmo padrão
+export const UserSummary = z.object({
+  id: Id,
+  displayName: z.string(),
+  avatar: Avatar,
+  level: z.int().min(1),
+  following: z.boolean(),
+});
+export type UserSummary = z.infer<typeof UserSummary>;
+
+export const UsersPage = z.object({
+  page: z.int().min(1),
+  perPage: z.int(),
+  total: z.int().min(0),
+  items: z.array(UserSummary).max(50),
+});
+export type UsersPage = z.infer<typeof UsersPage>;
+
+export const PublicProfile = UserSummary.extend({
+  weekPoints: z.int().min(0),
+  streakCurrent: z.int().min(0),
+  achievements: z.array(Achievement),
+});
+export type PublicProfile = z.infer<typeof PublicProfile>;
+
+export const FollowResponse = z.object({ following: z.boolean() });
+export type FollowResponse = z.infer<typeof FollowResponse>;

@@ -29,6 +29,7 @@ export type MockUser = {
   };
   lastContactAt: string | null;
   following: Set<string>;
+  blockProgress: Map<string, { answered: Set<string>; correct: number }>;
 };
 
 export type StoredAnswer = { request: AnswerRequest; response: AnswerResponse };
@@ -98,6 +99,7 @@ function newUser(rng: Rng, email: string, displayName: string, plan: Plan): Mock
     today: { day: '', answered: 0, correct: 0, fastCorrect: 0, blocksCompleted: 0 },
     lastContactAt: null,
     following: new Set(),
+    blockProgress: new Map(),
   };
 }
 
