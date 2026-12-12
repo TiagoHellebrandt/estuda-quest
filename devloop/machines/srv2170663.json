@@ -1,0 +1,22 @@
+{
+  "id": "srv2170663",
+  "os": "linux",
+  "arch": "amd64",
+  "distro": "Ubuntu 26.04.1 LTS",
+  "cpuModel": "AMD EPYC 9355P 32-Core Processor",
+  "cpus": 4,
+  "ramGb": 16,
+  "diskFreeGb": 151,
+  "node": "v24.22.3",
+  "docker": true,
+  "dockerMemGb": 15.6,
+  "playwright": null,
+  "fontsHash": "f8284a458678ee76c5fbca03c5802a8078a6d57e0cb2d81d68e8ee89e45eb2b9",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "capabilities": [
+    "build",
+    "docker"
+  ],
+  "speed": null,
+  "profiledAt": "2026-12-12T23:52:22Z"
+}
