@@ -2,6 +2,41 @@ import type { Mission } from '@/domain/schemas';
 
 // Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
 
+export const texts = {
+  appName: 'Estuda Quest',
+  loading: 'Carregando',
+  welcome: {
+    subtitle: 'Responda questões, ganhe pontos e suba no ranking.',
+    start: 'Entrar',
+    startA11y: 'Ir para a tela de entrar',
+  },
+  login: {
+    title: 'Entrar',
+    email: 'E-mail',
+    emailA11y: 'Seu e-mail',
+    password: 'Senha',
+    passwordA11y: 'Sua senha',
+    submit: 'Entrar',
+    submitA11y: 'Entrar na conta',
+    sending: 'Entrando…',
+    expired: 'Sua sessão expirou. Entre de novo.',
+    invalidEmail: 'Digite um e-mail válido',
+    shortPassword: 'A senha tem pelo menos 8 caracteres',
+  },
+  map: {
+    title: 'Mapa do dia',
+  },
+  errors: {
+    INVALID_CREDENTIALS: 'E-mail ou senha incorretos',
+    NETWORK_ERROR: 'Sem internet. Confira a conexão e tente de novo.',
+    default: 'Algo deu errado. Tente de novo.',
+  },
+} as const;
+
+/** Texto para o aluno a partir do code do erro da API. */
+export const errorText = (code: string | undefined): string =>
+  (code && (texts.errors as Record<string, string>)[code]) || texts.errors.default;
+
 /** Missões do dia quando as da IA vêm fora do schema, com meta impossível ou de outro dia. */
 export const DEFAULT_MISSIONS: readonly Mission[] = [
   {

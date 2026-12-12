@@ -9,9 +9,10 @@ export type SessionState = {
   status: SessionStatus;
   accessToken: string | null;
   user: User | null;
+  signOutReason: 'expired' | null; // 'expired' = a renovação falhou; o login mostra o aviso
   signIn: (accessToken: string, user: User | null) => void;
   setAccessToken: (accessToken: string) => void;
-  signOut: () => void;
+  signOut: (reason?: 'expired') => void;
 };
 
 export const createSessionStore = () =>
@@ -19,9 +20,12 @@ export const createSessionStore = () =>
     status: 'unknown',
     accessToken: null,
     user: null,
-    signIn: (accessToken, user) => set({ status: 'signedIn', accessToken, user }),
+    signOutReason: null,
+    signIn: (accessToken, user) =>
+      set({ status: 'signedIn', accessToken, user, signOutReason: null }),
     setAccessToken: (accessToken) => set({ status: 'signedIn', accessToken }),
-    signOut: () => set({ status: 'signedOut', accessToken: null, user: null }),
+    signOut: (reason) =>
+      set({ status: 'signedOut', accessToken: null, user: null, signOutReason: reason ?? null }),
   }));
 
 export type SessionStore = ReturnType<typeof createSessionStore>;

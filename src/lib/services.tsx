@@ -1,0 +1,30 @@
+import { createContext, useContext, type ReactNode } from 'react';
+
+import type { Auth } from '@/api/auth';
+import type { HttpClient } from '@/api/httpClient';
+import type { SessionStore } from '@/store/session';
+
+import type { Reporter } from './reporter';
+
+/**
+ * Tudo o que vem de fora entra por aqui (ARCHITECTURE.md, seção 3, "D"). O src/app monta os
+ * serviços reais; o teste passa os seus. Fica em src/lib porque as features não importam src/app.
+ */
+export type Services = {
+  http: HttpClient;
+  auth: Auth;
+  session: SessionStore;
+  reporter: Reporter;
+};
+
+const ServicesContext = createContext<Services | null>(null);
+
+export function ServicesProvider({ value, children }: { value: Services; children: ReactNode }) {
+  return <ServicesContext.Provider value={value}>{children}</ServicesContext.Provider>;
+}
+
+export function useServices(): Services {
+  const services = useContext(ServicesContext);
+  if (!services) throw new Error('useServices fora do ServicesProvider');
+  return services;
+}

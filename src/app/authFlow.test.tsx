@@ -1,12 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
-import { AppRoot } from '@/app/AppRoot';
-import { createServices } from '@/app/services';
+import { AppRoot } from './AppRoot';
+import { createServices } from './services';
 import { MeResponse } from '@/domain/schemas';
 import { createMemorySecureStorage } from '@/lib/secureStorage';
 
-import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../mock/core/db';
-import { getMock, resetMock } from '../../../mock/msw';
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
+import { getMock, resetMock } from '../../mock/msw';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 
@@ -76,9 +76,13 @@ describe('Boas-vindas e Entrar', () => {
     await screen.findByRole('header', { name: 'Mapa do dia' });
     getMock().clock.advance(61 * 60 * 1000);
     getMock().db.refreshTokens.clear();
-    await expect(
-      services.http.request({ method: 'GET', path: '/me', schema: MeResponse }),
-    ).rejects.toMatchObject({ code: 'SESSION_EXPIRED' });
+    let failure: unknown;
+    await act(async () => {
+      failure = await services.http
+        .request({ method: 'GET', path: '/me', schema: MeResponse })
+        .catch((error: unknown) => error);
+    });
+    expect(failure).toMatchObject({ code: 'SESSION_EXPIRED' });
     expect(await screen.findByText('Sua sessão expirou. Entre de novo.')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Entrar' })).toBeOnTheScreen();
   });

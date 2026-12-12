@@ -1,5 +1,6 @@
 import { http, HttpResponse, type StrictRequest, type DefaultBodyType } from 'msw';
 
+import { API_URL } from '@/api/config';
 import { HintRequest } from '@/domain/schemas';
 
 import type { MockUser } from './core/db';
@@ -14,8 +15,8 @@ import { invalid, type MockResult } from './core/routes/result';
 import { following, profile, searchUsers, setFollow } from './core/routes/social';
 import { isDeviceOnline } from './offline';
 
-// Endereço base da API simulada. Os mesmos handlers rodam no Jest e dentro do app (msw/native).
-export const API_URL = 'https://api.estudaquest.test';
+// Os mesmos handlers rodam no Jest e dentro do app (msw/native).
+export { API_URL };
 
 let core: MockCore = createMockCore();
 

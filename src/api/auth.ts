@@ -36,7 +36,7 @@ export function createAuth({ secure, session, onSessionExpired }: AuthDeps) {
 
   async function expire() {
     await secure.remove(REFRESH_TOKEN_KEY);
-    session.getState().signOut();
+    session.getState().signOut('expired');
     onSessionExpired();
   }
 
