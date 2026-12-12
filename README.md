@@ -30,6 +30,16 @@ Privacidade no social: como há alunos menores de idade, o social é seguro pelo
 e personagem, sem foto, e em vez de chat aberto há só reações prontas. Verificar a idade com uma API foi descartado,
 porque cortaria o público jovem e tem custo. Detalhes no [ADR](ADR.md), em "Extras".
 
+## Como trabalhei
+
+O Tiago coordenou tudo pelo Claude Duet, no celular, ligado a uma sessão do Claude Code numa VPS. A IA executa e ele
+decide: cada etapa (design system, protótipos, spec) só avança com a aprovação dele. Na fase do código, o trabalho
+segue pelo devloop, um ciclo de agentes guiado pela spec, com o teste antes da regra. Ele revisa o código de tempos em
+tempos. O registro dos prompts, dos erros da IA e do que foi recusado está no [AI_LOG](AI_LOG.md).
+
+**Plano de qualidade:** SonarQube para acompanhar bugs, código duplicado e cobertura, na versão Community em Docker na
+VPS ou no SonarCloud.
+
 ## Histórico
 
 Os primeiros commits, de 11/12/2026, foram refeitos uma vez: o `AI_LOG.md` perdeu menções a infraestrutura pessoal e
