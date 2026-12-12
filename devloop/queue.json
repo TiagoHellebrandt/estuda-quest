@@ -4,7 +4,7 @@
       "id": "F01-T01",
       "title": "Projeto Expo SDK 54 com TypeScript strict, ESLint sem any e Prettier",
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R14"
@@ -30,7 +30,8 @@
         "expo@~54.0.38, React Native 0.81 e React 19.1",
         "tsc --noEmit em modo strict passa",
         "ESLint com no-explicit-any como erro passa; Prettier configurado"
-      ]
+      ],
+      "notes": "3cd8ae9 teste vermelho; 4afab42 verde: typecheck, lint e unit passam"
     },
     {
       "id": "F01-T02",

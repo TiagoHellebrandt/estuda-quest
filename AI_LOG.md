@@ -159,6 +159,14 @@ critério, e abrir o relatório com a nota comparada à anterior.
 pontos 18 com streak, motivo do Expo nas palavras dele, este registro com os porquês, o `.pyc` fora do repositório,
 os prints dos protótipos, a seção "Como trabalhei" no README e as decisões de pontos, XP e roupas.
 
+### 12. Começar a implementação pelo devloop (12/12/2026, Claude Code)
+
+**Pedido do Tiago:** dar push dos commits, passar os nomes de arquivo para o inglês, salvar o SDD e o contrato de dados
+e API aprovados, prazo às 11h, toque de 48 dp, e começar o devloop pela F01, com teste primeiro, AI_LOG a cada tarefa
+e push ao fim de cada fase.
+
+**Para quê:** sair da spec aprovada para o código, com o teste antes da regra visível no histórico.
+
 ## Erros e invenções da IA
 
 | # | O que aconteceu | Como foi percebido | Correção |
@@ -180,10 +188,11 @@ os prints dos protótipos, a seção "Como trabalhei" no README e as decisões d
 | 15 | O resumo do PDF perdeu o "ao errar" da dica, e a IA propôs no ADR mostrar a dica antes de confirmar. Isso contrariava o case e deixava o aluno comparar dicas para achar a certa. | Segunda revisão isolada (prompt 11). | Dica só depois de errar, no ADR, no `REQUIREMENTS.md` e no `CLAUDE.md`. |
 | 16 | A folha visual mostrava "+15 pontos" ao lado de 7 dias de streak; com o multiplicador, são 18. | Segunda revisão isolada (prompt 11). | "+18 pontos" e a fórmula fixada no ADR, decisão 2. |
 | 17 | A IA importou o gerador para testar um contraste e adicionou a pasta inteira: um `.pyc` com caminho local entrou no commit `80b7be3`. | Segunda revisão isolada (prompt 11). | Arquivo tirado num commit novo e `__pycache__/` no `.gitignore`. |
+| 18 | Ao montar o projeto, a IA instalou `eslint-config-expo` 58, feito para outro SDK, e o `npx expo install` pôs Jest e tipos nas dependências do app. | A IA, ao conferir o `package.json` e o `expo install --check`. | Versões do SDK 54 pelo `npx expo install` e ferramentas movidas para `devDependencies` (F01-T01). |
 
 Os erros 1 e 2 foram percebidos pela própria IA ao conferir o resultado. Os erros 3 a 8 apareceram na segunda revisão,
 pedida pelo Tiago (prompt 2): a IA os achou ao medir de novo. O 9, o 10 e o 11 foram percebidos pelo Tiago. Do 12 ao 14,
-pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11).
+pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11). O 18, pela própria IA na F01.
 
 ## O que foi recusado e por quê
 
@@ -216,3 +225,11 @@ Antes disso, ele não recusou sugestões inteiras, mas pediu ajustes:
 Aprovadas pelo Tiago em 12/12/2026: dicas pré-geradas em lote, streak ×1,2, 7 roupas nos níveis 2 a 8 com XP de
 (nível + 1) × 100, acerto +10 e missão +40 a +60, e o anti-cola registrado como extra. Todas estão no [ADR](ADR.md),
 junto com pontos, desempate, fila offline, API mock, dica pré-gerada em lote, Zod e, à parte, os extras.
+
+## Implementação pelo devloop
+
+Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, o commit que o faz passar.
+
+| Tarefa | Teste primeiro | O que a IA errou ou inventou | Recusado |
+|---|---|---|---|
+| F01-T01 Projeto Expo SDK 54, TypeScript strict, ESLint sem any, Prettier | `3cd8ae9` (vermelho) → `4afab42` (verde) | Erro 18: pacotes fora do SDK 54 e ferramentas nas dependências do app. | Nada |
