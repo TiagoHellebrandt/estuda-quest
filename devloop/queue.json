@@ -203,7 +203,7 @@
       "id": "F02-T05",
       "title": "compareRanking, mergeRankingPages e weekStart",
       "priority": 8,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R05"
@@ -223,7 +223,7 @@
         "Teste primeiro: empates; aluno repetido entre páginas; domingo na mesma semana",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "7c24328 vermelho; 793f066 verde"
     },
     {
       "id": "F02-T06",

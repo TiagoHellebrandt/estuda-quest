@@ -44,3 +44,9 @@
 ## F02-T04 (2026-12-12)
 
 - src/domain/achievements.ts: ACHIEVEMENT_RULES é uma lista; conquista nova é um item a mais
+
+## F02-T05 (2026-12-12)
+
+- src/domain/ranking.ts e weekStart em src/domain/time.ts
+- Desempate pelo id com comparação de string simples (sem localeCompare), igual em qualquer aparelho
+- mergeRankingPages refaz a posição pela ordem final
