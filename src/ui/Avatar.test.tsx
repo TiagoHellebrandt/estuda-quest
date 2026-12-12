@@ -86,4 +86,22 @@ describe('Avatar', () => {
       expect(screen.getByTestId('avatar-head')).toHaveStyle({ justifyContent: 'flex-end' });
     });
   });
+
+  describe('tapando os olhos, enquanto o aluno digita a senha', () => {
+    it('as mãos cobrem os olhos', async () => {
+      await render(<Avatar {...look} coverEyes accessibilityLabel="Personagem" />);
+      const hands = screen.getAllByTestId('avatar-hand', { includeHiddenElements: true });
+      expect(hands).toHaveLength(2);
+      for (const hand of hands) {
+        expect(hand).toHaveStyle({ backgroundColor: tokens.avatar.skin[2] });
+      }
+    });
+
+    it('sem coverEyes, nada de mãos', async () => {
+      await render(<Avatar {...look} accessibilityLabel="Personagem" />);
+      expect(screen.queryAllByTestId('avatar-hand', { includeHiddenElements: true })).toHaveLength(
+        0,
+      );
+    });
+  });
 });
