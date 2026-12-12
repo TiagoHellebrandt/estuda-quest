@@ -127,7 +127,7 @@
       "id": "F02-T02",
       "title": "calculatePoints e clampElapsedMs",
       "priority": 5,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R02"
@@ -146,7 +146,7 @@
         "Teste primeiro: 10, 15, 12 e 18 pontos; timer zerou; saída do app; 29.999 ms ganha e 30.000 não",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "f098da5 vermelho; 97bf26b verde"
     },
     {
       "id": "F02-T03",

@@ -30,3 +30,8 @@
 - Schemas e tipos de docs/DATA-API.md em src/domain/schemas.ts, Zod 4.6
 - Padrão: schema e tipo com o mesmo nome (`export type User = z.infer<typeof User>`); no-redeclare desligado nos .ts
 - Ficam para a F03/F11: schemas das 4 rotas sociais, que o DATA-API não detalha
+
+## F02-T02 (2026-12-12)
+
+- src/domain/points.ts: o mesmo cálculo para o otimista do app e para o mock
+- Constantes nomeadas (BASE_POINTS, SPEED_BONUS, SPEED_LIMIT_MS, STREAK_MULTIPLIER)
