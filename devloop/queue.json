@@ -152,7 +152,7 @@
       "id": "F02-T03",
       "title": "toSpDay, computeStreak e resolveAnswerInstant",
       "priority": 6,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R03"
@@ -172,7 +172,7 @@
         "Teste primeiro: domingo não quebra; primeiro dia sem ×1,2; relógio adiantado não cria dia",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "1a29d9e vermelho; 5f6dfd7 verde"
     },
     {
       "id": "F02-T04",

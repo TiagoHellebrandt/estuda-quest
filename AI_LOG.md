@@ -240,3 +240,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F01 ajuste: padrões de [ARCHITECTURE.md](docs/ARCHITECTURE.md) no lint | Conferido com arquivos temporários que violavam cada regra (8 erros esperados, `src/theme` e `src/app` livres) e apagados depois | Nada | Nada |
 | F02-T01 Schemas Zod do contrato | `fa70d25` (vermelho) → `73b264c` (verde) | Nada | Nada |
 | F02-T02 calculatePoints e clampElapsedMs | `f098da5` (vermelho) → `97bf26b` (verde) | Nada | Nada |
+| F02-T03 toSpDay, computeStreak e resolveAnswerInstant | `1a29d9e` (vermelho) → `5f6dfd7` (verde) | Nada | Nada |

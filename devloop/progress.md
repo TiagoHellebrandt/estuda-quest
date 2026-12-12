@@ -35,3 +35,8 @@
 
 - src/domain/points.ts: o mesmo cálculo para o otimista do app e para o mock
 - Constantes nomeadas (BASE_POINTS, SPEED_BONUS, SPEED_LIMIT_MS, STREAK_MULTIPLIER)
+
+## F02-T03 (2026-12-12)
+
+- src/domain/time.ts (toSpDay, isSunday, addDays, prevDay) e src/domain/streak.ts
+- Fuso de São Paulo em UTC−3 fixo, sem Intl, numa função só
