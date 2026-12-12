@@ -430,7 +430,7 @@
       "id": "F03-T04",
       "title": "Gerador hintLines em NDJSON: atraso, parada, JSON quebrado, 429 e devolução de cota",
       "priority": 17,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R10",
@@ -450,13 +450,13 @@
       "acceptanceCriteria": [
         "Teste primeiro: um teste por caso"
       ],
-      "notes": ""
+      "notes": "fa558c6 vermelho; d2d9ef8 verde"
     },
     {
       "id": "F03-T05",
       "title": "MSW no app (msw/native, polyfills de URL e TextEncoder) e handler de offline pelo NetInfo",
       "priority": 18,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R06",
@@ -477,13 +477,13 @@
       "acceptanceCriteria": [
         "Teste primeiro: sem rede, a chamada falha como rede caída"
       ],
-      "notes": ""
+      "notes": "406757f vermelho; 16c19e2 verde"
     },
     {
       "id": "F03-T06",
       "title": "Dados do mock: blocos com dificuldade e gabarito, dica por alternativa errada, missões padrão e catálogo de roupas",
       "priority": 19,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R01",
@@ -504,6 +504,341 @@
       ],
       "acceptanceCriteria": [
         "Teste primeiro: toda questão passa no schema e toda alternativa errada tem dica"
+      ],
+      "notes": "c21aaeb vermelho; 9e87e0c verde"
+    },
+    {
+      "id": "F04-T01",
+      "title": "Cliente HTTP com fetch injetável, Zod em toda resposta e erro code, message e fields",
+      "priority": 20,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R09",
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T06"
+      ],
+      "areas": [
+        "api"
+      ],
+      "touches": [
+        "src/api/httpClient.ts",
+        "src/api/httpClient.test.ts",
+        "src/lib/reporter.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: resposta fora do schema vira erro tratado"
+      ],
+      "notes": "b163ba3 vermelho; 7a86a09 verde"
+    },
+    {
+      "id": "F04-T02",
+      "title": "Access token em memória, refresh no SecureStore e refreshOnce",
+      "priority": 21,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R09"
+      ],
+      "dependsOn": [
+        "F04-T01"
+      ],
+      "areas": [
+        "api",
+        "store"
+      ],
+      "touches": [
+        "src/api/auth.ts",
+        "src/api/auth.test.ts",
+        "src/store/session.ts",
+        "src/lib/secureStorage.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: duas chamadas com 401 renovam uma vez"
+      ],
+      "notes": "ca9fc24 vermelho; f7b3cba verde"
+    },
+    {
+      "id": "F04-T03",
+      "title": "Telas Entrar (S02) e Boas-vindas (S01)",
+      "priority": 22,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R09"
+      ],
+      "dependsOn": [
+        "F04-T02"
+      ],
+      "areas": [
+        "auth",
+        "app"
+      ],
+      "touches": [
+        "src/features/auth/screens/LoginScreen.tsx",
+        "src/features/auth/screens/WelcomeScreen.tsx",
+        "src/features/auth/hooks/useLogin.ts",
+        "src/app/App.tsx",
+        "src/content/pt-BR.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: login certo entra; refresh falho volta ao login com a fila salva"
+      ],
+      "notes": "2e82ca0/607ec3c TextField; fd3f99c vermelho; 8223f79 verde; a parte da fila salva fica na F05-T02"
+    },
+    {
+      "id": "F05-T01",
+      "title": "Fila em Zustand salva no AsyncStorage",
+      "priority": 23,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06"
+      ],
+      "dependsOn": [
+        "F04-T03"
+      ],
+      "areas": [
+        "store",
+        "lib"
+      ],
+      "touches": [
+        "src/store/queue.ts",
+        "src/store/queue.test.ts",
+        "src/lib/storage.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: reabrir o app mantém as respostas"
+      ],
+      "notes": "374db6d vermelho; 91a7c1a verde"
+    },
+    {
+      "id": "F05-T02",
+      "title": "Envio em ordem por NetInfo, AppState e retry; 401, 422 e 409",
+      "priority": 24,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06",
+        "R09"
+      ],
+      "dependsOn": [
+        "F05-T01"
+      ],
+      "areas": [
+        "store",
+        "api"
+      ],
+      "touches": [
+        "src/store/queueSender.ts",
+        "src/store/queueSender.test.ts",
+        "src/lib/clock.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: 500 seguido de retry soma uma vez só",
+        "Refresh falho volta ao login com a fila salva (critério da F04-T03)"
+      ],
+      "notes": "73ba7bc vermelho; 390915b verde; cobre a fila salva da F04-T03"
+    },
+    {
+      "id": "F05-T03",
+      "title": "Totais confirmados mais pendentes, com número animado",
+      "priority": 25,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R02"
+      ],
+      "dependsOn": [
+        "F05-T02"
+      ],
+      "areas": [
+        "store",
+        "block"
+      ],
+      "touches": [
+        "src/features/block/components/PointsCounter.tsx",
+        "src/features/block/components/PointsCounter.test.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: o número nunca passa por zero na troca"
+      ],
+      "notes": "294a52c vermelho; 25ea8b8 verde"
+    },
+    {
+      "id": "F05-T04",
+      "title": "Faixa Sem internet e streak atualiza quando voltar",
+      "priority": 26,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R03",
+        "R06"
+      ],
+      "dependsOn": [
+        "F05-T02"
+      ],
+      "areas": [
+        "lib",
+        "app"
+      ],
+      "touches": [
+        "src/lib/network.ts",
+        "src/app/OfflineGate.tsx",
+        "src/app/offline.test.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: sem rede, a faixa aparece e some ao voltar"
+      ],
+      "notes": "3d9366a vermelho; 5e0fdbc verde; resolve o pendente da F04-T03 (abrir sem rede voltava ao login)"
+    },
+    {
+      "id": "F06-T01",
+      "title": "Busca do bloco e pré-carga do próximo, salvos para offline",
+      "priority": 27,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R06"
+      ],
+      "dependsOn": [
+        "F05-T04"
+      ],
+      "areas": [
+        "api",
+        "block"
+      ],
+      "touches": [
+        "src/features/block/hooks/useBlock.ts",
+        "src/app/services.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: após abrir o baú, o próximo bloco está no cache e no disco"
+      ],
+      "notes": "f69fd3e vermelho; a561303 verde"
+    },
+    {
+      "id": "F06-T02",
+      "title": "Questão com timer por dificuldade e resposta na hora (S07)",
+      "priority": 28,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R02",
+        "R06"
+      ],
+      "dependsOn": [
+        "F06-T01"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/BlockScreen.tsx",
+        "src/features/block/hooks/useCountdown.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toque mostra certo ou errado sem rede"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T03",
+      "title": "Timer zerado: errada, gabarito e dica liberada",
+      "priority": 29,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01"
+      ],
+      "dependsOn": [
+        "F06-T02"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/BlockScreen.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: com o relógio falso, zera e marca errada"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T04",
+      "title": "Resultado do bloco (S10)",
+      "priority": 30,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R02"
+      ],
+      "dependsOn": [
+        "F06-T03"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/ResultScreen.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: mostra acertos e pontos do bloco"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T05",
+      "title": "Lista de baús do Mapa (S06, versão P0)",
+      "priority": 31,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01"
+      ],
+      "dependsOn": [
+        "F06-T04"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/MapScreen.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: baú aberto conforme blocksCompleted"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T06",
+      "title": "Anti-cola com aviso neutro (S09)",
+      "priority": 32,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15"
+      ],
+      "dependsOn": [
+        "F06-T05"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/hooks/useLeftApp.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: sair do app tira o bônus e registra"
       ],
       "notes": ""
     }

@@ -1,0 +1,81 @@
+import type { Mission } from '@/domain/schemas';
+
+// Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
+
+export const texts = {
+  appName: 'Estuda Quest',
+  loading: 'Carregando',
+  welcome: {
+    subtitle: 'Responda questões, ganhe pontos e suba no ranking.',
+    start: 'Entrar',
+    startA11y: 'Ir para a tela de entrar',
+  },
+  login: {
+    title: 'Entrar',
+    email: 'E-mail',
+    emailA11y: 'Seu e-mail',
+    password: 'Senha',
+    passwordA11y: 'Sua senha',
+    submit: 'Entrar',
+    submitA11y: 'Entrar na conta',
+    sending: 'Entrando…',
+    expired: 'Sua sessão expirou. Entre de novo.',
+    invalidEmail: 'Digite um e-mail válido',
+    shortPassword: 'A senha tem pelo menos 8 caracteres',
+  },
+  map: {
+    title: 'Mapa do dia',
+  },
+  offline: {
+    message: 'Sem internet',
+    detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',
+  },
+  points: {
+    a11y: (formatted: string) => `${formatted} pontos`,
+  },
+  errors: {
+    INVALID_CREDENTIALS: 'E-mail ou senha incorretos',
+    NETWORK_ERROR: 'Sem internet. Confira a conexão e tente de novo.',
+    default: 'Algo deu errado. Tente de novo.',
+  },
+} as const;
+
+/** Texto para o aluno a partir do code do erro da API. */
+export const errorText = (code: string | undefined): string =>
+  (code && (texts.errors as Record<string, string>)[code]) || texts.errors.default;
+
+/** Missões do dia quando as da IA vêm fora do schema, com meta impossível ou de outro dia. */
+export const DEFAULT_MISSIONS: readonly Mission[] = [
+  {
+    id: 'default-answer',
+    kind: 'ANSWER_QUESTIONS',
+    title: 'Responda 10 questões',
+    target: 10,
+    rewardXp: 50,
+  },
+  {
+    id: 'default-correct',
+    kind: 'CORRECT_ANSWERS',
+    title: 'Acerte 5 questões',
+    target: 5,
+    rewardXp: 50,
+  },
+  {
+    id: 'default-block',
+    kind: 'COMPLETE_BLOCKS',
+    title: 'Complete 1 bloco',
+    target: 1,
+    rewardXp: 40,
+  },
+];
+
+/** Nome de cada roupa do catálogo (src/domain/level.ts), uma por nível do 2 ao 8. */
+export const OUTFIT_NAMES: Readonly<Record<string, string>> = {
+  'outfit-1': 'Boné de estudante',
+  'outfit-2': 'Óculos redondos',
+  'outfit-3': 'Moletom da turma',
+  'outfit-4': 'Mochila de aventura',
+  'outfit-5': 'Capa de herói',
+  'outfit-6': 'Jaleco de laboratório',
+  'outfit-7': 'Coroa de campeão',
+};

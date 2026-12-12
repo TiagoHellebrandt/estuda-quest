@@ -109,7 +109,7 @@ export function answer(core: MockCore, user: MockUser, raw: unknown): MockResult
     newAchievements: earned,
     serverTime: nowIso,
   };
-  core.db.answers.set(req.answerId, { request: req, response });
+  core.db.answers.set(req.answerId, { userId: user.id, request: req, response });
   // falha do PDF: 500 depois de gravar; o retry com o mesmo answerId recebe replayed: true
   if (core.faults.roll('answers500')) return fail(500, 'INTERNAL_ERROR', 'Erro interno');
   return ok(response);

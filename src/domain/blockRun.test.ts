@@ -1,0 +1,70 @@
+import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+import type { Block } from './schemas';
+
+const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
+  id: `3f1c2d4e-5a6b-4c7d-8e9f-00000000010${n}`,
+  subject: 'matematica' as const,
+  statement: `Questão ${n}`,
+  alternatives: ['A', 'B', 'C', 'D'].map((label) => ({
+    id: `q${n}-${label}`,
+    label: label as 'A' | 'B' | 'C' | 'D',
+    text: `opção ${label}`,
+  })),
+  correctAlternativeId: `q${n}-B`,
+  difficulty,
+  timeLimitSec: difficulty === 'easy' ? 45 : difficulty === 'medium' ? 60 : 90,
+});
+const block: Block = {
+  id: '3f1c2d4e-5a6b-4c7d-8e9f-000000000002',
+  index: 1,
+  subject: 'matematica',
+  questions: [1, 2, 3, 4, 5].map((n) => question(n)),
+};
+const fast = { elapsedMs: 12_000, streakActive: false, leftApp: false };
+
+describe('blockRun', () => {
+  it('começa na primeira questão', () => {
+    expect(startBlockRun()).toEqual({ index: 0, answers: [], phase: 'question' });
+  });
+
+  it('a resposta vira certa ou errada pelo gabarito do bloco, com os pontos do núcleo', () => {
+    const right = answerQuestion(block, startBlockRun(), { alternativeId: 'q1-B', ...fast });
+    expect(right.phase).toBe('feedback');
+    expect(right.answers[0]).toMatchObject({ questionId: block.questions[0].id, correct: true });
+    expect(right.answers[0].points.total).toBe(15);
+
+    const wrong = answerQuestion(block, startBlockRun(), { alternativeId: 'q1-C', ...fast });
+    expect(wrong.answers[0]).toMatchObject({ correct: false, alternativeId: 'q1-C' });
+    expect(wrong.answers[0].points.total).toBe(0);
+  });
+
+  it('o segundo toque na mesma questão não muda nada', () => {
+    const once = answerQuestion(block, startBlockRun(), { alternativeId: 'q1-B', ...fast });
+    expect(answerQuestion(block, once, { alternativeId: 'q1-C', ...fast })).toBe(once);
+  });
+
+  it('o tempo da questão é cortado no limite dela', () => {
+    const late = answerQuestion(block, startBlockRun(), {
+      alternativeId: 'q1-B',
+      elapsedMs: 50_000,
+      streakActive: false,
+      leftApp: false,
+    });
+    expect(late.answers[0]).toMatchObject({ elapsedMs: 45_000, correct: false });
+  });
+
+  it('próxima avança e, depois da quinta, termina', () => {
+    let state = startBlockRun();
+    for (let i = 0; i < 5; i += 1) {
+      state = answerQuestion(block, state, { alternativeId: `q${i + 1}-B`, ...fast });
+      state = nextQuestion(block, state);
+    }
+    expect(state.phase).toBe('finished');
+    expect(state.answers).toHaveLength(5);
+  });
+
+  it('próxima sem ter respondido não pula a questão', () => {
+    const state = startBlockRun();
+    expect(nextQuestion(block, state)).toBe(state);
+  });
+});

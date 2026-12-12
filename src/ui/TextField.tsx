@@ -7,35 +7,44 @@ import { Text } from './Text';
 
 export type TextFieldProps = {
   label: string;
+  // Sem accessibilityLabel, o rótulo visível nomeia o campo para o leitor de tela.
+  accessibilityLabel?: string;
   value: string;
   onChangeText: (text: string) => void;
   error?: string;
   secure?: boolean;
   onFocus?: () => void;
   onBlur?: () => void;
-} & Pick<
-  TextInputProps,
-  | 'autoComplete'
-  | 'keyboardType'
-  | 'autoCapitalize'
-  | 'textContentType'
-  | 'returnKeyType'
-  | 'onSubmitEditing'
->;
+  autoCapitalize?: TextInputProps['autoCapitalize'];
+  keyboardType?: TextInputProps['keyboardType'];
+  autoComplete?: TextInputProps['autoComplete'];
+  textContentType?: TextInputProps['textContentType'];
+  returnKeyType?: TextInputProps['returnKeyType'];
+  onSubmitEditing?: () => void;
+};
 
-// Campo de texto com rótulo visível. O erro aparece com ícone e texto, e o leitor de tela
-// ouve a mensagem como dica do campo.
-export function TextField({ label, error, secure = false, ...input }: TextFieldProps) {
+// Campo de texto do design system: rótulo visível, borda acessível e erro com ícone e texto,
+// anunciado ao leitor de tela e ligado ao campo pela dica.
+export function TextField({
+  label,
+  accessibilityLabel,
+  error,
+  secure = false,
+  autoCapitalize = 'none',
+  ...input
+}: TextFieldProps) {
   const styles = useStyles();
   const theme = useTheme();
   return (
-    <View style={styles.box}>
+    <View style={styles.root}>
       <Text variant="bodyStrong">{label}</Text>
       <TextInput
         {...input}
-        accessibilityLabel={label}
+        accessibilityLabel={accessibilityLabel ?? label}
         accessibilityHint={error}
         secureTextEntry={secure}
+        autoCapitalize={autoCapitalize}
+        autoCorrect={false}
         placeholderTextColor={theme.color.textSecondary}
         maxFontSizeMultiplier={2}
         style={[styles.input, error ? styles.inputError : null]}
@@ -49,7 +58,12 @@ export function TextField({ label, error, secure = false, ...input }: TextFieldP
             color={theme.color.danger}
             accessible={false}
           />
-          <Text variant="caption" color="danger" style={styles.errorText}>
+          <Text
+            variant="caption"
+            color="danger"
+            accessibilityLiveRegion="polite"
+            style={styles.errorText}
+          >
             {error}
           </Text>
         </View>
@@ -59,18 +73,18 @@ export function TextField({ label, error, secure = false, ...input }: TextFieldP
 }
 
 const useStyles = makeStyles((t) => ({
-  box: { gap: t.space[4] },
+  root: { gap: t.space[8] },
   input: {
     ...t.typography.body,
-    color: t.color.text,
     minHeight: t.touchTarget,
-    paddingHorizontal: t.space[12],
+    borderRadius: t.radius.button,
     borderWidth: t.size.cardBorder,
     borderColor: t.color.border,
-    borderRadius: t.radius.button,
     backgroundColor: t.color.surface,
+    color: t.color.text,
+    paddingHorizontal: t.space[16],
   },
-  inputError: { borderColor: t.color.danger, borderWidth: 2 },
+  inputError: { borderColor: t.color.danger },
   errorRow: { flexDirection: 'row', alignItems: 'center', gap: t.space[4] },
   errorText: { flex: 1 },
 }));

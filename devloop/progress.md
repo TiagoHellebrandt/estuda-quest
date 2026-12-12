@@ -94,3 +94,69 @@
 - Falhas nas rotas do mock/core; cada uma com chave no painel (auto, on, off)
 - token401 no modo automático acontece uma vez por sessão do mock (fireOnce), para não pedir renovação a cada bloco na defesa
 - Troca entre páginas: um aluno de mais abaixo vai para o 1º lugar, e o último da página anterior reaparece na seguinte
+
+## F03-T04 (2026-12-12)
+
+- mock/core/hint.ts: hintLines e MockHttpError; POST /ai/hint responde ReadableStream de NDJSON
+- Erro antes do primeiro pedaço (409, 429) vira JSON comum; a parada segura a resposta até o app desistir
+- Acréscimo ao DATA-API: 409 HINT_NOT_ALLOWED quando a resposta não é do aluno, não existe ou valeu pontos
+
+## F03-T05 (2026-12-12)
+
+- mock/native.ts (msw/native, polyfills, NetInfo) e mock/offline.ts; index.ts sobe o mock
+- Padrão: nada de handler genérico http.all no MSW; ele esconde rota sem handler
+- Pendente para a F07: o Hermes não tem ReadableStream; no app a dica vai pelo hintLines direto (plano B do DATA-API)
+- Conferir no celular (Expo Go) na F12: o msw/native subir sem erro
+
+## F03-T06 (2026-12-12)
+
+- 30 questões originais em 6 blocos (química 2x, física, matemática, biologia, português), 4 alternativas cada
+- O teste confere que a dica não contém o texto da alternativa certa nem cita a letra dela; não substitui uma revisão humana das dicas
+- Fecha a F03
+
+## F04-T01 (2026-12-12)
+
+- src/api/httpClient.ts e src/lib/reporter.ts
+- A API não tem texto do aluno: a tela traduz o code do ApiError pelo src/content
+
+## F04-T02 (2026-12-12)
+
+- createAuth recebe SecureStorage, SessionStore e onSessionExpired; attach(http) fecha o ciclo cliente/renovação
+- Rede caída na renovação sobe como NETWORK_ERROR e não desloga (offline continua)
+- expo-secure-store isolado em src/lib/expoSecureStorage.ts, fora dos testes
+
+## F04-T03 (2026-12-12)
+
+- src/app: App, AppRoot, RootNavigator, services; src/lib: services.tsx e navigation.ts
+- Padrão: feature nunca importa src/app; contexto e tipos de rota ficam em src/lib
+- Padrão: fluxo de autenticação com um navegador só e telas condicionais; a ordem das telas decide qual abre
+- TextField criado em src/ui pela VPS (faltava)
+- Pendente: abrir o app sem rede com refresh salvo hoje volta para o login; tratar na F05-T04
+
+## F05-T01 (2026-12-12)
+
+- src/store/queue.ts com persist (skipHydration: o app reidrata ao abrir)
+- Fila e totais no mesmo store, para confirmar e trocar o otimista numa só atualização
+
+## F05-T02 (2026-12-12)
+
+- src/store/queueSender.ts: flush único (chamadas juntas esperam a mesma), timer injetável
+- Gatilhos no AppRoot: abrir, AppState active e rede de volta; a resposta nova chama flush na F06
+- jest.setup com os mocks oficiais do NetInfo e do AsyncStorage (jest.requireActual, sem require)
+
+## F05-T03 (2026-12-12)
+
+- src/store/useDisplayedTotals.ts (hook de infraestrutura, para várias features) e features/block/components/PointsCounter.tsx
+- test/utils.tsx: createTestServices e renderWithServices para testes de tela das features
+
+## F05-T04 (2026-12-12)
+
+- src/app/OfflineGate.tsx e src/lib/useOnline.ts
+- session.resumeOffline: signedIn sem access token; o primeiro 401 renova
+- Streak atualizado quando a fila esvazia: onDrained do sender liga na invalidação das queries da F06/F08
+
+## F06-T01 (2026-12-12)
+
+- src/lib/queryPersistence.ts: persiste só a raiz 'block'
+- src/app/Providers.tsx compartilhado entre o AppRoot e os testes
+- ARCHITECTURE diz que só queue, celebrated e flags vão para o AsyncStorage; o DATA-API pede os blocos salvos. Segui o DATA-API (blocos pelo persister do TanStack), sem copiar dado do TanStack para o Zustand

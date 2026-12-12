@@ -294,3 +294,14 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F03-T01 mock/core com banco, relógio e falhas | `e93cc50` (vermelho) → `458e302` (verde) | Nada | Nada |
 | F03-T02 Handlers MSW das 12 rotas e das 4 sociais | `22dcf12` (vermelho) → `deadf3b` (verde) | Nada | Nada |
 | F03-T03 Falhas do PDF no mock | `22ad546` (vermelho) → `d05e7fa` (verde) | Nada | Nada |
+| F03-T04 Gerador hintLines em NDJSON | `fa558c6` (vermelho) → `d2d9ef8` (verde) | Nada | Nada |
+| F03-T05 MSW no app e offline pelo NetInfo | `406757f` (vermelho) → `16c19e2` (verde) | A primeira versão pôs um handler genérico de offline (http.all), que fez o MSW tratar rota sem handler como conhecida; o teste da F01-T02 pegou, e virou uma guarda em cada rota | Nada |
+| F03-T06 Dados do mock | `c21aaeb` (vermelho) → `9e87e0c` (verde) | Nada | Nada |
+| F04-T01 Cliente HTTP com Zod em toda resposta | `b163ba3` (vermelho) → `7a86a09` (verde) | Nada | Nada |
+| F04-T02 Access token em memória, refresh no SecureStore e refreshOnce | `ca9fc24` (vermelho) → `f7b3cba` (verde) | O expo install gravou o plugin no app.json fora do Prettier; corrigido no próprio commit, antes de publicar | Nada |
+| F04-T03 Telas Entrar (S02) e Boas-vindas (S01) | `fd3f99c` (vermelho) → `8223f79` (verde) | Duas: as telas importaram src/app (o lint de camadas barrou, e o useServices foi para src/lib); e trocar o navegador inteiro na saída fez o React Navigation ignorar o initialRouteName (virou um navegador só, com telas condicionais) | Nada |
+| F05-T01 Fila em Zustand salva no AsyncStorage | `374db6d` (vermelho) → `91a7c1a` (verde) | Nada | Nada |
+| F05-T02 Envio da fila em ordem | `73ba7bc` (vermelho) → `390915b` (verde) | Nada | Nada |
+| F05-T03 Totais confirmados mais pendentes, com número animado | `294a52c` (vermelho) → `25ea8b8` (verde) | Nada | Nada |
+| F05-T04 Faixa Sem internet e sessão salva ao abrir sem rede | `3d9366a` (vermelho) → `5e0fdbc` (verde) | Nada | Nada |
+| F06-T01 Busca do bloco e pré-carga do próximo, salvos para offline | `f69fd3e` (vermelho) → `a561303` (verde) | O wrapper do teste vermelho era uma arrow sem nome e o lint barrou (react/display-name); corrigido no verde, sem mudar o que o teste prova | Nada |
