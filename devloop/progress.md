@@ -94,3 +94,9 @@
 - Falhas nas rotas do mock/core; cada uma com chave no painel (auto, on, off)
 - token401 no modo automático acontece uma vez por sessão do mock (fireOnce), para não pedir renovação a cada bloco na defesa
 - Troca entre páginas: um aluno de mais abaixo vai para o 1º lugar, e o último da página anterior reaparece na seguinte
+
+## F03-T04 (2026-12-12)
+
+- mock/core/hint.ts: hintLines e MockHttpError; POST /ai/hint responde ReadableStream de NDJSON
+- Erro antes do primeiro pedaço (409, 429) vira JSON comum; a parada segura a resposta até o app desistir
+- Acréscimo ao DATA-API: 409 HINT_NOT_ALLOWED quando a resposta não é do aluno, não existe ou valeu pontos

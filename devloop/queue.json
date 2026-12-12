@@ -430,7 +430,7 @@
       "id": "F03-T04",
       "title": "Gerador hintLines em NDJSON: atraso, parada, JSON quebrado, 429 e devolução de cota",
       "priority": 17,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R10",
@@ -450,7 +450,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: um teste por caso"
       ],
-      "notes": ""
+      "notes": "fa558c6 vermelho; d2d9ef8 verde"
     },
     {
       "id": "F03-T05",
