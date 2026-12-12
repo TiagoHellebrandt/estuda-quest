@@ -94,7 +94,7 @@
       "id": "F02-T01",
       "title": "Schemas Zod do Doc, com difficulty na Question",
       "priority": 4,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R01",
@@ -121,7 +121,7 @@
         "Teste primeiro: payload válido passa e inválido falha, por schema",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "fa70d25 vermelho; 73b264c verde"
     },
     {
       "id": "F02-T02",
