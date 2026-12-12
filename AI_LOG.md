@@ -228,6 +228,31 @@ Aprovadas pelo Tiago em 12/12/2026: dicas pré-geradas em lote, streak ×1,2, 7 
 (nível + 1) × 100, acerto +10 e missão +40 a +60, e o anti-cola registrado como extra. Todas estão no [ADR](ADR.md),
 junto com pontos, desempate, fila offline, API mock, dica pré-gerada em lote, Zod e, à parte, os extras.
 
+## Trabalho em paralelo no Mac: theme e componentes base
+
+**Pedido do Tiago (12/12/2026, Claude Code no Mac):** trabalhar em paralelo com a VPS, num branch a partir de
+`devloop/app/main`, seguindo o `docs/ARCHITECTURE.md`: `src/theme` (tokens com os valores do design system aprovado,
+tema, `ThemeProvider`, `useTheme`, `makeStyles`) e os 17 componentes base de `src/ui`; depois a F09 e a F11. Cada
+teste em commit próprio antes do código, push a cada etapa, sem squash e sem mexer nas pastas da VPS.
+
+**Para quê:** deixar a interface base pronta para as telas da VPS usarem, com cor, fonte e medida saindo só do theme.
+
+| Etapa | Teste primeiro | O que a IA errou ou inventou | Recusado |
+|---|---|---|---|
+| `src/theme/tokens.ts` | `c46fb59` (vermelho) → `fb3f615` (verde); o teste lê o `tokens.json` e compara | Erro M1 | Nada |
+| Theme, provider, `useTheme`, `makeStyles` e fontes | `8fd7551` (vermelho) → `01b41cd` (verde) | Erro M2 | Nada |
+| Cores do personagem (`cor.avatar`, derivadas) | `103b765` (vermelho) → `4c2ab7e` (verde) | Nada | Nada |
+| 17 componentes de `src/ui` | Um par por componente, de `23702bf` a `2451eaa` | Erros M3 e M4 | Nada |
+
+| # | O que aconteceu | Como foi percebido | Correção |
+|---|---|---|---|
+| M1 | O `ARCHITECTURE.md` fala em Inter nos pesos 400, 500, 600 e 700, mas o design system aprovado usa 400, 700 e 900, com itálico no placar, no destaque e no selo. | A IA, ao comparar os dois documentos. | Valeu o design system, como o próprio `ARCHITECTURE.md` manda ("os valores finais vêm do design system"). |
+| M2 | O `@expo/vector-icons` não carregava no Jest: o `expo-font` pede o `expo-asset`, que a IA não instalou junto. | Teste de prova antes do primeiro componente. | `expo-asset` instalado num commit próprio (`79caff0`). |
+| M3 | O teste do Skeleton buscava um elemento escondido do leitor de tela sem `includeHiddenElements` e usava `UNSAFE_queryByType`, que o RNTL 14 não tem mais. | Os testes falharam no commit do código. | Busca com `includeHiddenElements` e falta de spinner conferida pela role `progressbar`. |
+| M4 | O script de gates da IA não parava quando um teste falhava, e o commit do Skeleton saiu vermelho. | A IA, ao ler a saída depois do commit. | O commit ainda não tinha ido para o GitHub: foi corrigido com `--amend` antes do push, e o script passou a falhar junto com o teste. |
+
+Os erros M1 a M4 levam o prefixo M (Mac) para não colidir com a numeração da VPS; a numeração final sai na junção.
+
 ## Implementação pelo devloop
 
 Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, o commit que o faz passar.
