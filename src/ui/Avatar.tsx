@@ -13,6 +13,7 @@ export type AvatarProps = {
   accessibilityLabel: string;
   size?: number;
   facing?: Facing;
+  coverEyes?: boolean;
   children?: ReactNode;
 };
 
@@ -59,6 +60,7 @@ export function Avatar({
   accessibilityLabel,
   size = 64,
   facing = 'down',
+  coverEyes = false,
   children,
 }: AvatarProps) {
   const styles = useStyles();
@@ -141,6 +143,25 @@ export function Avatar({
         ))}
       </View>
       {shape.behind ? null : hair}
+      {coverEyes
+        ? [0, 1].map((i) => (
+            <View
+              key={i}
+              testID="avatar-hand"
+              style={[
+                styles.centered,
+                {
+                  backgroundColor: skin,
+                  width: head * 0.42,
+                  height: head * 0.3,
+                  borderRadius: head * 0.15,
+                  top: size * 0.18 + head * 0.32,
+                  left: (size - head) / 2 + (i === 0 ? -head * 0.04 : head * 0.62),
+                },
+              ]}
+            />
+          ))
+        : null}
       {children}
     </View>
   );
