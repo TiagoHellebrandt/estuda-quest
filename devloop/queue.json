@@ -1285,6 +1285,179 @@
       "blockedOn": [
         "F12-T03-ensaio"
       ]
+    },
+    {
+      "id": "F09-T01",
+      "title": "Ligar o Criar avatar do PR #2 (S05): primeiro login abre a tela e salva por PUT /me/avatar",
+      "priority": 51,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15"
+      ],
+      "dependsOn": [
+        "F04-T03"
+      ],
+      "areas": [
+        "avatar",
+        "app-nav"
+      ],
+      "touches": [
+        "src/app",
+        "src/api"
+      ],
+      "blockedOn": [
+        "PR2-merged"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: a tela abre pela navegação real e fala com o mock",
+        "Não recriar o que o Mac fez (src/features/avatar): só ligar"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F09-T02",
+      "title": "Ligar o mapa top-down do PR #2 no lugar da lista de baús, com os blocos e o blocksCompleted reais",
+      "priority": 52,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15",
+        "R01"
+      ],
+      "dependsOn": [
+        "F06-T05"
+      ],
+      "areas": [
+        "block-map",
+        "map"
+      ],
+      "touches": [
+        "src/features/block",
+        "src/app"
+      ],
+      "blockedOn": [
+        "PR2-merged"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: a tela abre pela navegação real e fala com o mock",
+        "Não recriar o que o Mac fez (src/features/map): só ligar"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F09-T03",
+      "title": "Ligar o baú que vira questão do PR #2 (ChestReveal) na abertura do bloco",
+      "priority": 53,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15"
+      ],
+      "dependsOn": [
+        "F06-T02",
+        "F09-T02"
+      ],
+      "areas": [
+        "block-question",
+        "map"
+      ],
+      "touches": [
+        "src/features/block"
+      ],
+      "blockedOn": [
+        "PR2-merged"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: a tela abre pela navegação real e fala com o mock",
+        "Não recriar o que o Mac fez (src/features/map/components/ChestReveal): só ligar"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F11-T01",
+      "title": "Ligar Criar conta e Recuperar senha do PR #3 (S03, S04) na entrada",
+      "priority": 54,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R16"
+      ],
+      "dependsOn": [
+        "F04-T03"
+      ],
+      "areas": [
+        "auth",
+        "app-nav"
+      ],
+      "touches": [
+        "src/app"
+      ],
+      "blockedOn": [
+        "PR3-merged"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: a tela abre pela navegação real e fala com o mock",
+        "Não recriar o que o Mac fez (src/features/auth/screens): só ligar"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F11-T02",
+      "title": "Ligar pesquisa, perfil de outro aluno e seguidores do PR #3 (S18 a S20) às rotas sociais",
+      "priority": 55,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R16"
+      ],
+      "dependsOn": [
+        "F08-T01"
+      ],
+      "areas": [
+        "social",
+        "app-nav"
+      ],
+      "touches": [
+        "src/app",
+        "src/api"
+      ],
+      "blockedOn": [
+        "PR3-merged"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: a tela abre pela navegação real e fala com o mock",
+        "Não recriar o que o Mac fez (src/features/social): só ligar"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F11-T03",
+      "title": "Ligar Configurações e Notificações do PR #3 (S21, S22) ao perfil",
+      "priority": 56,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R16"
+      ],
+      "dependsOn": [
+        "F08-T03"
+      ],
+      "areas": [
+        "settings",
+        "app-nav"
+      ],
+      "touches": [
+        "src/app"
+      ],
+      "blockedOn": [
+        "PR3-merged"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: a tela abre pela navegação real e fala com o mock",
+        "Não recriar o que o Mac fez (src/features/settings): só ligar"
+      ],
+      "notes": ""
     }
   ]
 }
