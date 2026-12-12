@@ -738,7 +738,7 @@
         "F06-T01"
       ],
       "areas": [
-        "block"
+        "block-question"
       ],
       "touches": [
         "src/features/block/screens/BlockScreen.tsx",
@@ -762,7 +762,7 @@
         "F06-T02"
       ],
       "areas": [
-        "block"
+        "block-question"
       ],
       "touches": [
         "src/features/block/screens/BlockScreen.tsx"
@@ -783,10 +783,10 @@
         "R02"
       ],
       "dependsOn": [
-        "F06-T03"
+        "F06-T02"
       ],
       "areas": [
-        "block"
+        "block-result"
       ],
       "touches": [
         "src/features/block/screens/ResultScreen.tsx"
@@ -806,10 +806,10 @@
         "R01"
       ],
       "dependsOn": [
-        "F06-T04"
+        "F06-T01"
       ],
       "areas": [
-        "block"
+        "block-map"
       ],
       "touches": [
         "src/features/block/screens/MapScreen.tsx"
@@ -829,10 +829,10 @@
         "R15"
       ],
       "dependsOn": [
-        "F06-T05"
+        "F06-T02"
       ],
       "areas": [
-        "block"
+        "block-question"
       ],
       "touches": [
         "src/features/block/hooks/useLeftApp.ts"
@@ -841,6 +841,442 @@
         "Teste primeiro: sair do app tira o bônus e registra"
       ],
       "notes": ""
+    },
+    {
+      "id": "F07-T01",
+      "title": "hintStream com expo/fetch, Parar, tempo limite de 5 e 20 s, JSON quebrado e plano B pelo hintLines",
+      "priority": 33,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R08",
+        "R10"
+      ],
+      "dependsOn": [
+        "F05-T04"
+      ],
+      "areas": [
+        "hint-stream"
+      ],
+      "touches": [
+        "src/api/hintStream.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: cada falha termina na dica padrão"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F07-T02",
+      "title": "Dica só depois de errar, com botão Parar (S08)",
+      "priority": 34,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R08"
+      ],
+      "dependsOn": [
+        "F07-T01",
+        "F06-T02"
+      ],
+      "areas": [
+        "block-question",
+        "hint-ui"
+      ],
+      "touches": [
+        "src/features/hint"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: antes de responder, o botão não existe"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F07-T03",
+      "title": "Contador, limite, 429 e caminho para o Plano (S17)",
+      "priority": 35,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R08"
+      ],
+      "dependsOn": [
+        "F07-T02"
+      ],
+      "areas": [
+        "hint-ui"
+      ],
+      "touches": [
+        "src/features/hint"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: na 4ª dica do Freemium, botão some e contador mostra 3 de 3"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F07-T04",
+      "title": "Dica offline padrão e espera da resposta confirmada",
+      "priority": 36,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R08",
+        "R06"
+      ],
+      "dependsOn": [
+        "F07-T02"
+      ],
+      "areas": [
+        "hint-ui"
+      ],
+      "touches": [
+        "src/features/hint"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: offline, a dica padrão não gasta cota"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F08-T01",
+      "title": "Feature flag e porta do módulo (S23)",
+      "priority": 37,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R07"
+      ],
+      "dependsOn": [
+        "F05-T04"
+      ],
+      "areas": [
+        "gamification-gate",
+        "app-nav"
+      ],
+      "touches": [
+        "src/app",
+        "src/api/flags.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: flag desligada mostra indisponível"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F08-T02",
+      "title": "Streak na tela e streak perdido (S16)",
+      "priority": 38,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R03"
+      ],
+      "dependsOn": [
+        "F08-T01"
+      ],
+      "areas": [
+        "streak"
+      ],
+      "touches": [
+        "src/features/profile"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: mostra só o valor do servidor"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F08-T03",
+      "title": "Conquista animada uma vez (S11) e selos no perfil (S15)",
+      "priority": 39,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R04"
+      ],
+      "dependsOn": [
+        "F08-T01"
+      ],
+      "areas": [
+        "achievements",
+        "profile"
+      ],
+      "touches": [
+        "src/store/celebrated.ts",
+        "src/features/profile"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: resposta repetida não anima de novo"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F08-T04",
+      "title": "Ranking com useInfiniteQuery, minha linha fixa e vazio (S14)",
+      "priority": 40,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R05"
+      ],
+      "dependsOn": [
+        "F08-T01"
+      ],
+      "areas": [
+        "ranking"
+      ],
+      "touches": [
+        "src/features/ranking"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: aluno repetido aparece uma vez"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F08-T05",
+      "title": "Missões do dia com padrão silencioso e resgate de XP (S12)",
+      "priority": 41,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R11"
+      ],
+      "dependsOn": [
+        "F08-T01"
+      ],
+      "areas": [
+        "missions"
+      ],
+      "touches": [
+        "src/features/missions"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: missão inválida mostra as padrão sem erro"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F08-T06",
+      "title": "Nível e roupas no perfil e subiu de nível (S13, S15)",
+      "priority": 42,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15"
+      ],
+      "dependsOn": [
+        "F08-T03"
+      ],
+      "areas": [
+        "profile",
+        "level"
+      ],
+      "touches": [
+        "src/features/profile"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: roupa bloqueada aparece em sombra"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F10-T01",
+      "title": "Error Boundary por rota e reportError pronto para o Sentry",
+      "priority": 43,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R13"
+      ],
+      "dependsOn": [
+        "F08-T01"
+      ],
+      "areas": [
+        "errors",
+        "app-nav"
+      ],
+      "touches": [
+        "src/app",
+        "src/ui"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: erro numa tela não derruba as outras"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F10-T02",
+      "title": "Skeletons nas telas que carregam",
+      "priority": 44,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R13"
+      ],
+      "dependsOn": [
+        "F06-T05",
+        "F08-T04",
+        "F08-T05"
+      ],
+      "areas": [
+        "skeletons"
+      ],
+      "touches": [
+        "src/features"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: carregando mostra skeleton, não spinner"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F10-T03",
+      "title": "Labels, área de toque de 48 dp e reduzir movimento",
+      "priority": 45,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R13"
+      ],
+      "dependsOn": [
+        "F10-T02",
+        "F07-T03",
+        "F08-T06"
+      ],
+      "areas": [
+        "a11y"
+      ],
+      "touches": [
+        "src/features",
+        "src/ui"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toda ação tem accessibilityLabel"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F10-T04",
+      "title": "Painel de falhas (S24)",
+      "priority": 46,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F05-T04"
+      ],
+      "areas": [
+        "fault-panel"
+      ],
+      "touches": [
+        "src/features/faults",
+        "mock"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: cada chave liga a falha no mock"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F10-T05",
+      "title": "E2E com Maestro de um fluxo",
+      "priority": 47,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R13"
+      ],
+      "dependsOn": [
+        "F06-T04"
+      ],
+      "areas": [
+        "e2e"
+      ],
+      "touches": [
+        ".maestro"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: o fluxo do bloco passa no Maestro"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F12-T01",
+      "title": "README com Como trabalhei e plano do SonarQube",
+      "priority": 48,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R14"
+      ],
+      "dependsOn": [
+        "F10-T03",
+        "F10-T04"
+      ],
+      "areas": [
+        "docs"
+      ],
+      "touches": [
+        "README.md"
+      ],
+      "acceptanceCriteria": [
+        "Não se aplica (documento); só o que de fato aconteceu, sem dado pessoal"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F12-T02",
+      "title": "ADR final em uma página, com os limites conhecidos, e AI_LOG",
+      "priority": 49,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R14"
+      ],
+      "dependsOn": [
+        "F12-T01"
+      ],
+      "areas": [
+        "docs"
+      ],
+      "touches": [
+        "ADR.md",
+        "AI_LOG.md"
+      ],
+      "acceptanceCriteria": [
+        "Não se aplica (documento); até uma página"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F12-T03",
+      "title": "Roteiro da defesa: modo avião e falha da IA pelo painel",
+      "priority": 50,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R14"
+      ],
+      "dependsOn": [
+        "F12-T02"
+      ],
+      "areas": [
+        "docs"
+      ],
+      "touches": [
+        "docs/DEFENSE.md"
+      ],
+      "acceptanceCriteria": [
+        "Ensaio no celular feito pelo Tiago: o loop só escreve o roteiro depois que ele marcar o ensaio"
+      ],
+      "notes": "",
+      "blockedOn": [
+        "F12-T03-ensaio"
+      ]
     }
   ]
 }
