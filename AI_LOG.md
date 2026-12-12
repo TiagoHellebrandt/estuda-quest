@@ -129,7 +129,7 @@ produto, que fica com o Tiago.
 > última questão; anti-cola sem acusar: cronômetro segue, perde o bônus de rapidez, aviso neutro, servidor registra o
 > evento.
 
-**Para quê:** ver todos os estados da questão sem precisar jogar e definir o anti-cola ([ADR](ADR.md), decisão 5).
+**Para quê:** ver todos os estados da questão sem precisar jogar e definir o anti-cola ([ADR](ADR.md), em "Extras").
 
 ### 10. Revisão crítica isolada (11/12/2026, Claude Code)
 
@@ -160,7 +160,7 @@ seguintes: este registro revisado, o [ADR](ADR.md), o escopo no [README](README.
 | 7 | Faltava dizer que o app dos prints usa Roboto e que a tela de questão tem fundo branco. | Prints abertos em tamanho cheio. | Os dois registrados; a fonte virou decisão para o Tiago aprovar. |
 | 8 | A folha visual tinha os valores copiados à mão, sem ligação com os tokens. | Revisão do HTML. | `gerar_preview.py` monta a folha a partir dos tokens e confere os contrastes. |
 | 9 | No protótipo, as telas de pergunta ficaram escondidas atrás do baú. | Tiago, ao revisar o protótipo. | Seção "Pergunta" com os 10 estados visíveis sem jogar (prompt 9). |
-| 10 | As trilhas do mapa eram diagonais e não combinavam com a caminhada em 4 direções. | Tiago, ao revisar o protótipo. | Trilhas retas em grade ([ADR](ADR.md), decisão 7). |
+| 10 | As trilhas do mapa eram diagonais e não combinavam com a caminhada em 4 direções. | Tiago, ao revisar o protótipo. | Trilhas retas em grade ([ADR](ADR.md), em "Extras"). |
 | 11 | Este registro dizia que todos os erros tinham sido percebidos pela própria IA. | Tiago, ao revisar o registro. | Atribuição corrigida, erro por erro. |
 | 12 | Oito cores do app, tiradas de pixel de print, estavam marcadas como `observado`, e raios arredondados de 8,4 a 8,9 para 10 como `aproximado`. | Revisão isolada (prompt 10). | Cores como `aproximado` e raios como `derivado`. |
 | 13 | O chip tinha 44 de altura, abaixo da área de toque de 48 que o próprio `CLAUDE.md` exige. | Revisão isolada (prompt 10). | Chip com 48. |
@@ -175,7 +175,7 @@ pela revisão isolada do prompt 10, também pedida por ele.
 Da revisão isolada (prompt 10), o Tiago recusou duas sugestões:
 
 - Cortar os recursos sociais: ficaram como extra, fora da entrega obrigatória ([README](README.md)).
-- Trocar a dica pré-gerada em lote por dica gerada em tempo real: ficou o lote ([ADR](ADR.md), decisão 3).
+- Trocar a dica pré-gerada em lote por dica gerada em tempo real: ficou o lote ([ADR](ADR.md), decisão 6).
 
 Antes disso, ele não recusou sugestões inteiras, mas pediu ajustes:
 
@@ -187,7 +187,7 @@ Antes disso, ele não recusou sugestões inteiras, mas pediu ajustes:
 
 ## Decisões da IA aprovadas pelo Tiago (11/12/2026)
 
-- Expo SDK 54 (React Native 0.81.5, React 19.1.0). O motivo está no [ADR](ADR.md), decisão 2.
+- Expo SDK 54 (React Native 0.81.5, React 19.1.0). O motivo está no [ADR](ADR.md), decisão 1.
 - Texto marinho sobre o azul do app, e não branco como no app atual (contraste de 2,88 no original).
 - Camada de jogo com contorno preto e sombra dura, vinda da página do banco de questões.
 - Inter como fonte única, e não a Roboto do app atual nem a Montserrat do material do case.

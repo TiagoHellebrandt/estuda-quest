@@ -22,7 +22,8 @@ Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem n
 - TypeScript strict, sem `any`
 - React Navigation 7, TanStack Query v5 (servidor), Zustand (local), Zod, Reanimated
 - Jest, React Native Testing Library, MSW. GitHub Actions com lint, typecheck e testes
-- Instalar com `npx expo install`, para respeitar as versões do SDK. Só bibliotecas que rodam no Expo Go
+- Instalar com `npx expo install`, para respeitar as versões do SDK. De preferência bibliotecas que rodam no Expo
+  Go; o que pedir build próprio (como o Sentry nativo) fica registrado no ADR
 
 ## Regras
 
