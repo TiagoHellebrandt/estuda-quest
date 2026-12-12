@@ -165,11 +165,11 @@ table{{border-collapse:collapse;width:100%;background:{s('fundo.cartao')};border
 <div class="card chs"><span class="ch a">Matemática</span><span class=ch>Física</span><span class=ch>Química</span></div>
 <div class=card><b>Simulados TRI</b><br><span class=ap>Cartão de lista, raio 10</span></div></div>
 <div class=col><h2>Jogo: segue o banco de questões</h2>
-<div class=tags><span class=tag style="background:{s('quest.conquista')};color:{s('texto.sobreRoxo')}">Conquista</span><span class=tag style="background:{s('quest.pontos')}">+15 pontos</span><span class=tag style="background:{s('quest.streak')}">7 dias</span></div>
+<div class=tags><span class=tag style="background:{s('quest.conquista')};color:{s('texto.sobreRoxo')}">Conquista</span><span class=tag style="background:{s('quest.pontos')}">+18 pontos</span><span class=tag style="background:{s('quest.streak')}">7 dias</span></div>
 <div class="g gg" style="background:{s('fundo.festa')};color:{s('texto.sobreRoxo')}"><div class=dq style="color:{v('cor.jogo.amarelo')}">Bloco perfeito</div><p style="margin-top:8px">Cinco de cinco na primeira tentativa.</p></div>
 <div class="g gg" style="background:{s('quest.pontos')}"><div class=num>1.240</div>pontos na semana</div>
 <div class="g gg" style="background:{s('quest.ranking')};box-shadow:{v('sombra.jogo')}"><b>12º · Você</b><br>Sua linha no ranking</div>
-<div class=card style="background:{s('quest.dicaIa')}"><b>Dica da IA</b><br>Comece achando 10% do valor.</div>
+<div class=card style="background:{s('quest.dicaIa')}"><b>Dica da IA, depois de errar</b><br>Comece achando 10% do valor.</div>
 <div class="bt pill g">Resgatar missão</div></div>
 <div class=col><h2>Tipografia: Inter</h2><div class=num>Placar 40/900</div><div style="{fonte('destaque')};text-transform:uppercase">Destaque 28/900</div><div style="{fonte('titulo')}">Título 24/700</div><div style="{fonte('subtitulo')}">Subtítulo 18/700</div><div>Corpo 16/400: enunciado e alternativas</div><div style="{fonte('apoio')}">Apoio 14/400</div><div style="{fonte('selo')}">Selo 12/900</div>
 <h2>Espaços</h2><div>{esp}</div><h2>Raios</h2><div class=rr>{raios}</div></div></section>
