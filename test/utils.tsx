@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { createServices, type Services } from '../src/app/services';
 import { createManualNetwork, type ManualNetwork } from '../src/lib/network';
-import { createMemorySecureStorage } from '../src/lib/secureStorage';
+import { createMemorySecureStorage, type SecureStorage } from '../src/lib/secureStorage';
 import { ServicesProvider } from '../src/lib/services';
 import { createMemoryStorage } from '../src/lib/storage';
 import { ThemeProvider } from '../src/theme';
@@ -13,11 +13,11 @@ import { ThemeProvider } from '../src/theme';
 
 export type TestServices = Services & { network: ManualNetwork };
 
-export function createTestServices(): TestServices {
+export function createTestServices(options: { secure?: SecureStorage } = {}): TestServices {
   const network = createManualNetwork(true);
   const services = createServices({
     fetch: (url, init) => fetch(url, init),
-    secure: createMemorySecureStorage(),
+    secure: options.secure ?? createMemorySecureStorage(),
     storage: createMemoryStorage(),
     network,
     reporter: { report: jest.fn() },
