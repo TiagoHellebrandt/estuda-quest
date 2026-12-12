@@ -381,7 +381,7 @@
       "id": "F03-T02",
       "title": "Handlers MSW das 12 rotas e das 4 sociais",
       "priority": 15,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R12"
@@ -400,7 +400,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: toda resposta passa no schema do contrato"
       ],
-      "notes": ""
+      "notes": "22dcf12 vermelho; deadf3b verde; POST /ai/hint na F03-T04"
     },
     {
       "id": "F03-T03",

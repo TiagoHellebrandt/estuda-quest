@@ -81,3 +81,10 @@
 - mock/core: rng (mulberry32), clock (fixável), faults (auto, on, off; offline só pelo painel), db com 42 alunos
 - Pontos da semana em múltiplos de 6 e chegada em 5 horários, para haver empates e desempate pelo id
 - Aluno de demonstração aluno@estudaquest.test e premium@estudaquest.test, senha de demonstração só do mock
+
+## F03-T02 (2026-12-12)
+
+- mock/core/routes: cada rota é uma função (core, aluno, entrada) → { status, body }; mock/msw.ts só repassa
+- O último contato do aluno é marcado depois de cada rota com token, para o resolveAnswerInstant usar o contato anterior
+- Schemas sociais novos no domínio: UserSummary, UsersPage, PublicProfile, FollowResponse
+- Missões do mock sorteadas pela data (mesmas o dia todo), XP de 40, 50 ou 60
