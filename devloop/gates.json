@@ -11,6 +11,10 @@
     {
       "name": "unit",
       "command": "npx jest --ci"
+    },
+    {
+      "name": "format",
+      "command": "npx prettier --check ."
     }
   ]
 }
