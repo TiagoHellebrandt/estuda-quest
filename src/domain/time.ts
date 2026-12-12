@@ -1,0 +1,19 @@
+// Dia de São Paulo em UTC−3 fixo: o Brasil está sem horário de verão desde 2019.
+// Não depende do suporte de fuso do Intl no Hermes; se o horário de verão voltar, muda só aqui.
+const SP_OFFSET_MS = -3 * 60 * 60 * 1000;
+
+const atNoon = (day: string) => new Date(`${day}T12:00:00Z`);
+
+/** Instante UTC (ISO) para o dia local de São Paulo, 'AAAA-MM-DD'. */
+export const toSpDay = (utc: string): string =>
+  new Date(Date.parse(utc) + SP_OFFSET_MS).toISOString().slice(0, 10);
+
+export const isSunday = (day: string): boolean => atNoon(day).getUTCDay() === 0;
+
+export function addDays(day: string, amount: number): string {
+  const d = atNoon(day);
+  d.setUTCDate(d.getUTCDate() + amount);
+  return d.toISOString().slice(0, 10);
+}
+
+export const prevDay = (day: string): string => addDays(day, -1);
