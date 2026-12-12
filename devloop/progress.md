@@ -137,3 +137,9 @@
 
 - src/store/queue.ts com persist (skipHydration: o app reidrata ao abrir)
 - Fila e totais no mesmo store, para confirmar e trocar o otimista numa só atualização
+
+## F05-T02 (2026-12-12)
+
+- src/store/queueSender.ts: flush único (chamadas juntas esperam a mesma), timer injetável
+- Gatilhos no AppRoot: abrir, AppState active e rede de volta; a resposta nova chama flush na F06
+- jest.setup com os mocks oficiais do NetInfo e do AsyncStorage (jest.requireActual, sem require)

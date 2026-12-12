@@ -620,7 +620,7 @@
       "id": "F05-T02",
       "title": "Envio em ordem por NetInfo, AppState e retry; 401, 422 e 409",
       "priority": 24,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R06",
@@ -642,7 +642,7 @@
         "Teste primeiro: 500 seguido de retry soma uma vez só",
         "Refresh falho volta ao login com a fila salva (critério da F04-T03)"
       ],
-      "notes": ""
+      "notes": "73ba7bc vermelho; 390915b verde; cobre a fila salva da F04-T03"
     },
     {
       "id": "F05-T03",
