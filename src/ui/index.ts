@@ -16,6 +16,7 @@ export { ScreenState, type ScreenStateProps, type ScreenStatus } from './ScreenS
 export { Sheet, type SheetProps } from './Sheet';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { Text, type TextProps } from './Text';
+export { TextField, type TextFieldProps } from './TextField';
 export { Timer, type TimerProps } from './Timer';
 export { Toast, type ToastProps, type ToastTone } from './Toast';
 export { useAnimatedNumber } from './useAnimatedNumber';
