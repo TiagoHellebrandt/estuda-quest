@@ -89,6 +89,423 @@
         "O workflow passa no GitHub"
       ],
       "notes": "2e3c685 vermelho; eb5ae27 verde; CI run 49021334650 verde no GitHub"
+    },
+    {
+      "id": "F02-T01",
+      "title": "Schemas Zod do Doc, com difficulty na Question",
+      "priority": 4,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R08",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "dependsOn": [
+        "F01-T03"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/schemas.ts",
+        "src/domain/schemas.test.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: payload válido passa e inválido falha, por schema",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "fa70d25 vermelho; 73b264c verde"
+    },
+    {
+      "id": "F02-T02",
+      "title": "calculatePoints e clampElapsedMs",
+      "priority": 5,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R02"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/points.ts",
+        "src/domain/points.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: 10, 15, 12 e 18 pontos; timer zerou; saída do app; 29.999 ms ganha e 30.000 não",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "f098da5 vermelho; 97bf26b verde"
+    },
+    {
+      "id": "F02-T03",
+      "title": "toSpDay, computeStreak e resolveAnswerInstant",
+      "priority": 6,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R03"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/time.ts",
+        "src/domain/streak.ts",
+        "src/domain/streak.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: domingo não quebra; primeiro dia sem ×1,2; relógio adiantado não cria dia",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "1a29d9e vermelho; 5f6dfd7 verde"
+    },
+    {
+      "id": "F02-T04",
+      "title": "newAchievements",
+      "priority": 7,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R04"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/achievements.ts",
+        "src/domain/achievements.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: cada conquista sai uma vez só",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "2032078 vermelho; bdaa9a0 verde"
+    },
+    {
+      "id": "F02-T05",
+      "title": "compareRanking, mergeRankingPages e weekStart",
+      "priority": 8,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R05"
+      ],
+      "dependsOn": [
+        "F02-T03"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/ranking.ts",
+        "src/domain/ranking.test.ts",
+        "src/domain/time.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: empates; aluno repetido entre páginas; domingo na mesma semana",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "7c24328 vermelho; 793f066 verde"
+    },
+    {
+      "id": "F02-T06",
+      "title": "pickMissions e missionProgress",
+      "priority": 9,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R11"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/missions.ts",
+        "src/domain/missions.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: campo extra, meta impossível e outro dia viram as padrão",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "e7c84b6 vermelho; 019b8d3 verde"
+    },
+    {
+      "id": "F02-T07",
+      "title": "xpToNext, levelFromXp e roupas liberadas",
+      "priority": 10,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/level.ts",
+        "src/domain/level.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: 7 roupas nos níveis 2 a 8; depois, nível sem roupa",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "23d53a0 vermelho; a00cfb5 verde"
+    },
+    {
+      "id": "F02-T08",
+      "title": "canRequestHint",
+      "priority": 11,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R08"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/hints.ts",
+        "src/domain/hints.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: Freemium para na 3ª; Premium não tem limite",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "4169f00 vermelho; 545b3ed verde"
+    },
+    {
+      "id": "F02-T09",
+      "title": "queueReducer e nextRetryDelayMs",
+      "priority": 12,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06"
+      ],
+      "dependsOn": [
+        "F02-T01"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/queue.ts",
+        "src/domain/queue.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: ordem mantida; sai ao confirmar; espera 1, 2, 4 até 30 s",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "5ca6868 vermelho; bf15ebd verde"
+    },
+    {
+      "id": "F02-T10",
+      "title": "Total exibido e isNewerTotals",
+      "priority": 13,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R02"
+      ],
+      "dependsOn": [
+        "F02-T09"
+      ],
+      "areas": [
+        "domain"
+      ],
+      "touches": [
+        "src/domain/totals.ts",
+        "src/domain/totals.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: servidor abaixo do otimista troca sem passar por zero",
+        "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
+      ],
+      "notes": "9c79d1f vermelho; 8b4845d verde"
+    },
+    {
+      "id": "F03-T01",
+      "title": "mock/core com banco em memória, relógio do servidor e falhas com semente fixa",
+      "priority": 14,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F02-T10"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/rng.ts",
+        "mock/core/clock.ts",
+        "mock/core/faults.ts",
+        "mock/core/db.ts",
+        "mock/core/core.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: mesma semente dá a mesma sequência"
+      ],
+      "notes": "e93cc50 vermelho; 458e302 verde"
+    },
+    {
+      "id": "F03-T02",
+      "title": "Handlers MSW das 12 rotas e das 4 sociais",
+      "priority": 15,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T01"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/msw.ts",
+        "mock/core/routes.ts",
+        "mock/msw.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toda resposta passa no schema do contrato"
+      ],
+      "notes": "22dcf12 vermelho; deadf3b verde; POST /ai/hint na F03-T04"
+    },
+    {
+      "id": "F03-T03",
+      "title": "Falhas do PDF: 500 depois de gravar, empates e troca entre páginas, 401 na 3ª resposta, missões inválidas",
+      "priority": 16,
+      "passes": true,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/routes.ts",
+        "mock/faults.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um teste por falha"
+      ],
+      "notes": "22ad546 vermelho (5 de 6; empates já vinham da T01/T02); d05e7fa verde"
+    },
+    {
+      "id": "F03-T04",
+      "title": "Gerador hintLines em NDJSON: atraso, parada, JSON quebrado, 429 e devolução de cota",
+      "priority": 17,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R10",
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/hint.ts",
+        "mock/core/hint.test.ts",
+        "mock/msw.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um teste por caso"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T05",
+      "title": "MSW no app (msw/native, polyfills de URL e TextEncoder) e handler de offline pelo NetInfo",
+      "priority": 18,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06",
+        "R12"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/native.ts",
+        "mock/offline.ts",
+        "mock/offline.test.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: sem rede, a chamada falha como rede caída"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F03-T06",
+      "title": "Dados do mock: blocos com dificuldade e gabarito, dica por alternativa errada, missões padrão e catálogo de roupas",
+      "priority": 19,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R10",
+        "R11",
+        "R15"
+      ],
+      "dependsOn": [
+        "F03-T02"
+      ],
+      "areas": [
+        "mock"
+      ],
+      "touches": [
+        "mock/core/data.ts",
+        "mock/core/data.test.ts",
+        "src/content/pt-BR.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toda questão passa no schema e toda alternativa errada tem dica"
+      ],
+      "notes": ""
     }
   ]
 }

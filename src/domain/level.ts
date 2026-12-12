@@ -1,0 +1,28 @@
+export type CatalogItem = { id: string; level: number };
+
+// Uma roupa por nível, do 2 ao 8. Os nomes ficam em src/content; roupas novas podem vir
+// em versões futuras do app ou pelo back-end (ADR, extras).
+export const OUTFITS: readonly CatalogItem[] = [2, 3, 4, 5, 6, 7, 8].map((level, index) => ({
+  id: `outfit-${index + 1}`,
+  level,
+}));
+
+/** XP para ir do nível N para o N + 1: (N + 1) × 100. */
+export const xpToNext = (level: number): number => (level + 1) * 100;
+
+export function levelFromXp(xp: number): number {
+  let level = 1;
+  let rest = xp;
+  while (rest >= xpToNext(level)) {
+    rest -= xpToNext(level);
+    level += 1;
+  }
+  return level;
+}
+
+export const unlockedItems = (level: number, catalog: readonly CatalogItem[]): string[] =>
+  catalog.filter((item) => item.level <= level).map((item) => item.id);
+
+/** A roupa que o nível libera, ou null quando a coleção acabou. */
+export const itemForLevel = (level: number, catalog: readonly CatalogItem[]): string | null =>
+  catalog.find((item) => item.level === level)?.id ?? null;
