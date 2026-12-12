@@ -1,0 +1,219 @@
+// Único lugar com cor, fonte, espaço, raio, sombra e duração do app.
+// Os valores vêm de design-system/tokens.json (aprovado em 11/12/2026), e o tokens.test.ts
+// confere um contra o outro. Os componentes usam só tokens.color, nunca a paleta direto.
+
+export const palette = {
+  'marca.azul': '#45A2DA',
+  'marca.lima': '#B8CD00',
+  'marca.marinho': '#022940',
+  'marca.indigo': '#494092',
+  'marca.laranja': '#E95B0C',
+  'app.azul': '#00A3DE',
+  'app.laranja': '#FF7203',
+  'app.fundo': '#EFEFF7',
+  'app.verde': '#00B117',
+  'app.vermelho': '#FF4D40',
+  'app.ardosia': '#546572',
+  'app.letra': '#EBEFF0',
+  'app.borda': '#DCDCDC',
+  'app.texto': '#203444',
+  'app.inativo': '#8F8F90',
+  'jogo.roxo': '#8C3FFF',
+  'jogo.roxoEscuro': '#7B3FE4',
+  'jogo.amarelo': '#FFE140',
+  'jogo.laranja': '#FF7240',
+  'jogo.lima': '#C5FF40',
+  'jogo.menta': '#40FFD7',
+  'jogo.rosa': '#F267D4',
+  'jogo.contorno': '#000000',
+  'jogo.azul': '#0EA5E9',
+  'suave.azul': '#E1F0FF',
+  'suave.verde': '#EAFFF2',
+  'suave.vermelho': '#FFEAEA',
+  'suave.roxo': '#ECE0FF',
+  'neutro.branco': '#FFFFFF',
+  'neutro.cinza100': '#F4F4F4',
+  'neutro.cinza300': '#D6DADD',
+  'acessivel.azul': '#005C99',
+  'acessivel.verde': '#00800F',
+  'acessivel.vermelho': '#C9281C',
+  'acessivel.borda': '#858585',
+  'avatar.pele0': '#F9D7BE',
+  'avatar.pele1': '#EDB98A',
+  'avatar.pele2': '#D29A6C',
+  'avatar.pele3': '#AE6F45',
+  'avatar.pele4': '#8A5332',
+  'avatar.pele5': '#5C3A24',
+  'avatar.cabelo0': '#1F1A17',
+  'avatar.cabelo1': '#4A2C1D',
+  'avatar.cabelo2': '#8B5A2B',
+  'avatar.cabelo3': '#D9B061',
+  'avatar.cabelo4': '#B5492A',
+  'avatar.cabelo5': '#7B3FE4',
+} as const;
+
+const color = {
+  // fundos
+  background: palette['app.fundo'],
+  surface: palette['neutro.branco'],
+  header: palette['app.azul'],
+  celebration: palette['jogo.roxo'],
+  question: palette['neutro.branco'],
+  // texto
+  text: palette['marca.marinho'],
+  textSecondary: palette['app.ardosia'],
+  link: palette['acessivel.azul'],
+  onPrimary: palette['marca.marinho'], // 5,23 sobre o azul; o branco do app atual dá 2,88
+  onCelebration: palette['neutro.branco'], // 4,92 sobre o roxo
+  // ação
+  primary: palette['app.azul'],
+  accent: palette['jogo.amarelo'],
+  // resposta: sempre com ícone e texto, nunca só a cor
+  success: palette['acessivel.verde'],
+  successSurface: palette['suave.verde'],
+  danger: palette['acessivel.vermelho'],
+  dangerSurface: palette['suave.vermelho'],
+  selected: palette['suave.azul'],
+  // derivado: o design system não tem aviso; usa o laranja do streak, com texto marinho (5,55)
+  warning: palette['jogo.laranja'],
+  onWarning: palette['marca.marinho'],
+  // camada de jogo: só em pontos, streak, missões, conquistas e ranking
+  points: palette['jogo.amarelo'],
+  streak: palette['jogo.laranja'],
+  achievement: palette['jogo.roxo'],
+  ranking: palette['jogo.lima'],
+  hint: palette['suave.roxo'],
+  gameOutline: palette['jogo.contorno'],
+  // bordas e ícones
+  border: palette['acessivel.borda'], // 3,69 sobre branco
+  divider: palette['app.borda'], // 1,37: só decorativo
+  inactive: palette['app.inativo'],
+  skeleton: palette['neutro.cinza300'],
+} as const;
+
+// Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
+const subject = {
+  portugues: { color: '#EF4444', surface: '#FFEAEA' },
+  matematica: { color: '#005C99', surface: '#E1F0FF' },
+  biologia: { color: '#22C55E', surface: '#EAFFF2' },
+  fisica: { color: '#7C3AED', surface: '#ECE0FF' },
+  quimica: { color: '#06B6D4', surface: '#DAFAFF' },
+  historia: { color: '#A16207', surface: '#F3E7D6' },
+  geografia: { color: '#FF9D00', surface: '#FFF6E6' },
+  filosofia: { color: '#4B4B4B', surface: '#EEEEEE' },
+  sociologia: { color: '#FF008C', surface: '#FFE8F5' },
+  literatura: { color: '#CFC800', surface: '#FFFEF0' },
+  ingles: { color: '#0051FF', surface: '#EDF2FF' },
+  espanhol: { color: '#FF0004', surface: '#FFE9E9' },
+  artes: { color: '#13890D', surface: '#E9FFE8' },
+} as const;
+
+// Personagem: o índice é o do schema Avatar (skinTone e hairColor, de 0 a 5). Derivado.
+const avatar = {
+  skin: [
+    palette['avatar.pele0'],
+    palette['avatar.pele1'],
+    palette['avatar.pele2'],
+    palette['avatar.pele3'],
+    palette['avatar.pele4'],
+    palette['avatar.pele5'],
+  ],
+  hair: [
+    palette['avatar.cabelo0'],
+    palette['avatar.cabelo1'],
+    palette['avatar.cabelo2'],
+    palette['avatar.cabelo3'],
+    palette['avatar.cabelo4'],
+    palette['avatar.cabelo5'],
+  ],
+} as const;
+
+export type FontWeight = 400 | 700 | 900;
+
+// No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
+// Os nomes são os do @expo-google-fonts/inter, carregados em ./fonts.
+export function fontFamily(weight: FontWeight | number, italic: boolean): string {
+  if (weight >= 900) return italic ? 'Inter_900Black_Italic' : 'Inter_900Black';
+  if (weight >= 700) return italic ? 'Inter_700Bold_Italic' : 'Inter_700Bold';
+  return italic ? 'Inter_400Regular_Italic' : 'Inter_400Regular';
+}
+
+type TextStyleToken = {
+  fontFamily: string;
+  fontSize: number;
+  lineHeight: number;
+  textTransform?: 'uppercase';
+};
+
+function textStyle(size: number, weight: FontWeight, lineHeight: number, italic = false) {
+  return {
+    fontFamily: fontFamily(weight, italic),
+    fontSize: size,
+    lineHeight: Math.round(size * lineHeight),
+  } satisfies TextStyleToken;
+}
+
+const typography = {
+  score: textStyle(40, 900, 1.1, true),
+  highlight: { ...textStyle(28, 900, 1.14, true), textTransform: 'uppercase' as const },
+  title: textStyle(24, 700, 1.25),
+  subtitle: textStyle(18, 700, 1.3),
+  body: textStyle(16, 400, 1.5),
+  bodyStrong: textStyle(16, 700, 1.5),
+  caption: textStyle(14, 400, 1.4),
+  badge: textStyle(12, 900, 1.2, true),
+} as const;
+
+export const tokens = {
+  color,
+  subject,
+  avatar,
+  typography,
+  space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
+  radius: {
+    chip: 10,
+    button: 10,
+    alternative: 14,
+    card: 10,
+    shortcut: 16,
+    gameCard: 20,
+    pill: 100,
+  },
+  size: {
+    screenMargin: 20,
+    alternativeHeight: 70,
+    alternativeGap: 16,
+    letter: 40,
+    buttonHeight: 50,
+    chipHeight: 48,
+    gameBorder: 3,
+    cardBorder: 1,
+    cardGap: 16,
+  },
+  // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
+  shadow: {
+    card: '0px 2px 16px 0px rgba(0, 0, 0, 0.06)',
+    game: '3px 3px 0px 0px #000000',
+    gameStrong: '5px 6px 0px 0px #000000',
+  },
+  textShadow: {
+    highlight: {
+      textShadowColor: '#000000',
+      textShadowOffset: { width: 3, height: 3 },
+      textShadowRadius: 0,
+    },
+  },
+  motion: {
+    fast: 150,
+    medium: 300,
+    celebration: 600,
+    easing: [0.25, 0.1, 0.25, 1] as const,
+  },
+  touchTarget: 48,
+} as const;
+
+export type Tokens = typeof tokens;
+export type ColorToken = keyof typeof color;
+export type SubjectName = keyof typeof subject;
+export type TypographyToken = keyof typeof typography;
+export type SpaceToken = keyof typeof tokens.space;

@@ -1,0 +1,200 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
+
+import { fontFamily, palette, tokens } from './tokens';
+
+// O tokens.ts precisa bater com o design system aprovado (design-system/tokens.json).
+type Json = { [key: string]: unknown };
+
+const source = JSON.parse(
+  readFileSync(join(__dirname, '../../design-system/tokens.json'), 'utf8'),
+) as Json;
+
+function node(path: string): Json {
+  return path.split('.').reduce<Json>((acc, key) => {
+    const next = acc[key];
+    if (typeof next !== 'object' || next === null) throw new Error(`token ausente: ${path}`);
+    return next as Json;
+  }, source);
+}
+
+function value(path: string): unknown {
+  const raw = node(path)['$value'];
+  if (typeof raw === 'string' && raw.startsWith('{') && raw.endsWith('}')) {
+    return value(raw.slice(1, -1));
+  }
+  return raw;
+}
+
+function hex(path: string): string {
+  const v = value(path) as { hex: string };
+  return v.hex.toLowerCase();
+}
+
+function dimension(path: string): number {
+  return (value(path) as { value: number }).value;
+}
+
+describe('tokens', () => {
+  it('a paleta traz todas as cores de cor.* com o hex do design system', () => {
+    const groups = ['marca', 'app', 'jogo', 'suave', 'neutro', 'acessivel', 'avatar'] as const;
+    for (const group of groups) {
+      const names = Object.keys(node(`cor.${group}`)).filter((k) => !k.startsWith('$'));
+      for (const name of names) {
+        const key = `${group}.${name}` as keyof typeof palette;
+        expect({ key, hex: palette[key]?.toLowerCase() }).toEqual({
+          key,
+          hex: hex(`cor.${group}.${name}`),
+        });
+      }
+    }
+  });
+
+  it('as cores com significado saem dos tokens semantico.*', () => {
+    const map: Record<string, string> = {
+      background: 'semantico.fundo.tela',
+      surface: 'semantico.fundo.cartao',
+      header: 'semantico.fundo.cabecalho',
+      celebration: 'semantico.fundo.festa',
+      question: 'semantico.fundo.questao',
+      text: 'semantico.texto.principal',
+      textSecondary: 'semantico.texto.secundario',
+      link: 'semantico.texto.link',
+      onPrimary: 'semantico.texto.sobreAzul',
+      onCelebration: 'semantico.texto.sobreRoxo',
+      primary: 'semantico.acao.primaria',
+      accent: 'semantico.acao.destaque',
+      success: 'semantico.resposta.certaTexto',
+      successSurface: 'semantico.resposta.certaFundo',
+      danger: 'semantico.resposta.erradaTexto',
+      dangerSurface: 'semantico.resposta.erradaFundo',
+      selected: 'semantico.resposta.selecionada',
+      points: 'semantico.quest.pontos',
+      streak: 'semantico.quest.streak',
+      achievement: 'semantico.quest.conquista',
+      ranking: 'semantico.quest.ranking',
+      hint: 'semantico.quest.dicaIa',
+      border: 'semantico.borda.controle',
+      gameOutline: 'semantico.borda.jogo',
+      inactive: 'semantico.icone.inativo',
+    };
+    for (const [key, path] of Object.entries(map)) {
+      const actual = (tokens.color as Record<string, string>)[key];
+      expect({ key, hex: actual?.toLowerCase() }).toEqual({ key, hex: hex(path) });
+    }
+  });
+
+  it('as 13 disciplinas têm cor e fundo do design system', () => {
+    const names = Object.keys(node('cor.disciplina')).filter((k) => !k.startsWith('$'));
+    expect(names).toHaveLength(13);
+    for (const name of names) {
+      const subject = (tokens.subject as Record<string, { color: string; surface: string }>)[name];
+      expect(subject?.color.toLowerCase()).toBe(hex(`cor.disciplina.${name}.cor`));
+      expect(subject?.surface.toLowerCase()).toBe(hex(`cor.disciplina.${name}.fundo`));
+    }
+  });
+
+  it('o personagem tem 6 tons de pele e 6 cores de cabelo, na ordem do schema Avatar', () => {
+    expect(tokens.avatar.skin).toHaveLength(6);
+    expect(tokens.avatar.hair).toHaveLength(6);
+    tokens.avatar.skin.forEach((c, i) => expect(c.toLowerCase()).toBe(hex(`cor.avatar.pele${i}`)));
+    tokens.avatar.hair.forEach((c, i) =>
+      expect(c.toLowerCase()).toBe(hex(`cor.avatar.cabelo${i}`)),
+    );
+  });
+
+  it('todo token de cor diz a origem: observado, aproximado ou derivado', () => {
+    const tipos = new Set(['observado', 'aproximado', 'derivado']);
+    const names = Object.keys(node('cor.avatar')).filter((k) => !k.startsWith('$'));
+    for (const name of names) {
+      const ext = node(`cor.avatar.${name}`)['$extensions'] as Json;
+      const origem = ext['br.estudaquest.origem'] as { tipo: string };
+      expect(tipos.has(origem.tipo)).toBe(true);
+    }
+  });
+
+  it('espaço, raio e medidas são os números do design system', () => {
+    for (const n of [4, 8, 12, 16, 20, 24, 32] as const) {
+      expect(tokens.space[n]).toBe(dimension(`espaco.${n}`));
+    }
+    const radius = {
+      chip: 'raio.chip',
+      button: 'raio.botao',
+      alternative: 'raio.alternativa',
+      card: 'raio.cartaoApp',
+      shortcut: 'raio.atalho',
+      gameCard: 'raio.cartaoJogo',
+      pill: 'raio.pilula',
+    } as const;
+    for (const [key, path] of Object.entries(radius)) {
+      expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
+    }
+    const size = {
+      screenMargin: 'medida.margemTela',
+      alternativeHeight: 'medida.alternativaAltura',
+      alternativeGap: 'medida.alternativaGap',
+      letter: 'medida.letra',
+      buttonHeight: 'medida.botaoAltura',
+      chipHeight: 'medida.chipAltura',
+      gameBorder: 'medida.bordaJogo',
+      cardBorder: 'medida.bordaCartao',
+      cardGap: 'medida.cartaoGap',
+    } as const;
+    for (const [key, path] of Object.entries(size)) {
+      expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
+    }
+    expect(tokens.touchTarget).toBe(dimension('medida.toqueMinimo'));
+  });
+
+  it('os estilos de texto usam a Inter no peso, tamanho, altura e itálico do design system', () => {
+    const styles = {
+      score: 'placar',
+      highlight: 'destaque',
+      title: 'titulo',
+      subtitle: 'subtitulo',
+      body: 'corpo',
+      bodyStrong: 'corpoForte',
+      caption: 'apoio',
+      badge: 'selo',
+    } as const;
+    for (const [key, name] of Object.entries(styles)) {
+      const spec = value(`fonte.estilo.${name}`) as {
+        fontSize: { value: number };
+        fontWeight: number;
+        lineHeight: number;
+      };
+      const italic =
+        (node(`fonte.estilo.${name}`)['$extensions'] as Json)['br.estudaquest.italico'] === true;
+      const style = tokens.typography[key as keyof typeof styles];
+      expect(style.fontSize).toBe(spec.fontSize.value);
+      expect(style.lineHeight).toBe(Math.round(spec.fontSize.value * spec.lineHeight));
+      expect(style.fontFamily).toBe(fontFamily(spec.fontWeight, italic));
+    }
+    expect(tokens.typography.highlight.textTransform).toBe('uppercase');
+  });
+
+  it('a família muda com o peso e o itálico, porque o Android não sintetiza peso de fonte própria', () => {
+    expect(fontFamily(400, false)).toBe('Inter_400Regular');
+    expect(fontFamily(700, false)).toBe('Inter_700Bold');
+    expect(fontFamily(900, false)).toBe('Inter_900Black');
+    expect(fontFamily(900, true)).toBe('Inter_900Black_Italic');
+  });
+
+  it('as sombras viram boxShadow do RN com os deslocamentos do design system', () => {
+    expect(tokens.shadow.card).toBe('0px 2px 16px 0px rgba(0, 0, 0, 0.06)');
+    expect(tokens.shadow.game).toBe('3px 3px 0px 0px #000000');
+    expect(tokens.shadow.gameStrong).toBe('5px 6px 0px 0px #000000');
+    expect(tokens.textShadow.highlight).toEqual({
+      textShadowColor: '#000000',
+      textShadowOffset: { width: 3, height: 3 },
+      textShadowRadius: 0,
+    });
+  });
+
+  it('as durações e a curva vêm de movimento.*', () => {
+    expect(tokens.motion.fast).toBe(dimension('movimento.duracao.rapida'));
+    expect(tokens.motion.medium).toBe(dimension('movimento.duracao.media'));
+    expect(tokens.motion.celebration).toBe(dimension('movimento.duracao.festa'));
+    expect(tokens.motion.easing).toEqual(value('movimento.curva.padrao'));
+  });
+});
