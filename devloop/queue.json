@@ -329,7 +329,7 @@
       "id": "F02-T10",
       "title": "Total exibido e isNewerTotals",
       "priority": 13,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R02"
@@ -348,7 +348,7 @@
         "Teste primeiro: servidor abaixo do otimista troca sem passar por zero",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "9c79d1f vermelho; 8b4845d verde"
     }
   ]
 }

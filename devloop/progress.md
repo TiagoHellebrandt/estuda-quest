@@ -70,3 +70,8 @@
 - src/domain/queue.ts: ações enqueued, confirmed, dropped (422/409) e failed (rede ou 500) com o now do relógio injetado
 - nextToSend envia só o primeiro, depois da espera; o segundo nunca passa na frente
 - Os pontos pendentes ficam na F02-T10 (totals)
+
+## F02-T10 (2026-12-12)
+
+- src/domain/totals.ts: TotalsState (confirmed + pending), addPending e confirmPending numa só atualização
+- Fecha a F02: 10 tarefas, 82 testes verdes
