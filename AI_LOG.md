@@ -243,3 +243,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F02-T03 toSpDay, computeStreak e resolveAnswerInstant | `1a29d9e` (vermelho) → `5f6dfd7` (verde) | Nada | Nada |
 | F02-T04 newAchievements | `2032078` (vermelho) → `bdaa9a0` (verde) | Nada | Nada |
 | F02-T05 compareRanking, mergeRankingPages e weekStart | `7c24328` (vermelho) → `793f066` (verde) | Nada | Nada |
+| F02-T06 pickMissions e missionProgress | `e7c84b6` (vermelho) → `019b8d3` (verde) | Nada | Nada |

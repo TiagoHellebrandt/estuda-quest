@@ -50,3 +50,8 @@
 - src/domain/ranking.ts e weekStart em src/domain/time.ts
 - Desempate pelo id com comparação de string simples (sem localeCompare), igual em qualquer aparelho
 - mergeRankingPages refaz a posição pela ordem final
+
+## F02-T06 (2026-12-12)
+
+- src/domain/missions.ts
+- Diferença do DATA-API: pickMissions(raw, today, fallback) recebe as missões padrão, porque o título é texto do aluno (src/content) e o domínio não importa content

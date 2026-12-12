@@ -229,7 +229,7 @@
       "id": "F02-T06",
       "title": "pickMissions e missionProgress",
       "priority": 9,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R11"
@@ -248,7 +248,7 @@
         "Teste primeiro: campo extra, meta impossível e outro dia viram as padrão",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "e7c84b6 vermelho; 019b8d3 verde"
     },
     {
       "id": "F02-T07",
