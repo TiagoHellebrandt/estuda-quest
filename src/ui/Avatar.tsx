@@ -4,12 +4,15 @@ import { View } from 'react-native';
 import { makeStyles } from '../theme/makeStyles';
 import { useTheme } from '../theme/useTheme';
 
+export type Facing = 'down' | 'up' | 'left' | 'right';
+
 export type AvatarProps = {
   skinTone: number;
   hairStyle: number;
   hairColor: number;
   accessibilityLabel: string;
   size?: number;
+  facing?: Facing;
   children?: ReactNode;
 };
 
@@ -34,6 +37,16 @@ const HAIR: readonly HairShape[] = [
   { top: 0.06, height: 0.2, width: 0.12, radius: [0.06, 0.06, 0, 0] }, // moicano
 ];
 
+// De costas, o cabelo cobre a cabeça inteira, por cima dela.
+const backOf = (shape: HairShape): HairShape => ({
+  top: Math.min(shape.top, 0.16),
+  height: Math.max(shape.height, 0.5),
+  width: Math.max(shape.width, 0.52),
+  radius: [0.26, 0.26, 0.2, 0.2],
+});
+
+const EYE_ALIGN = { down: 'center', left: 'flex-start', right: 'flex-end' } as const;
+
 const clampIndex = (value: number, length: number) =>
   Math.min(length - 1, Math.max(0, Math.round(value)));
 
@@ -45,13 +58,16 @@ export function Avatar({
   hairColor,
   accessibilityLabel,
   size = 64,
+  facing = 'down',
   children,
 }: AvatarProps) {
   const styles = useStyles();
   const theme = useTheme();
   const skin = theme.avatar.skin[clampIndex(skinTone, theme.avatar.skin.length)];
   const hairTint = theme.avatar.hair[clampIndex(hairColor, theme.avatar.hair.length)];
-  const shape = HAIR[clampIndex(hairStyle, HAIR.length)];
+  const front = HAIR[clampIndex(hairStyle, HAIR.length)];
+  const shape = facing === 'up' ? backOf(front) : front;
+  const eyeCount = facing === 'up' ? 0 : facing === 'down' ? 2 : 1;
   const [tl, tr, bl, br] = shape.radius.map((r) => r * size);
 
   const hair = (
@@ -111,11 +127,18 @@ export function Avatar({
             left: (size - head) / 2,
             gap: eye * 2,
             paddingTop: head * 0.15,
+            paddingHorizontal: head * 0.18,
+            justifyContent: facing === 'up' ? 'center' : EYE_ALIGN[facing],
           },
         ]}
       >
-        <View style={[styles.eye, { width: eye, height: eye, borderRadius: eye / 2 }]} />
-        <View style={[styles.eye, { width: eye, height: eye, borderRadius: eye / 2 }]} />
+        {Array.from({ length: eyeCount }, (_, i) => (
+          <View
+            key={i}
+            testID="avatar-eye"
+            style={[styles.eye, { width: eye, height: eye, borderRadius: eye / 2 }]}
+          />
+        ))}
       </View>
       {shape.behind ? null : hair}
       {children}
@@ -127,6 +150,6 @@ const useStyles = makeStyles((t) => ({
   frame: { backgroundColor: t.color.selected, overflow: 'hidden' },
   centered: { position: 'absolute' },
   body: { bottom: 0, backgroundColor: t.color.primary },
-  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  head: { flexDirection: 'row', alignItems: 'center' },
   eye: { backgroundColor: t.color.text },
 }));
