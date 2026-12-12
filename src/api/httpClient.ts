@@ -24,6 +24,7 @@ export type RequestOptions<T> = {
   body?: unknown;
   schema: z.ZodType<T>;
   signal?: AbortSignal;
+  auth?: boolean; // false: sem token e sem renovação (login, refresh, logout)
 };
 
 export type HttpClient = { request: <T>(options: RequestOptions<T>) => Promise<T> };
@@ -33,6 +34,8 @@ export type HttpClientDeps = {
   fetch: FetchFn;
   reporter: Reporter;
   getAccessToken: () => string | null;
+  /** Renovação única do token; true = renovou e a chamada pode repetir. */
+  refreshSession?: () => Promise<boolean>;
 };
 
 async function readBody(response: Response): Promise<unknown> {
@@ -49,7 +52,7 @@ export function createHttpClient(deps: HttpClientDeps): HttpClient {
   async function send(options: RequestOptions<unknown>): Promise<Response> {
     const headers: Record<string, string> = { accept: 'application/json' };
     if (options.body !== undefined) headers['content-type'] = 'application/json';
-    const token = deps.getAccessToken();
+    const token = options.auth === false ? null : deps.getAccessToken();
     if (token) headers.authorization = `Bearer ${token}`;
     try {
       return await deps.fetch(`${deps.baseUrl}${options.path}`, {
@@ -66,7 +69,13 @@ export function createHttpClient(deps: HttpClientDeps): HttpClient {
 
   return {
     async request<T>(options: RequestOptions<T>): Promise<T> {
-      const response = await send(options as RequestOptions<unknown>);
+      let response = await send(options as RequestOptions<unknown>);
+      if (response.status === 401 && options.auth !== false && deps.refreshSession) {
+        if (!(await deps.refreshSession())) {
+          throw new ApiError(401, 'SESSION_EXPIRED', 'Sessão expirada');
+        }
+        response = await send(options as RequestOptions<unknown>); // repete uma vez só
+      }
       const body = await readBody(response);
       if (!response.ok) {
         const error = ApiErrorSchema.safeParse(body);
