@@ -40,6 +40,20 @@ Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem n
 - Gamificação inteira atrás de feature flag
 - Error Boundary por tela, skeleton em vez de spinner, labels, toque de 48 dp, respeitar reduzir movimento
 
+## Arquitetura do código
+
+Os padrões aprovados estão em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): camadas, pastas, SOLID, componentes,
+theme, estado, erros, nomes e testes. O lint barra imports no sentido errado (`import/no-restricted-paths`) e cor ou
+estilo solto fora de `src/theme`. Imports pelo alias `@/` (= `src/`).
+
+Antes de fechar cada tarefa, além de lint, typecheck e testes, conferir (seção 10):
+
+1. A regra nova está no domínio, sem React.
+2. A tela usa só componentes de `src/ui` e tokens do theme.
+3. Nenhuma feature importa o interior de outra.
+4. Todo toque tem label e 48 dp.
+5. Todo texto do aluno está em `pt-BR.ts`.
+
 ## Design
 
 - Cores, medidas e fontes só pelos tokens de `design-system/tokens.json`, de preferência os `semantico.*`
