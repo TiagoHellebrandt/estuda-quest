@@ -37,7 +37,7 @@ function dimension(path: string): number {
 
 describe('tokens', () => {
   it('a paleta traz todas as cores de cor.* com o hex do design system', () => {
-    const groups = ['marca', 'app', 'jogo', 'suave', 'neutro', 'acessivel'] as const;
+    const groups = ['marca', 'app', 'jogo', 'suave', 'neutro', 'acessivel', 'avatar'] as const;
     for (const group of groups) {
       const names = Object.keys(node(`cor.${group}`)).filter((k) => !k.startsWith('$'));
       for (const name of names) {
@@ -91,6 +91,25 @@ describe('tokens', () => {
       const subject = (tokens.subject as Record<string, { color: string; surface: string }>)[name];
       expect(subject?.color.toLowerCase()).toBe(hex(`cor.disciplina.${name}.cor`));
       expect(subject?.surface.toLowerCase()).toBe(hex(`cor.disciplina.${name}.fundo`));
+    }
+  });
+
+  it('o personagem tem 6 tons de pele e 6 cores de cabelo, na ordem do schema Avatar', () => {
+    expect(tokens.avatar.skin).toHaveLength(6);
+    expect(tokens.avatar.hair).toHaveLength(6);
+    tokens.avatar.skin.forEach((c, i) => expect(c.toLowerCase()).toBe(hex(`cor.avatar.pele${i}`)));
+    tokens.avatar.hair.forEach((c, i) =>
+      expect(c.toLowerCase()).toBe(hex(`cor.avatar.cabelo${i}`)),
+    );
+  });
+
+  it('todo token de cor diz a origem: observado, aproximado ou derivado', () => {
+    const tipos = new Set(['observado', 'aproximado', 'derivado']);
+    const names = Object.keys(node('cor.avatar')).filter((k) => !k.startsWith('$'));
+    for (const name of names) {
+      const ext = node(`cor.avatar.${name}`)['$extensions'] as Json;
+      const origem = ext['br.estudaquest.origem'] as { tipo: string };
+      expect(tipos.has(origem.tipo)).toBe(true);
     }
   });
 
