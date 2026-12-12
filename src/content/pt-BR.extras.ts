@@ -123,3 +123,48 @@ export const settingsText = {
   notification: (n: { title: string; when: string; read: boolean }) =>
     `${n.title}. ${n.when}${n.read ? '' : '. Não lida'}`,
 };
+
+const FAULT_INFO: Record<string, { name: string; effect: string }> = {
+  answers500: {
+    name: 'Erro 500 depois de gravar',
+    effect: 'POST /answers grava e responde 500; o retry com o mesmo answerId não soma de novo.',
+  },
+  rankingShift: {
+    name: 'Troca de posição no ranking',
+    effect: 'Um aluno muda de página entre uma busca e outra; ele aparece uma vez só.',
+  },
+  token401: {
+    name: 'Token vence na 3ª resposta',
+    effect: 'Um 401 no meio do bloco renova o token uma vez só e repete as chamadas.',
+  },
+  missionsInvalid: {
+    name: 'Missões inválidas da IA',
+    effect: 'Campo a mais ou meta impossível; entram as missões padrão, sem erro na tela.',
+  },
+  hintStall: {
+    name: 'Dica para no meio',
+    effect: '5 s sem pedaço trocam o texto pela dica padrão.',
+  },
+  hintBrokenJson: {
+    name: 'Dica com JSON quebrado',
+    effect: 'Uma linha quebrada troca o texto pela dica padrão.',
+  },
+  offline: {
+    name: 'Simular sem internet',
+    effect: 'Toda chamada falha como rede caída; a fila guarda as respostas até voltar.',
+  },
+};
+
+const FAULT_MODE = { auto: 'Automático', on: 'Ligada', off: 'Desligada' } as const;
+
+export const faultsText = {
+  title: 'Painel de falhas',
+  lead: 'Só para a demonstração: liga e desliga as falhas do contrato no mock dentro do app.',
+  name: (key: string) => FAULT_INFO[key]?.name ?? key,
+  effect: (key: string) => FAULT_INFO[key]?.effect ?? '',
+  mode: (mode: keyof typeof FAULT_MODE) => FAULT_MODE[mode],
+  option: (key: string, mode: keyof typeof FAULT_MODE) =>
+    `${FAULT_INFO[key]?.name ?? key}: ${FAULT_MODE[mode]}`,
+  resetAll: 'Tudo no automático',
+  close: 'Fechar o painel',
+};
