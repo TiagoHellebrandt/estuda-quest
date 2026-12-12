@@ -18,3 +18,9 @@
 - `moduleNameMapper` aponta `msw/node` para `lib/node/index.js`, porque a condição `react-native` do jest-expo resolve `msw/node` para null.
 - `jest.setup.ts` sobe o servidor com `onUnhandledRequest: 'error'`; um teste pode trocar uma rota com `server.use`.
 - Gates: typecheck, lint, unit e format verdes.
+
+## F01-T03 (2026-12-12)
+
+- `.github/workflows/ci.yml`: push e pull request, Node 24, `npm ci`, lint, typecheck, Prettier e testes. Run 49021334650 verde.
+- Padrão: pacote com build ESM no ambiente do jest-expo (condições `react-native`/`browser`) se resolve com `moduleNameMapper` para o build CommonJS (`msw/node`, `yaml`).
+- Padrão: antes de commitar o teste vermelho, ler o motivo da falha; ele tem de falhar pelo que falta na tarefa.

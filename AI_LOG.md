@@ -190,10 +190,11 @@ e push ao fim de cada fase.
 | 17 | A IA importou o gerador para testar um contraste e adicionou a pasta inteira: um `.pyc` com caminho local entrou no commit `80b7be3`. | Segunda revisão isolada (prompt 11). | Arquivo tirado num commit novo e `__pycache__/` no `.gitignore`. |
 | 18 | Ao montar o projeto, a IA instalou `eslint-config-expo` 58, feito para outro SDK, e o `npx expo install` pôs Jest e tipos nas dependências do app. | A IA, ao conferir o `package.json` e o `expo install --check`. | Versões do SDK 54 pelo `npx expo install` e ferramentas movidas para `devDependencies` (F01-T01). |
 | 19 | A IA instalou o MSW 3, que só tem ESM, e depois tentou fazer o Jest do Expo transformar as dependências só-ESM do MSW 2.15; não funcionou. | Os testes falharam ao carregar o `msw/node`. | MSW fixado em 2.10.5, a última versão sem dependências só-ESM (F01-T02). |
+| 20 | O primeiro teste vermelho da F01-T03 falhou pelo motivo errado: o pacote `yaml` vinha como ESM no ambiente do Expo, e não por faltar o workflow. | A IA, ao ler a mensagem do teste antes de seguir. | `yaml` mapeado para o build CommonJS no mesmo commit vermelho, ainda não publicado, que passou a falhar por faltar o `ci.yml` (F01-T03). |
 
 Os erros 1 e 2 foram percebidos pela própria IA ao conferir o resultado. Os erros 3 a 8 apareceram na segunda revisão,
 pedida pelo Tiago (prompt 2): a IA os achou ao medir de novo. O 9, o 10 e o 11 foram percebidos pelo Tiago. Do 12 ao 14,
-pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11). O 18 e o 19, pela própria IA na F01.
+pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11). Do 18 ao 20, pela própria IA na F01.
 
 ## O que foi recusado e por quê
 
@@ -235,3 +236,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 |---|---|---|---|
 | F01-T01 Projeto Expo SDK 54, TypeScript strict, ESLint sem any, Prettier | `3cd8ae9` (vermelho) → `4afab42` (verde) | Erro 18: pacotes fora do SDK 54 e ferramentas nas dependências do app. | Nada |
 | F01-T02 Jest, RNTL e MSW | `4b9cd2e` (vermelho) → `c47b188` (verde) | Erro 19: MSW 3 só-ESM e tentativa de transformar dependências. | Nada |
+| F01-T03 CI no GitHub Actions | `2e3c685` (vermelho) → `eb5ae27` (verde); CI verde no GitHub | Erro 20: teste vermelho pelo motivo errado. | Nada |

@@ -68,7 +68,7 @@
       "id": "F01-T03",
       "title": "CI no GitHub Actions com lint, typecheck e testes",
       "priority": 3,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R14"
@@ -87,7 +87,8 @@
       "acceptanceCriteria": [
         "Teste primeiro: um teste confere que o workflow roda lint, typecheck e testes em push e pull request",
         "O workflow passa no GitHub"
-      ]
+      ],
+      "notes": "2e3c685 vermelho; eb5ae27 verde; CI run 49021334650 verde no GitHub"
     }
   ]
 }
