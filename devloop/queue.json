@@ -37,7 +37,7 @@
       "id": "F01-T02",
       "title": "Jest, RNTL e MSW configurados",
       "priority": 2,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R12",
@@ -61,7 +61,8 @@
       "acceptanceCriteria": [
         "Teste primeiro: um handler MSW responde a um fetch no Jest",
         "O servidor MSW do Jest sobe e desce em cada teste, falhando em requisição sem handler"
-      ]
+      ],
+      "notes": "teste vermelho e depois c47b188 verde: typecheck, lint, unit e format passam"
     },
     {
       "id": "F01-T03",

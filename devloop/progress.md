@@ -11,3 +11,10 @@
 - Projeto Expo SDK 54 (expo ~54.0.38, RN 0.81.5, React 19.1.0), jest-expo, RNTL 14, ESLint 9 flat com eslint-config-expo ~10 e no-explicit-any, Prettier.
 - Gates: typecheck, lint e unit verdes.
 - Padrão: instalar pacotes do SDK com `npx expo install`; ele grava em `dependencies`, então mover ferramentas de teste e lint para `devDependencies`.
+
+## F01-T02 (2026-12-12)
+
+- MSW 2.10.5 fixo (`--save-exact`): o 3.x é só ESM e o 2.11+ puxa `rettime` e `until-async`, só ESM; o Jest do Expo não os carrega.
+- `moduleNameMapper` aponta `msw/node` para `lib/node/index.js`, porque a condição `react-native` do jest-expo resolve `msw/node` para null.
+- `jest.setup.ts` sobe o servidor com `onUnhandledRequest: 'error'`; um teste pode trocar uma rota com `server.use`.
+- Gates: typecheck, lint, unit e format verdes.
