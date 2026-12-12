@@ -26,6 +26,9 @@ export const texts = {
   map: {
     title: 'Mapa do dia',
   },
+  points: {
+    a11y: (formatted: string) => `${formatted} pontos`,
+  },
   errors: {
     INVALID_CREDENTIALS: 'E-mail ou senha incorretos',
     NETWORK_ERROR: 'Sem internet. Confira a conexão e tente de novo.',
