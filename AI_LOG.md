@@ -249,6 +249,8 @@ teste em commit próprio antes do código, push a cada etapa, sem squash e sem m
 | F11-T01 Criar conta e Recuperar senha (S03, S04) | `2779ccb` → `ea999d8` (TextField), `c4e16fd` → `f6796e7` (validação), `01ba766` → `db1b2e2` (personagem tapa os olhos), `76140c5` → `70d2517` (telas) | Erros M7 e M8 | Nada |
 | F11-T02 Pesquisar, perfil de outro aluno, seguir e seguidores (S18 a S20) | `ea007e8` → `1e207f9` | Nada | Nada |
 | F11-T03 Configurações e Notificações (S21, S22) | `0613f53` → `2d3a084` | Nada | Nada |
+| F10-T04 Painel de falhas (S24) | `145882c` → `994f936` | Nada | Nada |
+| F10-T01 ErrorBoundary por tela (parte de `src/ui`) | `b57af81` → `0ece320` | Nada | Nada |
 
 | # | O que aconteceu | Como foi percebido | Correção |
 |---|---|---|---|
@@ -268,6 +270,12 @@ teste próprio, e podem ir para o domínio na junção. O tipo `AvatarDraft` rep
 domínio publicar o `z.infer`. Os textos estão em `src/content/pt-BR.extras.ts`, para não colidir com o `pt-BR.ts`. Na F11 vale o
 mesmo: validação em `src/features/auth/logic` e tipos sociais em `src/features/social/types.ts`, porque o contrato
 lista as 4 rotas sociais sem schema de resposta.
+
+**F10 no Mac (12/12, à noite):** o Tiago pediu, pela VPS, que o Mac não ficasse parado esperando o CI e pegasse
+uma parte adiante sem colidir. A F07 e a F08 são da VPS, então o Mac pegou o painel de falhas e o `ErrorBoundary`; ligar
+os dois em cada rota, no `reporter` e no toque longo do logo fica com a VPS. Na junção com a `devloop/app/main`, os dois
+`TextField` (o da VPS, para o Entrar, e o do Mac, para Criar conta) viraram um só, com as duas intenções e os dois
+testes.
 
 Os erros M1 a M8 levam o prefixo M (Mac) para não colidir com a numeração da VPS; a numeração final sai na junção.
 
