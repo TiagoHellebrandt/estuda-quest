@@ -1,13 +1,16 @@
 import { http, HttpResponse, type StrictRequest, type DefaultBodyType } from 'msw';
 
+import { HintRequest } from '@/domain/schemas';
+
 import type { MockUser } from './core/db';
+import { hintLines, MockHttpError } from './core/hint';
 import { createMockCore, type MockCore, type MockOptions } from './core/index';
 import { answer, nextBlock } from './core/routes/answers';
 import { authenticate, login, logout, refresh } from './core/routes/auth';
 import { claim, missionsToday } from './core/routes/missions';
 import { flags, me, putAvatar } from './core/routes/progress';
 import { ranking } from './core/routes/ranking';
-import type { MockResult } from './core/routes/result';
+import { invalid, type MockResult } from './core/routes/result';
 import { following, profile, searchUsers, setFollow } from './core/routes/social';
 
 // Endereço base da API simulada. Os mesmos handlers rodam no Jest e dentro do app (msw/native).
@@ -38,7 +41,7 @@ type Authed = (
   user: MockUser,
   request: StrictRequest<DefaultBodyType>,
   url: URL,
-) => MockResult | Promise<MockResult>;
+) => MockResult | Response | Promise<MockResult | Response>;
 
 /** Rota que exige token. Depois de responder, marca o último contato do aluno. */
 const withUser =
@@ -48,7 +51,7 @@ const withUser =
     if (!('id' in user)) return respond(user);
     const result = await handler(user, request, new URL(request.url));
     user.lastContactAt = core.clock.iso();
-    return respond(result);
+    return result instanceof Response ? result : respond(result);
   };
 
 export const handlers = [
@@ -97,6 +100,11 @@ export const handlers = [
     withUser(async (user, request) => claim(core, user, await readJson(request))),
   ),
 
+  http.post(
+    `${API_URL}/ai/hint`,
+    withUser(async (user, request) => hintResponse(user, request)),
+  ),
+
   // extras sociais (P2)
   http.get(
     `${API_URL}/users`,
@@ -119,3 +127,33 @@ export const handlers = [
     withUser((user, _r, url) => setFollow(core, user, url.pathname.split('/')[2], false)),
   ),
 ];
+
+/** NDJSON em streaming; os erros que vêm antes do primeiro pedaço viram resposta JSON comum. */
+async function hintResponse(
+  user: MockUser,
+  request: StrictRequest<DefaultBodyType>,
+): Promise<MockResult | Response> {
+  const parsed = HintRequest.safeParse(await readJson(request));
+  if (!parsed.success) return invalid(parsed.error);
+  const lines = hintLines(core, user, parsed.data, request.signal);
+  let first: IteratorResult<string>;
+  try {
+    first = await lines.next();
+  } catch (error) {
+    if (!(error instanceof MockHttpError)) throw error;
+    return { status: error.status, body: { code: error.code, message: error.message, fields: {} } };
+  }
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        if (!first.done) controller.enqueue(encoder.encode(`${first.value}\n`));
+        for await (const line of lines) controller.enqueue(encoder.encode(`${line}\n`));
+        controller.close();
+      } catch (error) {
+        controller.error(error);
+      }
+    },
+  });
+  return new HttpResponse(stream, { headers: { 'content-type': 'application/x-ndjson' } });
+}
