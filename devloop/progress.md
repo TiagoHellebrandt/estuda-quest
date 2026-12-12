@@ -100,3 +100,10 @@
 - mock/core/hint.ts: hintLines e MockHttpError; POST /ai/hint responde ReadableStream de NDJSON
 - Erro antes do primeiro pedaço (409, 429) vira JSON comum; a parada segura a resposta até o app desistir
 - Acréscimo ao DATA-API: 409 HINT_NOT_ALLOWED quando a resposta não é do aluno, não existe ou valeu pontos
+
+## F03-T05 (2026-12-12)
+
+- mock/native.ts (msw/native, polyfills, NetInfo) e mock/offline.ts; index.ts sobe o mock
+- Padrão: nada de handler genérico http.all no MSW; ele esconde rota sem handler
+- Pendente para a F07: o Hermes não tem ReadableStream; no app a dica vai pelo hintLines direto (plano B do DATA-API)
+- Conferir no celular (Expo Go) na F12: o msw/native subir sem erro

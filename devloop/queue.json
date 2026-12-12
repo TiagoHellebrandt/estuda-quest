@@ -456,7 +456,7 @@
       "id": "F03-T05",
       "title": "MSW no app (msw/native, polyfills de URL e TextEncoder) e handler de offline pelo NetInfo",
       "priority": 18,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R06",
@@ -477,7 +477,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: sem rede, a chamada falha como rede caída"
       ],
-      "notes": ""
+      "notes": "406757f vermelho; 16c19e2 verde"
     },
     {
       "id": "F03-T06",

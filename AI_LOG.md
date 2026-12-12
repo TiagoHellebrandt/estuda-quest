@@ -252,3 +252,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F03-T02 Handlers MSW das 12 rotas e das 4 sociais | `22dcf12` (vermelho) → `deadf3b` (verde) | Nada | Nada |
 | F03-T03 Falhas do PDF no mock | `22ad546` (vermelho) → `d05e7fa` (verde) | Nada | Nada |
 | F03-T04 Gerador hintLines em NDJSON | `fa558c6` (vermelho) → `d2d9ef8` (verde) | Nada | Nada |
+| F03-T05 MSW no app e offline pelo NetInfo | `406757f` (vermelho) → `16c19e2` (verde) | A primeira versão pôs um handler genérico de offline (http.all), que fez o MSW tratar rota sem handler como conhecida; o teste da F01-T02 pegou, e virou uma guarda em cada rota | Nada |
