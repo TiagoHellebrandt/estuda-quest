@@ -93,7 +93,17 @@ export function createAuth({ secure, session, onSessionExpired }: AuthDeps) {
         session.getState().signOut();
         return false;
       }
-      const renewed = await once(doRefresh);
+      let renewed: boolean;
+      try {
+        renewed = await once(doRefresh);
+      } catch (error) {
+        // Sem rede ao abrir: a sessão salva continua valendo; quem decide é o servidor, depois
+        if (error instanceof ApiError && error.code === 'NETWORK_ERROR') {
+          session.getState().resumeOffline();
+          return true;
+        }
+        throw error;
+      }
       if (!renewed) {
         await secure.remove(REFRESH_TOKEN_KEY);
         session.getState().signOut();

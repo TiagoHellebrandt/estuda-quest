@@ -12,6 +12,8 @@ export type SessionState = {
   signOutReason: 'expired' | null; // 'expired' = a renovação falhou; o login mostra o aviso
   signIn: (accessToken: string, user: User | null) => void;
   setAccessToken: (accessToken: string) => void;
+  /** Abriu sem rede com refresh salvo: entra sem access token; a renovação vem quando a rede voltar. */
+  resumeOffline: () => void;
   signOut: (reason?: 'expired') => void;
 };
 
@@ -24,6 +26,7 @@ export const createSessionStore = () =>
     signIn: (accessToken, user) =>
       set({ status: 'signedIn', accessToken, user, signOutReason: null }),
     setAccessToken: (accessToken) => set({ status: 'signedIn', accessToken }),
+    resumeOffline: () => set({ status: 'signedIn', accessToken: null, signOutReason: null }),
     signOut: (reason) =>
       set({ status: 'signedOut', accessToken: null, user: null, signOutReason: reason ?? null }),
   }));

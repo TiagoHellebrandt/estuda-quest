@@ -26,6 +26,10 @@ export const texts = {
   map: {
     title: 'Mapa do dia',
   },
+  offline: {
+    message: 'Sem internet',
+    detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',
+  },
   points: {
     a11y: (formatted: string) => `${formatted} pontos`,
   },

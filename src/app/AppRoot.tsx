@@ -10,6 +10,7 @@ import {
 import { ServicesProvider, type Services } from '@/lib/services';
 import { ThemeProvider } from '@/theme';
 
+import { OfflineGate } from './OfflineGate';
 import { RootNavigator } from './RootNavigator';
 
 // Sem medidas do aparelho (no Jest, por exemplo), a área segura começa zerada.
@@ -47,9 +48,11 @@ export function AppRoot({ services }: { services: Services }) {
     <SafeAreaProvider initialMetrics={initialWindowMetrics ?? FALLBACK_METRICS}>
       <ThemeProvider>
         <ServicesProvider value={services}>
-          <NavigationContainer>
-            <RootNavigator />
-          </NavigationContainer>
+          <OfflineGate>
+            <NavigationContainer>
+              <RootNavigator />
+            </NavigationContainer>
+          </OfflineGate>
         </ServicesProvider>
       </ThemeProvider>
     </SafeAreaProvider>
