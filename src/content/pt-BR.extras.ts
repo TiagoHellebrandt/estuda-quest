@@ -17,3 +17,21 @@ export const mapText = {
   lockedChest: 'Este baú abre depois do anterior.',
   opening: (index: number) => `Abrindo o baú ${index}`,
 };
+
+export const avatarText = {
+  title: 'Crie seu personagem',
+  preview: 'Prévia do seu personagem',
+  skinTitle: 'Tom de pele',
+  skin: (n: number) => `Tom de pele ${n}`,
+  hairStyleTitle: 'Penteado',
+  hairStyle: (n: number) => `Penteado ${n}`,
+  hairColorTitle: 'Cor do cabelo',
+  hairColor: (n: number) => `Cor do cabelo ${n}`,
+  outfitsTitle: 'Roupas',
+  outfitsHint: 'Uma roupa nova a cada nível. As bloqueadas aparecem em sombra.',
+  item: (name: string) => name,
+  lockedItem: (name: string, level: number) => `${name}, bloqueada até o nível ${level}`,
+  level: (level: number) => `Nível ${level}`,
+  save: 'Salvar personagem',
+  saveError: 'Não deu para salvar. Tente de novo.',
+};
