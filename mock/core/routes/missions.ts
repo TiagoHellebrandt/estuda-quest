@@ -44,7 +44,14 @@ export function missionsFor(day: string): Mission[] {
 
 export const missionsToday = (core: MockCore): MockResult => {
   const day = serverDay(core);
-  return ok({ day, missions: missionsFor(day) });
+  const missions: Record<string, unknown>[] = missionsFor(day);
+  if (!core.faults.roll('missionsInvalid')) return ok({ day, missions });
+  // falha do PDF: a "IA" manda um campo fora do schema ou uma meta impossível
+  const [first, ...rest] = missions;
+  const broken = core.rng.chance(0.5)
+    ? { ...first, bonusCoins: 50 }
+    : { ...first, target: core.rng.pick([500, -1]) };
+  return ok({ day, missions: [broken, ...rest] });
 };
 
 /** O servidor confere o progresso de novo: a IA só define a meta, nunca o XP de ninguém. */

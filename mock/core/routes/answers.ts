@@ -5,7 +5,7 @@ import { computeStreak, resolveAnswerInstant } from '@/domain/streak';
 import { toSpDay, weekStart } from '@/domain/time';
 
 import type { MockUser } from '../db';
-import type { MockCore } from '../index';
+import { fireOnce, type MockCore } from '../index';
 import { todayOf } from './progress';
 import { fail, invalid, ok, type MockResult } from './result';
 
@@ -43,6 +43,16 @@ export function answer(core: MockCore, user: MockUser, raw: unknown): MockResult
   const question = findQuestion(core, req.blockId, req.questionId);
   if (!question) {
     return fail(422, 'VALIDATION_ERROR', 'Questão fora do bloco', { questionId: ['não existe'] });
+  }
+
+  // falha do PDF: o token vence na 3ª resposta do bloco
+  const progress = user.blockProgress.get(req.blockId);
+  const isThird = progress?.answered.size === 2 && !progress.answered.has(req.questionId);
+  if (isThird && fireOnce(core, 'token401')) {
+    for (const session of core.db.accessTokens.values()) {
+      if (session.userId === user.id) session.expiresAt = core.clock.now();
+    }
+    return fail(401, 'TOKEN_EXPIRED', 'Sessão expirada');
   }
 
   const nowIso = core.clock.iso();
@@ -100,6 +110,8 @@ export function answer(core: MockCore, user: MockUser, raw: unknown): MockResult
     serverTime: nowIso,
   };
   core.db.answers.set(req.answerId, { request: req, response });
+  // falha do PDF: 500 depois de gravar; o retry com o mesmo answerId recebe replayed: true
+  if (core.faults.roll('answers500')) return fail(500, 'INTERNAL_ERROR', 'Erro interno');
   return ok(response);
 }
 

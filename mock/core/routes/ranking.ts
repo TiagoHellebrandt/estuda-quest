@@ -32,6 +32,7 @@ export function ranking(core: MockCore, user: MockUser, params: URLSearchParams)
   });
   if (!parsed.success) return invalid(parsed.error);
   const { page, perPage } = parsed.data;
+  if (page > 1 && core.faults.roll('rankingShift')) shiftBefore(core, (page - 1) * perPage);
   const all = standings(core);
   const monday = weekStart(serverDay(core));
   return ok({
@@ -45,4 +46,20 @@ export function ranking(core: MockCore, user: MockUser, params: URLSearchParams)
     items: all.slice((page - 1) * perPage, page * perPage),
     me: all.find((item) => item.userId === user.id) ?? null,
   });
+}
+
+/**
+ * Falha do PDF: entre uma página e outra, um aluno de mais abaixo passa para o 1º lugar.
+ * Todos acima dele descem uma posição, e o último da página anterior reaparece nesta.
+ */
+function shiftBefore(core: MockCore, alreadyShown: number) {
+  const all = standings(core);
+  const below = all.slice(alreadyShown);
+  if (below.length === 0 || all.length === 0) return;
+  const climber = core.db.findUser(core.rng.pick(below).userId);
+  if (!climber) return;
+  const gain = all[0].weekPoints + 6 - climber.weekPoints;
+  climber.weekPoints += gain;
+  climber.totalPoints += gain;
+  climber.reachedAt = core.clock.iso();
 }
