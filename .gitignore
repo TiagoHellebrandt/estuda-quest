@@ -1,6 +1,15 @@
 # Dependências e build
 node_modules/
 .expo/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+.metro-health-check*
+*.mobileprovision
+
+# Pastas nativas geradas pelo prebuild
+/ios
+/android
 dist/
 coverage/
 

@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+coverage/
+design-system/
+devloop/
+*.md
+package-lock.json
