@@ -15,4 +15,5 @@ export const mapText = {
   chest: (index: number, state: ChestState) => `Baú ${index}, ${CHEST_STATE[state]}`,
   you: 'Seu personagem',
   lockedChest: 'Este baú abre depois do anterior.',
+  opening: (index: number) => `Abrindo o baú ${index}`,
 };
