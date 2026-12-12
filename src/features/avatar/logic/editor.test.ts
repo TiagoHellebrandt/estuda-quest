@@ -23,31 +23,32 @@ const unlocked = ['bone', 'oculos', 'camisa', 'capa', 'cachecol'];
 
 describe('toggleItem', () => {
   it('roupa bloqueada não pode ser vestida: o rascunho não muda', () => {
-    expect(toggleItem(draft, item('coroa'), unlocked)).toBe(draft);
+    expect(toggleItem(draft, item('coroa'), unlocked, CATALOG)).toBe(draft);
   });
 
   it('veste a roupa liberada e tira ao tocar de novo', () => {
-    const on = toggleItem(draft, item('bone'), unlocked);
+    const on = toggleItem(draft, item('bone'), unlocked, CATALOG);
     expect(on.equippedItemIds).toEqual(['bone']);
-    expect(toggleItem(on, item('bone'), unlocked).equippedItemIds).toEqual([]);
+    expect(toggleItem(on, item('bone'), unlocked, CATALOG).equippedItemIds).toEqual([]);
   });
 
   it('uma roupa por lugar: chapéu novo troca o anterior', () => {
-    const withCap = toggleItem(draft, item('bone'), [...unlocked, 'coroa']);
-    const withCrown = toggleItem(withCap, item('coroa'), [...unlocked, 'coroa']);
+    const withCap = toggleItem(draft, item('bone'), [...unlocked, 'coroa'], CATALOG);
+    const withCrown = toggleItem(withCap, item('coroa'), [...unlocked, 'coroa'], CATALOG);
     expect(withCrown.equippedItemIds).toEqual(['coroa']);
   });
 
   it(`no máximo ${MAX_EQUIPPED} roupas, como no schema Avatar`, () => {
     let d = draft;
-    for (const id of ['bone', 'oculos', 'camisa', 'capa']) d = toggleItem(d, item(id), unlocked);
+    for (const id of ['bone', 'oculos', 'camisa', 'capa'])
+      d = toggleItem(d, item(id), unlocked, CATALOG);
     expect(d.equippedItemIds).toHaveLength(4);
-    expect(toggleItem(d, item('cachecol'), unlocked)).toBe(d);
+    expect(toggleItem(d, item('cachecol'), unlocked, CATALOG)).toBe(d);
   });
 
   it('não altera o rascunho original', () => {
     const copy = { ...draft, equippedItemIds: [...draft.equippedItemIds] };
-    toggleItem(draft, item('bone'), unlocked);
+    toggleItem(draft, item('bone'), unlocked, CATALOG);
     expect(draft).toEqual(copy);
   });
 });
