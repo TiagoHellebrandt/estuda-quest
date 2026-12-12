@@ -565,7 +565,7 @@
       "id": "F04-T03",
       "title": "Telas Entrar (S02) e Boas-vindas (S01)",
       "priority": 22,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R09"
@@ -587,7 +587,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: login certo entra; refresh falho volta ao login com a fila salva"
       ],
-      "notes": ""
+      "notes": "2e82ca0/607ec3c TextField; fd3f99c vermelho; 8223f79 verde; a parte da fila salva fica na F05-T02"
     }
   ]
 }

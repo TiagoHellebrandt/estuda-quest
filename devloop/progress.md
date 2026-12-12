@@ -124,3 +124,11 @@
 - createAuth recebe SecureStorage, SessionStore e onSessionExpired; attach(http) fecha o ciclo cliente/renovação
 - Rede caída na renovação sobe como NETWORK_ERROR e não desloga (offline continua)
 - expo-secure-store isolado em src/lib/expoSecureStorage.ts, fora dos testes
+
+## F04-T03 (2026-12-12)
+
+- src/app: App, AppRoot, RootNavigator, services; src/lib: services.tsx e navigation.ts
+- Padrão: feature nunca importa src/app; contexto e tipos de rota ficam em src/lib
+- Padrão: fluxo de autenticação com um navegador só e telas condicionais; a ordem das telas decide qual abre
+- TextField criado em src/ui pela VPS (faltava)
+- Pendente: abrir o app sem rede com refresh salvo hoje volta para o login; tratar na F05-T04

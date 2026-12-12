@@ -281,3 +281,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F03-T06 Dados do mock | `c21aaeb` (vermelho) → `9e87e0c` (verde) | Nada | Nada |
 | F04-T01 Cliente HTTP com Zod em toda resposta | `b163ba3` (vermelho) → `7a86a09` (verde) | Nada | Nada |
 | F04-T02 Access token em memória, refresh no SecureStore e refreshOnce | `ca9fc24` (vermelho) → `f7b3cba` (verde) | O expo install gravou o plugin no app.json fora do Prettier; corrigido no próprio commit, antes de publicar | Nada |
+| F04-T03 Telas Entrar (S02) e Boas-vindas (S01) | `fd3f99c` (vermelho) → `8223f79` (verde) | Duas: as telas importaram src/app (o lint de camadas barrou, e o useServices foi para src/lib); e trocar o navegador inteiro na saída fez o React Navigation ignorar o initialRouteName (virou um navegador só, com telas condicionais) | Nada |
