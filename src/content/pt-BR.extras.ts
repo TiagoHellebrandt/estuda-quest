@@ -60,3 +60,43 @@ export const accountText = {
     mismatch: 'As senhas não são iguais.',
   },
 };
+
+const ACHIEVEMENT_NAME = {
+  FIRST_PERFECT_BLOCK: 'Bloco perfeito',
+  STREAK_7: '7 dias de streak',
+  QUESTIONS_100: '100 questões',
+} as const;
+
+export const socialText = {
+  searchTitle: 'Pesquisar alunos',
+  searchLabel: 'Apelido do aluno',
+  searchHint: 'Digite um apelido para achar outros alunos.',
+  searching: 'Buscando alunos',
+  noResults: 'Nenhum aluno com esse apelido',
+  noResultsHint: 'Confira como se escreve ou tente outro apelido.',
+  errorTitle: 'Não deu para buscar',
+  errorHint: 'Tente de novo em instantes.',
+  offlineTitle: 'Sem internet',
+  offlineHint: 'A busca volta quando a conexão voltar.',
+  retry: 'Tentar de novo',
+  openProfile: (s: { displayName: string; level: number }) =>
+    `${s.displayName}, nível ${s.level}. Abrir perfil`,
+  characterOf: (name: string) => `Personagem de ${name}`,
+  level: (level: number) => `Nível ${level}`,
+  weekPoints: (formatted: string) => `${formatted} pontos na semana`,
+  achievementName: (code: keyof typeof ACHIEVEMENT_NAME) => ACHIEVEMENT_NAME[code],
+  achievement: (code: keyof typeof ACHIEVEMENT_NAME, unlocked: boolean) =>
+    `${ACHIEVEMENT_NAME[code]}, ${unlocked ? 'conquistada' : 'ainda não conquistada'}`,
+  achievementsTitle: 'Selos',
+  followButton: 'Seguir',
+  followingButton: 'Seguindo',
+  follow: (name: string) => `Seguir ${name}`,
+  unfollow: (name: string) => `Deixar de seguir ${name}`,
+  followersCount: (n: number) => `${n} ${n === 1 ? 'seguidor' : 'seguidores'}`,
+  followingCount: (n: number) => `Seguindo ${n}`,
+  followersTab: 'Seguidores',
+  followingTab: 'Seguindo',
+  noFollowers: 'Ninguém segue ainda',
+  noFollowing: 'Ainda não segue ninguém',
+  noFollowsHint: 'Pesquise alunos pelo apelido para seguir.',
+};
