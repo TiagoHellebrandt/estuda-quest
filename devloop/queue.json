@@ -695,6 +695,152 @@
         "Teste primeiro: sem rede, a faixa aparece e some ao voltar"
       ],
       "notes": "3d9366a vermelho; 5e0fdbc verde; resolve o pendente da F04-T03 (abrir sem rede voltava ao login)"
+    },
+    {
+      "id": "F06-T01",
+      "title": "Busca do bloco e pré-carga do próximo, salvos para offline",
+      "priority": 27,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R06"
+      ],
+      "dependsOn": [
+        "F05-T04"
+      ],
+      "areas": [
+        "api",
+        "block"
+      ],
+      "touches": [
+        "src/features/block/hooks/useBlock.ts",
+        "src/app/services.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: após abrir o baú, o próximo bloco está no cache e no disco"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T02",
+      "title": "Questão com timer por dificuldade e resposta na hora (S07)",
+      "priority": 28,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R02",
+        "R06"
+      ],
+      "dependsOn": [
+        "F06-T01"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/BlockScreen.tsx",
+        "src/features/block/hooks/useCountdown.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: toque mostra certo ou errado sem rede"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T03",
+      "title": "Timer zerado: errada, gabarito e dica liberada",
+      "priority": 29,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01"
+      ],
+      "dependsOn": [
+        "F06-T02"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/BlockScreen.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: com o relógio falso, zera e marca errada"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T04",
+      "title": "Resultado do bloco (S10)",
+      "priority": 30,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01",
+        "R02"
+      ],
+      "dependsOn": [
+        "F06-T03"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/ResultScreen.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: mostra acertos e pontos do bloco"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T05",
+      "title": "Lista de baús do Mapa (S06, versão P0)",
+      "priority": 31,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R01"
+      ],
+      "dependsOn": [
+        "F06-T04"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/screens/MapScreen.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: baú aberto conforme blocksCompleted"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F06-T06",
+      "title": "Anti-cola com aviso neutro (S09)",
+      "priority": 32,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R15"
+      ],
+      "dependsOn": [
+        "F06-T05"
+      ],
+      "areas": [
+        "block"
+      ],
+      "touches": [
+        "src/features/block/hooks/useLeftApp.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: sair do app tira o bônus e registra"
+      ],
+      "notes": ""
     }
   ]
 }
