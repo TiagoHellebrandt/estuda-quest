@@ -148,3 +148,9 @@
 
 - src/store/useDisplayedTotals.ts (hook de infraestrutura, para várias features) e features/block/components/PointsCounter.tsx
 - test/utils.tsx: createTestServices e renderWithServices para testes de tela das features
+
+## F05-T04 (2026-12-12)
+
+- src/app/OfflineGate.tsx e src/lib/useOnline.ts
+- session.resumeOffline: signedIn sem access token; o primeiro 401 renova
+- Streak atualizado quando a fila esvazia: onDrained do sender liga na invalidação das queries da F06/F08

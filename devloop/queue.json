@@ -673,7 +673,7 @@
       "id": "F05-T04",
       "title": "Faixa Sem internet e streak atualiza quando voltar",
       "priority": 26,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R03",
@@ -694,7 +694,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: sem rede, a faixa aparece e some ao voltar"
       ],
-      "notes": ""
+      "notes": "3d9366a vermelho; 5e0fdbc verde; resolve o pendente da F04-T03 (abrir sem rede voltava ao login)"
     }
   ]
 }
