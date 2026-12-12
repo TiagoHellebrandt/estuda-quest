@@ -45,7 +45,7 @@ const backOf = (shape: HairShape): HairShape => ({
   radius: [0.26, 0.26, 0.2, 0.2],
 });
 
-const EYE_ALIGN = { down: 'center', left: 'flex-start', right: 'flex-end' } as const;
+const EYE_ALIGN = { down: 'center', up: 'center', left: 'flex-start', right: 'flex-end' } as const;
 
 const clampIndex = (value: number, length: number) =>
   Math.min(length - 1, Math.max(0, Math.round(value)));
@@ -68,6 +68,7 @@ export function Avatar({
   const front = HAIR[clampIndex(hairStyle, HAIR.length)];
   const shape = facing === 'up' ? backOf(front) : front;
   const eyeCount = facing === 'up' ? 0 : facing === 'down' ? 2 : 1;
+  const eyeAlign = EYE_ALIGN[facing];
   const [tl, tr, bl, br] = shape.radius.map((r) => r * size);
 
   const hair = (
@@ -128,7 +129,7 @@ export function Avatar({
             gap: eye * 2,
             paddingTop: head * 0.15,
             paddingHorizontal: head * 0.18,
-            justifyContent: facing === 'up' ? 'center' : EYE_ALIGN[facing],
+            justifyContent: eyeAlign,
           },
         ]}
       >
