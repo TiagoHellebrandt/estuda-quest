@@ -38,6 +38,18 @@ export const palette = {
   'acessivel.verde': '#00800F',
   'acessivel.vermelho': '#C9281C',
   'acessivel.borda': '#858585',
+  'avatar.pele0': '#F9D7BE',
+  'avatar.pele1': '#EDB98A',
+  'avatar.pele2': '#D29A6C',
+  'avatar.pele3': '#AE6F45',
+  'avatar.pele4': '#8A5332',
+  'avatar.pele5': '#5C3A24',
+  'avatar.cabelo0': '#1F1A17',
+  'avatar.cabelo1': '#4A2C1D',
+  'avatar.cabelo2': '#8B5A2B',
+  'avatar.cabelo3': '#D9B061',
+  'avatar.cabelo4': '#B5492A',
+  'avatar.cabelo5': '#7B3FE4',
 } as const;
 
 const color = {
@@ -96,6 +108,26 @@ const subject = {
   artes: { color: '#13890D', surface: '#E9FFE8' },
 } as const;
 
+// Personagem: o índice é o do schema Avatar (skinTone e hairColor, de 0 a 5). Derivado.
+const avatar = {
+  skin: [
+    palette['avatar.pele0'],
+    palette['avatar.pele1'],
+    palette['avatar.pele2'],
+    palette['avatar.pele3'],
+    palette['avatar.pele4'],
+    palette['avatar.pele5'],
+  ],
+  hair: [
+    palette['avatar.cabelo0'],
+    palette['avatar.cabelo1'],
+    palette['avatar.cabelo2'],
+    palette['avatar.cabelo3'],
+    palette['avatar.cabelo4'],
+    palette['avatar.cabelo5'],
+  ],
+} as const;
+
 export type FontWeight = 400 | 700 | 900;
 
 // No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
@@ -135,6 +167,7 @@ const typography = {
 export const tokens = {
   color,
   subject,
+  avatar,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
   radius: {
