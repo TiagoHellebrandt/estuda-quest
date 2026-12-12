@@ -483,7 +483,7 @@
       "id": "F03-T06",
       "title": "Dados do mock: blocos com dificuldade e gabarito, dica por alternativa errada, missões padrão e catálogo de roupas",
       "priority": 19,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R01",
@@ -505,7 +505,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: toda questão passa no schema e toda alternativa errada tem dica"
       ],
-      "notes": ""
+      "notes": "c21aaeb vermelho; 9e87e0c verde"
     }
   ]
 }

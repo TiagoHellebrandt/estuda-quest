@@ -107,3 +107,9 @@
 - Padrão: nada de handler genérico http.all no MSW; ele esconde rota sem handler
 - Pendente para a F07: o Hermes não tem ReadableStream; no app a dica vai pelo hintLines direto (plano B do DATA-API)
 - Conferir no celular (Expo Go) na F12: o msw/native subir sem erro
+
+## F03-T06 (2026-12-12)
+
+- 30 questões originais em 6 blocos (química 2x, física, matemática, biologia, português), 4 alternativas cada
+- O teste confere que a dica não contém o texto da alternativa certa nem cita a letra dela; não substitui uma revisão humana das dicas
+- Fecha a F03
