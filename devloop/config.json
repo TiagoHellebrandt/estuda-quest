@@ -94,5 +94,8 @@
   },
   "ui": {
     "lang": "pt"
+  },
+  "merge": {
+    "squash": false
   }
 }
