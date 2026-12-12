@@ -60,3 +60,7 @@
 
 - src/domain/level.ts: OUTFITS com ids outfit-1 a outfit-7 nos níveis 2 a 8; nomes ficam para src/content
 - itemForLevel devolve null depois do nível 8
+
+## F02-T08 (2026-12-12)
+
+- src/domain/hints.ts: canRequestHint e remainingHints (para o contador x de 3)

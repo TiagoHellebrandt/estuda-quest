@@ -279,7 +279,7 @@
       "id": "F02-T08",
       "title": "canRequestHint",
       "priority": 11,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R08"
@@ -298,7 +298,7 @@
         "Teste primeiro: Freemium para na 3ª; Premium não tem limite",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "4169f00 vermelho; 545b3ed verde"
     },
     {
       "id": "F02-T09",
