@@ -246,3 +246,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F02-T06 pickMissions e missionProgress | `e7c84b6` (vermelho) → `019b8d3` (verde) | Nada | Nada |
 | F02-T07 xpToNext, levelFromXp e roupas liberadas | `23d53a0` (vermelho) → `a00cfb5` (verde) | Nada | Nada |
 | F02-T08 canRequestHint | `4169f00` (vermelho) → `545b3ed` (verde) | Nada | Nada |
+| F02-T09 queueReducer e nextRetryDelayMs | `5ca6868` (vermelho) → `bf15ebd` (verde) | Nada | Nada |

@@ -64,3 +64,9 @@
 ## F02-T08 (2026-12-12)
 
 - src/domain/hints.ts: canRequestHint e remainingHints (para o contador x de 3)
+
+## F02-T09 (2026-12-12)
+
+- src/domain/queue.ts: ações enqueued, confirmed, dropped (422/409) e failed (rede ou 500) com o now do relógio injetado
+- nextToSend envia só o primeiro, depois da espera; o segundo nunca passa na frente
+- Os pontos pendentes ficam na F02-T10 (totals)
