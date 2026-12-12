@@ -648,7 +648,7 @@
       "id": "F05-T03",
       "title": "Totais confirmados mais pendentes, com número animado",
       "priority": 25,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R02"
@@ -667,7 +667,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: o número nunca passa por zero na troca"
       ],
-      "notes": ""
+      "notes": "294a52c vermelho; 25ea8b8 verde"
     },
     {
       "id": "F05-T04",

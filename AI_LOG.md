@@ -284,3 +284,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F04-T03 Telas Entrar (S02) e Boas-vindas (S01) | `fd3f99c` (vermelho) → `8223f79` (verde) | Duas: as telas importaram src/app (o lint de camadas barrou, e o useServices foi para src/lib); e trocar o navegador inteiro na saída fez o React Navigation ignorar o initialRouteName (virou um navegador só, com telas condicionais) | Nada |
 | F05-T01 Fila em Zustand salva no AsyncStorage | `374db6d` (vermelho) → `91a7c1a` (verde) | Nada | Nada |
 | F05-T02 Envio da fila em ordem | `73ba7bc` (vermelho) → `390915b` (verde) | Nada | Nada |
+| F05-T03 Totais confirmados mais pendentes, com número animado | `294a52c` (vermelho) → `25ea8b8` (verde) | Nada | Nada |

@@ -143,3 +143,8 @@
 - src/store/queueSender.ts: flush único (chamadas juntas esperam a mesma), timer injetável
 - Gatilhos no AppRoot: abrir, AppState active e rede de volta; a resposta nova chama flush na F06
 - jest.setup com os mocks oficiais do NetInfo e do AsyncStorage (jest.requireActual, sem require)
+
+## F05-T03 (2026-12-12)
+
+- src/store/useDisplayedTotals.ts (hook de infraestrutura, para várias features) e features/block/components/PointsCounter.tsx
+- test/utils.tsx: createTestServices e renderWithServices para testes de tela das features
