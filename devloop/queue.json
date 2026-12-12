@@ -178,7 +178,7 @@
       "id": "F02-T04",
       "title": "newAchievements",
       "priority": 7,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R04"
@@ -197,7 +197,7 @@
         "Teste primeiro: cada conquista sai uma vez só",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "2032078 vermelho; bdaa9a0 verde"
     },
     {
       "id": "F02-T05",

@@ -241,3 +241,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F02-T01 Schemas Zod do contrato | `fa70d25` (vermelho) → `73b264c` (verde) | Nada | Nada |
 | F02-T02 calculatePoints e clampElapsedMs | `f098da5` (vermelho) → `97bf26b` (verde) | Nada | Nada |
 | F02-T03 toSpDay, computeStreak e resolveAnswerInstant | `1a29d9e` (vermelho) → `5f6dfd7` (verde) | Nada | Nada |
+| F02-T04 newAchievements | `2032078` (vermelho) → `bdaa9a0` (verde) | Nada | Nada |

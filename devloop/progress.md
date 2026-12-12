@@ -40,3 +40,7 @@
 
 - src/domain/time.ts (toSpDay, isSunday, addDays, prevDay) e src/domain/streak.ts
 - Fuso de São Paulo em UTC−3 fixo, sem Intl, numa função só
+
+## F02-T04 (2026-12-12)
+
+- src/domain/achievements.ts: ACHIEVEMENT_RULES é uma lista; conquista nova é um item a mais
