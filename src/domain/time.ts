@@ -17,3 +17,9 @@ export function addDays(day: string, amount: number): string {
 }
 
 export const prevDay = (day: string): string => addDays(day, -1);
+
+/** Segunda-feira da semana do ranking (segunda 00h a domingo 23h59 em São Paulo). */
+export function weekStart(day: string): string {
+  const weekday = atNoon(day).getUTCDay(); // 0 = domingo
+  return addDays(day, -((weekday + 6) % 7));
+}
