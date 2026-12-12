@@ -406,7 +406,7 @@
       "id": "F03-T03",
       "title": "Falhas do PDF: 500 depois de gravar, empates e troca entre páginas, 401 na 3ª resposta, missões inválidas",
       "priority": 16,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R12"
@@ -424,7 +424,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: um teste por falha"
       ],
-      "notes": ""
+      "notes": "22ad546 vermelho (5 de 6; empates já vinham da T01/T02); d05e7fa verde"
     },
     {
       "id": "F03-T04",

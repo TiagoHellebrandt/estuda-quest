@@ -88,3 +88,9 @@
 - O último contato do aluno é marcado depois de cada rota com token, para o resolveAnswerInstant usar o contato anterior
 - Schemas sociais novos no domínio: UserSummary, UsersPage, PublicProfile, FollowResponse
 - Missões do mock sorteadas pela data (mesmas o dia todo), XP de 40, 50 ou 60
+
+## F03-T03 (2026-12-12)
+
+- Falhas nas rotas do mock/core; cada uma com chave no painel (auto, on, off)
+- token401 no modo automático acontece uma vez por sessão do mock (fireOnce), para não pedir renovação a cada bloco na defesa
+- Troca entre páginas: um aluno de mais abaixo vai para o 1º lugar, e o último da página anterior reaparece na seguinte

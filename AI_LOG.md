@@ -250,3 +250,4 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F02-T10 Total exibido e isNewerTotals | `9c79d1f` (vermelho) → `8b4845d` (verde) | Nada | Nada |
 | F03-T01 mock/core com banco, relógio e falhas | `e93cc50` (vermelho) → `458e302` (verde) | Nada | Nada |
 | F03-T02 Handlers MSW das 12 rotas e das 4 sociais | `22dcf12` (vermelho) → `deadf3b` (verde) | Nada | Nada |
+| F03-T03 Falhas do PDF no mock | `22ad546` (vermelho) → `d05e7fa` (verde) | Nada | Nada |
