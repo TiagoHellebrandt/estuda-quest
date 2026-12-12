@@ -1,3 +1,16 @@
 {
-  "gates": []
+  "gates": [
+    {
+      "name": "typecheck",
+      "command": "npx tsc --noEmit"
+    },
+    {
+      "name": "lint",
+      "command": "npx eslint . --max-warnings 0"
+    },
+    {
+      "name": "unit",
+      "command": "npx jest --ci"
+    }
+  ]
 }

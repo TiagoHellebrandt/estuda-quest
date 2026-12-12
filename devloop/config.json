@@ -23,7 +23,7 @@
     "records": []
   },
   "workers": {
-    "count": 2,
+    "count": 1,
     "portBase": 3000,
     "dir": "{parent}/devloop-{feature}-w{n}",
     "cleanPaths": [
@@ -33,7 +33,7 @@
   },
   "hooks": {
     "setup": "",
-    "install": "",
+    "install": "npm ci",
     "devServer": "",
     "depInstall": "",
     "qaStackUp": "",
@@ -90,9 +90,9 @@
   "dailyCostCapUsd": null,
   "boardUrl": null,
   "notify": {
-    "timezone": "UTC"
+    "timezone": "America/Sao_Paulo"
   },
   "ui": {
-    "lang": "en"
+    "lang": "pt"
   }
 }

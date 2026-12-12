@@ -1,3 +1,91 @@
 {
-  "userStories": []
+  "userStories": [
+    {
+      "id": "F01-T01",
+      "title": "Projeto Expo SDK 54 com TypeScript strict, ESLint sem any e Prettier",
+      "priority": 1,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R14"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "base"
+      ],
+      "touches": [
+        "package.json",
+        "package-lock.json",
+        "app.json",
+        "tsconfig.json",
+        "eslint.config.js",
+        ".prettierrc",
+        "App.tsx",
+        "index.ts",
+        "__tests__/App.test.tsx",
+        "jest.config.js"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um teste que renderiza o App falha antes de o App existir e passa depois",
+        "expo@~54.0.38, React Native 0.81 e React 19.1",
+        "tsc --noEmit em modo strict passa",
+        "ESLint com no-explicit-any como erro passa; Prettier configurado"
+      ]
+    },
+    {
+      "id": "F01-T02",
+      "title": "Jest, RNTL e MSW configurados",
+      "priority": 2,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R12",
+        "R14"
+      ],
+      "dependsOn": [
+        "F01-T01"
+      ],
+      "areas": [
+        "base"
+      ],
+      "touches": [
+        "package.json",
+        "package-lock.json",
+        "jest.config.js",
+        "jest.setup.ts",
+        "mock/msw.ts",
+        "mock/server.ts",
+        "__tests__/msw.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um handler MSW responde a um fetch no Jest",
+        "O servidor MSW do Jest sobe e desce em cada teste, falhando em requisição sem handler"
+      ]
+    },
+    {
+      "id": "F01-T03",
+      "title": "CI no GitHub Actions com lint, typecheck e testes",
+      "priority": 3,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R14"
+      ],
+      "dependsOn": [
+        "F01-T02"
+      ],
+      "areas": [
+        "ci"
+      ],
+      "touches": [
+        ".github/workflows/ci.yml",
+        "package.json",
+        "__tests__/ci.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: um teste confere que o workflow roda lint, typecheck e testes em push e pull request",
+        "O workflow passa no GitHub"
+      ]
+    }
+  ]
 }
