@@ -246,6 +246,9 @@ teste em commit próprio antes do código, push a cada etapa, sem squash e sem m
 | F09-T02 Mapa com toque para andar em 4 direções | `9e39ebe` → `9fa9061` (caminho), `cad1325` → `8e98693` (cores do mapa), `a101f13` → `aa41fdd` (Avatar virado), `6e2c536` → `acc802d` (mapa do dia), `c6f64db` → `6914309` (useWalker), `be91ed0` → `84cc499` (tela) | Nada | Nada |
 | F09-T03 Baú abre e o pergaminho vira a questão | `c051b90` → `9090ccb` | Nada | Nada |
 | F09-T01 Criar avatar (S05) | `1d19635` → `20c9d46` (regras), `05405fb` → `84353e8` (tela) | Erros M5 e M6 | Nada |
+| F11-T01 Criar conta e Recuperar senha (S03, S04) | `2779ccb` → `ea999d8` (TextField), `c4e16fd` → `f6796e7` (validação), `01ba766` → `db1b2e2` (personagem tapa os olhos), `76140c5` → `70d2517` (telas) | Erros M7 e M8 | Nada |
+| F11-T02 Pesquisar, perfil de outro aluno, seguir e seguidores (S18 a S20) | `ea007e8` → `1e207f9` | Nada | Nada |
+| F11-T03 Configurações e Notificações (S21, S22) | `0613f53` → `2d3a084` | Nada | Nada |
 
 | # | O que aconteceu | Como foi percebido | Correção |
 |---|---|---|---|
@@ -256,13 +259,17 @@ teste em commit próprio antes do código, push a cada etapa, sem squash e sem m
 
 | M5 | O teste vermelho de `toggleItem` esperava trocar o chapéu sem receber o catálogo, que é o único jeito de saber o lugar da roupa já vestida. A primeira tentativa de código escondia um mapa global para compensar. | A IA, ao ver o teste falhar e o atalho ficar frágil. | O catálogo virou argumento obrigatório, e o teste foi ajustado no commit do código (`20c9d46`), como diz a mensagem dele. |
 | M6 | O `onPress` de salvar devolvia a promessa do `onSave`, e o `fireEvent.press` do RNTL 14 esperava por ela: o teste de "botão desabilitado enquanto salva" travou até o tempo limite. | O teste estourou 5 s. | O toque dispara o salvamento sem devolver a promessa (`void save()`). |
+| M7 | A IA escreveu `as` para calar o TypeScript duas vezes (nas cores do personagem e na validação dos formulários), contra o `ARCHITECTURE.md`. | A IA, ao revisar o próprio diff antes do commit. | Os dois trocados por código sem cast antes de commitar. |
+| M8 | No teste de "tapar os olhos", a IA escreveu uma asserção sem efeito (`toBeNull` sem os parênteses, que nunca falha). | A IA, ao reler o teste antes do commit vermelho. | Linha trocada por uma conferência real: as mãos têm a cor da pele. |
 
 **Onde ficou a lógica da F09:** o `ARCHITECTURE.md` pede regra pura em `src/domain`, mas `src/domain` é da VPS. As
 regras puras do mapa e do editor ficaram em `src/features/map/logic` e `src/features/avatar/logic`, sem React e com
 teste próprio, e podem ir para o domínio na junção. O tipo `AvatarDraft` repete a forma do schema `Avatar` até o
-domínio publicar o `z.infer`. Os textos estão em `src/content/pt-BR.extras.ts`, para não colidir com o `pt-BR.ts`.
+domínio publicar o `z.infer`. Os textos estão em `src/content/pt-BR.extras.ts`, para não colidir com o `pt-BR.ts`. Na F11 vale o
+mesmo: validação em `src/features/auth/logic` e tipos sociais em `src/features/social/types.ts`, porque o contrato
+lista as 4 rotas sociais sem schema de resposta.
 
-Os erros M1 a M6 levam o prefixo M (Mac) para não colidir com a numeração da VPS; a numeração final sai na junção.
+Os erros M1 a M8 levam o prefixo M (Mac) para não colidir com a numeração da VPS; a numeração final sai na junção.
 
 ## Implementação pelo devloop
 
