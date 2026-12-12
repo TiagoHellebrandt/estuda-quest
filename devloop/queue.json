@@ -593,7 +593,7 @@
       "id": "F05-T01",
       "title": "Fila em Zustand salva no AsyncStorage",
       "priority": 23,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R06"
@@ -614,7 +614,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: reabrir o app mantém as respostas"
       ],
-      "notes": ""
+      "notes": "374db6d vermelho; 91a7c1a verde"
     },
     {
       "id": "F05-T02",

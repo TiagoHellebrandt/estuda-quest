@@ -132,3 +132,8 @@
 - Padrão: fluxo de autenticação com um navegador só e telas condicionais; a ordem das telas decide qual abre
 - TextField criado em src/ui pela VPS (faltava)
 - Pendente: abrir o app sem rede com refresh salvo hoje volta para o login; tratar na F05-T04
+
+## F05-T01 (2026-12-12)
+
+- src/store/queue.ts com persist (skipHydration: o app reidrata ao abrir)
+- Fila e totais no mesmo store, para confirmar e trocar o otimista numa só atualização
