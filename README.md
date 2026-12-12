@@ -2,11 +2,12 @@
 
 Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) Mobile da Estuda.com.
 
-**Etapa atual:** design system aprovado e protótipos das telas feitos no Claude Design (fora deste repositório). A
-próxima etapa é a spec, em `docs/spec/`. Ainda não há código do app.
+**Etapa atual:** design system, protótipos (feitos no Claude Design, fora deste repositório) e spec aprovados. A
+implementação começa pelo devloop, na ordem do [SDD](docs/SDD.md).
 
 - [Design system](design-system/README.md)
 - [Requisitos do case](docs/REQUIREMENTS.md)
+- [Spec (SDD)](docs/SDD.md) e [dados e API simulada](docs/DATA-API.md)
 - [Decisões (ADR)](ADR.md)
 - [Registro do uso de IA](AI_LOG.md)
 - [Regras para a IA](CLAUDE.md)

@@ -10,7 +10,7 @@ Cada etapa espera a aprovação do autor:
 
 1. Design system (`design-system/`)
 2. Protótipos das telas
-3. Spec em `docs/spec/`: funcional, técnica, arquitetura, telas, critérios de aceite testáveis, tarefas pequenas
+3. Spec em `docs/SDD.md`, com dados e API em `docs/DATA-API.md` (aprovada em 12/12): funcional, técnica, arquitetura, telas, critérios de aceite testáveis, tarefas pequenas
 4. Implementação pelo devloop (ciclo de agentes guiado por spec, com teste primeiro)
 
 Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem no formato do devloop: `covers`,
