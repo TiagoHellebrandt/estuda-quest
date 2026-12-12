@@ -5,7 +5,8 @@ escrito pela IA durante o trabalho e revisado pelo Tiago.
 
 Os prompts 1 a 3 foram editados para ficarem claros e curtos: não são transcrições literais, mas o pedido é o mesmo. Nos
 prompts 4 a 9, dos protótipos, o pedido do Tiago foi feito por voz e está resumido em uma frase; o prompt enviado à IA é
-trecho real, encurtado com "...". No prompt 10, os trechos também são reais.
+trecho real, encurtado com "...". No prompt 6, o corte tirou também uma menção ao prazo. Nos prompts 10 e 11, os
+trechos também são reais.
 
 ## Prompts principais
 
@@ -147,6 +148,17 @@ papel de avaliador técnico da Estuda.
 **Resultado:** nota 6 de 10 e cinco problemas graves. O Tiago pediu sete ajustes a partir dela, aplicados nos commits
 seguintes: este registro revisado, o [ADR](ADR.md), o escopo no [README](README.md) e as correções do design system.
 
+### 11. Segunda revisão isolada, com o PDF inteiro (12/12/2026, Claude Code)
+
+**Pedido do Tiago:** repetir a revisão com um subagente novo, agora usando o texto completo do PDF do case como
+critério, e abrir o relatório com a nota comparada à anterior.
+
+**Para quê:** conferir se os ajustes da primeira revisão resolveram os problemas e achar o que ainda contraria o case.
+
+**Resultado:** nota 6,5 de 10. O Tiago aprovou nove ajustes: dica só depois de errar, ADR com as decisões centrais,
+pontos 18 com streak, motivo do Expo nas palavras dele, este registro com os porquês, o `.pyc` fora do repositório,
+os prints dos protótipos, a seção "Como trabalhei" no README e as decisões de pontos, XP e roupas.
+
 ## Erros e invenções da IA
 
 | # | O que aconteceu | Como foi percebido | Correção |
@@ -165,25 +177,32 @@ seguintes: este registro revisado, o [ADR](ADR.md), o escopo no [README](README.
 | 12 | Oito cores do app, tiradas de pixel de print, estavam marcadas como `observado`, e raios arredondados de 8,4 a 8,9 para 10 como `aproximado`. | Revisão isolada (prompt 10). | Cores como `aproximado` e raios como `derivado`. |
 | 13 | O chip tinha 44 de altura, abaixo da área de toque de 48 que o próprio `CLAUDE.md` exige. | Revisão isolada (prompt 10). | Chip com 48. |
 | 14 | A borda da alternativa (`#DCDCDC`) dava 1,37 no branco, e o gerador só conferia texto. | Revisão isolada (prompt 10). | Borda `#858585` (3,69) e checagem de 3 para contornos e ícones. |
+| 15 | O resumo do PDF perdeu o "ao errar" da dica, e a IA propôs no ADR mostrar a dica antes de confirmar. Isso contrariava o case e deixava o aluno comparar dicas para achar a certa. | Segunda revisão isolada (prompt 11). | Dica só depois de errar, no ADR, no `REQUISITOS.md` e no `CLAUDE.md`. |
+| 16 | A folha visual mostrava "+15 pontos" ao lado de 7 dias de streak; com o multiplicador, são 18. | Segunda revisão isolada (prompt 11). | "+18 pontos" e a fórmula fixada no ADR, decisão 2. |
+| 17 | A IA importou o gerador para testar um contraste e adicionou a pasta inteira: um `.pyc` com caminho local entrou no commit `80b7be3`. | Segunda revisão isolada (prompt 11). | Arquivo tirado num commit novo e `__pycache__/` no `.gitignore`. |
 
 Os erros 1 e 2 foram percebidos pela própria IA ao conferir o resultado. Os erros 3 a 8 apareceram na segunda revisão,
 pedida pelo Tiago (prompt 2): a IA os achou ao medir de novo. O 9, o 10 e o 11 foram percebidos pelo Tiago. Do 12 ao 14,
-pela revisão isolada do prompt 10, também pedida por ele.
+pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11).
 
-## O que foi recusado
+## O que foi recusado e por quê
 
 Da revisão isolada (prompt 10), o Tiago recusou duas sugestões:
 
-- Cortar os recursos sociais: ficaram como extra, fora da entrega obrigatória ([README](README.md)).
-- Trocar a dica pré-gerada em lote por dica gerada em tempo real: ficou o lote ([ADR](ADR.md), decisão 6).
+- **Cortar os recursos sociais.** Ficaram como extra, fora da entrega obrigatória, porque estudar com companhia motiva
+  mais e o ranking já é um pouco social ([README](README.md)).
+- **Trocar a dica pré-gerada em lote por dica gerada em tempo real.** Ficou o lote, porque custa menos e é mais
+  confiável: cada dica é revisada antes de ir ao ar ([ADR](ADR.md), decisão 6).
 
 Antes disso, ele não recusou sugestões inteiras, mas pediu ajustes:
 
-- Roupas por missão viraram roupas por nível, com o nível no perfil e as roupas bloqueadas em sombra.
-- As caixas de correio viraram baús com pergaminho.
-- "Ofensiva" virou "streak".
-- Telas extras nos protótipos: boas-vindas, entrar, criar conta, recuperar senha, configurações, notificações, plano,
-  conquistas, missões do dia, perfil de outro aluno, pesquisar, seguir/seguidores e estados vazios.
+- **Roupas por missão viraram roupas por nível**, com o nível no perfil e as roupas bloqueadas em sombra: uma
+  recompensa visível de progresso.
+- **As caixas de correio viraram baús com pergaminho**, porque pegar cartas dos outros soava estranho (prompt 6).
+- **"Ofensiva" virou "streak"**, para usar o termo do PDF (prompt 5).
+- **Telas extras nos protótipos**, para não faltar nenhuma tela que o PDF pede (prompt 5): boas-vindas, entrar,
+  criar conta, recuperar senha, configurações, notificações, plano, conquistas, missões do dia, perfil de outro aluno,
+  pesquisar, seguir/seguidores e estados vazios.
 
 ## Decisões da IA aprovadas pelo Tiago (11/12/2026)
 
@@ -194,4 +213,6 @@ Antes disso, ele não recusou sugestões inteiras, mas pediu ajustes:
 
 ## Decisões de produto e técnica
 
-Estão no [ADR](ADR.md): dica pré-gerada em lote, onde o Zod valida, anti-cola e os extras de nível e mapa.
+Aprovadas pelo Tiago em 12/12/2026: dicas pré-geradas em lote, streak ×1,2, 7 roupas nos níveis 2 a 8 com XP de
+(nível + 1) × 100, acerto +10 e missão +40 a +60, e o anti-cola registrado como extra. Todas estão no [ADR](ADR.md),
+junto com pontos, desempate, fila offline, API mock, dica pré-gerada em lote, Zod e, à parte, os extras.
