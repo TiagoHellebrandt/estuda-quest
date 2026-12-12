@@ -30,7 +30,8 @@
     "msw": "2.10.5",
     "prettier": "^3.10.2",
     "typescript": "~5.9.2",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "yaml": "^2.9.1"
   },
   "private": true,
   "jest": {
@@ -39,7 +40,8 @@
       "<rootDir>/jest.setup.ts"
     ],
     "moduleNameMapper": {
-      "^msw/node$": "<rootDir>/node_modules/msw/lib/node/index.js"
+      "^msw/node$": "<rootDir>/node_modules/msw/lib/node/index.js",
+      "^yaml$": "<rootDir>/node_modules/yaml/dist/index.js"
     }
   }
 }
