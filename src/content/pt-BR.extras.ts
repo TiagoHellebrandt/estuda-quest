@@ -35,3 +35,28 @@ export const avatarText = {
   save: 'Salvar personagem',
   saveError: 'Não deu para salvar. Tente de novo.',
 };
+
+export const accountText = {
+  signUpTitle: 'Criar conta',
+  signUpLead: 'Só o apelido e o personagem aparecem para os outros alunos.',
+  displayName: 'Apelido',
+  email: 'E-mail',
+  password: 'Senha',
+  confirm: 'Confirmar senha',
+  signUp: 'Criar minha conta',
+  haveAccount: 'Já tenho conta',
+  recoverTitle: 'Recuperar senha',
+  recoverLead: 'Mandamos um link para você criar uma senha nova.',
+  sendLink: 'Enviar link',
+  linkSent: 'Se esse e-mail tiver conta, você vai receber um link para criar uma senha nova.',
+  back: 'Voltar para o Entrar',
+  character: 'Seu personagem',
+  errors: {
+    required: 'Preencha este campo.',
+    tooShortName: 'Use pelo menos 2 letras.',
+    tooLongName: 'Use até 30 letras.',
+    tooShortPassword: 'Use pelo menos 8 caracteres.',
+    invalidEmail: 'Confira o e-mail: falta algo como nome@site.com.',
+    mismatch: 'As senhas não são iguais.',
+  },
+};
