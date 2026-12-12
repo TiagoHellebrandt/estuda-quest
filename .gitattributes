@@ -1,0 +1,8 @@
+devloop/queue.json merge=devloop-json
+devloop/gates.json merge=devloop-json
+devloop/progress.md merge=union
+devloop/nits.jsonl merge=union
+devloop/flaky.jsonl merge=union
+devloop/patterns.jsonl merge=union
+devloop/learnings.md merge=union
+devloop/reports/README.md merge=union

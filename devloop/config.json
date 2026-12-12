@@ -1,0 +1,98 @@
+{
+  "feature": "app",
+  "remote": "origin",
+  "integrationBranch": null,
+  "paths": {
+    "queue": "devloop/queue.json",
+    "gates": "devloop/gates.json",
+    "progress": "devloop/progress.md",
+    "reports": "devloop/reports",
+    "nits": "devloop/nits.jsonl",
+    "externalReady": "devloop/external-ready.txt",
+    "agentInstructions": "devloop/agent.md",
+    "reviewPrompt": "devloop/review.md",
+    "qaPrompt": "devloop/qa.md",
+    "verify": null,
+    "verifyReport": ".devloop/logs/verify-latest.txt",
+    "protected": [
+      ".claude/skills",
+      "devloop/agent.md",
+      "devloop/review.md",
+      "devloop/qa.md"
+    ],
+    "records": []
+  },
+  "workers": {
+    "count": 2,
+    "portBase": 3000,
+    "dir": "{parent}/devloop-{feature}-w{n}",
+    "cleanPaths": [
+      "."
+    ],
+    "sharedCaches": []
+  },
+  "hooks": {
+    "setup": "",
+    "install": "",
+    "devServer": "",
+    "depInstall": "",
+    "qaStackUp": "",
+    "qaStackDown": "",
+    "preview": "",
+    "supervisorHourly": ""
+  },
+  "agent": {
+    "command": "claude --dangerously-skip-permissions --print --output-format json"
+  },
+  "review": {
+    "enabled": true,
+    "paths": [],
+    "model": null
+  },
+  "qa": {
+    "enabled": false,
+    "paths": [],
+    "users": ""
+  },
+  "gates": {
+    "quickSkip": [],
+    "early": [],
+    "options": {}
+  },
+  "tests": {
+    "globs": [],
+    "quarantineExclude": []
+  },
+  "triage": {
+    "buildGate": null,
+    "removeBeforeBuild": []
+  },
+  "periodicGates": [],
+  "qc": {
+    "every": 10,
+    "minOpenNits": 5
+  },
+  "approvals": {
+    "required": true,
+    "always": [
+      "QC"
+    ]
+  },
+  "limits": {
+    "maxRedPerStory": 3,
+    "maxParked": 3,
+    "maxRetryPerStory": 2,
+    "minFreeGb": 4,
+    "leaseMin": 30
+  },
+  "reviewDebtMax": 20,
+  "reviewSince": "2000-01-01T00:00:00Z",
+  "dailyCostCapUsd": null,
+  "boardUrl": null,
+  "notify": {
+    "timezone": "UTC"
+  },
+  "ui": {
+    "lang": "en"
+  }
+}
