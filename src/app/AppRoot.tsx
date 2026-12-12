@@ -1,5 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import {
   initialWindowMetrics,
   SafeAreaProvider,
@@ -24,6 +25,22 @@ export function AppRoot({ services }: { services: Services }) {
       services.reporter.report(error, { where: 'restore' });
       services.session.getState().signOut();
     });
+  }, [services]);
+
+  // Fila: reidrata do disco e envia ao abrir, ao voltar para a frente e quando a rede volta.
+  useEffect(() => {
+    const flush = () => void services.sender.flush();
+    void services.queue.persist.rehydrate()?.then(flush);
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'active') flush();
+    });
+    const unsubscribe = services.network.subscribe((online) => {
+      if (online) flush();
+    });
+    return () => {
+      appState.remove();
+      unsubscribe();
+    };
   }, [services]);
 
   return (

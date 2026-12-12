@@ -2,8 +2,12 @@ import { createContext, useContext, type ReactNode } from 'react';
 
 import type { Auth } from '@/api/auth';
 import type { HttpClient } from '@/api/httpClient';
+import type { QueueStore } from '@/store/queue';
+import type { QueueSender } from '@/store/queueSender';
 import type { SessionStore } from '@/store/session';
 
+import type { Clock } from './clock';
+import type { Network } from './network';
 import type { Reporter } from './reporter';
 
 /**
@@ -14,6 +18,10 @@ export type Services = {
   http: HttpClient;
   auth: Auth;
   session: SessionStore;
+  queue: QueueStore;
+  sender: QueueSender;
+  network: Network;
+  clock: Clock;
   reporter: Reporter;
 };
 

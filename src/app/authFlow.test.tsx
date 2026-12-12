@@ -3,7 +3,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AppRoot } from './AppRoot';
 import { createServices } from './services';
 import { MeResponse } from '@/domain/schemas';
+import { createManualNetwork } from '@/lib/network';
 import { createMemorySecureStorage } from '@/lib/secureStorage';
+import { createMemoryStorage } from '@/lib/storage';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { getMock, resetMock } from '../../mock/msw';
@@ -14,6 +16,8 @@ async function renderApp() {
   const services = createServices({
     fetch: (url, init) => fetch(url, init),
     secure: createMemorySecureStorage(),
+    storage: createMemoryStorage(),
+    network: createManualNetwork(),
     reporter: { report: jest.fn() },
   });
   await render(<AppRoot services={services} />);

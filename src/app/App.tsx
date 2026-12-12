@@ -2,7 +2,9 @@ import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 
+import { asyncStorage } from '@/lib/asyncStorage';
 import { expoSecureStorage } from '@/lib/expoSecureStorage';
+import { createNetInfoNetwork } from '@/lib/netInfoNetwork';
 import { consoleReporter } from '@/lib/reporter';
 import { interFonts } from '@/theme';
 
@@ -15,6 +17,8 @@ export default function App() {
     createServices({
       fetch: (url, init) => fetch(url, init),
       secure: expoSecureStorage,
+      storage: asyncStorage,
+      network: createNetInfoNetwork(),
       reporter: consoleReporter,
     }),
   );
