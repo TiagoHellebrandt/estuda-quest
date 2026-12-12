@@ -1,0 +1,87 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { act, fireEvent, screen } from '@testing-library/react-native';
+
+import type { RootStackParams } from '@/lib/navigation';
+
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
+import { getMock, resetMock } from '../../../../mock/msw';
+import { setDeviceOnline } from '../../../../mock/offline';
+import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+import { BlockScreen } from './BlockScreen';
+
+const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const Stack = createNativeStackNavigator<RootStackParams>();
+
+async function openBlock(services: TestServices) {
+  await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+  await renderWithServices(
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Block" component={BlockScreen} initialParams={{ afterBlockId: null }} />
+      </Stack.Navigator>
+    </NavigationContainer>,
+    services,
+  );
+  const block = getMock().data.blocks.find((b) => b.index === 1)!;
+  await screen.findByText(block.questions[0].statement);
+  return block;
+}
+
+const option = (label: string, text: string) =>
+  screen.getByRole('button', { name: `Alternativa ${label}: ${text}` });
+
+beforeEach(() => {
+  resetMock({ seed: 2026, now: NOW, faults: 'off' });
+  setDeviceOnline(true);
+});
+afterAll(() => setDeviceOnline(true));
+
+describe('Questão (S07)', () => {
+  it('mostra a questão 1 de 5 com o timer pela dificuldade', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q = block.questions[0];
+    expect(screen.getByText('Questão 1 de 5')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('timer', { name: `Tempo restante: ${q.timeLimitSec} segundos` }),
+    ).toBeOnTheScreen();
+    q.alternatives.forEach((a) => expect(option(a.label, a.text)).toBeOnTheScreen());
+  });
+
+  it('sem internet, o toque mostra certo ou errado na hora e a resposta entra na fila', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    setDeviceOnline(false);
+    await act(async () => services.network.set(false));
+
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    await fireEvent.press(option(right.label, right.text));
+    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
+    expect(screen.getByLabelText('15 pontos')).toBeOnTheScreen();
+
+    const wrongOther = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
+    await fireEvent.press(option(wrongOther.label, wrongOther.text)); // segundo toque não conta
+    const items = services.queue.getState().queue.items;
+    expect(items).toHaveLength(1);
+    expect(items[0].answer).toMatchObject({
+      questionId: q1.id,
+      alternativeId: right.id,
+      blockId: block.id,
+    });
+    expect(items[0].answer.answerId).toMatch(UUID_V4);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Próxima questão' }));
+    const q2 = block.questions[1];
+    expect(screen.getByText(q2.statement)).toBeOnTheScreen();
+    expect(screen.getByText('Questão 2 de 5')).toBeOnTheScreen();
+    const right2 = q2.alternatives.find((a) => a.id === q2.correctAlternativeId)!;
+    const wrong2 = q2.alternatives.find((a) => a.id !== q2.correctAlternativeId)!;
+    await fireEvent.press(option(wrong2.label, wrong2.text));
+    expect(screen.getByText('Não foi dessa vez')).toBeOnTheScreen();
+    expect(screen.getByText(`A resposta certa é a ${right2.label}`)).toBeOnTheScreen();
+    expect(services.queue.getState().queue.items).toHaveLength(2);
+  });
+});
