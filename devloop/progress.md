@@ -154,3 +154,9 @@
 - src/app/OfflineGate.tsx e src/lib/useOnline.ts
 - session.resumeOffline: signedIn sem access token; o primeiro 401 renova
 - Streak atualizado quando a fila esvazia: onDrained do sender liga na invalidação das queries da F06/F08
+
+## F06-T01 (2026-12-12)
+
+- src/lib/queryPersistence.ts: persiste só a raiz 'block'
+- src/app/Providers.tsx compartilhado entre o AppRoot e os testes
+- ARCHITECTURE diz que só queue, celebrated e flags vão para o AsyncStorage; o DATA-API pede os blocos salvos. Segui o DATA-API (blocos pelo persister do TanStack), sem copiar dado do TanStack para o Zustand

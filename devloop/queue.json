@@ -700,7 +700,7 @@
       "id": "F06-T01",
       "title": "Busca do bloco e pré-carga do próximo, salvos para offline",
       "priority": 27,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R01",
@@ -721,7 +721,7 @@
       "acceptanceCriteria": [
         "Teste primeiro: após abrir o baú, o próximo bloco está no cache e no disco"
       ],
-      "notes": ""
+      "notes": "f69fd3e vermelho; a561303 verde"
     },
     {
       "id": "F06-T02",
