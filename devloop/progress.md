@@ -160,3 +160,9 @@
 - src/lib/queryPersistence.ts: persiste só a raiz 'block'
 - src/app/Providers.tsx compartilhado entre o AppRoot e os testes
 - ARCHITECTURE diz que só queue, celebrated e flags vão para o AsyncStorage; o DATA-API pede os blocos salvos. Segui o DATA-API (blocos pelo persister do TanStack), sem copiar dado do TanStack para o Zustand
+
+## 2026-12-12T23:53:30Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
