@@ -24,3 +24,73 @@
 - `.github/workflows/ci.yml`: push e pull request, Node 24, `npm ci`, lint, typecheck, Prettier e testes. Run 49021334650 verde.
 - Padrão: pacote com build ESM no ambiente do jest-expo (condições `react-native`/`browser`) se resolve com `moduleNameMapper` para o build CommonJS (`msw/node`, `yaml`).
 - Padrão: antes de commitar o teste vermelho, ler o motivo da falha; ele tem de falhar pelo que falta na tarefa.
+
+## F02-T01 (2026-12-12)
+
+- Schemas e tipos de docs/DATA-API.md em src/domain/schemas.ts, Zod 4.6
+- Padrão: schema e tipo com o mesmo nome (`export type User = z.infer<typeof User>`); no-redeclare desligado nos .ts
+- Ficam para a F03/F11: schemas das 4 rotas sociais, que o DATA-API não detalha
+
+## F02-T02 (2026-12-12)
+
+- src/domain/points.ts: o mesmo cálculo para o otimista do app e para o mock
+- Constantes nomeadas (BASE_POINTS, SPEED_BONUS, SPEED_LIMIT_MS, STREAK_MULTIPLIER)
+
+## F02-T03 (2026-12-12)
+
+- src/domain/time.ts (toSpDay, isSunday, addDays, prevDay) e src/domain/streak.ts
+- Fuso de São Paulo em UTC−3 fixo, sem Intl, numa função só
+
+## F02-T04 (2026-12-12)
+
+- src/domain/achievements.ts: ACHIEVEMENT_RULES é uma lista; conquista nova é um item a mais
+
+## F02-T05 (2026-12-12)
+
+- src/domain/ranking.ts e weekStart em src/domain/time.ts
+- Desempate pelo id com comparação de string simples (sem localeCompare), igual em qualquer aparelho
+- mergeRankingPages refaz a posição pela ordem final
+
+## F02-T06 (2026-12-12)
+
+- src/domain/missions.ts
+- Diferença do DATA-API: pickMissions(raw, today, fallback) recebe as missões padrão, porque o título é texto do aluno (src/content) e o domínio não importa content
+
+## F02-T07 (2026-12-12)
+
+- src/domain/level.ts: OUTFITS com ids outfit-1 a outfit-7 nos níveis 2 a 8; nomes ficam para src/content
+- itemForLevel devolve null depois do nível 8
+
+## F02-T08 (2026-12-12)
+
+- src/domain/hints.ts: canRequestHint e remainingHints (para o contador x de 3)
+
+## F02-T09 (2026-12-12)
+
+- src/domain/queue.ts: ações enqueued, confirmed, dropped (422/409) e failed (rede ou 500) com o now do relógio injetado
+- nextToSend envia só o primeiro, depois da espera; o segundo nunca passa na frente
+- Os pontos pendentes ficam na F02-T10 (totals)
+
+## F02-T10 (2026-12-12)
+
+- src/domain/totals.ts: TotalsState (confirmed + pending), addPending e confirmPending numa só atualização
+- Fecha a F02: 10 tarefas, 82 testes verdes
+
+## F03-T01 (2026-12-12)
+
+- mock/core: rng (mulberry32), clock (fixável), faults (auto, on, off; offline só pelo painel), db com 42 alunos
+- Pontos da semana em múltiplos de 6 e chegada em 5 horários, para haver empates e desempate pelo id
+- Aluno de demonstração aluno@estudaquest.test e premium@estudaquest.test, senha de demonstração só do mock
+
+## F03-T02 (2026-12-12)
+
+- mock/core/routes: cada rota é uma função (core, aluno, entrada) → { status, body }; mock/msw.ts só repassa
+- O último contato do aluno é marcado depois de cada rota com token, para o resolveAnswerInstant usar o contato anterior
+- Schemas sociais novos no domínio: UserSummary, UsersPage, PublicProfile, FollowResponse
+- Missões do mock sorteadas pela data (mesmas o dia todo), XP de 40, 50 ou 60
+
+## F03-T03 (2026-12-12)
+
+- Falhas nas rotas do mock/core; cada uma com chave no painel (auto, on, off)
+- token401 no modo automático acontece uma vez por sessão do mock (fireOnce), para não pedir renovação a cada bloco na defesa
+- Troca entre páginas: um aluno de mais abaixo vai para o 1º lugar, e o último da página anterior reaparece na seguinte
