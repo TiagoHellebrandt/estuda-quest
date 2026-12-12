@@ -55,3 +55,8 @@
 
 - src/domain/missions.ts
 - Diferença do DATA-API: pickMissions(raw, today, fallback) recebe as missões padrão, porque o título é texto do aluno (src/content) e o domínio não importa content
+
+## F02-T07 (2026-12-12)
+
+- src/domain/level.ts: OUTFITS com ids outfit-1 a outfit-7 nos níveis 2 a 8; nomes ficam para src/content
+- itemForLevel devolve null depois do nível 8

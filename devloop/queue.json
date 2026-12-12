@@ -254,7 +254,7 @@
       "id": "F02-T07",
       "title": "xpToNext, levelFromXp e roupas liberadas",
       "priority": 10,
-      "passes": false,
+      "passes": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R15"
@@ -273,7 +273,7 @@
         "Teste primeiro: 7 roupas nos níveis 2 a 8; depois, nível sem roupa",
         "Função pura em src/domain, sem React (ARCHITECTURE.md, seção 10)"
       ],
-      "notes": ""
+      "notes": "23d53a0 vermelho; a00cfb5 verde"
     },
     {
       "id": "F02-T08",
