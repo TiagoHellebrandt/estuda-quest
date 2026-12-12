@@ -1,7 +1,7 @@
 # Estuda Quest
 
 Módulo de gamificação para o case de Desenvolvedor(a) Mobile da Estuda.com.
-Entrega: **segunda, 14/12/2026, às 12h (Brasília)**. Requisitos completos em `docs/REQUISITOS.md`; se algo aqui
+Entrega: **segunda, 14/12/2026, às 12h (Brasília)**. Requisitos completos em `docs/REQUIREMENTS.md`; se algo aqui
 divergir de lá, vale lá.
 
 ## Ordem do trabalho
@@ -44,7 +44,7 @@ Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem n
 
 - Cores, medidas e fontes só pelos tokens de `design-system/tokens.json`, de preferência os `semantico.*`
 - Todo token novo diz a origem: observado, aproximado ou derivado. Não inventar valor e chamar de observado
-- Depois de mudar um token: `python3 design-system/gerar_preview.py`
+- Depois de mudar um token: `python3 design-system/generate_preview.py`
 - Contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking
 - Certo e errado sempre com ícone e texto. Cor de disciplina nunca nas alternativas
 - Contraste mínimo: 4,5 no texto, 3 no texto grande e em contornos e ícones de interface. O gerador confere
@@ -53,8 +53,9 @@ Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem n
 
 - `AI_LOG.md` durante o trabalho: prompts principais, erros da IA e o que foi recusado. Só o que de fato aconteceu
 - `ADR.md` com até uma página, incluindo o motivo do Expo. Decisões de produto vão no ADR, não no AI_LOG
-- Escopo: primeiro o MVP do `docs/REQUISITOS.md`. Extras (social, mapa, roupas, animações) ficam separados do núcleo
+- Escopo: primeiro o MVP do `docs/REQUIREMENTS.md`. Extras (social, mapa, roupas, animações) ficam separados do núcleo
   e fora da entrega obrigatória; ver o README
 - app.estuda.com tem bloqueio antirrobô: não contornar
 - Fora do repo: logotipo, prints e PDF da Estuda.com, questões copiadas do site, dados pessoais, segredos
+- Nomes de arquivo e de pasta em inglês (ex.: `docs/REQUIREMENTS.md`); o conteúdo fica em português
 - Textos, documentação e respostas em português simples

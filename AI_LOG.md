@@ -170,14 +170,14 @@ os prints dos protótipos, a seção "Como trabalhei" no README e as decisões d
 | 5 | A folha visual usava raio 20, do cartão do site, nos cartões da base, que deveria seguir o app. | O cartão do app mede de 8,4 a 10,1. | Tokens separados: `cartaoApp` 10 e `cartaoJogo` 20. |
 | 6 | Os fundos verde e vermelho foram anotados como se fossem de certo e errado no site, e as 13 cores de disciplina ficaram de fora. | No site eles são os fundos de Biologia e Português. | Origem corrigida, cores de disciplina incluídas e proibidas nas alternativas. |
 | 7 | Faltava dizer que o app dos prints usa Roboto e que a tela de questão tem fundo branco. | Prints abertos em tamanho cheio. | Os dois registrados; a fonte virou decisão para o Tiago aprovar. |
-| 8 | A folha visual tinha os valores copiados à mão, sem ligação com os tokens. | Revisão do HTML. | `gerar_preview.py` monta a folha a partir dos tokens e confere os contrastes. |
+| 8 | A folha visual tinha os valores copiados à mão, sem ligação com os tokens. | Revisão do HTML. | `generate_preview.py` monta a folha a partir dos tokens e confere os contrastes. |
 | 9 | No protótipo, as telas de pergunta ficaram escondidas atrás do baú. | Tiago, ao revisar o protótipo. | Seção "Pergunta" com os 10 estados visíveis sem jogar (prompt 9). |
 | 10 | As trilhas do mapa eram diagonais e não combinavam com a caminhada em 4 direções. | Tiago, ao revisar o protótipo. | Trilhas retas em grade ([ADR](ADR.md), em "Extras"). |
 | 11 | Este registro dizia que todos os erros tinham sido percebidos pela própria IA. | Tiago, ao revisar o registro. | Atribuição corrigida, erro por erro. |
 | 12 | Oito cores do app, tiradas de pixel de print, estavam marcadas como `observado`, e raios arredondados de 8,4 a 8,9 para 10 como `aproximado`. | Revisão isolada (prompt 10). | Cores como `aproximado` e raios como `derivado`. |
 | 13 | O chip tinha 44 de altura, abaixo da área de toque de 48 que o próprio `CLAUDE.md` exige. | Revisão isolada (prompt 10). | Chip com 48. |
 | 14 | A borda da alternativa (`#DCDCDC`) dava 1,37 no branco, e o gerador só conferia texto. | Revisão isolada (prompt 10). | Borda `#858585` (3,69) e checagem de 3 para contornos e ícones. |
-| 15 | O resumo do PDF perdeu o "ao errar" da dica, e a IA propôs no ADR mostrar a dica antes de confirmar. Isso contrariava o case e deixava o aluno comparar dicas para achar a certa. | Segunda revisão isolada (prompt 11). | Dica só depois de errar, no ADR, no `REQUISITOS.md` e no `CLAUDE.md`. |
+| 15 | O resumo do PDF perdeu o "ao errar" da dica, e a IA propôs no ADR mostrar a dica antes de confirmar. Isso contrariava o case e deixava o aluno comparar dicas para achar a certa. | Segunda revisão isolada (prompt 11). | Dica só depois de errar, no ADR, no `REQUIREMENTS.md` e no `CLAUDE.md`. |
 | 16 | A folha visual mostrava "+15 pontos" ao lado de 7 dias de streak; com o multiplicador, são 18. | Segunda revisão isolada (prompt 11). | "+18 pontos" e a fórmula fixada no ADR, decisão 2. |
 | 17 | A IA importou o gerador para testar um contraste e adicionou a pasta inteira: um `.pyc` com caminho local entrou no commit `80b7be3`. | Segunda revisão isolada (prompt 11). | Arquivo tirado num commit novo e `__pycache__/` no `.gitignore`. |
 

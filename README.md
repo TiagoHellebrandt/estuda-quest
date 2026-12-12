@@ -6,14 +6,14 @@ Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) 
 próxima etapa é a spec, em `docs/spec/`. Ainda não há código do app.
 
 - [Design system](design-system/README.md)
-- [Requisitos do case](docs/REQUISITOS.md)
+- [Requisitos do case](docs/REQUIREMENTS.md)
 - [Decisões (ADR)](ADR.md)
 - [Registro do uso de IA](AI_LOG.md)
 - [Regras para a IA](CLAUDE.md)
 
 ## Escopo e extras
 
-O MVP cobre tudo o que o case pede, listado em [docs/REQUISITOS.md](docs/REQUISITOS.md). Ele é a entrega obrigatória e
+O MVP cobre tudo o que o case pede, listado em [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). Ele é a entrega obrigatória e
 vem primeiro.
 
 Os extras abaixo foram escolha do Tiago para deixar o produto melhor. Ficam separados do núcleo e fora da entrega

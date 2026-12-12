@@ -2,7 +2,7 @@
 
 Levantado e revisado em 11/12/2026 para o case de Desenvolvedor(a) Mobile da Estuda.com. Os valores estão em
 [`tokens.json`](tokens.json), no formato Design Tokens (DTCG 2025.10). A folha visual é
-[`preview.html`](preview.html) ([imagem](preview.png)), gerada dos tokens por `python3 design-system/gerar_preview.py`,
+[`preview.html`](preview.html) ([imagem](preview.png)), gerada dos tokens por `python3 design-system/generate_preview.py`,
 que também falha se um texto ficar abaixo de 4,5 (3 no texto grande) ou um contorno ou ícone de interface abaixo de 3.
 
 Aprovado pelo Tiago em 11/12/2026: texto marinho no botão azul, fonte Inter e contorno preto só na camada de jogo.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera preview.html a partir de tokens.json e confere os contrastes.
 
-Uso: python3 design-system/gerar_preview.py
+Uso: python3 design-system/generate_preview.py
 Sai com erro se um par de texto ficar abaixo de 4,5 (WCAG 1.4.3), se um contorno ou ícone de interface ficar abaixo
 de 3 (WCAG 1.4.11) ou se uma referência não existir. Cores, raios, bordas, fontes e sombras da folha vêm só dos tokens;
 no script ficam apenas as medidas de layout da própria página.
@@ -156,7 +156,7 @@ table{{border-collapse:collapse;width:100%;background:{s('fundo.cartao')};border
     esp = "".join(f'<div style="display:flex;gap:12px;align-items:center;font-size:14px"><span style="width:24px">{k}</span><div class=bar style="width:{v("espaco." + k)}"></div></div>' for k in T["espaco"] if k[0] != "$")
     raios = "".join(f'<div style="border-radius:{v("raio." + k)}">{k}<br>{no("raio." + k)["$value"]["value"]}</div>' for k in T["raio"] if k[0] != "$")
     return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estuda Quest: design system</title>
-<!-- Gerado por gerar_preview.py a partir de tokens.json. Não editar à mão. -->
+<!-- Gerado por generate_preview.py a partir de tokens.json. Não editar à mão. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,700;0,900;1,900&display=swap"><style>{css}</style><main>
 <header><h1>Estuda Quest: design system</h1><p class=ap>Revisado em 11/12/2026. <span style="display:inline-block" class="o observado">observado</span> lido na fonte · <span style="display:inline-block" class="o aproximado">aproximado</span> medido em print · <span style="display:inline-block" class="o derivado">derivado</span> decisão nossa</p></header>
 <section class=cols><div class=col><h2>Base: segue o app atual</h2>
