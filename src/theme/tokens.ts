@@ -50,6 +50,10 @@ export const palette = {
   'avatar.cabelo3': '#D9B061',
   'avatar.cabelo4': '#B5492A',
   'avatar.cabelo5': '#7B3FE4',
+  'mapa.grama': '#4E8F3E',
+  'mapa.trilha': '#F3E3B5',
+  'mapa.arvore': '#2F5D2A',
+  'mapa.agua': '#4FA3D9',
 } as const;
 
 const color = {
@@ -128,6 +132,14 @@ const avatar = {
   ],
 } as const;
 
+// Mapa visto de cima (extra P1). Derivado; a trilha fica a 3:1 da grama.
+const map = {
+  grass: palette['mapa.grama'],
+  path: palette['mapa.trilha'],
+  tree: palette['mapa.arvore'],
+  water: palette['mapa.agua'],
+} as const;
+
 export type FontWeight = 400 | 700 | 900;
 
 // No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
@@ -168,6 +180,7 @@ export const tokens = {
   color,
   subject,
   avatar,
+  map,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
   radius: {
