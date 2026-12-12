@@ -588,6 +588,113 @@
         "Teste primeiro: login certo entra; refresh falho volta ao login com a fila salva"
       ],
       "notes": "2e82ca0/607ec3c TextField; fd3f99c vermelho; 8223f79 verde; a parte da fila salva fica na F05-T02"
+    },
+    {
+      "id": "F05-T01",
+      "title": "Fila em Zustand salva no AsyncStorage",
+      "priority": 23,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06"
+      ],
+      "dependsOn": [
+        "F04-T03"
+      ],
+      "areas": [
+        "store",
+        "lib"
+      ],
+      "touches": [
+        "src/store/queue.ts",
+        "src/store/queue.test.ts",
+        "src/lib/storage.ts",
+        "package.json"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: reabrir o app mantém as respostas"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F05-T02",
+      "title": "Envio em ordem por NetInfo, AppState e retry; 401, 422 e 409",
+      "priority": 24,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R06",
+        "R09"
+      ],
+      "dependsOn": [
+        "F05-T01"
+      ],
+      "areas": [
+        "store",
+        "api"
+      ],
+      "touches": [
+        "src/store/queueSender.ts",
+        "src/store/queueSender.test.ts",
+        "src/lib/clock.ts"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: 500 seguido de retry soma uma vez só",
+        "Refresh falho volta ao login com a fila salva (critério da F04-T03)"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F05-T03",
+      "title": "Totais confirmados mais pendentes, com número animado",
+      "priority": 25,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R02"
+      ],
+      "dependsOn": [
+        "F05-T02"
+      ],
+      "areas": [
+        "store",
+        "block"
+      ],
+      "touches": [
+        "src/features/block/components/PointsCounter.tsx",
+        "src/features/block/components/PointsCounter.test.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: o número nunca passa por zero na troca"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "F05-T04",
+      "title": "Faixa Sem internet e streak atualiza quando voltar",
+      "priority": 26,
+      "passes": false,
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R03",
+        "R06"
+      ],
+      "dependsOn": [
+        "F05-T02"
+      ],
+      "areas": [
+        "lib",
+        "app"
+      ],
+      "touches": [
+        "src/lib/network.ts",
+        "src/app/OfflineGate.tsx",
+        "src/app/offline.test.tsx"
+      ],
+      "acceptanceCriteria": [
+        "Teste primeiro: sem rede, a faixa aparece e some ao voltar"
+      ],
+      "notes": ""
     }
   ]
 }
