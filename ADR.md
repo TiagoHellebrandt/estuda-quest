@@ -3,19 +3,21 @@
 Decisões de 11 e 12/12/2026. As de 1 a 7 são o núcleo pedido pelo case; as extras ficam no fim, fora da entrega
 obrigatória ([README](README.md)). Design system aprovado à parte, em [design-system/](design-system/README.md).
 
-## 1. Expo SDK 54 em vez do React Native CLI
+## 1. Expo SDK 54 (RN 0.81) em vez do CLI puro
 
-**Decisão:** Expo SDK 54 (`expo@~54.0.38`), que traz o React Native 0.81.5 exigido pelo case, com React 19.1.0.
-**Motivo (do Tiago):** testar mais fácil no celular e lançar atualização sem passar pela loja (EAS Update).
-**Custo:** o Expo Go só roda os módulos nativos que já traz; fora deles, e para erros nativos no Sentry, é preciso
-build próprio. O EAS Update não entrega mudança nativa. O teste é no Android pelo Expo Go; no iPhone, o Expo Go da loja
-só abre o SDK mais recente, então lá vale um build de desenvolvimento.
+**Contexto:** o Tiago conhece o React Native CLI, base do app da Estuda.com, e ele fazia sentido quando o Expo limitava
+o código nativo. Hoje o `npx expo prebuild` (Continuous Native Generation) gera `android/` e `ios/` com acesso total
+quando o projeto precisar, então o projeto não fica preso ao Expo (o antigo `expo eject` saiu da ferramenta e foi
+substituído pelo prebuild).
+**Decisão:** Expo SDK 54 (`expo@~54.0.38`), com React Native 0.81.5 e React 19.1.0. **Motivo:** atualização OTA pelo
+EAS Update, sem passar pela loja, e teste rápido no Android pelo Expo Go.
+**Custo aceito:** dependência do ecossistema e das versões do Expo; alguns módulos nativos pedem um development build
+no lugar do Expo Go. Se o time preferir o CLI, o Tiago trabalha com ele sem problema.
 
 ## 2. Fórmula de pontos
 
-Acerto vale 10; menos de 30 s, +5; com streak ativo, o total vezes 1,2 (decisão aprovada): `(10 + 5) × 1,2 = 18`. O multiplicador vem
-por último, então os valores possíveis são 10, 12, 15 e 18. Função pura, igual no app (pontos otimistas) e no mock
-(pontos que valem); se divergir, a tela troca para o valor do servidor sem piscar.
+Acerto 10; menos de 30 s, +5; streak ativo, total × 1,2 (aprovado): `(10 + 5) × 1,2 = 18`. Valores: 10, 12, 15 e 18.
+Função pura, igual no app (otimista) e no mock (vale); se divergir, a tela troca para o servidor sem piscar.
 
 ## 3. Desempate do ranking
 
@@ -31,10 +33,8 @@ reenvio usa o mesmo uuid e o servidor ignora a duplicata. Até o servidor confir
 
 ## 5. API mock
 
-MSW dentro do app, com os mesmos handlers no Jest: um comando só para rodar (`npx expo start`), sem servidor à parte.
-As falhas do PDF (500 em 10% depois de gravar, 401 no meio do bloco, empates, timeout e JSON quebrado na dica, missão
-fora do schema) ficam nos handlers. **Risco:** confirmar na spec que o MSW intercepta o `expo/fetch`; se não
-interceptar, a dica em streaming ganha um mock próprio na mesma camada de API.
+MSW dentro do app, com os mesmos handlers no Jest e as falhas do PDF: um comando só (`npx expo start`), sem servidor
+à parte. **Risco:** confirmar na spec que o MSW intercepta o `expo/fetch`; se não, a dica ganha um mock próprio.
 
 ## 6. Dica de IA: pré-gerada em lote, servida em streaming
 
@@ -46,9 +46,8 @@ dia, com contador visível e conferido no servidor; Premium sem limite.
 
 ## 7. Onde o Zod valida
 
-Toda resposta da API passa pelo Zod. Missões do dia, que chegam da IA na hora: estrutura e limites de negócio; se
-falhar, missões padrão. Dica: só o envelope (texto, tamanho máximo, id da questão), porque o conteúdo foi revisado no
-lote.
+Toda resposta da API passa pelo Zod. Missões do dia (IA na hora): estrutura e limites de negócio; se falhar, missões
+padrão. Dica: só o envelope (texto, tamanho máximo, id da questão), porque o conteúdo foi revisado no lote.
 
 ## Extras, fora da entrega obrigatória
 
