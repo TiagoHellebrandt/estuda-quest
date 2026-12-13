@@ -1654,7 +1654,7 @@
         "jest.config.js"
       ],
       "priority": 1,
-      "notes": "Base da F13: sem print, ninguém confere o visual. A sessão do Claude Code provou o caminho em 13/12 numa cópia descartável: com react-native-web, react-dom e @expo/metro-runtime, o app abre no Chrome; faltaram só duas coisas: (1) 'Cannot use import.meta outside a module' no bundle web, resolvido com babel-preset-expo { unstable_transformImportMeta: true } no babel.config.js; (2) o expo-secure-store não tem implementação web, e o login dá 'Algo deu errado': resolvido com um adaptador web em memória. O msw/native intercepta o fetch no navegador sem mudança. O Chrome da VPS está em /usr/bin/google-chrome. As receitas entram pelas labels de acessibilidade (ex.: 'Ir para a tela de entrar', 'Seu e-mail', 'Sua senha', 'Entrar na conta', 'Salvar personagem', 'Baú 1, liberado', 'Alternativa A...', 'Próxima questão').",
+      "notes": "Base da F13: sem print, ninguém confere o visual. A sessão do Claude Code provou o caminho em 13/12 numa cópia descartável: com react-native-web, react-dom e @expo/metro-runtime, o app abre no Chrome; faltaram só duas coisas: (1) 'Cannot use import.meta outside a module' no bundle web, resolvido com babel-preset-expo { unstable_transformImportMeta: true } no babel.config.js; (2) o expo-secure-store não tem implementação web, e o login dá 'Algo deu errado': resolvido com um adaptador web em memória. O msw/native intercepta o fetch no navegador sem mudança. O Chrome da VPS está em /usr/bin/google-chrome. As receitas entram pelas labels de acessibilidade (ex.: 'Ir para a tela de entrar', 'Seu e-mail', 'Sua senha', 'Entrar na conta', 'Salvar personagem', 'Baú 1, liberado', 'Alternativa A...', 'Próxima questão'). | Evidência: teste 278e63a vermelho antes de d2c6110; verify --quick verde; npm run screens gerou as 11 receitas (22 PNG em docs/prototype/app/), npm run screens -- welcome map ok; npx expo export --platform android sem erro.",
       "acceptanceCriteria": [
         "Teste primeiro (commit vermelho antes): scripts/screens.test.ts confere que toda receita de scripts/screens.recipes.mjs aponta para um protótipo que existe em docs/prototype/screens/ e tem passos; src/lib/expoSecureStorage.web.test.ts confere guardar, ler e apagar no adaptador web.",
         "npx expo install react-native-web react-dom @expo/metro-runtime (versões do SDK 54); playwright-core em devDependencies, sem baixar navegador: usa CHROME_PATH ou /usr/bin/google-chrome.",
@@ -1665,6 +1665,7 @@
         "package.json: script \"screens\": \"node scripts/screens.mjs\". Prettier e ESLint aceitam os arquivos novos.",
         "Done when: lint, typecheck, prettier e testes verdes; npm run screens -- welcome map gera os quatro PNG na VPS; npx expo export --platform android sem erro."
       ],
+      "claimed": true,
       "passes": false
     },
     {
