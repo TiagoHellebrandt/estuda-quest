@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F10-T06",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "79fae05",
+  "at": "2026-12-13T20:49:19Z",
+  "wallSeconds": 223,
+  "agent": {
+    "turns": 14,
+    "costUsd": 0.7284076,
+    "durationMs": 117593,
+    "inputTokens": 28,
+    "outputTokens": 4729,
+    "cacheReadTokens": 869738,
+    "cacheWriteTokens": 57471,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 17
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 2
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 16,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: ordem de importa\u00e7\u00e3o e stubs de runtime no Hermes, aceite nulo, e a hist\u00f3ria j\u00e1 falhou antes (app quebra ao abrir no Expo Go))"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 862,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3155,
+        "cpuSec": 47.0,
+        "seconds": 121,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 15,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 412,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 202,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 3510,
+        "cpuSec": 37.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 197,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3510,
+    "cpuSec": 95.0,
+    "sampleSeconds": 197,
+    "pressureAtStart": {
+      "memAvailMb": 9609,
+      "swapUsedMb": 0,
+      "load1": 1.32,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.75,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6627,
+      "swapUsedMb": 0,
+      "load1": 3.48,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 29.66
+    }
+  }
+}

@@ -1624,7 +1624,8 @@
         "Done when: lint, typecheck, prettier e testes verdes; npx expo export --platform android termina sem erro."
       ],
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:49:19Z"
     },
     {
       "id": "F13-T00",
