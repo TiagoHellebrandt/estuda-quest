@@ -1666,7 +1666,8 @@
         "Done when: lint, typecheck, prettier e testes verdes; npm run screens -- welcome map gera os quatro PNG na VPS; npx expo export --platform android sem erro."
       ],
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T21:51:27Z"
     },
     {
       "id": "F13-T01",

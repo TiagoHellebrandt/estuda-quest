@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T00",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "ddb5118",
+  "at": "2026-12-13T21:51:27Z",
+  "wallSeconds": 525,
+  "agent": {
+    "turns": 43,
+    "costUsd": 2.013224,
+    "durationMs": 420197,
+    "inputTokens": 84,
+    "outputTokens": 22804,
+    "cacheReadTokens": 3582800,
+    "cacheWriteTokens": 105031,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 19,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: cruza build web, adaptador de auth (secure-store), MSW no navegador, Chrome headless e compara\u00e7\u00e3o visual lado a lado com o prot\u00f3tipo)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 844,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3342,
+        "cpuSec": 186.0,
+        "seconds": 423,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 314,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 461,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 2988,
+        "cpuSec": 37.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 408,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 204,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3342,
+    "cpuSec": 239.0,
+    "sampleSeconds": 489,
+    "pressureAtStart": {
+      "memAvailMb": 10201,
+      "swapUsedMb": 0,
+      "load1": 0.07,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.24,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 7138,
+      "swapUsedMb": 0,
+      "load1": 3.49,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 25.46
+    }
+  }
+}
