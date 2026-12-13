@@ -27,6 +27,27 @@ export const texts = {
     title: 'Mapa do dia',
     openProfile: 'Ver meu perfil',
     openProfileA11y: 'Abrir o meu perfil com as conquistas',
+    openRanking: 'Ver ranking',
+    openRankingA11y: 'Abrir o ranking da semana',
+  },
+  ranking: {
+    title: 'Ranking da semana',
+    week: 'Fecha domingo às 23h59, horário de Brasília',
+    position: (position: number) => `${position}º`,
+    rowA11y: (position: number, name: string, points: string) =>
+      `${position}º lugar, ${name}, ${points} pontos`,
+    you: 'Você',
+    mineA11y: (position: number, points: string) =>
+      `Sua posição: ${position}º lugar, ${points} pontos`,
+    noPoints: 'Você ainda não pontuou nesta semana',
+    emptyTitle: 'Ninguém pontuou nesta semana ainda',
+    emptyMessage: 'Responda um bloco e apareça no topo.',
+    listA11y: 'Lista do ranking da semana',
+    refreshA11y: 'Atualizar o ranking',
+    loadError: 'Não deu para abrir o ranking',
+    retry: 'Tentar de novo',
+    back: 'Voltar',
+    backA11y: 'Voltar para o mapa',
   },
   profile: {
     title: 'Meu perfil',

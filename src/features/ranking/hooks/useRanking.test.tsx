@@ -50,6 +50,8 @@ describe('useRanking (R05)', () => {
     const ids = result.current.data!.items.map((i) => i.userId);
     expect(ids.filter((id) => id === lastOfPage1)).toHaveLength(1);
     expect(new Set(ids).size).toBe(ids.length);
+    // as duas páginas trouxeram 2 × perPage linhas, uma delas repetida
+    expect(ids).toHaveLength(2 * RANKING_PER_PAGE - 1);
     expect(result.current.data!.items.map((i) => i.position)).toEqual(
       ids.map((_, index) => index + 1),
     );

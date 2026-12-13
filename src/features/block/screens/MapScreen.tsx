@@ -17,6 +17,12 @@ export function MapScreen({ navigation }: Props) {
         accessibilityLabel={texts.map.openProfileA11y}
         onPress={() => navigation.navigate('Profile')}
       />
+      <Button
+        variant="secondary"
+        label={texts.map.openRanking}
+        accessibilityLabel={texts.map.openRankingA11y}
+        onPress={() => navigation.navigate('Ranking')}
+      />
     </Screen>
   );
 }

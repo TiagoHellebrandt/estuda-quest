@@ -9,6 +9,8 @@ export type RootStackParams = {
   Result: { correct: number; total: number; points: number };
   /** Perfil (S15) com os selos das conquistas. */
   Profile: undefined;
+  /** Ranking da semana (S14). */
+  Ranking: undefined;
   /** Plano e dicas da IA (S17). */
   Plan: undefined;
   /** Porta da feature flag desligada (S23). */

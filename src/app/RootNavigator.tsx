@@ -15,6 +15,7 @@ import { useMe } from '@/features/hint/hooks/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
+import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
@@ -82,6 +83,7 @@ export function RootNavigator() {
                 options={{ presentation: 'modal' }}
               />
               <Stack.Screen name="Profile" component={ProfileScreen} />
+              <Stack.Screen name="Ranking" component={RankingScreen} />
             </>
           ) : (
             // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).
