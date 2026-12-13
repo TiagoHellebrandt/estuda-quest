@@ -1150,7 +1150,6 @@
       "id": "F10-T01",
       "title": "Envolver cada rota com o ErrorBoundary do PR #4 (src/ui, feito no Mac), ligado ao reporter",
       "priority": 43,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R13"
@@ -1169,10 +1168,12 @@
         "Teste primeiro: erro numa tela não derruba as outras e vai para o reporter",
         "Não recriar src/ui/ErrorBoundary: usar o do PR #4"
       ],
-      "notes": "",
+      "notes": "fe411bd e ad36688 (vermelho) → 713f439 (verde): src/app/errorBoundary.test.tsx (4 testes) pelo AppRoot; screenLayout no navegador envolve toda rota com o ErrorBoundary de src/ui e reporter.report; conflito do AI_LOG resolvido com as duas linhas; verify --quick GREEN",
+      "claimed": true,
       "blockedOn": [
         "PR4-merged"
-      ]
+      ],
+      "passes": false
     },
     {
       "id": "F10-T02",
