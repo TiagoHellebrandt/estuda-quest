@@ -950,3 +950,9 @@ That breaks the first acceptance criterion ("commit vermelho antes") and the CLA
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-13 - F11-T01 - Criar conta e Recuperar senha na entrada (srv2170663/w2)
+
+- Feito: rotas `SignUp` e `RecoverPassword` no grupo sem sessão (`SignUpRoute` e `RecoverPasswordRoute` em `src/app/RootNavigator.tsx`), botões no Entrar; as telas do PR #3 não mudaram. Sem rota de cadastro no contrato: enviar o Criar conta volta ao Entrar com aviso.
+- Arquivos: `RootNavigator.tsx`, `LoginScreen.tsx`, `lib/navigation.ts`, `pt-BR.ts`, `src/app/accountScreens.test.tsx` (3), `AI_LOG.md`.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: tela "só tela" se liga por um `XxxRoute` no `src/app` que passa os callbacks; o `LoginScreen` agora recebe `navigation` e `route`.
