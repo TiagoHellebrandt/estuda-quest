@@ -812,3 +812,13 @@ A revisão reprovou (**REVIEW: FAIL**). O código da F08-T06 está correto. O mo
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13 - F08-T06 - histórico refeito depois do trabalho descartado (srv2170663/w1)
+
+- Causa da falha: só o histórico. O harness tinha juntado teste e código num `wip`, e a revisão reprovou por isso; o código estava aprovado.
+- Feito: sobre a base nova (`7296fee`, já com a F06-T05), `git cherry-pick` dos quatro commits originais, na ordem, rodando os testes entre eles: `1aa6327` (teste, 3 vermelhos pelo motivo certo: falta `levelProgress`, `LevelUpCelebration` e o nível no perfil) → `7390df1` (código) → `f617a0c` (teste do contraste, 1 vermelho) → `08614df` (fundo claro e contorno tracejado). Nenhum commit `wip`.
+- Conflito só no `AI_LOG.md` (linha da F06-T05): as duas linhas ficaram, a da F08-T06 depois, com os hashes deste branch.
+- Arquivos: `src/domain/level.ts` (`levelProgress`), `src/features/profile` (`LevelCard`, `OutfitCollection`, `LevelUpCelebration`, `useLevel`, `useLevelUp`, `ProfileScreen`), `pt-BR.ts`, `RootNavigator.tsx`; `touches` da fila atualizado.
+- Gates: `verify --quick` GREEN (typecheck 5s, lint 4s, unit 11s, format 2s).
+- Nits da revisão, sem mudança de código: o `LevelUpCelebration` só é montado com `status === 'signedIn'` (RootNavigator), então desmonta no logout e o nível visto zera na troca de aluno; o card `game` do aviso segue o mesmo padrão do aviso de conquista. A barra calculada pelo XP com o nível vindo do servidor continua como limite conhecido.
+- Aprendizado: os commits de uma tentativa descartada continuam no repositório local (`git cat-file -t <hash>`); os hashes estão no relatório em `devloop/reports/`. Trazer com `cherry-pick` um a um e rodar o teste antes de trazer o código.
