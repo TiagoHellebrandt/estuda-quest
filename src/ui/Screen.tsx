@@ -62,10 +62,16 @@ export function Screen({
 const useStyles = makeStyles((t) => ({
   root: { flex: 1 },
   fill: { flex: 1 },
-  content: { paddingHorizontal: t.size.screenMargin, gap: t.size.cardGap },
+  // embaixo, a folga do protótipo (24): o botão do Mapa sobe 22 da barra de abas sobre a tela
+  content: {
+    paddingHorizontal: t.size.screenMargin,
+    paddingBottom: t.space[24],
+    gap: t.size.cardGap,
+  },
   scrollContent: {
     paddingHorizontal: t.size.screenMargin,
-    paddingVertical: t.space[16],
+    paddingTop: t.space[16],
+    paddingBottom: t.space[24],
     gap: t.size.cardGap,
   },
 }));
