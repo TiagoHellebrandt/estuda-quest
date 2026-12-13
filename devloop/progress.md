@@ -782,3 +782,33 @@ REVIEW: FAIL
 - O `wip` 499b088 trazia marcas de conflito contra a F08-T05 (missões) em `AI_LOG.md`, `pt-BR.ts` e `MapScreen.tsx`. Revert do `wip` (`7491781`) + cherry-pick do teste (`b3fe375`, 3 testes vermelhos pelo motivo certo) e do código (`69e5ba8`, conflito resolvido nele).
 - Resolução: `map.openMissions*` e as chaves dos baús juntas em `pt-BR.ts`; no `MapScreen`, os três botões (perfil, ranking, missões) acima do `ScreenState` com a lista de baús. AI_LOG: linha da F06-T05 depois da F08-T05, com os hashes deste branch.
 - Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 10s, format 2s).
+
+## 2026-12-13T03:39:25Z - F08-T06 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         4s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              9s  npx jest --ci  (queued 0s)
+PASS  format            3s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+A revisão reprovou (**REVIEW: FAIL**). O código da F08-T06 está correto. O motivo é o histórico do branch.
+
+**O bloqueio: o histórico local se afastou do branch já publicado.**
+- O `origin/devloop/app/F08-T06` tem o teste vermelho `6c9f142` antes do código verde `324809c`. São os dois commits que o `AI_LOG.md` cita.
+- O branch local não descende deles. Partiu de `829b929` com um único `21a73d8 wip: F08-T06 - previous work`, que junta o teste e o código.
+- O `AI_LOG.md` aponta para hashes que não estão nessa linha. Integrar o branch como está quebra duas regras do CLAUDE.md: "teste primeiro, histórico real, sem squash" e "o histórico publicado não é reescrito".
+- **Como corrigir:** refazer o branch sobre `829b929` como na F08-T05. Trazer `6c9f142` e `324809c` com `git cherry-pick` e depois aplicar `a364832` e `fbda5f7` por cima, na ordem. A alternativa é partir de `origin/devloop/app/F08-T06` e aplicar o fix-forward depois.
+
+**O código e os critérios estão certos:**
+- A roupa bloqueada aparece em sombra, sem o nome. O teste confere o estilo: contraste 5,27 no texto e 3,23 no contorno.
+- O nível e as roupas liberadas vêm do `/me`, a regra nova (`levelProgress`) está no domínio, os textos estão em `pt-BR.ts`, cada toque tem label e o aviso de nível fica atrás da feature flag.
+- O fix do contraste veio com o teste vermelho antes do verde.
+
+**Detalhes que não bloqueiam:**
+- `useLevelUp.ts`: o nível visto fica guardado num `useRef` e não é zerado na troca de aluno. Se outro aluno de nível maior entrar no mesmo aparelho, o aviso pode aparecer sem ter havido subida.
+- `LevelCard`: o nível vem do servidor, mas a barra é calculada pelo XP. Se os dois divergirem, a barra pode não bater com o nível mostrado.
+- `LevelUpCelebration`: usa o card com contorno e sombra dura. A regra limita esse estilo a pontos, streak, missões, conquistas e ranking; vale confirmar se "nível" entra em "pontos".
+
+{"blocking": [{"file": "devloop/queue.json", "line": 1117, "rule": "CLAUDE.md: teste primeiro, histórico real sem squash; o histórico publicado não é reescrito", "problem": "O branch local substituiu os commits já publicados em origin/devloop/app/F08-T06 (6c9f142 vermelho -> 324809c verde) por um único 'wip: F08-T06 - previous work' (21a73d8) com teste e código juntos. Os hashes citados no AI_LOG não estão nesta linha, e integrar o branch reescreve o histórico publicado.", "fix": "Refazer o branch sobre 829b929 trazendo 6c9f142 e 324809c com git cherry-pick, na ordem, e depois a364832 e fbda5f7 (como na F08-T05), ou partir de origin/devloop/app/F08-T06 e aplicar o fix-forward por cima."}], "nits": [{"file": "src/features/profile/hooks/useLevelUp.ts", "line": 15, "rule": "robustez", "fix": "Zerar seen.current quando o /me some (logout) ou muda o id do aluno, para a troca de aluno não parecer subida de nível."}, {"file": "src/features/profile/hooks/useLevel.ts", "line": 19, "rule": "vale o servidor", "fix": "Se progress.level divergir de levelProgress(xp).level, a barra não bate com o nível mostrado; considerar calcular current/needed a partir do nível do servidor."}, {"file": "src/features/profile/components/LevelUpCelebration.tsx", "line": 31, "rule": "contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking", "fix": "Confirmar se o card 'game' no aviso de nível está dentro da regra (nível como pontos) ou usar o card padrão."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
