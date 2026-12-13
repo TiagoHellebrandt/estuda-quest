@@ -15,6 +15,10 @@ export type PublicProfileScreenProps = {
   profile: PublicProfile;
   onToggleFollow: (follow: boolean) => void;
   onOpenFollows: (tab: FollowTab) => void;
+  /** O próprio aluno não segue a si mesmo. */
+  isSelf?: boolean;
+  followFailed?: boolean;
+  onBack?: () => void;
 };
 
 // S19 Perfil de outro aluno: só apelido, personagem, nível, pontos da semana e selos.
@@ -22,6 +26,9 @@ export function PublicProfileScreen({
   profile,
   onToggleFollow,
   onOpenFollows,
+  isSelf = false,
+  followFailed = false,
+  onBack,
 }: PublicProfileScreenProps) {
   const styles = useStyles();
   const points = formatNumber(profile.weekPoints);
@@ -43,11 +50,18 @@ export function PublicProfileScreen({
             accessibilityLabel={socialText.weekPoints(points)}
           />
         </View>
-        <FollowButton
-          name={profile.displayName}
-          following={profile.following}
-          onToggle={onToggleFollow}
-        />
+        {isSelf ? null : (
+          <FollowButton
+            name={profile.displayName}
+            following={profile.following}
+            onToggle={onToggleFollow}
+          />
+        )}
+        {followFailed ? (
+          <Text accessibilityRole="alert" color="textSecondary">
+            {socialText.followError}
+          </Text>
+        ) : null}
       </View>
       <View style={styles.counters}>
         <Button
@@ -79,6 +93,14 @@ export function PublicProfileScreen({
           );
         })}
       </View>
+      {onBack ? (
+        <Button
+          variant="secondary"
+          label={socialText.back}
+          accessibilityLabel={socialText.back}
+          onPress={onBack}
+        />
+      ) : null}
     </Screen>
   );
 }

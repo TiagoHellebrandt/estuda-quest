@@ -198,7 +198,7 @@ export const Flags = z.object({ gamification: z.boolean() });
 
 ## Endpoints
 
-São 12 rotas principais e 4 extras para a parte social; as 5 que o PDF nomeia estão marcadas com ★.
+São 12 rotas principais e 7 extras para a parte social; as 5 que o PDF nomeia estão marcadas com ★.
 
 | Rota | Request | Response | Erros |
 | --- | --- | --- | --- |
@@ -215,9 +215,11 @@ São 12 rotas principais e 4 extras para a parte social; as 5 que o PDF nomeia e
 | `POST /missions/claim` | `ClaimRequest` | `ClaimResponse` | 409 `MISSION_NOT_DONE` |
 | `PUT /me/avatar` | `Avatar` | `User` | 422 se a roupa ainda está bloqueada |
 | Extra: `GET /users?query=&page=&perPage=` | query | lista paginada de alunos | 422 |
-| Extra: `GET /users/:id` | nada | perfil público | 404 |
+| Extra: `GET /users/:id` | nada | perfil público, com `followers` e `followingCount` | 404 |
 | Extra: `PUT` e `DELETE /users/:id/follow` | nada | `{ following: boolean }` | 404 |
 | Extra: `GET /me/following` | query | lista paginada | nenhum |
+| Extra: `GET /me/followers` | query | lista paginada | nenhum |
+| Extra: `GET /users/:id/followers` e `GET /users/:id/following` | query | lista paginada | 404 |
 
 Só no mock: o painel de desenvolvedor liga e desliga cada falha chamando `faults.set()` do `mock/core`, dentro do app; não existe rota para isso.
 

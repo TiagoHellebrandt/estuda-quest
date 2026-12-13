@@ -103,6 +103,12 @@ describe('Perfil de outro aluno e seguidores (S19, S20)', () => {
     expect(screen.queryByRole('button', { name: socialText.follow('Você') })).toBeNull();
     expectEveryActionAccessible();
 
+    // o meu perfil, aberto pela lista, também não tem o botão
+    await press(rowOf(me()));
+    expect(await header('Você')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: socialText.follow('Você') })).toBeNull();
+    await press(socialText.back);
+
     await press(socialText.followingTab);
     expect(await header(socialText.noFollowing)).toBeOnTheScreen();
   });

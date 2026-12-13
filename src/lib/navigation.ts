@@ -21,6 +21,12 @@ export type RootStackParams = {
   Missions: undefined;
   /** Plano e dicas da IA (S17). */
   Plan: undefined;
+  /** Pesquisar alunos (S18). */
+  Search: undefined;
+  /** Perfil de outro aluno (S19). */
+  PublicProfile: { userId: string };
+  /** Seguidores e seguindo (S20); userId null = os do próprio aluno. */
+  Follows: { userId: string | null; tab: 'followers' | 'following' };
   /** Porta da feature flag desligada (S23). */
   GamificationUnavailable: undefined;
   /** Painel de falhas do mock (S24), escondido no toque longo do logo. */
