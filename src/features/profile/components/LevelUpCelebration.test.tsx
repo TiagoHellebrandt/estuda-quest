@@ -22,8 +22,8 @@ async function open() {
 }
 
 /** O servidor confirma um novo nível, como o resgate de missão faz no cache do /me. */
-function reachLevel(services: TestServices, level: number) {
-  act(() => {
+async function reachLevel(services: TestServices, level: number) {
+  await act(async () => {
     services.queryClient.setQueryData<MeResponse>(ME_KEY, (old) =>
       old ? { ...old, progress: { ...old.progress, level } } : old,
     );
@@ -43,7 +43,7 @@ describe('Subiu de nível (S13)', () => {
 
   it('o nível novo mostra a roupa liberada e fecha no Continuar', async () => {
     const services = await open();
-    reachLevel(services, 2);
+    await reachLevel(services, 2);
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
     expect(screen.getByText('Nível 2')).toBeOnTheScreen();
     expect(screen.getByText('Roupa nova: Boné de estudante')).toBeOnTheScreen();
@@ -53,7 +53,7 @@ describe('Subiu de nível (S13)', () => {
 
   it('no nível 8, a última roupa fecha a coleção', async () => {
     const services = await open();
-    reachLevel(services, 8);
+    await reachLevel(services, 8);
     expect(await screen.findByText('Roupa nova: Coroa de campeão')).toBeOnTheScreen();
     expect(screen.getByText('Coleção completa!')).toBeOnTheScreen();
   });
@@ -61,7 +61,7 @@ describe('Subiu de nível (S13)', () => {
   it('depois do nível 8, sobe sem roupa nova', async () => {
     getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 3500; // nível 8
     const services = await open();
-    reachLevel(services, 9);
+    await reachLevel(services, 9);
     expect(await screen.findByText('Nível 9')).toBeOnTheScreen();
     expect(screen.getByText('Você já tem todas as roupas.')).toBeOnTheScreen();
     expect(screen.queryByText(/Roupa nova/)).toBeNull();

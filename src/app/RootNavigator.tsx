@@ -15,6 +15,7 @@ import { useMe } from '@/features/hint/hooks/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
+import { LevelUpCelebration } from '@/features/profile/components/LevelUpCelebration';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
 import type { RootStackParams } from '@/lib/navigation';
@@ -100,8 +101,9 @@ export function RootNavigator() {
           [welcome, login]
         )}
       </Stack.Navigator>
-      {/* S11: a conquista anima por cima de qualquer tela, só com a gamificação ligada. */}
+      {/* S11 e S13: conquista e nível novo por cima de qualquer tela, só com a gamificação ligada. */}
       {gameOn ? <AchievementCelebration /> : null}
+      {gameOn ? <LevelUpCelebration /> : null}
     </>
   );
 }

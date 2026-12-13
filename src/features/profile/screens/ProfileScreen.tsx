@@ -5,14 +5,23 @@ import type { RootStackParams } from '@/lib/navigation';
 import { Button, Screen, ScreenState, Text } from '@/ui';
 
 import { AchievementBadges } from '../components/AchievementBadges';
+import { LevelCard } from '../components/LevelCard';
+import { OutfitCollection } from '../components/OutfitCollection';
 import { useAchievements } from '../hooks/useAchievements';
+import { useLevel } from '../hooks/useLevel';
 
 type Props = NativeStackScreenProps<RootStackParams, 'Profile'>;
 
-/** S15 Perfil, por enquanto com os selos das conquistas (R04). Nível e roupas vêm depois. */
+/** S15 Perfil: nível e roupas (R15) e os selos das conquistas (R04). */
 export function ProfileScreen({ navigation }: Props) {
   const achievements = useAchievements();
-  const status = achievements.data ? 'ready' : achievements.isError ? 'error' : 'loading';
+  const level = useLevel();
+  const status =
+    achievements.data && level.data
+      ? 'ready'
+      : achievements.isError || level.isError
+        ? 'error'
+        : 'loading';
 
   return (
     <Screen scroll>
@@ -23,9 +32,20 @@ export function ProfileScreen({ navigation }: Props) {
         error={{
           title: texts.profile.loadError,
           retryLabel: texts.profile.retry,
-          onRetry: () => void achievements.refetch(),
+          onRetry: () => {
+            void achievements.refetch();
+            void level.refetch();
+          },
         }}
       >
+        {level.data ? (
+          <LevelCard
+            level={level.data.level}
+            current={level.data.current}
+            needed={level.data.needed}
+          />
+        ) : null}
+        {level.data ? <OutfitCollection outfits={level.data.outfits} /> : null}
         {achievements.data ? <AchievementBadges unlocked={achievements.data} /> : null}
       </ScreenState>
       <Button

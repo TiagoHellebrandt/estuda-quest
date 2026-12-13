@@ -10,15 +10,7 @@ export const OUTFITS: readonly CatalogItem[] = [2, 3, 4, 5, 6, 7, 8].map((level,
 /** XP para ir do nível N para o N + 1: (N + 1) × 100. */
 export const xpToNext = (level: number): number => (level + 1) * 100;
 
-export function levelFromXp(xp: number): number {
-  let level = 1;
-  let rest = xp;
-  while (rest >= xpToNext(level)) {
-    rest -= xpToNext(level);
-    level += 1;
-  }
-  return level;
-}
+export const levelFromXp = (xp: number): number => levelProgress(xp).level;
 
 export const unlockedItems = (level: number, catalog: readonly CatalogItem[]): string[] =>
   catalog.filter((item) => item.level <= level).map((item) => item.id);
@@ -26,3 +18,16 @@ export const unlockedItems = (level: number, catalog: readonly CatalogItem[]): s
 /** A roupa que o nível libera, ou null quando a coleção acabou. */
 export const itemForLevel = (level: number, catalog: readonly CatalogItem[]): string | null =>
   catalog.find((item) => item.level === level)?.id ?? null;
+
+export type LevelProgress = { level: number; current: number; needed: number };
+
+/** Nível, XP já feito dentro dele e quanto ele pede para subir: a barra do perfil. */
+export function levelProgress(xp: number): LevelProgress {
+  let level = 1;
+  let rest = xp;
+  while (rest >= xpToNext(level)) {
+    rest -= xpToNext(level);
+    level += 1;
+  }
+  return { level, current: rest, needed: xpToNext(level) };
+}
