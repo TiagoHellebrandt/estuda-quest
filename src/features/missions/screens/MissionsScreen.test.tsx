@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
 
@@ -20,6 +21,10 @@ const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 const DAY = '2026-12-12';
 const Stack = createNativeStackNavigator<RootStackParams>();
 
+function MapStub() {
+  return <Text>tela do mapa</Text>;
+}
+
 async function open(): Promise<TestServices> {
   const services = createTestServices();
   await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
@@ -27,6 +32,7 @@ async function open(): Promise<TestServices> {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Missions" component={MissionsScreen} />
+        <Stack.Screen name="Map" component={MapStub} />
       </Stack.Navigator>
     </NavigationContainer>,
     services,
@@ -77,7 +83,10 @@ describe('Missões do dia (S12)', () => {
     await act(async () => {
       fireEvent.press(claim);
     });
-    expect(await screen.findByText(`+${first.rewardXp} XP`)).toBeOnTheScreen();
+    expect(
+      await screen.findByText(`+${first.rewardXp} XP. Confirmado pelo servidor.`),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Resgatada')).toBeOnTheScreen();
     expect(user.xp).toBe(first.rewardXp);
     expect(
       screen.queryByRole('button', { name: `Resgatar ${first.rewardXp} XP de ${first.title}` }),
@@ -119,6 +128,92 @@ describe('Missões do dia (S12)', () => {
       await screen.findByLabelText('Progresso de Responda 10 questões: 10 de 10'),
     ).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Resgatar/ })).toBeNull();
+  });
+});
+
+const NOTHING = { day: DAY, answered: 0, correct: 0, fastCorrect: 0, blocksCompleted: 0 };
+const ALL = { day: DAY, answered: 40, correct: 30, fastCorrect: 15, blocksCompleted: 4 };
+const STAT = {
+  ANSWER_QUESTIONS: 'answered',
+  CORRECT_ANSWERS: 'correct',
+  FAST_CORRECT: 'fastCorrect',
+  COMPLETE_BLOCKS: 'blocksCompleted',
+} as const;
+
+describe('Missões do dia como no protótipo (F13-T07)', () => {
+  it('o resumo mostra o anel, quantas foram feitas e o prazo pelo horário do servidor', async () => {
+    const [first] = missionsFor(DAY);
+    demoUser().today = { ...NOTHING, [STAT[first.kind]]: first.target };
+    await open();
+    expect(await screen.findByText('1 missão feita')).toBeOnTheScreen();
+    expect(screen.getByText('1/3')).toBeOnTheScreen();
+    expect(screen.getByLabelText('1 de 3 missões feitas')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Renovam à meia-noite de Brasília · faltam 12 h 0 min'),
+    ).toBeOnTheScreen();
+  });
+
+  it('com as três concluídas o resumo diz que foram todas', async () => {
+    demoUser().today = ALL;
+    await open();
+    expect(await screen.findByText('Todas feitas hoje')).toBeOnTheScreen();
+    expect(screen.getByText('3/3')).toBeOnTheScreen();
+  });
+
+  it('o cartão de nível mostra o XP do servidor e quanto falta para a próxima roupa', async () => {
+    demoUser().xp = 1360;
+    await open();
+    expect(await screen.findByText('Nível 4')).toBeOnTheScreen();
+    expect(screen.getByText('460/500 XP')).toBeOnTheScreen();
+    expect(screen.getByLabelText('XP do nível 4: 460 de 500')).toBeOnTheScreen();
+    expect(screen.getByText('Faltam 40 XP para a roupa do nível 5.')).toBeOnTheScreen();
+  });
+
+  it('sem roupa nova pela frente, o cartão fala só do próximo nível', async () => {
+    demoUser().xp = 3500;
+    await open();
+    expect(await screen.findByText('Faltam 900 XP para o nível 9.')).toBeOnTheScreen();
+  });
+
+  it('cada missão tem a explicação, o selo de XP e o botão Resgatar quando concluída', async () => {
+    demoUser().today = ALL;
+    const missions = missionsFor(DAY);
+    await open();
+    expect(
+      await screen.findByText('Feitas para você a partir das suas últimas respostas'),
+    ).toBeOnTheScreen();
+    for (const mission of missions) {
+      expect(screen.getByTestId(`mission-hint-${mission.id}`)).toBeOnTheScreen();
+      expect(screen.getByTestId(`mission-reward-${mission.id}`)).toHaveTextContent(
+        `+${mission.rewardXp} XP`,
+      );
+      expect(screen.getByText(`${mission.target} de ${mission.target}`)).toBeOnTheScreen();
+    }
+    expect(screen.getAllByText(/^Resgatar \+\d+ XP$/)).toHaveLength(3);
+  });
+
+  it('nas missões padrão a linha diz que são as de sempre', async () => {
+    getMock().faults.set('missionsInvalid', 'on');
+    await open();
+    expect(await screen.findByText('Missões de sempre para hoje')).toBeOnTheScreen();
+    expect(screen.queryByText(/Feitas para você/)).toBeNull();
+  });
+
+  it('explica como funciona em quatro passos e leva ao mapa', async () => {
+    await open();
+    expect(await screen.findByText('Como funciona')).toBeOnTheScreen();
+    for (const step of [
+      'Todo dia saem 3 missões novas, pensadas a partir das suas últimas respostas.',
+      'O progresso conta sozinho enquanto você abre baús no mapa.',
+      'Terminou uma missão? Toque em Resgatar e o XP entra na hora.',
+      'XP sobe o seu nível, e cada nível novo libera uma roupa. Missão não dá pontos no ranking: lá contam só as questões da semana.',
+    ]) {
+      expect(screen.getByText(step)).toBeOnTheScreen();
+    }
+    await act(async () => {
+      fireEvent.press(screen.getByRole('button', { name: 'Ir para o mapa' }));
+    });
+    expect(await screen.findByText('tela do mapa')).toBeOnTheScreen();
   });
 });
 
