@@ -1,5 +1,6 @@
 import { createAuth } from '@/api/auth';
 import { API_URL } from '@/api/config';
+import { createHintSource, createMockLines, type LinesOpener } from '@/api/hintStream';
 import { createHttpClient, type FetchFn } from '@/api/httpClient';
 import { systemClock, systemTimer, type Clock, type SetTimer } from '@/lib/clock';
 import type { Network } from '@/lib/network';
@@ -20,6 +21,8 @@ export type ServiceDeps = {
   storage: KeyValueStorage;
   network: Network;
   reporter: Reporter;
+  /** Linhas NDJSON da dica; sem valor, o plano B do DATA-API (hintLines do mock, sem MSW). */
+  hintLines?: LinesOpener;
   clock?: Clock;
   setTimer?: SetTimer;
   baseUrl?: string;
@@ -31,6 +34,7 @@ export type ServiceDeps = {
 export function createServices(deps: ServiceDeps): Services {
   const clock = deps.clock ?? systemClock;
   const session = createSessionStore();
+  const getAccessToken = () => session.getState().accessToken;
   const auth = createAuth({
     secure: deps.secure,
     session,
@@ -40,7 +44,7 @@ export function createServices(deps: ServiceDeps): Services {
     baseUrl: deps.baseUrl ?? API_URL,
     fetch: deps.fetch,
     reporter: deps.reporter,
-    getAccessToken: () => session.getState().accessToken,
+    getAccessToken,
     refreshSession: auth.refreshSession,
   });
   auth.attach(http);
@@ -51,6 +55,10 @@ export function createServices(deps: ServiceDeps): Services {
     clock,
     reporter: deps.reporter,
     setTimer: deps.setTimer ?? systemTimer,
+  });
+  const hints = createHintSource({
+    open: deps.hintLines ?? createMockLines({ getAccessToken }),
+    reporter: deps.reporter,
   });
   const queryClient = createQueryClient({ retry: deps.queryRetry });
   const queryPersist = createQueryPersistOptions(queryClient, deps.storage, deps.persistThrottleMs);
@@ -63,6 +71,7 @@ export function createServices(deps: ServiceDeps): Services {
     network: deps.network,
     clock,
     reporter: deps.reporter,
+    hints,
     queryClient,
     queryPersist,
   };

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
@@ -9,11 +10,13 @@ import { Badge, Button, Card, Icon, Text } from '@/ui';
 export type AnswerFeedbackProps = {
   question: Question;
   given: BlockAnswer;
+  /** A dica (S08), quando liberada; vem montada de fora. */
+  hint?: ReactNode;
   onNext: () => void;
 };
 
 /** Certo ou errado na hora, com ícone e texto, o gabarito quando errou e os pontos otimistas. */
-export function AnswerFeedback({ question, given, onNext }: AnswerFeedbackProps) {
+export function AnswerFeedback({ question, given, hint, onNext }: AnswerFeedbackProps) {
   const styles = useStyles();
   const tone = given.correct ? 'success' : 'danger';
   const right = question.alternatives.find((a) => a.id === question.correctAlternativeId);
@@ -41,6 +44,7 @@ export function AnswerFeedback({ question, given, onNext }: AnswerFeedbackProps)
           accessibilityLabel={texts.points.a11y(String(given.points.total))}
         />
       ) : null}
+      {hint}
       <Button label={texts.block.next} accessibilityLabel={texts.block.next} onPress={onNext} />
     </Card>
   );

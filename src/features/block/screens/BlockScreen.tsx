@@ -1,9 +1,10 @@
 import { StackActions, useNavigation, type NavigationProp } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { ReactNode } from 'react';
 
 import { texts } from '@/content/pt-BR';
-import type { BlockAnswer } from '@/domain/blockRun';
-import type { Alternative, Block, Question } from '@/domain/schemas';
+import { hintUnlocked, type BlockAnswer } from '@/domain/blockRun';
+import type { Alternative, Block, HintRequest, Question } from '@/domain/schemas';
 import type { RootStackParams } from '@/lib/navigation';
 import { Screen, ScreenState, Text, Timer } from '@/ui';
 
@@ -12,10 +13,13 @@ import { AnswerFeedback } from '../components/AnswerFeedback';
 import { useBlock } from '../hooks/useBlock';
 import { useBlockRun } from '../hooks/useBlockRun';
 
-type Props = NativeStackScreenProps<RootStackParams, 'Block'>;
+/** Encaixe da dica (S08): o src/app passa o painel da feature hint, que o bloco não importa. */
+export type RenderHint = (request: HintRequest) => ReactNode;
+
+type Props = NativeStackScreenProps<RootStackParams, 'Block'> & { renderHint?: RenderHint };
 
 /** S07 Questão com timer pela dificuldade. O bloco vem salvo, então responde mesmo offline. */
-export function BlockScreen({ route }: Props) {
+export function BlockScreen({ route, renderHint }: Props) {
   const query = useBlock(route.params.afterBlockId);
   const status = query.data ? 'ready' : query.isError ? 'error' : 'loading';
   return (
@@ -29,7 +33,7 @@ export function BlockScreen({ route }: Props) {
           onRetry: () => void query.refetch(),
         }}
       >
-        {query.data ? <BlockRun block={query.data} /> : null}
+        {query.data ? <BlockRun block={query.data} renderHint={renderHint} /> : null}
       </ScreenState>
     </Screen>
   );
@@ -45,14 +49,20 @@ function alternativeState(
   return alternative.id === given.alternativeId ? 'wrong' : 'locked';
 }
 
-function BlockRun({ block }: { block: Block }) {
+function BlockRun({ block, renderHint }: { block: Block; renderHint?: RenderHint }) {
   const navigation = useNavigation<NavigationProp<RootStackParams>>();
   // Depois da quinta questão, o resultado toma o lugar do bloco (voltar não reabre a questão).
   const run = useBlockRun(block, (summary) =>
     navigation.dispatch(StackActions.replace('Result', summary)),
   );
   if (run.phase === 'finished') return <Text variant="title">{texts.block.finished}</Text>;
-  const { question, given, remainingMs } = run;
+  const { question, given, answerId, remainingMs } = run;
+  // A dica só existe depois de errar ou de o tempo acabar (R10). O painel sai de cena com o
+  // AnswerFeedback ao passar de questão, então cada questão começa sem dica.
+  const hint =
+    renderHint && given && answerId && hintUnlocked(given)
+      ? renderHint({ questionId: question.id, alternativeId: given.alternativeId, answerId })
+      : null;
   return (
     <>
       <Text variant="caption" color="textSecondary">
@@ -77,7 +87,9 @@ function BlockRun({ block }: { block: Block }) {
           onPress={run.answer}
         />
       ))}
-      {given ? <AnswerFeedback question={question} given={given} onNext={run.next} /> : null}
+      {given ? (
+        <AnswerFeedback question={question} given={given} hint={hint} onNext={run.next} />
+      ) : null}
     </>
   );
 }

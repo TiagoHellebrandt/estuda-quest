@@ -25,6 +25,8 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
   const { clock, queue, sender } = useServices();
   const [state, setState] = useState<BlockRunState>(startBlockRun);
   const stateRef = useRef(state); // dois toques antes do novo render contam uma vez só
+  // answerId de cada questão respondida: a dica (S08) é pedida sobre essa resposta.
+  const [answerIds, setAnswerIds] = useState<Partial<Record<string, string>>>({});
   const question = block.questions[state.index];
   const questionKey = `${block.id}:${state.index}`;
   const countdown = useCountdown(
@@ -49,9 +51,11 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
     if (next === current) return;
     update(next);
     const given = next.answers[next.answers.length - 1];
+    const answerId = newUuid();
+    setAnswerIds((ids) => ({ ...ids, [given.questionId]: answerId }));
     queue.getState().enqueue(
       {
-        answerId: newUuid(),
+        answerId,
         blockId: block.id,
         questionId: given.questionId,
         alternativeId: given.alternativeId,
@@ -93,6 +97,7 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
     index: state.index,
     phase: state.phase,
     given: state.phase === 'question' ? undefined : state.answers[state.index],
+    answerId: answerIds[question.id],
     remainingMs: countdown.remainingMs,
     leftApp,
     answer,

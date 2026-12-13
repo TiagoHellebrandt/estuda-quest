@@ -2,6 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { createContext, useContext, type ReactNode } from 'react';
 
 import type { Auth } from '@/api/auth';
+import type { HintSource } from '@/api/hintStream';
 import type { HttpClient } from '@/api/httpClient';
 import type { QueueStore } from '@/store/queue';
 import type { QueueSender } from '@/store/queueSender';
@@ -25,6 +26,7 @@ export type Services = {
   network: Network;
   clock: Clock;
   reporter: Reporter;
+  hints: HintSource;
   queryClient: QueryClient;
   queryPersist: ReturnType<typeof createQueryPersistOptions>;
 };

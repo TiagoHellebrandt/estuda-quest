@@ -44,6 +44,19 @@ export const texts = {
     loadError: 'Não deu para abrir o bloco',
     retry: 'Tentar de novo',
   },
+  hint: {
+    ask: 'Ver dica',
+    askA11y: 'Ver uma dica para esta questão',
+    title: 'Dica da IA',
+    writing: 'Escrevendo…',
+    stop: 'Parar',
+    stopA11y: 'Parar a dica',
+    stopped: 'Você parou a dica.',
+    fallbackTitle: 'Dica',
+    // dica padrão: entra quando a da IA falha, atrasa ou chega quebrada; não depende da questão
+    fallback:
+      'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.',
+  },
   result: {
     title: 'Bloco concluído',
     correct: (correct: number, total: number) => `${correct} de ${total} acertos`,
