@@ -983,7 +983,8 @@
       ],
       "notes": "Commits originais por cherry-pick sobre a integração (e5f020f vermelho -> 735c013 verde -> b4d2ebf ajuste dos nits); 4 testes em src/features/hint/components/HintPanel.test.tsx; verify --quick verde",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:59:43Z"
     },
     {
       "id": "F08-T01",

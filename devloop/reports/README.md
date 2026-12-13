@@ -17,3 +17,4 @@
 - [017 F07-T03 — PASSED](017-F07-T03.md)
 - [018 F08-T01 — PASSED](018-F08-T01.md)
 - [019 F07-T04 — FAILED: red (work discarded)](019-F07-T04.md)
+- [020 F07-T04 — PASSED](020-F07-T04.md)
