@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F11-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "cce2cdd",
+  "at": "2026-12-13T20:50:52Z",
+  "wallSeconds": 54,
+  "agent": {
+    "turns": 21,
+    "costUsd": 0.7454345,
+    "durationMs": 187776,
+    "inputTokens": 30,
+    "outputTokens": 16684,
+    "cacheReadTokens": 1326985,
+    "cacheWriteTokens": 111459,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 18,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 4
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: wires existing Settings and Notifications screens into profile navigation, but acceptance criteria are null and the story touches app-nav and needs visual and f); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 859,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3682,
+        "cpuSec": 59.0,
+        "seconds": 191,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 606,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 697,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2516,
+        "cpuSec": 29.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 105,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 196,
+        "cpuSec": 1.0,
+        "seconds": 35,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3682,
+    "cpuSec": 107.0,
+    "sampleSeconds": 267,
+    "pressureAtStart": {
+      "memAvailMb": 9934,
+      "swapUsedMb": 0,
+      "load1": 3.3,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 2.4,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6503,
+      "swapUsedMb": 0,
+      "load1": 3.48,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 29.66
+    }
+  }
+}
