@@ -1008,7 +1008,8 @@
       ],
       "notes": "Commits originais por cherry-pick sobre 3596b4e (26ec703 vermelho -> 1055e18 verde), Plan dentro da flag ligada; 5 testes em src/app/gamificationGate.test.tsx; verify --quick verde (336 testes)",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:56:31Z"
     },
     {
       "id": "F08-T02",

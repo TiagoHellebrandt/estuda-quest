@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F08-T01",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "344bce0",
+  "at": "2026-12-13T00:56:31Z",
+  "wallSeconds": 183,
+  "agent": {
+    "turns": 17,
+    "costUsd": 0.8287289999999997,
+    "durationMs": 90674,
+    "inputTokens": 32,
+    "outputTokens": 5605,
+    "cacheReadTokens": 1030465,
+    "cacheWriteTokens": 63801,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 4
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 2
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 9,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 1,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: the story already failed one attempt (red on the macbook-air environment), and it cuts across two areas (the flag gate and app navigation) with a dependency on )"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 847,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2095,
+        "cpuSec": 40.0,
+        "seconds": 96,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 38,
+        "cpuSec": 0.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1907,
+        "cpuSec": 13.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 194,
+        "cpuSec": 1.0,
+        "seconds": 41,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2095,
+    "cpuSec": 63.0,
+    "sampleSeconds": 168,
+    "pressureAtStart": {
+      "memAvailMb": 9980,
+      "swapUsedMb": 0,
+      "load1": 1.6,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 15.67,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8998,
+      "swapUsedMb": 0,
+      "load1": 3.68,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.3
+    }
+  }
+}
