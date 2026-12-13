@@ -19,6 +19,7 @@ export function useMap() {
   const query = useQuery(meQuery(http));
   const { refetch } = query;
   const blocksCompleted = query.data?.progress.blocksCompleted;
+  const avatar = query.data?.user.avatar;
 
   // O mapa continua montado embaixo do bloco: ao voltar, o progresso é buscado de novo.
   useFocusEffect(
@@ -49,6 +50,8 @@ export function useMap() {
           ? ('error' as const)
           : ('loading' as const),
     chests: blocksCompleted === undefined ? [] : chestList(blocksCompleted),
+    blocksCompleted,
+    avatar,
     retry: () => void refetch(),
     openNext,
   };
