@@ -669,3 +669,55 @@ QA: SKIPPED (QA disabled)
   - O teste do aluno repetido vai no hook (`renderHook` + `fetchNextPage`), não na tela: a FlatList no Jest só renderiza as primeiras linhas, e a repetida fica na fronteira das páginas (posição 20/21).
   - Com `rankingShift` ligado, a página 2 traz o último da página 1 de novo: a lista junta tem 2 × perPage − 1 linhas. Contar as linhas prova que a falha aconteceu.
   - A F08-T02/T03 e esta mexem nas mesmas linhas de `navigation.ts`, `RootNavigator` e `MapScreen` (um botão por tela até as abas): na fusão, manter todos os botões e rotas.
+
+## 2026-12-13T01:49:31Z - F06-T05 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w2, red, macbook-air-de-tiago environment, work kept on devloop/app/F06-T05 for a fix-forward)
+```
+PASS  typecheck       104s  npx tsc --noEmit  (queued 0s)
+PASS  lint             89s  npx eslint . --max-warnings 0  (queued 0s)
+FAIL  unit            302s  npx jest --ci  (log: /Users/tiagohellebrandt/workspace/devloop-app-w2/.devloop/logs/gate-unit.log)  (queued 0s)
+FAIL src/ui/EmptyState.test.tsx (26.335 s)
+  ● EmptyState › mostra título e mensagem, com o título como cabeçalho
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      4 |
+      5 | describe('EmptyState', () => {
+    > 6 |   it('mostra título e mensagem, com o título como cabeçalho', async () => {
+        |   ^
+      7 |     await render(<EmptyState icon="search" title="Nenhum aluno" message="Tente outro nome." />);
+      8 |     expect(screen.getByRole('header', { name: 'Nenhum aluno' })).toBeOnTheScreen();
+      9 |     expect(screen.getByText('Tente outro nome.')).toBeOnTheScreen();
+
+      at it (src/ui/EmptyState.test.tsx:6:3)
+      at Object.describe (src/ui/EmptyState.test.tsx:5:1)
+
+FAIL __tests__/App.test.tsx (53.122 s)
+  ● App › renderiza a tela inicial com o nome do app
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      4 |
+      5 | describe('App', () => {
+    > 6 |   it('renderiza a tela inicial com o nome do app', async () => {
+        |   ^
+      7 |     await render(<App />);
+      8 |
+      9 |     expect(await screen.findByText('Estuda Quest')).toBeOnTheScreen();
+
+      at it (__tests__/App.test.tsx:6:3)
+      at Object.describe (__tests__/App.test.tsx:5:1)
+
+
+Test Suites: 9 failed, 44 passed, 53 total
+Tests:       13 failed, 279 passed, 292 total
+Snapshots:   0 total
+Time:        267.24 s
+Ran all test suites.
+PASS  format           34s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T012651Z-F06-T05-w2-story
+Evidence (base): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T014259Z-F06-T05-w2-base
+MACHINE RED: gate(s) unit fail on macbook-air-de-tiago on the integration base be930708, which another machine passed: this machine's environment (memory, a tool), not the code. Do not change the project for it. This does not count toward parking; macbook-air-de-tiago now leaves these gates to a verifying peer (clear: rm /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/machine-leave).
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
