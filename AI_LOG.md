@@ -200,6 +200,38 @@ branches e de CI, não uma tarefa da fila. Merge sem squash, com o CI verde ante
   merge do #4, que já trazia a sua própria união, ficou a dele (`113b685`). Merge em `45fb37d`; F11 liberada em
   `f25a46d`.
 
+### 14. Telas fora do protótipo (13/12/2026, Claude Code, fora do devloop)
+
+**O que o Tiago viu:** ao abrir o app no Expo Go do celular, a tela "Mapa do dia" estava muito diferente do
+protótipo. Pedido dele, por voz: "Então, comparando o protótipo, não está sendo fiel. Então, tem que ajustar isso.
+Ajusta o SDD se for preciso, porque o SDD tem que ficar extremamente fiel ao protótipo."
+
+**O que a sessão achou:** o app foi aberto no Chrome da VPS, numa cópia descartável, e cada tela principal foi posta
+ao lado do seu protótipo (`docs/prototype/divergences-2026-12-13/`). Nenhuma segue o protótipo:
+
+- **Mapa:** grade de blocos chapados, personagem num círculo e três botões empilhados ("Ver meu perfil", "Ver
+  ranking", "Missões do dia"), mais uma lista de baús embaixo. O protótipo é um mapa em pixel art, visto de cima, com
+  caminho de areia, árvores, baús com selos, o personagem em sprite e a barra de abas.
+- **Em todas as telas:** falta a barra de cinco abas, o cabeçalho com os selos de streak e de pontos e o personagem em
+  pixel art; as telas terminam com um botão "Voltar" que o protótipo não tem.
+- **Questão, resultado, missões, ranking, perfil, boas-vindas e Criar avatar:** cartões brancos genéricos no lugar do
+  baú e do pergaminho, do resultado roxo com a tabela de pontos, das missões com XP e resgate, do ranking com o
+  personagem, do perfil com o cabeçalho azul e do céu com o personagem.
+
+**Por que aconteceu:** o critério de pronto de cada tarefa só pedia testes de funcionamento. Nenhuma tarefa nem as
+instruções do agente citavam o protótipo, e o repositório só tinha 9 prints dele, sem a fonte; o agente que construía
+cada tela não tinha como ver o visual pedido. As telas feitas no Mac (PRs #2 a #4) seguiram o mesmo caminho. Os
+testes e o revisor passaram tudo, porque conferiam as regras e não o visual (erro 21).
+
+**O que foi feito:**
+
+- Os 42 protótipos entraram em `docs/prototype/`, com o print e a fonte de cada um e uma tabela que liga cada tela do
+  app aos seus protótipos.
+- O SDD e o `CLAUDE.md` passaram a exigir fidelidade ao protótipo e o print do app ao lado dele para fechar uma tarefa
+  de tela. As abas seguem o protótipo: Missões, Ranking, Mapa, Conquistas e Perfil.
+- Nova fase F13 na fila, antes do que falta: o print das telas pelo navegador (F13-T00), o cabeçalho e as abas, o
+  personagem em pixel art, o mapa e, depois, cada tela. As regras e os dados não mudam.
+
 ## Erros e invenções da IA
 
 | # | O que aconteceu | Como foi percebido | Correção |
@@ -224,10 +256,11 @@ branches e de CI, não uma tarefa da fila. Merge sem squash, com o CI verde ante
 | 18 | Ao montar o projeto, a IA instalou `eslint-config-expo` 58, feito para outro SDK, e o `npx expo install` pôs Jest e tipos nas dependências do app. | A IA, ao conferir o `package.json` e o `expo install --check`. | Versões do SDK 54 pelo `npx expo install` e ferramentas movidas para `devDependencies` (F01-T01). |
 | 19 | A IA instalou o MSW 3, que só tem ESM, e depois tentou fazer o Jest do Expo transformar as dependências só-ESM do MSW 2.15; não funcionou. | Os testes falharam ao carregar o `msw/node`. | MSW fixado em 2.10.5, a última versão sem dependências só-ESM (F01-T02). |
 | 20 | O primeiro teste vermelho da F01-T03 falhou pelo motivo errado: o pacote `yaml` vinha como ESM no ambiente do Expo, e não por faltar o workflow. | A IA, ao ler a mensagem do teste antes de seguir. | `yaml` mapeado para o build CommonJS no mesmo commit vermelho, ainda não publicado, que passou a falhar por faltar o `ci.yml` (F01-T03). |
+| 21 | As telas saíram fora do protótipo: mapa de blocos chapados com botões empilhados, sem abas, sem o personagem em pixel art e com cartões genéricos no lugar do baú, do resultado, das missões, do ranking e do perfil. O critério de pronto só pedia testes de funcionamento, e o protótipo não chegava ao agente que construía as telas. | Tiago, ao abrir o app no Expo Go em 13/12/2026. | Protótipos inteiros em `docs/prototype/`, fidelidade no SDD e no `CLAUDE.md`, print ao lado do protótipo para fechar a tarefa e a fase F13 na fila (prompt 14). |
 
 Os erros 1 e 2 foram percebidos pela própria IA ao conferir o resultado. Os erros 3 a 8 apareceram na segunda revisão,
 pedida pelo Tiago (prompt 2): a IA os achou ao medir de novo. O 9, o 10 e o 11 foram percebidos pelo Tiago. Do 12 ao 14,
-pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11). Do 18 ao 20, pela própria IA na F01.
+pela revisão isolada do prompt 10, também pedida por ele. Do 15 ao 17, pela segunda revisão isolada (prompt 11). Do 18 ao 20, pela própria IA na F01. O 21 foi percebido pelo Tiago, ao testar no celular.
 
 ## O que foi recusado e por quê
 

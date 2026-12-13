@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estados de carregamento, erro e limite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,900;1,900&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#022940}a{color:#005c99}a:hover{color:#022940}button{font-family:inherit;color:inherit}.pxf{font-family:'Pixelify Sans',Inter,sans-serif}.gm{border:3px solid #000;box-shadow:3px 3px 0 #000}.tap:focus-visible{outline:3px solid #8c3fff;outline-offset:2px}
+.px{shape-rendering:crispEdges;overflow:visible;display:block}.k-o{fill:var(--o,#1d1530)}.k-h{fill:var(--h,#3b2a4f)}.k-s{fill:var(--s,#f1c9a5)}.k-e{fill:#1d1530}.k-w{fill:#fff}.k-k{fill:#ff9db0}.k-c{fill:var(--c,#00a3de)}.k-d{fill:color-mix(in srgb,var(--c,#00a3de) 72%,#000)}.k-p{fill:var(--p,#022940)}.k-b{fill:#3a2e4f}.k-m{fill:#8a2a3a}.k-r{fill:#ff6b8b}.k-t{fill:#5ec8ff}.k-L{fill:#8a5a2b}.k-y{fill:#ffe140}.k-W{fill:#f7fbff}.k-C{fill:var(--c2,#ff7240)}.k-M{fill:var(--mb,#00a3de)}.k-D{fill:color-mix(in srgb,var(--mb,#00a3de) 78%,#000)}.k-n{fill:#1d1530}.k-g{fill:#8a8f99}.k-R{fill:var(--flag,#ff4d40)}.k-P{fill:#8a5a2b}.k-E{fill:#fff}.k-l{fill:#9fb3c8}.k-G{fill:#2f9e44}.k-H{fill:#5cc16b}.k-T{fill:#7a4a22}.k-Q{fill:#a9c4e0}.k-V{fill:#fff}.k-F{fill:#ff7240}.k-Y{fill:#ffe140}.k-Z{fill:#b9bfc7}.k-X{fill:#8c3fff}.k-q{fill:color-mix(in srgb,var(--p,#022940) 68%,#8796b0)}.k-j{fill:#5a4d70}
+@keyframes fA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes fB{0%,49.9%{opacity:0}50%,100%{opacity:1}}.wa{animation:fA .44s steps(1) infinite}.wb{opacity:0;animation:fB .44s steps(1) infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.bob{animation:bob 1.1s steps(2) infinite}@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}60%{transform:translateY(-22px)}}.hop{animation:hop .9s cubic-bezier(.2,0,0,1) infinite}@keyframes slump{0%,100%{transform:translateY(4px)}50%{transform:translateY(6px)}}.slump{animation:slump 2.4s ease-in-out infinite;filter:saturate(.55)}@keyframes rain{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}.drop{animation:rain .9s linear infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes floaty{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}.cloud{animation:floaty 7s ease-in-out infinite}@keyframes door{0%,30%{transform:scaleX(1)}45%,85%{transform:scaleX(.12)}100%{transform:scaleX(1)}}.doorloop{transform-box:fill-box;transform-origin:left center;animation:door 3s ease-in-out infinite}@keyframes flagloop{0%,30%{transform:rotate(0)}45%,85%{transform:rotate(90deg)}100%{transform:rotate(0)}}.flagloop{transform-box:fill-box;transform-origin:left bottom;animation:flagloop 3s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}@keyframes sf1{0%,24.9%{opacity:1}25%,100%{opacity:0}}@keyframes sf2{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes sf3{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}@keyframes sf4{0%,74.9%{opacity:0}75%,100%{opacity:1}}.sf{opacity:0}.sf1{opacity:1}.walker .sf1{animation:sf1 .56s steps(1) infinite}.walker .sf2{animation:sf2 .56s steps(1) infinite}.walker .sf3{animation:sf3 .56s steps(1) infinite}.walker .sf4{animation:sf4 .56s steps(1) infinite}@keyframes goneAtEnd{0%,98%{opacity:1}100%{opacity:0}}@keyframes shownAtEnd{0%,98%{opacity:0}100%{opacity:1}}.whileMoving{opacity:0;animation:goneAtEnd var(--dur,2.4s) linear both}.whenArrived{animation:shownAtEnd var(--dur,2.4s) linear both}.rig .v{display:none;position:absolute;left:0;top:0}.rig.down .vi-down,.rig.up .vi-up,.rig.left .vi-left,.rig.right .vi-right{display:block}.rig.mv .vi-down,.rig.mv .vi-up,.rig.mv .vi-left,.rig.mv .vi-right{display:none}.rig.mv.down .vw-down,.rig.mv.up .vw-up,.rig.mv.left .vw-left,.rig.mv.right .vw-right{display:block}.rig .shadow{position:absolute;left:18%;right:18%;bottom:-4px;height:8px;border-radius:100px;background:rgba(20,40,30,.25)}.k-A{fill:#f7e9c4}.k-B{fill:#d8b56f}
+.card{background:#fff;border-radius:20px;box-shadow:0 2px 16px rgba(0,0,0,.06);padding:14px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;width:308px;height:360px;overflow:hidden}.lab{margin:0;font-size:12px;font-weight:900;font-style:italic;color:#8c3fff;letter-spacing:.02em}.ttl{margin:0;font-size:17px;font-weight:700}.req{margin:0;font-size:12px;color:#546572;line-height:1.4}@keyframes shim{0%{background-position:-300px 0}100%{background-position:300px 0}}.sk{border-radius:10px;background:linear-gradient(90deg,#efeff7 0,#e2e2ee 40%,#efeff7 80%);background-size:600px 100%;animation:shim 1.3s linear infinite}.btn{min-height:48px;border-radius:10px;border:0;background:#00a3de;color:#022940;font-size:15px;font-weight:700;cursor:pointer;width:100%}.btn2{min-height:44px;border-radius:10px;border:1px solid #546572;background:#fff;color:#022940;font-size:14px;font-weight:700;cursor:pointer}@keyframes tick{from{opacity:.4}to{opacity:1}}.tick{animation:tick .3s both}
+</style>
+</helmet>
+<div class="{{rmClass}}" style="width:1320px;height:844px;position:relative;overflow:hidden;background:#efeff7;font-family:Inter,sans-serif;color:#022940;padding:20px 16px;box-sizing:border-box">
+<header style="display:flex;align-items:baseline;gap:14px;margin:0 0 16px 4px"><h1 style="margin:0;font-size:24px;font-weight:700">Estados que o case pede</h1><p style="margin:0;font-size:14px;color:#546572">Cada cartão é um pedaço de tela. Os que têm botão funcionam.</p></header>
+<div style="display:grid;grid-template-columns:repeat(4,308px);gap:16px 16px"><section class="card" aria-label="Mapa abrindo"><p class="lab">CARREGANDO</p><h2 class="ttl">Mapa abrindo</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><div role="status" aria-label="Carregando o mapa" style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px"><span class="sk" style="flex:1;height:30px;border-radius:100px"></span><span class="sk" style="width:70px;height:30px;border-radius:100px"></span></div>
+<span class="sk" style="height:58px"></span>
+<div style="display:flex;justify-content:space-around;align-items:flex-end;height:110px"><span class="sk" style="width:48px;height:64px"></span><span class="sk" style="width:48px;height:84px"></span><span class="sk" style="width:48px;height:64px"></span></div>
+<span class="sk" style="height:14px;width:60%"></span></div></div><p class="req">Skeleton com a forma da tela, nunca spinner solto.</p></section><section class="card" aria-label="{{ebTitle}}"><p class="lab">ERRO NUMA TELA</p><h2 class="ttl">{{ebTitle}}</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><sc-if value="{{ebErr}}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+<span style="width:48px;height:48px;border-radius:14px;background:#ffeaea;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c9281c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg></span>
+<p style="margin:0;font-size:14px;line-height:1.45">O ranking não abriu. O resto do app continua funcionando.</p>
+<button class="tap btn" onClick="{{ebRetry}}">Tentar de novo</button></div></sc-if>
+<sc-if value="{{ebOk}}" hint-placeholder-val="{{ false }}"><div class="tick" role="status" style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px;min-height:44px;background:#efeff7;border-radius:14px;padding:0 12px"><b>1º</b><span style="flex:1">Rafa</span><b>2.410</b></div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px;background:#efeff7;border-radius:14px;padding:0 12px"><b>2º</b><span style="flex:1">Marina</span><b>2.130</b></div>
+<button class="tap btn2" onClick="{{ebBreak}}">Quebrar de novo</button></div></sc-if></div><p class="req">Error Boundary por tela, com o erro enviado ao Sentry.</p></section><section class="card" aria-label="Veio a dica padrão"><p class="lab">DICA DA IA FALHOU</p><h2 class="ttl">Veio a dica padrão</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><div style="background:#ece0ff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:900;color:#7b3fe4">DICA</span>
+<p style="margin:0;font-size:14px;line-height:1.5">A IA demorou demais. Uma dica geral: releia o enunciado e corte as alternativas que contradizem o que ele afirma.</p></div>
+<p style="margin:0;font-size:13px;color:#546572">Essa não conta no seu limite de hoje.</p></div><p class="req">Timeout, JSON quebrado ou stream cortado viram dica padrão. Nunca revela a resposta antes de responder.</p></section><section class="card" aria-label="{{limTitle}}"><p class="lab">LIMITE DE DICAS</p><h2 class="ttl">{{limTitle}}</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><div role="radiogroup" aria-label="Plano" style="display:flex;background:#efeff7;border-radius:100px;padding:4px">
+<button class="tap" role="radio" aria-checked="{{freeOn}}" onClick="{{setFree}}" style="flex:1;min-height:40px;border:0;border-radius:100px;font-size:13px;font-weight:700;cursor:pointer;background:{{freeBg}};color:#022940">Freemium</button>
+<button class="tap" role="radio" aria-checked="{{premOn}}" onClick="{{setPrem}}" style="flex:1;min-height:40px;border:0;border-radius:100px;font-size:13px;font-weight:700;cursor:pointer;background:{{premBg}};color:#022940">Premium</button></div>
+<div style="display:flex;gap:6px" aria-hidden="true"><sc-for list="{{bulbs}}" as="b" hint-placeholder-count="3"><span style="flex:1;height:10px;border-radius:100px;background:{{b}}"></span></sc-for></div>
+<p style="margin:0;font-size:14px;line-height:1.45">{{limText}}</p>
+<button class="tap btn2" aria-disabled="{{limOff}}" style="opacity:{{limOp}}">Pedir dica da IA</button></div><p class="req">Freemium 3 dicas por dia, Premium sem limite, contador sempre à vista.</p></section><section class="card" aria-label="Entraram as missões padrão"><p class="lab">MISSÕES COM ERRO</p><h2 class="ttl">Entraram as missões padrão</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<li style="display:flex;justify-content:space-between;min-height:40px;align-items:center;background:#efeff7;border-radius:10px;padding:0 10px;font-size:14px"><span>Responder 1 bloco</span><b>0/1</b></li>
+<li style="display:flex;justify-content:space-between;min-height:40px;align-items:center;background:#efeff7;border-radius:10px;padding:0 10px;font-size:14px"><span>Acertar 3 questões</span><b>0/3</b></li>
+<li style="display:flex;justify-content:space-between;min-height:40px;align-items:center;background:#efeff7;border-radius:10px;padding:0 10px;font-size:14px"><span>Ganhar 50 pontos</span><b>0/50</b></li></ul>
+<p style="margin:0;font-size:13px;color:#546572">A IA pediu 400 questões hoje. Passou do limite, então ficou de fora.</p></div><p class="req">Missões validadas com Zod e limites de negócio. Fora da regra, usa as padrão.</p></section><section class="card" aria-label="Só as questões"><p class="lab">GAMIFICAÇÃO DESLIGADA</p><h2 class="ttl">Só as questões</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #dcdcdc;border-radius:14px;padding:0 12px"><span style="width:10px;height:10px;border-radius:100px;background:#00800f"></span><span style="flex:1;font-size:14px">Bloco 2 · Biologia</span><span style="font-size:12px;color:#00800f;font-weight:700">Feito</span></div>
+<div style="display:flex;align-items:center;gap:10px;min-height:52px;border:2px solid #00a3de;border-radius:14px;padding:0 12px"><span style="width:10px;height:10px;border-radius:100px;background:#00a3de"></span><span style="flex:1;font-size:14px;font-weight:700">Bloco 3 · Química</span><span style="font-size:12px;color:#005c99;font-weight:700">Começar</span></div>
+<div style="display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #dcdcdc;border-radius:14px;padding:0 12px;color:#546572"><span style="width:10px;height:10px;border-radius:100px;background:#dcdcdc"></span><span style="flex:1;font-size:14px">Bloco 4 · Matemática</span></div></div></div><p class="req">Feature flag desliga pontos, streak, ranking e personagem. As questões seguem iguais.</p></section><section class="card" aria-label="{{sesTitle}}"><p class="lab">SESSÃO EXPIROU</p><h2 class="ttl">{{sesTitle}}</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><div role="status" style="background:{{sesBg}};border-radius:14px;padding:12px;font-size:14px;line-height:1.45">{{sesText}}</div>
+<button class="tap btn2" onClick="{{sesToggle}}">{{sesBtn}}</button></div><p class="req">401 no meio do bloco: um refresh silencioso só. Se falhar, pede login sem perder respostas.</p></section><section class="card" aria-label="Pontos sem piscar"><p class="lab">SERVIDOR CORRIGIU</p><h2 class="ttl">Pontos sem piscar</h2><div style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"><div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0">
+<span class="gm" style="background:#ffe140;border-radius:100px;padding:8px 16px;font-size:28px;font-weight:900;font-style:italic">{{fixPts}}</span></div>
+<p role="status" style="margin:0;font-size:14px;line-height:1.45;text-align:center">{{fixText}}</p>
+<button class="tap btn2" onClick="{{fixRun}}">Ver de novo</button></div><p class="req">Mostra na hora e, se o servidor discordar, o número desliza até o valor certo.</p></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"reduzirMovimento":{"editor":"boolean","default":false},"$preview":{"width":1320,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { eb: 'err', prem: false, ses: 'ok', fix: 18, fixed: false }; }
+  componentDidMount() { this.runFix(); }
+  componentWillUnmount() { clearTimeout(this.f1); clearInterval(this.f2); }
+  runFix() {
+    clearTimeout(this.f1); clearInterval(this.f2);
+    this.setState({ fix: 18, fixed: false });
+    this.f1 = setTimeout(() => {
+      this.f2 = setInterval(() => { const v = this.state.fix - 1; if (v <= 12) { clearInterval(this.f2); this.setState({ fix: 12, fixed: true }); } else this.setState({ fix: v }); }, 80);
+    }, 1400);
+  }
+  renderVals() {
+    const S = this.state;
+    return {
+      rmClass: this.props.reduzirMovimento ? 'rm' : '',
+      ebTitle: S.eb === 'err' ? 'Algo deu errado nesta tela' : 'Ranking de volta',
+      ebErr: S.eb === 'err', ebOk: S.eb !== 'err',
+      ebRetry: () => this.setState({ eb: 'ok' }), ebBreak: () => this.setState({ eb: 'err' }),
+      limTitle: S.prem ? 'Premium sem limite' : 'Acabaram as dicas de hoje',
+      freeOn: S.prem ? 'false' : 'true', premOn: S.prem ? 'true' : 'false',
+      freeBg: S.prem ? 'transparent' : '#fff', premBg: S.prem ? '#ece0ff' : 'transparent',
+      setFree: () => this.setState({ prem: false }), setPrem: () => this.setState({ prem: true }),
+      bulbs: S.prem ? ['#8c3fff', '#8c3fff', '#8c3fff'] : ['#dcdcdc', '#dcdcdc', '#dcdcdc'],
+      limText: S.prem ? 'Peça quantas dicas quiser. O contador some.' : '0 de 3 dicas hoje. Voltam amanhã às 0h, no horário de Brasília.',
+      limOff: S.prem ? 'false' : 'true', limOp: S.prem ? 1 : 0.45,
+      sesTitle: S.ses === 'ok' ? 'Renovada sem você ver' : 'Entre de novo',
+      sesBg: S.ses === 'ok' ? '#eafff2' : '#fff4d6',
+      sesText: S.ses === 'ok' ? 'A sessão venceu no pergaminho 3. O app renovou sozinho e a resposta foi enviada.' : 'Não deu para renovar. Suas 2 respostas estão guardadas e vão junto quando você entrar.',
+      sesBtn: S.ses === 'ok' ? 'Ver quando o refresh falha' : 'Ver o caso que deu certo',
+      sesToggle: () => this.setState({ ses: S.ses === 'ok' ? 'fail' : 'ok' }),
+      fixPts: '+' + S.fix, fixText: S.fixed ? 'O servidor contou +12. Sem o bônus rápido, porque o tempo dele marcou 31 s.' : 'Na tela já: +18 (acerto, bônus rápido e streak).',
+      fixRun: () => this.runFix()
+    };
+  }
+}
+</script>
+</body>
+</html>

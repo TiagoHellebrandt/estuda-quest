@@ -111,10 +111,18 @@ Cada requisito vem do PDF ou de uma decisão do Tiago, e só está pronto quando
 
 Os 40 protótipos viram 24 telas do app; os estados de carregamento, erro, vazio e sem internet (protótipos 39 e 40) valem para todas elas.
 
+**Fidelidade ao protótipo (13/12/2026).** Cada tela tem de ser extremamente fiel ao seu protótipo: mesma estrutura,
+ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Os protótipos estão inteiros em
+[`docs/prototype/`](prototype/README.md), com o print (`screens/`) e a fonte (`source/`) de cada um e a tabela que liga
+cada tela a eles. Diferença só onde o protótipo contradiz uma regra do `CLAUDE.md` (contraste, 48 dp, labels), e ela é
+registrada no AI_LOG. Uma tarefa de tela só fica pronta com o print do app ao lado do protótipo
+(`npm run screens -- <nome>`), conferido pelo revisor. Até 13/12 o critério de pronto só pedia testes de
+funcionamento, e as telas saíram fora do protótipo; a F13 refaz o visual sem mexer nas regras.
+
 **Navegação (React Navigation 7).**
 
 - **Entrada:** pilha com Boas-vindas, Entrar, Criar conta e Recuperar senha. No primeiro login, Criar avatar.
-- **Abas:** Mapa, Missões, Ranking e Perfil, todas dentro da porta da feature flag.
+- **Abas:** Missões, Ranking, Mapa (no centro, botão redondo maior), Conquistas e Perfil, como no protótipo, todas dentro da porta da feature flag. Cabeçalho do jogo com o sino e os selos de streak e de pontos.
 - **Modais por cima das abas:** Bloco (baú, pergaminho e questão), Resultado, Conquista, Subiu de nível, Plano, Configurações, Notificações, Pesquisar, Perfil de outro aluno e Seguidores.
 - **Em toda tela:** Error Boundary próprio, skeleton enquanto carrega e a faixa "Sem internet" quando a rede cai.
 
@@ -149,7 +157,7 @@ S23 e S24 não têm protótipo: seguem o design system aprovado (marinho, Inter,
 
 ## Tarefas
 
-São 56 tarefas em 12 fases, e cada uma começa pelo teste: um commit com o teste falhando, depois o commit que o faz passar, com os horários reais de cada um. Cada fase depende das anteriores, menos F09 e F11, que podem esperar. O AI_LOG é anotado ao fim de cada tarefa: o prompt principal, o que a IA errou ou inventou e o que foi recusado.
+São 69 tarefas em 13 fases (a F13, de fidelidade ao protótipo, entrou em 13/12/2026), e cada uma começa pelo teste: um commit com o teste falhando, depois o commit que o faz passar, com os horários reais de cada um. Cada fase depende das anteriores, menos F09 e F11, que podem esperar. O AI_LOG é anotado ao fim de cada tarefa: o prompt principal, o que a IA errou ou inventou e o que foi recusado.
 
 ### F01 Base do projeto
 
@@ -259,6 +267,28 @@ São 56 tarefas em 12 fases, e cada uma começa pelo teste: um commit com o test
 | F11-T02 Pesquisar, perfil de outro aluno, seguir e seguidores (S18 a S20) | Busca vazia mostra o estado vazio | P2 |
 | F11-T03 Configurações e notificações, só tela (S21, S22) | Renderiza com labels | P2 |
 
+### F13 Fidelidade ao protótipo (13/12/2026)
+
+Entrou depois que o Tiago abriu o app no Expo Go e viu as telas fora do protótipo. Cada tarefa cita os protótipos de
+[`docs/prototype/`](prototype/README.md), começa por um teste que confere o que o protótipo mostra e só fica pronta com
+o print do app ao lado do protótipo, conferido pelo revisor. As regras e os dados não mudam: muda o visual.
+
+| Tarefa | Teste primeiro | Prioridade |
+| --- | --- | --- |
+| F13-T00 Print das telas pelo navegador (`npm run screens`), com o lado a lado do protótipo | Toda receita de print aponta para um protótipo que existe | P0 |
+| F13-T01 Cabeçalho do jogo e barra de cinco abas | As cinco abas e os selos de streak e pontos aparecem | P0 |
+| F13-T02 Personagem em pixel art, com 4 direções e passo | O sprite muda com pele, cabelo e roupa | P0 |
+| F13-T03 Mapa do dia em pixel art, com toque para andar (S06) | Baú atual, aberto e trancado com o selo do protótipo | P0 |
+| F13-T04 Baú, pergaminho e questão (S07) | Letra, "Certa" e "Sua resposta" como no protótipo | P0 |
+| F13-T05 Dica e saída do app dentro da questão (S08, S09) | Cada estado da dica com o texto do protótipo | P0 |
+| F13-T06 Resultado do bloco e conquistas (S10, S11) | Linhas de pontos do protótipo | P0 |
+| F13-T07 Missões do dia (S12) | Resumo, nível e resgate como no protótipo | P0 |
+| F13-T08 Ranking (S14) | Vazio com personagem e topo da semana | P0 |
+| F13-T09 Perfil, subiu de nível e streak perdido (S13, S15, S16) | Cabeçalho azul, streak e guarda-roupa | P0 |
+| F13-T10 Boas-vindas, Entrar e Criar avatar (S01, S02, S05) | Três passos com Pular; personagem tapa os olhos na senha | P0 |
+| F13-T11 Plano, carregando, erro e sem internet (S17 e estados) | Cada estado com o texto do protótipo | P0 |
+| F13-T12 Telas P2: criar conta, recuperar senha, pesquisa, seguidores, configurações e notificações (S03, S04, S18 a S22) | Vazio e preenchido como no protótipo | P2 |
+
 ### F12 Entrega
 
 | Tarefa | Teste primeiro | Prioridade |
@@ -277,6 +307,9 @@ O devloop segue esta ordem, e o corte acontece de baixo para cima: nada de P1 ou
 2. **Domingo, 13/12:** F04 a F08 e F10-T01 a T04. Cliente, fila offline, bloco, dica, gamificação e qualidade.
 3. **Segunda, 14/12, antes das 11h:** F12 e o ensaio da defesa no celular, com modo avião e falha da IA.
 4. **Se sobrar tempo, nesta ordem:** F06-T06 e F08-T06 (anti-cola e roupas), F09 (personagem e mapa) e F10-T05 (Maestro).
+
+**Domingo à noite, 13/12, e madrugada de segunda:** a F13 vem antes de tudo o que falta, com o mapa primeiro, e a
+F12 vem logo depois. Pedido do Tiago: o app tem de ser extremamente fiel ao protótipo, e o loop não para.
 
 **Se o prazo apertar:** o mapa fica como lista de baús, sem andar e sem animação de caminhada, e a F11 inteira sai. A F12 nunca sai, porque README, ADR e AI_LOG são entregáveis do PDF.
 

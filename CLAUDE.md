@@ -59,6 +59,9 @@ Antes de fechar cada tarefa, além de lint, typecheck e testes, conferir (seçã
 
 ## Design
 
+- Toda tela é extremamente fiel ao seu protótipo em `docs/prototype/` (print em `screens/`, fonte em `source/`,
+  tabela no `README.md` de lá): estrutura, textos, cores, contornos, ícones e pixel art. Tarefa de tela só fica pronta
+  com o lado a lado de `npm run screens` conferido; teste de funcionamento sozinho não basta
 - Cores, medidas e fontes só pelos tokens de `design-system/tokens.json`, de preferência os `semantico.*`
 - Todo token novo diz a origem: observado, aproximado ou derivado. Não inventar valor e chamar de observado
 - Depois de mudar um token: `python3 design-system/generate_preview.py`

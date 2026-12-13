@@ -1,0 +1,435 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T19:53:08Z"
+ },
+ "title": "Estuda Quest: protótipos das telas",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1400,
+   "h": 1440,
+   "title": "Personagem e movimento",
+   "is_interactive": true
+  },
+  "BoasVindas.dc.html": {
+   "x": 0,
+   "y": 1860,
+   "w": 390,
+   "h": 844,
+   "title": "1. Boas-vindas",
+   "is_interactive": true
+  },
+  "Entrar.dc.html": {
+   "x": 470,
+   "y": 1860,
+   "w": 390,
+   "h": 844,
+   "title": "2. Entrar",
+   "is_interactive": true
+  },
+  "CriarConta.dc.html": {
+   "x": 940,
+   "y": 1860,
+   "w": 390,
+   "h": 844,
+   "title": "3. Criar conta",
+   "is_interactive": true
+  },
+  "RecuperarSenha.dc.html": {
+   "x": 1410,
+   "y": 1860,
+   "w": 390,
+   "h": 844,
+   "title": "4. Recuperar senha",
+   "is_interactive": true
+  },
+  "Avatar.dc.html": {
+   "x": 0,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "5. Criar avatar",
+   "is_interactive": true
+  },
+  "Trilha.dc.html": {
+   "x": 470,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "6. Mapa do dia: anda em grade",
+   "is_interactive": true
+  },
+  "Mapa.dc.html": {
+   "x": 940,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "7. Ritmo do mapa e nota técnica",
+   "is_interactive": true
+  },
+  "Carta.dc.html": {
+   "x": 1410,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "8. Baú, pergaminho e questão",
+   "is_interactive": true
+  },
+  "Resultado.dc.html": {
+   "x": 1880,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "9. Resultado do bloco",
+   "is_interactive": true
+  },
+  "Missoes.dc.html": {
+   "x": 2350,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "10. Missões do dia (XP)",
+   "is_interactive": true
+  },
+  "SubiuNivel.dc.html": {
+   "x": 2820,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "11. Subiu de nível, ganhou roupa",
+   "is_interactive": true
+  },
+  "SubiuNivelMax.dc.html": {
+   "x": 3290,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "12. Coleção completa",
+   "is_interactive": true
+  },
+  "Conquistas.dc.html": {
+   "x": 3760,
+   "y": 3124,
+   "w": 390,
+   "h": 844,
+   "title": "13. Conquistas",
+   "is_interactive": true
+  },
+  "PerguntaAberta.dc.html": {
+   "x": 0,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "14. Questão aberta, cronômetro cheio",
+   "is_interactive": true
+  },
+  "PerguntaEscolhida.dc.html": {
+   "x": 470,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "15. Alternativa escolhida",
+   "is_interactive": true
+  },
+  "PerguntaAcertou.dc.html": {
+   "x": 940,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "16. Acertou rápido",
+   "is_interactive": true
+  },
+  "PerguntaErrou.dc.html": {
+   "x": 1410,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "17. Errou, certa marcada",
+   "is_interactive": true
+  },
+  "PerguntaDica.dc.html": {
+   "x": 1880,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "18. Dica da IA escrevendo",
+   "is_interactive": true
+  },
+  "PerguntaDicaPadrao.dc.html": {
+   "x": 2350,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "19. Dica padrão (IA falhou)",
+   "is_interactive": true
+  },
+  "PerguntaSemDicas.dc.html": {
+   "x": 2820,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "20. Dicas de hoje acabaram",
+   "is_interactive": true
+  },
+  "PerguntaTempo.dc.html": {
+   "x": 3290,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "21. Tempo esgotado",
+   "is_interactive": true
+  },
+  "PerguntaSaiuDoApp.dc.html": {
+   "x": 3760,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "22. Saiu do app no meio",
+   "is_interactive": true
+  },
+  "PerguntaUltima.dc.html": {
+   "x": 4230,
+   "y": 4388,
+   "w": 390,
+   "h": 844,
+   "title": "23. Última questão",
+   "is_interactive": true
+  },
+  "Perfil.dc.html": {
+   "x": 0,
+   "y": 5652,
+   "w": 390,
+   "h": 844,
+   "title": "24. Perfil, nível e roupas",
+   "is_interactive": true
+  },
+  "Ranking.dc.html": {
+   "x": 470,
+   "y": 5652,
+   "w": 390,
+   "h": 844,
+   "title": "25. Ranking semanal",
+   "is_interactive": true
+  },
+  "PerfilAluno.dc.html": {
+   "x": 940,
+   "y": 5652,
+   "w": 390,
+   "h": 844,
+   "title": "26. Perfil de outro aluno",
+   "is_interactive": true
+  },
+  "Pesquisar.dc.html": {
+   "x": 1410,
+   "y": 5652,
+   "w": 390,
+   "h": 844,
+   "title": "27. Pesquisar alunos",
+   "is_interactive": true
+  },
+  "Seguindo.dc.html": {
+   "x": 1880,
+   "y": 5652,
+   "w": 390,
+   "h": 844,
+   "title": "28. Seguidores e seguindo",
+   "is_interactive": true
+  },
+  "PerfilNovo.dc.html": {
+   "x": 0,
+   "y": 6916,
+   "w": 390,
+   "h": 844,
+   "title": "29. Perfil de aluno novo",
+   "is_interactive": true
+  },
+  "RankingNovo.dc.html": {
+   "x": 470,
+   "y": 6916,
+   "w": 390,
+   "h": 844,
+   "title": "30. Ranking antes do 1º baú",
+   "is_interactive": true
+  },
+  "SeguindoVazio.dc.html": {
+   "x": 940,
+   "y": 6916,
+   "w": 390,
+   "h": 844,
+   "title": "31. Ainda não segue ninguém",
+   "is_interactive": true
+  },
+  "ConquistasNovo.dc.html": {
+   "x": 1410,
+   "y": 6916,
+   "w": 390,
+   "h": 844,
+   "title": "32. Conquistas bloqueadas",
+   "is_interactive": true
+  },
+  "PesquisarVazio.dc.html": {
+   "x": 1880,
+   "y": 6916,
+   "w": 390,
+   "h": 844,
+   "title": "33. Busca sem resultado",
+   "is_interactive": true
+  },
+  "Configuracoes.dc.html": {
+   "x": 0,
+   "y": 8180,
+   "w": 390,
+   "h": 844,
+   "title": "34. Configurações",
+   "is_interactive": true
+  },
+  "Notificacoes.dc.html": {
+   "x": 470,
+   "y": 8180,
+   "w": 390,
+   "h": 844,
+   "title": "35. Notificações",
+   "is_interactive": true
+  },
+  "Plano.dc.html": {
+   "x": 940,
+   "y": 8180,
+   "w": 390,
+   "h": 844,
+   "title": "36. Plano e dicas da IA",
+   "is_interactive": true
+  },
+  "StreakPerdido.dc.html": {
+   "x": 0,
+   "y": 9444,
+   "w": 390,
+   "h": 844,
+   "title": "37. Streak perdido",
+   "is_interactive": true
+  },
+  "Offline.dc.html": {
+   "x": 470,
+   "y": 9444,
+   "w": 390,
+   "h": 844,
+   "title": "38. Sem internet",
+   "is_interactive": true
+  },
+  "Estados.dc.html": {
+   "x": 940,
+   "y": 9444,
+   "w": 1320,
+   "h": 844,
+   "title": "39. Estados de carregamento, erro e limite",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "BoasVindas.dc.html",
+  "Entrar.dc.html",
+  "CriarConta.dc.html",
+  "RecuperarSenha.dc.html",
+  "Avatar.dc.html",
+  "Trilha.dc.html",
+  "Mapa.dc.html",
+  "Carta.dc.html",
+  "Resultado.dc.html",
+  "Missoes.dc.html",
+  "SubiuNivel.dc.html",
+  "SubiuNivelMax.dc.html",
+  "Conquistas.dc.html",
+  "PerguntaAberta.dc.html",
+  "PerguntaEscolhida.dc.html",
+  "PerguntaAcertou.dc.html",
+  "PerguntaErrou.dc.html",
+  "PerguntaDica.dc.html",
+  "PerguntaDicaPadrao.dc.html",
+  "PerguntaSemDicas.dc.html",
+  "PerguntaTempo.dc.html",
+  "PerguntaSaiuDoApp.dc.html",
+  "PerguntaUltima.dc.html",
+  "Perfil.dc.html",
+  "Ranking.dc.html",
+  "PerfilAluno.dc.html",
+  "Pesquisar.dc.html",
+  "Seguindo.dc.html",
+  "PerfilNovo.dc.html",
+  "RankingNovo.dc.html",
+  "SeguindoVazio.dc.html",
+  "ConquistasNovo.dc.html",
+  "PesquisarVazio.dc.html",
+  "Configuracoes.dc.html",
+  "Notificacoes.dc.html",
+  "Plano.dc.html",
+  "StreakPerdido.dc.html",
+  "Offline.dc.html",
+  "Estados.dc.html"
+ ],
+ "notes": {
+  "t0": {
+   "x": 0,
+   "y": -300,
+   "text": "Personagem e movimento",
+   "kind": "title1",
+   "maxW": 1400
+  },
+  "t1": {
+   "x": 0,
+   "y": 1560,
+   "text": "Entrada no app",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "t2": {
+   "x": 0,
+   "y": 2824,
+   "text": "Fluxo do aluno (clicável)",
+   "kind": "title1",
+   "maxW": 4150
+  },
+  "t3": {
+   "x": 0,
+   "y": 4088,
+   "text": "Pergunta: cada estado parado, sem precisar jogar",
+   "kind": "title1",
+   "maxW": 4620
+  },
+  "t4": {
+   "x": 0,
+   "y": 5352,
+   "text": "Perfil, ranking e amigos",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "t5": {
+   "x": 0,
+   "y": 6616,
+   "text": "Aluno novo: telas vazias",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "t6": {
+   "x": 0,
+   "y": 7880,
+   "text": "Conta",
+   "kind": "title1",
+   "maxW": 1330
+  },
+  "t7": {
+   "x": 0,
+   "y": 9144,
+   "text": "Estados que o case exige",
+   "kind": "title1",
+   "maxW": 2260
+  }
+ },
+ "designSystems": []
+}

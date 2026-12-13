@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ranking semanal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,900;1,900&amp;family=Pixelify+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#022940}a{color:#005c99}a:hover{color:#022940}button{font-family:inherit;color:inherit}.pxf{font-family:'Pixelify Sans',Inter,sans-serif}.gm{border:3px solid #000;box-shadow:3px 3px 0 #000}.tap:focus-visible{outline:3px solid #8c3fff;outline-offset:2px}
+.px{shape-rendering:crispEdges;overflow:visible;display:block}.k-o{fill:var(--o,#1d1530)}.k-h{fill:var(--h,#3b2a4f)}.k-s{fill:var(--s,#f1c9a5)}.k-e{fill:#1d1530}.k-w{fill:#fff}.k-k{fill:#ff9db0}.k-c{fill:var(--c,#00a3de)}.k-d{fill:color-mix(in srgb,var(--c,#00a3de) 72%,#000)}.k-p{fill:var(--p,#022940)}.k-b{fill:#3a2e4f}.k-m{fill:#8a2a3a}.k-r{fill:#ff6b8b}.k-t{fill:#5ec8ff}.k-L{fill:#8a5a2b}.k-y{fill:#ffe140}.k-W{fill:#f7fbff}.k-C{fill:var(--c2,#ff7240)}.k-M{fill:var(--mb,#00a3de)}.k-D{fill:color-mix(in srgb,var(--mb,#00a3de) 78%,#000)}.k-n{fill:#1d1530}.k-g{fill:#8a8f99}.k-R{fill:var(--flag,#ff4d40)}.k-P{fill:#8a5a2b}.k-E{fill:#fff}.k-l{fill:#9fb3c8}.k-G{fill:#2f9e44}.k-H{fill:#5cc16b}.k-T{fill:#7a4a22}.k-Q{fill:#a9c4e0}.k-V{fill:#fff}.k-F{fill:#ff7240}.k-Y{fill:#ffe140}.k-Z{fill:#b9bfc7}.k-X{fill:#8c3fff}.k-q{fill:color-mix(in srgb,var(--p,#022940) 68%,#8796b0)}.k-j{fill:#5a4d70}
+@keyframes fA{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes fB{0%,49.9%{opacity:0}50%,100%{opacity:1}}.wa{animation:fA .44s steps(1) infinite}.wb{opacity:0;animation:fB .44s steps(1) infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.bob{animation:bob 1.1s steps(2) infinite}@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}60%{transform:translateY(-22px)}}.hop{animation:hop .9s cubic-bezier(.2,0,0,1) infinite}@keyframes slump{0%,100%{transform:translateY(4px)}50%{transform:translateY(6px)}}.slump{animation:slump 2.4s ease-in-out infinite;filter:saturate(.55)}@keyframes rain{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}.drop{animation:rain .9s linear infinite}@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:.35}}.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes floaty{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}.cloud{animation:floaty 7s ease-in-out infinite}@keyframes door{0%,30%{transform:scaleX(1)}45%,85%{transform:scaleX(.12)}100%{transform:scaleX(1)}}.doorloop{transform-box:fill-box;transform-origin:left center;animation:door 3s ease-in-out infinite}@keyframes flagloop{0%,30%{transform:rotate(0)}45%,85%{transform:rotate(90deg)}100%{transform:rotate(0)}}.flagloop{transform-box:fill-box;transform-origin:left bottom;animation:flagloop 3s ease-in-out infinite}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}@keyframes sf1{0%,24.9%{opacity:1}25%,100%{opacity:0}}@keyframes sf2{0%,24.9%{opacity:0}25%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes sf3{0%,49.9%{opacity:0}50%,74.9%{opacity:1}75%,100%{opacity:0}}@keyframes sf4{0%,74.9%{opacity:0}75%,100%{opacity:1}}.sf{opacity:0}.sf1{opacity:1}.walker .sf1{animation:sf1 .56s steps(1) infinite}.walker .sf2{animation:sf2 .56s steps(1) infinite}.walker .sf3{animation:sf3 .56s steps(1) infinite}.walker .sf4{animation:sf4 .56s steps(1) infinite}@keyframes goneAtEnd{0%,98%{opacity:1}100%{opacity:0}}@keyframes shownAtEnd{0%,98%{opacity:0}100%{opacity:1}}.whileMoving{opacity:0;animation:goneAtEnd var(--dur,2.4s) linear both}.whenArrived{animation:shownAtEnd var(--dur,2.4s) linear both}.rig .v{display:none;position:absolute;left:0;top:0}.rig.down .vi-down,.rig.up .vi-up,.rig.left .vi-left,.rig.right .vi-right{display:block}.rig.mv .vi-down,.rig.mv .vi-up,.rig.mv .vi-left,.rig.mv .vi-right{display:none}.rig.mv.down .vw-down,.rig.mv.up .vw-up,.rig.mv.left .vw-left,.rig.mv.right .vw-right{display:block}.rig .shadow{position:absolute;left:18%;right:18%;bottom:-4px;height:8px;border-radius:100px;background:rgba(20,40,30,.25)}.k-A{fill:#f7e9c4}.k-B{fill:#d8b56f}
+@keyframes swap{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}.swap{animation:swap .3s both}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#efeff7;font-family:Inter,sans-serif;color:#022940">
+<header style="background:#8c3fff;padding:16px 16px 0;color:#fff">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<h1 style="margin:0;font-size:24px;font-weight:700;flex:1">Ranking da semana</h1>
+<a href="Pesquisar.dc.html" class="tap" aria-label="Pesquisar alunos" style="width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"></path></svg></a>
+<span class="gm" style="background:#c5ff40;color:#022940;border-radius:100px;padding:4px 10px;font-size:12px;font-weight:900;font-style:italic;white-space:nowrap">Fecha dom 23h59 · Brasília</span></div>
+<button class="tap" onClick="{{openRule}}" aria-haspopup="dialog" style="margin:8px 0 12px;width:100%;min-height:44px;display:flex;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:12px;padding:8px 12px;color:#fff;font:600 13px/1.35 Inter,sans-serif;cursor:pointer"><span aria-hidden="true" style="width:24px;height:24px;border-radius:100px;background:#fff;color:#8c3fff;font-weight:900;font-style:italic;display:flex;align-items:center;justify-content:center;flex:none">i</span><span style="flex:1"><b>Desempate:</b> com pontos iguais, fica na frente quem tem mais acertos na semana. Se empatar de novo, quem chegou primeiro aos pontos.</span></button>
+<div role="list" aria-label="Pódio" style="display:flex;align-items:flex-end;gap:8px">
+<a href="PerfilAluno.dc.html" role="listitem" aria-label="2º lugar, Marina, 2.130 pontos, 41 acertos. Abrir perfil" class="tap" style="text-decoration:none;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:13px;font-weight:700;color:#fff;text-align:center;line-height:1.2">Marina</span><span style="font-size:12px;color:#fff;opacity:.95;text-align:center;line-height:1.3">2.130<br>41 acertos</span><div class="gm" style="width:100%;height:70px;border-radius:14px 14px 0 0;background:#e1f0ff;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box"><span style="font-size:22px;font-weight:900;font-style:italic">2º</span></div></a><a href="PerfilAluno.dc.html" role="listitem" aria-label="1º lugar, Rafa, 2.410 pontos. Abrir perfil" class="tap" style="text-decoration:none;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:13px;font-weight:700;color:#fff;text-align:center;line-height:1.2">Rafa</span><span style="font-size:12px;color:#fff;opacity:.95;text-align:center;line-height:1.3">2.410</span><div class="gm" style="width:100%;height:96px;border-radius:14px 14px 0 0;background:#ffe140;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box"><span style="font-size:28px;font-weight:900;font-style:italic">1º</span></div></a><a href="PerfilAluno.dc.html" role="listitem" aria-label="3º lugar, Joana, 2.130 pontos, 38 acertos. Abrir perfil" class="tap" style="text-decoration:none;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="font-size:13px;font-weight:700;color:#fff;text-align:center;line-height:1.2">Joana</span><span style="font-size:12px;color:#fff;opacity:.95;text-align:center;line-height:1.3">2.130<br>38 acertos</span><div class="gm" style="width:100%;height:54px;border-radius:14px 14px 0 0;background:#ff7240;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;box-sizing:border-box"><span style="font-size:20px;font-weight:900;font-style:italic">3º</span></div></a>
+</div></header>
+<div aria-live="polite" style="position:absolute;left:0;right:0;top:274px;bottom:156px;overflow:auto;padding:10px 12px 0;box-sizing:border-box">
+<ol role="list" aria-label="{{listAria}}" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><li style="display:block"><a href="{{r.href}}" class="swap tap" aria-label="{{r.aria}}" style="text-decoration:none;color:#022940;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border-radius:14px;background:{{r.bg}};{{r.extra}}">
+<span style="width:40px;font-size:15px;font-weight:900;font-style:italic">{{r.pos}}</span>
+<span aria-hidden="true" style="width:32px;height:32px;border-radius:100px;background:{{r.av}};flex:none"></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:{{r.fw}}">{{r.name}}</span>
+<span style="font-size:12px;color:#546572">{{r.hits}}<sc-if value="{{r.tie}}" hint-placeholder-val="{{ false }}"><span style="margin-left:6px;padding:1px 6px;border-radius:100px;background:#ece0ff;color:#5b1fc2;font-weight:700">{{r.tieNote}}</span></sc-if></span></span>
+<span style="width:64px;text-align:right;font-size:15px;font-weight:700">{{r.pts}}</span></a></li></sc-for>
+</ol>
+<nav aria-label="Páginas do ranking" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0">
+<button class="tap" onClick="{{prev}}" aria-disabled="{{prevOff}}" style="min-width:48px;min-height:48px;border-radius:10px;border:1px solid #dcdcdc;background:#fff;font-size:18px;font-weight:700;cursor:pointer;opacity:{{prevOp}}" aria-label="Página anterior">‹</button>
+<span style="font-size:13px;color:#546572;text-align:center">{{pageLabel}}</span>
+<button class="tap" onClick="{{next}}" aria-disabled="{{nextOff}}" style="min-width:48px;min-height:48px;border-radius:10px;border:1px solid #dcdcdc;background:#fff;font-size:18px;font-weight:700;cursor:pointer;opacity:{{nextOp}}" aria-label="Próxima página">›</button>
+</nav></div>
+<div role="status" aria-label="Sua posição: {{myPos}}º, 1.318 pontos" class="gm" style="position:absolute;left:10px;right:10px;bottom:88px;height:58px;border-radius:14px;background:#c5ff40;display:flex;align-items:center;gap:10px;padding:0 12px;box-sizing:border-box;z-index:5">
+<span style="width:40px;font-size:15px;font-weight:900;font-style:italic">{{myPos}}º</span>
+<span aria-hidden="true" style="width:32px;height:32px;border-radius:100px;background:#00a3de;border:2px solid #000;box-sizing:border-box;flex:none"></span>
+<span style="flex:1;font-size:15px;font-weight:900">Você</span>
+<span style="font-size:12px;font-weight:700">{{myMove}}</span>
+<span style="width:64px;text-align:right;font-size:15px;font-weight:900">1.318</span></div>
+<sc-if value="{{rule}}" hint-placeholder-val="{{ false }}"><div onClick="{{closeRule}}" style="position:absolute;inset:0;background:rgba(2,41,64,.45);z-index:30"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="rule-t" class="swap" style="position:absolute;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:24px 24px 0 0;padding:14px 20px 28px;display:flex;flex-direction:column;gap:12px">
+<span aria-hidden="true" style="width:44px;height:5px;border-radius:100px;background:#dcdcdc;align-self:center"></span>
+<h2 id="rule-t" style="margin:0;font-size:20px;font-weight:800">Como funciona o desempate</h2>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+<li style="display:flex;gap:10px"><span style="width:28px;height:28px;border-radius:100px;background:#8c3fff;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none">1</span><span style="font-size:15px;line-height:1.45">Ganha quem fez <b>mais pontos</b> na semana.</span></li>
+<li style="display:flex;gap:10px"><span style="width:28px;height:28px;border-radius:100px;background:#8c3fff;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none">2</span><span style="font-size:15px;line-height:1.45">Pontos iguais: fica na frente quem tem <b>mais acertos</b> na semana.</span></li>
+<li style="display:flex;gap:10px"><span style="width:28px;height:28px;border-radius:100px;background:#8c3fff;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none">3</span><span style="font-size:15px;line-height:1.45">Acertos iguais também: fica na frente quem <b>chegou primeiro</b> àquela pontuação, pelo horário do servidor.</span></li></ol><p style="margin:12px 0 0;font-size:14px;line-height:1.45;color:#546572">Se alguém mudar de posição enquanto você troca de página, a lista não repete nem pula ninguém.</p>
+<p style="margin:0;font-size:13px;line-height:1.45;color:#546572">Assim ninguém divide posição. Exemplo do pódio: Marina e Joana têm 2.130 pontos, e a Marina fica em 2º porque acertou 41 contra 38.</p>
+<button class="tap" onClick="{{closeRule}}" style="min-height:52px;border-radius:12px;border:1px solid #dcdcdc;background:#fff;font:700 16px Inter,sans-serif;color:#022940;cursor:pointer">Entendi</button></div></sc-if>
+<nav aria-label="Navegação principal" style="position:absolute;left:0;right:0;bottom:0;height:76px;background:#fff;border-top:1px solid #dcdcdc;display:flex;align-items:flex-start;justify-content:space-around;padding-top:6px;box-sizing:border-box;z-index:20"><a href="Missoes.dc.html" class="tap" style="text-decoration:none;min-width:56px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#546572;font-size:11px;font-weight:600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#546572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path></svg>Missões</a><a href="Ranking.dc.html" class="tap" style="text-decoration:none;min-width:56px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#005c99;font-size:11px;font-weight:700"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#005c99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10h4v10M10 20V4h4v16M15 20v-7h4v7"></path></svg>Ranking</a><a href="Trilha.dc.html" class="tap" aria-label="Mapa" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;margin-top:-22px;gap:2px;color:#022940;font-size:11px;font-weight:700"><span class="gm" style="width:56px;height:56px;border-radius:100px;background:#00a3de;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#022940" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v9H3z"></path><path d="M3 12h18M10.5 12v3h3v-3"></path></svg></span>Mapa</a><a href="Conquistas.dc.html" class="tap" style="text-decoration:none;min-width:56px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#546572;font-size:11px;font-weight:600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#546572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3"></path></svg>Conquistas</a><a href="Perfil.dc.html" class="tap" style="text-decoration:none;min-width:56px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#546572;font-size:11px;font-weight:600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#546572" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path></svg>Perfil</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { page: 1, rule: false }; this.per = 8; this.total = 412; this.F = { 4: 'Bia S.', 6: 'Enzo P.', 7: 'Igor N.', 11: 'Caio L.', 23: 'Duda A.', 29: 'Lara M.', 41: 'Gabi R.', 52: 'Nico B.' }; }
+  renderVals() {
+    const S = this.state, per = this.per, pages = Math.ceil(this.total / per);
+    const names = ['Lucas', 'Bia', 'Davi', 'Clara', 'Theo', 'Lívia', 'Enzo', 'Sofia', 'Nina', 'Caio', 'Ana', 'Pedro', 'Luna', 'Gabi', 'Heitor', 'Lara'];
+    const avs = ['#f267d4', '#40ffd7', '#ffe140', '#ff7240', '#00a3de', '#c5ff40', '#ece0ff', '#e1f0ff'];
+    const rows = []; let prev = null;
+    for (let i = 0; i < per; i++) {
+      const idx = (S.page - 1) * per + i + 4; if (idx > this.total) break;
+      const me = idx === 37;
+      const base = (k) => (k <= 40 ? 2080 - (k - 4) * 23 : 1252 - (k - 40) * 3);
+      const k = idx % 5 === 0 ? idx - 1 : idx;
+      const pts = me ? 1318 : base(k);
+      let hits = Math.max(4, 170 - Math.floor(k * 0.38));
+      let tieNote = '';
+      if (!me && idx % 5 === 0) {
+        if (idx % 10 === 0) tieNote = 'empate: chegou depois';
+        else { hits -= 3; tieNote = 'empate: menos acertos'; }
+      }
+      if (prev && tieNote) { prev.tie = true; prev.tieNote = idx % 10 === 0 ? 'empate: chegou antes' : 'empate: mais acertos'; }
+      const nm = me ? 'você' : names[idx % names.length];
+      const r = { href: me ? 'Perfil.dc.html' : 'PerfilAluno.dc.html', pos: idx + 'º', name: me ? 'Você' : (this.F[idx] || names[idx % names.length] + ' ' + String.fromCharCode(65 + (idx % 26)) + '.'),
+        pts: pts.toLocaleString('pt-BR'), hits: hits + ' acertos', av: avs[idx % avs.length], fw: me ? 900 : 600,
+        bg: me ? '#c5ff40' : '#fff', extra: me ? 'border:3px solid #000;box-shadow:3px 3px 0 #000' : '',
+        tie: !!tieNote, tieNote,
+        aria: idx + 'º lugar, ' + nm + ', ' + pts + ' pontos, ' + hits + ' acertos' + (tieNote ? ', ' + tieNote : '') + (me ? '' : '. Abrir perfil') };
+      rows.push(r); prev = r;
+    }
+    rows.forEach((r) => { if (r.tie && !r.aria.includes('empate')) r.aria = r.aria.replace(' acertos', ' acertos, ' + r.tieNote); });
+    return {
+      rows, listAria: 'Página ' + S.page + ' de ' + pages,
+      pageLabel: 'Página ' + S.page + ' de ' + pages + ' · ' + this.total + ' alunos',
+      prev: () => S.page > 1 && this.setState({ page: S.page - 1 }), next: () => S.page < pages && this.setState({ page: S.page + 1 }),
+      prevOff: S.page <= 1 ? 'true' : 'false', nextOff: S.page >= pages ? 'true' : 'false',
+      prevOp: S.page <= 1 ? 0.4 : 1, nextOp: S.page >= pages ? 0.4 : 1,
+      myPos: 37, myMove: 'subiu 4', rule: !!S.rule, openRule: () => this.setState({ rule: true }), closeRule: () => this.setState({ rule: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

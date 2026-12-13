@@ -6,3 +6,4 @@ design-system/
 devloop/
 *.md
 package-lock.json
+docs/prototype/

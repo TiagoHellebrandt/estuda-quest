@@ -1616,6 +1616,520 @@
         "Done when: lint, typecheck, prettier e testes verdes; npx expo export --platform android termina sem erro."
       ],
       "passes": false
+    },
+    {
+      "id": "F13-T00",
+      "title": "Print das telas pelo navegador (npm run screens), com o lado a lado do protótipo",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "R14"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "web-harness"
+      ],
+      "touches": [
+        "package.json",
+        "package-lock.json",
+        "babel.config.js",
+        "app.json",
+        "scripts/screens.mjs",
+        "scripts/screens.recipes.mjs",
+        "scripts/screens.test.ts",
+        "src/lib/expoSecureStorage.web.ts",
+        "src/lib/expoSecureStorage.web.test.ts",
+        "docs/prototype/app/",
+        "jest.config.js"
+      ],
+      "priority": 1,
+      "notes": "Base da F13: sem print, ninguém confere o visual. A sessão do Claude Code provou o caminho em 13/12 numa cópia descartável: com react-native-web, react-dom e @expo/metro-runtime, o app abre no Chrome; faltaram só duas coisas: (1) 'Cannot use import.meta outside a module' no bundle web, resolvido com babel-preset-expo { unstable_transformImportMeta: true } no babel.config.js; (2) o expo-secure-store não tem implementação web, e o login dá 'Algo deu errado': resolvido com um adaptador web em memória. O msw/native intercepta o fetch no navegador sem mudança. O Chrome da VPS está em /usr/bin/google-chrome. As receitas entram pelas labels de acessibilidade (ex.: 'Ir para a tela de entrar', 'Seu e-mail', 'Sua senha', 'Entrar na conta', 'Salvar personagem', 'Baú 1, liberado', 'Alternativa A...', 'Próxima questão').",
+      "acceptanceCriteria": [
+        "Teste primeiro (commit vermelho antes): scripts/screens.test.ts confere que toda receita de scripts/screens.recipes.mjs aponta para um protótipo que existe em docs/prototype/screens/ e tem passos; src/lib/expoSecureStorage.web.test.ts confere guardar, ler e apagar no adaptador web.",
+        "npx expo install react-native-web react-dom @expo/metro-runtime (versões do SDK 54); playwright-core em devDependencies, sem baixar navegador: usa CHROME_PATH ou /usr/bin/google-chrome.",
+        "babel.config.js com babel-preset-expo e unstable_transformImportMeta: true; o app no Expo Go e o Jest seguem iguais (testes verdes e npx expo export --platform android sem erro).",
+        "src/lib/expoSecureStorage.web.ts: o mesmo contrato SecureStorage em memória, só no web (resolução .web.ts do Metro); o nativo segue no Keychain/Keystore.",
+        "scripts/screens.mjs: sobe npx expo start --web numa porta livre (nunca 8081, 8095 nem 8097), espera o bundle, abre o Chrome em 390 × 844, entra com a conta de demonstração do mock (DEMO_EMAIL e DEMO_PASSWORD lidos de mock/core/db.ts), roda as receitas pedidas, salva docs/prototype/app/<nome>.png e <nome>-compare.png (protótipo à esquerda, app à direita, mesmo tamanho), encerra o servidor pelo PID e sai com erro se uma receita falhar.",
+        "Receitas iniciais, cada uma com o protótipo: welcome (BoasVindas), login (Entrar), avatar (Avatar), map (Trilha), question (PerguntaAberta), wrong (PerguntaErrou), hint (PerguntaDica), result (Resultado), missions (Missoes), ranking (RankingNovo), profile (PerfilNovo). As tarefas seguintes da F13 ajustam os passos quando a navegação mudar.",
+        "package.json: script \"screens\": \"node scripts/screens.mjs\". Prettier e ESLint aceitam os arquivos novos.",
+        "Done when: lint, typecheck, prettier e testes verdes; npm run screens -- welcome map gera os quatro PNG na VPS; npx expo export --platform android sem erro."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T01",
+      "title": "Cabeçalho do jogo e barra de cinco abas, como no protótipo",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T01",
+        "S06",
+        "S12",
+        "S14",
+        "S15"
+      ],
+      "dependsOn": [
+        "F13-T00"
+      ],
+      "areas": [
+        "app-nav"
+      ],
+      "touches": [
+        "src/app/RootNavigator.tsx",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "src/content/pt-BR.extras.ts",
+        "src/features/*/screens/",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 2,
+      "notes": "Hoje o Mapa abre com três botões empilhados ('Ver meu perfil', 'Ver ranking', 'Missões do dia') e as telas têm um botão 'Voltar' no fim; o protótipo não tem nada disso.",
+      "acceptanceCriteria": [
+        "Barra de abas embaixo, como no protótipo: Missões, Ranking, Mapa (no centro, botão redondo maior, com contorno e ícone de baú), Conquistas e Perfil, com ícone e texto, a aba ativa destacada; tudo dentro da porta da feature flag.",
+        "Cabeçalho do jogo: título à esquerda; à direita o sino e os selos de streak (laranja, fogo) e de pontos (amarelo, losango), com contorno preto e sombra dura, valores do servidor (mesmos hooks de hoje).",
+        "Somem os três botões do Mapa e o botão 'Voltar' no fim das telas de aba; telas por cima das abas usam a seta de voltar no cabeçalho, como em Missoes.png.",
+        "A aba Conquistas abre a lista de conquistas (S11) com o que já existe; o visual dela é da F13-T06.",
+        "Referência: docs/prototype/screens/Trilha.png, docs/prototype/screens/Missoes.png, docs/prototype/screens/RankingNovo.png, docs/prototype/screens/PerfilNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- map missions ranking profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para map, missions, ranking, profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T02",
+      "title": "Personagem em pixel art, com 4 direções e passo, igual ao protótipo",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F09-T01",
+        "R15"
+      ],
+      "dependsOn": [
+        "F13-T00"
+      ],
+      "areas": [
+        "avatar"
+      ],
+      "touches": [
+        "package.json",
+        "package-lock.json",
+        "src/ui/",
+        "src/features/avatar/",
+        "src/app/avatarCatalog.ts",
+        "src/domain/",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 3,
+      "notes": "O app desenha o personagem como um círculo com cabeça e corpo; o protótipo usa um sprite em pixel art (SVG com crispEdges, classes k-o, k-h, k-s etc. em docs/prototype/source/Main.dc.html e Avatar.dc.html) com pele, cabelo (estilo e cor), roupa (cor), parte de baixo e as roupas de nível.",
+      "acceptanceCriteria": [
+        "Componente de personagem em pixel art (react-native-svg, instalado com npx expo install) que reproduz o sprite do protótipo pixel a pixel, nas 4 direções e com o quadro de passo, a partir dos mesmos dados do avatar de hoje (pele, cabelo, cor do cabelo, roupa, roupas de nível).",
+        "Usado em toda tela em que o protótipo mostra o personagem: Criar avatar, mapa, resultado, ranking e perfil (as tarefas de cada tela encaixam o componente).",
+        "Com 'reduzir movimento', o personagem não anima o passo.",
+        "Referência: docs/prototype/screens/Main.png, docs/prototype/screens/Avatar.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T03",
+      "title": "Mapa do dia em pixel art, com toque para andar, igual ao protótipo (S06)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F09-T02",
+        "S06",
+        "R15"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F13-T02"
+      ],
+      "areas": [
+        "map",
+        "block-map"
+      ],
+      "touches": [
+        "src/features/map/",
+        "src/features/block/screens/MapScreen.tsx",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.extras.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 4,
+      "notes": "Hoje o mapa é uma grade de blocos chapados (verde, bege, azul), baús com cadeado cinza e o personagem num círculo, com a lista de baús embaixo. O protótipo: chão em xadrez de dois verdes, caminho de areia com borda, árvores, lago e flores em pixel art; baú atual com o selo amarelo 'AGORA' e brilho; baú feito com o selo verde '5/5' e o visto; baú trancado cinza com o selo 'BAÚ N'; cartão 'Missões de hoje · 1 de 3' com barra, que abre; aviso 'Toque no baú que brilha para ir até ele'; o mapa rola e acompanha o personagem. O seletor de ritmo e a nota técnica de Mapa.dc.html são do protótipo, não do app: o app usa o ritmo Normal.",
+      "acceptanceCriteria": [
+        "Mapa em pixel art igual ao protótipo, com os blocos e o blocksCompleted reais (lógica de caminho e de baús de hoje mantida).",
+        "Tocar no baú atual faz o personagem andar pelo caminho, em 4 direções, com o passo, e abrir o baú ao chegar; com 'reduzir movimento', vai direto.",
+        "Sem a lista 'Baús' embaixo do mapa: os baús do mapa têm label e 48 dp, para leitor de tela.",
+        "Referência: docs/prototype/screens/Trilha.png, docs/prototype/screens/TrilhaDepois.png, docs/prototype/screens/Mapa.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- map gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para map; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T04",
+      "title": "Baú, pergaminho e questão iguais ao protótipo (S07)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F06-T02",
+        "F06-T03",
+        "F09-T03",
+        "S07"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F13-T02"
+      ],
+      "areas": [
+        "block-question"
+      ],
+      "touches": [
+        "src/features/block/",
+        "src/features/map/components/ChestReveal.tsx",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 5,
+      "notes": "Hoje a questão é uma lista de botões brancos com 'A) texto' e o timer em barra azul. O protótipo: cabeçalho 'Baú N' com seta e os selos; traços de progresso das 5 questões; chip da disciplina; cronômetro redondo; alternativas com a letra num quadrado; estados 'CERTA' (verde) e 'SUA RESPOSTA' (vermelho); folha 'Sair do baú agora?' com 'Continuar respondendo' e 'Voltar ao mapa'; o baú abre e o pergaminho vira o cartão da questão.",
+      "acceptanceCriteria": [
+        "Cada estado do protótipo: aberta com o cronômetro cheio, escolhida, acertou rápido, errou com a certa marcada, tempo esgotado, última questão, e a folha de sair do baú.",
+        "Certo e errado sempre com ícone e texto (regra do CLAUDE.md), sem cor de disciplina nas alternativas.",
+        "Timer, pontos, fila offline e dica continuam com as mesmas regras e os mesmos testes de regra.",
+        "Referência: docs/prototype/screens/Carta.png, docs/prototype/screens/CartaContinuar.png, docs/prototype/screens/PerguntaAberta.png, docs/prototype/screens/PerguntaEscolhida.png, docs/prototype/screens/PerguntaAcertou.png, docs/prototype/screens/PerguntaErrou.png, docs/prototype/screens/PerguntaTempo.png, docs/prototype/screens/PerguntaUltima.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- question wrong gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para question, wrong; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T05",
+      "title": "Dica e saída do app dentro da questão iguais ao protótipo (S08, S09)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F07-T02",
+        "F07-T03",
+        "F07-T04",
+        "F06-T06",
+        "S08",
+        "S09"
+      ],
+      "dependsOn": [
+        "F13-T04"
+      ],
+      "areas": [
+        "hint-ui"
+      ],
+      "touches": [
+        "src/features/hint/",
+        "src/features/block/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 6,
+      "notes": "Hoje a dica aparece num cartão branco com 'Ver dica' e '0 de 3 dicas hoje'. Seguir o protótipo em cada estado: IA escrevendo com Parar, dica padrão quando a IA falha, dicas de hoje acabaram com o caminho para o Plano, e o aviso neutro de saída do app.",
+      "acceptanceCriteria": [
+        "Cada estado do protótipo, com os textos dele.",
+        "A dica continua só depois de errar, com as mesmas regras de cota, 429 e offline.",
+        "Referência: docs/prototype/screens/PerguntaDica.png, docs/prototype/screens/PerguntaDicaPadrao.png, docs/prototype/screens/PerguntaSemDicas.png, docs/prototype/screens/PerguntaSaiuDoApp.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- hint gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para hint; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T06",
+      "title": "Resultado do bloco e conquistas iguais ao protótipo (S10, S11)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F06-T04",
+        "F08-T03",
+        "S10",
+        "S11"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F13-T02"
+      ],
+      "areas": [
+        "block-result",
+        "achievements"
+      ],
+      "touches": [
+        "src/features/block/screens/ResultScreen.tsx",
+        "src/features/block/",
+        "src/features/profile/",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 7,
+      "notes": "Hoje o resultado é um cartão branco 'Bloco concluído · 1 de 5 acertos · +15' e um botão. O protótipo: fundo roxo, 'BAÚ N · DISCIPLINA', título grande ('Bloco perfeito!' quando 5 de 5), personagem espiando, cartão 'Seus pontos' com Acertos, Pontos por acerto, Bônus rápido, Streak ativo e Total do bloco, linha 'Confirmado pelo servidor', linha de XP e nível, cartão amarelo da conquista nova, 'O próximo bloco já está carregado', botão lima 'Voltar ao mapa: baú N liberado' e os botões 'Voltar à trilha' e 'Ver ranking'.",
+      "acceptanceCriteria": [
+        "Títulos e linhas do protótipo com os valores reais do bloco (mesmas funções puras de pontos).",
+        "Aba Conquistas igual a Conquistas.png e ConquistasNovo.png; a conquista nova anima uma vez só, como hoje.",
+        "Referência: docs/prototype/screens/Resultado.png, docs/prototype/screens/Conquistas.png, docs/prototype/screens/ConquistasNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- result gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para result; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T07",
+      "title": "Missões do dia iguais ao protótipo (S12)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T05",
+        "S12"
+      ],
+      "dependsOn": [
+        "F13-T01"
+      ],
+      "areas": [
+        "missions"
+      ],
+      "touches": [
+        "src/features/missions/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 8,
+      "notes": "Hoje: três cartões brancos com barra cinza e 'Voltar'. O protótipo: cartão roxo de resumo com anel '1/3' e 'Renovam à meia-noite de Brasília · faltam ...', cartão de nível e XP, 'Feitas para você a partir das suas últimas respostas', cada missão com ícone colorido, selo '+50 XP', barra e 'Resgatar + 50 XP' (lima) quando completa, e 'Como funciona'.",
+      "acceptanceCriteria": [
+        "Cada parte do protótipo com os dados reais (missões padrão silenciosas e resgate de XP como hoje).",
+        "Referência: docs/prototype/screens/Missoes.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- missions gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para missions; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T08",
+      "title": "Ranking igual ao protótipo (S14)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T04",
+        "S14"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F13-T02"
+      ],
+      "areas": [
+        "ranking"
+      ],
+      "touches": [
+        "src/features/ranking/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 9,
+      "notes": "Hoje: lista de linhas brancas com avatar redondo e uma faixa lima 'Você ainda não pontuou nesta semana'. O protótipo: cabeçalho 'Ranking da semana' com busca; antes do 1º baú, o cartão com o personagem, 'Você ainda não está no ranking', o texto e 'Abrir o primeiro baú', e 'Quem está no topo agora'; com pontos, o ranking de Ranking.png com a minha linha fixa.",
+      "acceptanceCriteria": [
+        "Os dois estados do protótipo com os dados reais (useInfiniteQuery, aluno repetido uma vez só, como hoje).",
+        "Referência: docs/prototype/screens/Ranking.png, docs/prototype/screens/RankingNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- ranking gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para ranking; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T09",
+      "title": "Perfil, subiu de nível e streak perdido iguais ao protótipo (S13, S15, S16)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T02",
+        "F08-T03",
+        "F08-T06",
+        "S13",
+        "S15",
+        "S16"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F13-T02"
+      ],
+      "areas": [
+        "profile",
+        "level",
+        "streak"
+      ],
+      "touches": [
+        "src/features/profile/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 10,
+      "notes": "Hoje: 'Meu perfil' com um cartão laranja de streak, nível em barra cinza, roupas em camisetas cinza e conquistas em chips. O protótipo: cabeçalho azul com o personagem num quadro, nome, nível, pontos da semana, barra de XP e seguidores; cartão '0 dias de streak' com a gota; 'Abrir o primeiro baú'; Conquistas 'N de 3' com cadeados; Guarda-roupa 'N de 7' com as sombras das roupas por nível.",
+      "acceptanceCriteria": [
+        "Cada parte do protótipo com os dados reais.",
+        "Subiu de nível, coleção completa e streak perdido como nos protótipos.",
+        "Referência: docs/prototype/screens/Perfil.png, docs/prototype/screens/PerfilNovo.png, docs/prototype/screens/SubiuNivel.png, docs/prototype/screens/SubiuNivelMax.png, docs/prototype/screens/StreakPerdido.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T10",
+      "title": "Boas-vindas, Entrar e Criar avatar iguais ao protótipo (S01, S02, S05)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F04-T03",
+        "F09-T01",
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "dependsOn": [
+        "F13-T02"
+      ],
+      "areas": [
+        "auth",
+        "avatar"
+      ],
+      "touches": [
+        "src/features/auth/",
+        "src/features/avatar/",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 11,
+      "notes": "Hoje: 'Estuda Quest' e um botão 'Entrar' num fundo cinza; Criar avatar com círculos roxos. O protótipo: céu com nuvens, grama e o personagem; três passos com pontos, 'Pular', 'Continuar' e 'Já tenho conta'; em Entrar, o personagem tapa os olhos quando o campo de senha está em foco; em Criar avatar, o personagem grande e pequeno sobre o céu, o selo 'VISUAL BÁSICO', Pele, Cabelo (Curto, Longo, Coque, Cacheado, Boné), Cor do cabelo, Cor da roupa, Parte de baixo, e 'Começar a trilha'.",
+      "acceptanceCriteria": [
+        "Cada parte do protótipo; login, refresh e PUT /me/avatar como hoje.",
+        "Referência: docs/prototype/screens/BoasVindas.png, docs/prototype/screens/Entrar.png, docs/prototype/screens/Avatar.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- welcome login avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para welcome, login, avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T11",
+      "title": "Plano, carregando, erro e sem internet iguais ao protótipo (S17 e estados)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F07-T03",
+        "F10-T02",
+        "F05-T04",
+        "S17"
+      ],
+      "dependsOn": [
+        "F13-T01"
+      ],
+      "areas": [
+        "skeletons",
+        "hint-ui"
+      ],
+      "touches": [
+        "src/features/hint/screens/PlanScreen.tsx",
+        "src/ui/ScreenState.tsx",
+        "src/ui/Skeleton.tsx",
+        "src/ui/OfflineBanner.tsx",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 12,
+      "notes": "Seguir Plano.png, Estados.png (carregando, erro e limite) e Offline.png (faixa 'Sem internet' com 'Ver fila').",
+      "acceptanceCriteria": [
+        "Cada estado do protótipo; skeleton em vez de spinner como hoje.",
+        "Adicionar a receita 'plan' ao scripts/screens.recipes.mjs.",
+        "Referência: docs/prototype/screens/Plano.png, docs/prototype/screens/Estados.png, docs/prototype/screens/Offline.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- plan gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para plan; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
+    },
+    {
+      "id": "F13-T12",
+      "title": "Telas P2 iguais ao protótipo: criar conta, recuperar senha, pesquisa, seguidores, configurações e notificações",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F11-T01",
+        "F11-T02",
+        "F11-T03",
+        "S03",
+        "S04",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F11-T01",
+        "F11-T02",
+        "F11-T03"
+      ],
+      "areas": [
+        "social",
+        "settings"
+      ],
+      "touches": [
+        "src/features/auth/screens/SignUpScreen.tsx",
+        "src/features/auth/screens/RecoverPasswordScreen.tsx",
+        "src/features/social/",
+        "src/features/settings/",
+        "src/ui/",
+        "src/content/pt-BR.extras.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 13,
+      "notes": "P2: só depois das telas P0 da F13 e da F11.",
+      "acceptanceCriteria": [
+        "Cada tela e estado vazio do protótipo.",
+        "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
+        "Referência: docs/prototype/screens/CriarConta.png, docs/prototype/screens/RecuperarSenha.png, docs/prototype/screens/Pesquisar.png, docs/prototype/screens/PesquisarVazio.png, docs/prototype/screens/PerfilAluno.png, docs/prototype/screens/Seguindo.png, docs/prototype/screens/SeguindoVazio.png, docs/prototype/screens/Configuracoes.png, docs/prototype/screens/Notificacoes.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- signup recover search settings gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para signup, recover, search, settings; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "passes": false
     }
   ]
 }
