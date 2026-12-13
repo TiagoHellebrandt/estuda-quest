@@ -63,3 +63,4 @@
 - [063 F13-T08 — FAILED: red (work kept on devloop/app/F13-T08 for a fix-forward)](063-F13-T08.md)
 - [064 F13-T06 — FAILED: red (work discarded)](064-F13-T06.md)
 - [065 F13-T09a — PASSED](065-F13-T09a.md)
+- [066 F13-T04 — FAILED: red (the submission stays on devloop/app/F13-T04)](066-F13-T04.md)
