@@ -1213,3 +1213,9 @@ REVIEW: FAIL
 - Commits: `e9ecd8c` e `978ca9a` (vermelhos), `1fe78a7` e `41261ee` (código). Por engano, a remoção do `OutfitLayer.tsx` entrou no commit de teste `978ca9a` (o `git rm` estava no índice); o histórico não foi reescrito.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npm run screens -- avatar` ok, o personagem bate com o do protótipo; o resto da tela é da F13-T09.
 - Para as próximas F13: use `<PixelCharacter look={...} facing walking width />` (largura em dp, altura = largura × 22/16; 144 é o grande do Avatar, 32 o do mapa da Trilha) ou o `Avatar` (caixa quadrada). Mão nos olhos: `coverEyes`. As roupas seguem o nível (2 boné … 8 coroa). No Jest, a cor de um `Rect` do react-native-svg chega ao host como `{ payload: 0xAARRGGBB }` (ver o `hexOf` de `PixelCharacter.test.tsx`); `screen.container.queryAll` substitui o `UNSAFE_root` no RNTL 14.
+
+## 2026-12-13 - F13-T02 - conflito de merge com a integração (srv2170663/w1)
+
+- Feito: resolvidos os marcadores em `design-system/tokens.json`, `src/theme/tokens.ts` e `design-system/preview.html`. A integração (F13-T07) tinha criado `cor.pixel.sombra` (silhueta da roupa que não veio) no mesmo lugar onde a story pôs as cores do personagem; ficaram os dois lados. `preview.html` foi regerado com `generate_preview.py`, não editado à mão.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: em tokens.json, os dois lados do conflito são irmãos no mesmo objeto; juntar com `},` entre eles e conferir com `json.load`.
