@@ -1300,7 +1300,6 @@
       "id": "F12-T01",
       "title": "README com Como trabalhei e plano do SonarQube",
       "priority": 48,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R14"
@@ -1318,7 +1317,9 @@
       "acceptanceCriteria": [
         "Não se aplica (documento); só o que de fato aconteceu, sem dado pessoal"
       ],
-      "notes": ""
+      "claimed": true,
+      "notes": "README com Como trabalhei, plano do SonarQube (descrito como plano, não ligado) e como rodar; documento, sem teste; verify --quick verde",
+      "passes": false
     },
     {
       "id": "F12-T02",
