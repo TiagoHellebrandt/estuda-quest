@@ -38,7 +38,8 @@ reenvio usa o mesmo uuid e o servidor ignora a duplicata. Até o servidor confir
 ## 5. API mock
 
 MSW dentro do app, com os mesmos handlers no Jest e as falhas do PDF: um comando só (`npx expo start`), sem servidor
-à parte. **Risco:** confirmar na spec que o MSW intercepta o `expo/fetch`; se não, a dica ganha um mock próprio.
+à parte. **Risco:** o MSW pode não interceptar o `expo/fetch`; nesse caso a porta da dica chama direto o gerador do mock
+([DATA-API](docs/DATA-API.md)), e o resto do app não muda.
 
 ## 6. Dica de IA: pré-gerada em lote, servida em streaming
 

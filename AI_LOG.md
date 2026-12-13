@@ -155,9 +155,19 @@ critério, e abrir o relatório com a nota comparada à anterior.
 
 **Para quê:** conferir se os ajustes da primeira revisão resolveram os problemas e achar o que ainda contraria o case.
 
-**Resultado:** nota 6,5 de 10. O Tiago aprovou nove ajustes: dica só depois de errar, ADR com as decisões centrais,
-pontos 18 com streak, motivo do Expo nas palavras dele, este registro com os porquês, o `.pyc` fora do repositório,
-os prints dos protótipos, a seção "Como trabalhei" no README e as decisões de pontos, XP e roupas.
+**Resultado:** nota 6,5 de 10. O Tiago aprovou nove ajustes, cada um com o seu porquê:
+
+- **Dica só depois de errar:** o PDF pede "Dica ao errar"; antes de responder, a dica deixaria o aluno comparar
+  alternativas até achar a certa.
+- **ADR com as decisões centrais primeiro:** o avaliador procura ali o que o PDF exige (fila offline, mock, dica em
+  streaming, desempate, pontos); os extras foram para o fim.
+- **Pontos 18 com streak:** a folha mostrava 15 e contrariava o multiplicador 1,2 aprovado.
+- **Motivo do Expo nas palavras dele:** o PDF pede o CLI, então a troca precisa ser uma escolha explicada.
+- **Este registro com os porquês:** sem eles, uma correção parece só obediência, e não decisão.
+- **O `.pyc` fora do repositório:** trazia um caminho local da máquina.
+- **Prints dos protótipos:** os protótipos estavam só fora do repositório, e quem avalia não teria como vê-los.
+- **Seção "Como trabalhei" no README:** mostrar o processo (aprovação por etapa e devloop) sem precisar ler o log.
+- **Decisões de pontos, XP e roupas:** fechar os números antes do código, para os testes terem um valor certo.
 
 ### 12. Começar a implementação pelo devloop (12/12/2026, Claude Code)
 
@@ -257,6 +267,10 @@ Os erros M1 a M4 levam o prefixo M (Mac) para não colidir com a numeração da 
 
 Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, o commit que o faz passar.
 
+Os hashes são os do `devloop/app/main`. O loop reescreve os commits da tarefa ao integrar (sem squash, mas tirando os
+registros do meio), e os primeiros registros das F06-T02 e F06-T03 citavam hashes do branch da tarefa, que não ficam
+no histórico; foram trocados pelos hashes integrados em 13/12/2026, na revisão dos pontos da segunda revisão isolada.
+
 | Tarefa | Teste primeiro | O que a IA errou ou inventou | Recusado |
 |---|---|---|---|
 | F01-T01 Projeto Expo SDK 54, TypeScript strict, ESLint sem any, Prettier | `3cd8ae9` (vermelho) → `4afab42` (verde) | Erro 18: pacotes fora do SDK 54 e ferramentas nas dependências do app. | Nada |
@@ -287,6 +301,6 @@ Cada tarefa do [SDD](docs/SDD.md) tem um commit com o teste falhando e, depois, 
 | F05-T03 Totais confirmados mais pendentes, com número animado | `294a52c` (vermelho) → `25ea8b8` (verde) | Nada | Nada |
 | F05-T04 Faixa Sem internet e sessão salva ao abrir sem rede | `3d9366a` (vermelho) → `5e0fdbc` (verde) | Nada | Nada |
 | F06-T01 Busca do bloco e pré-carga do próximo, salvos para offline | `f69fd3e` (vermelho) → `a561303` (verde) | O wrapper do teste vermelho era uma arrow sem nome e o lint barrou (react/display-name); corrigido no verde, sem mudar o que o teste prova | Nada |
-| F06-T02 Questão com timer por dificuldade e resposta na hora (S07) | `29c81c8` (vermelho) → `e188d39` e `4b0bac7` (verde); `5921ed3` (vermelho) → `2719ab3` (verde) | O mock automático do jest-expo devolve undefined no randomUUID do expo-crypto; o jest.setup passou a gerar o uuid v4 pelo Node. A tentativa 001 não fez commit (o hook do Bash apontava para um guard.py que não existia no worktree). A tentativa 003 juntou os dois commits verdes num `wip` e citou aqui hashes fora do histórico, e a revisão barrou; nesta tentativa os dois commits originais (`b6c6989`, `b531218`) voltaram por cherry-pick, com a hora de autoria original e hashes novos. A IA também importou o Ionicons direto na feature; a revisão barrou e o ícone passou para `Icon` em `src/ui`. No teste novo de dois toques, a IA primeiro disparou dois `fireEvent.press` sem esperar e o teste falhou pelo motivo errado (fila vazia); passou para o hook, e a guarda foi conferida trocando `stateRef` por `state` (o teste falha com 2 itens) | Nada |
-| F06-T03 Timer zerado: errada, gabarito e dica liberada | `605d8b8` (vermelho) → `0dc093a` (verde) | O "relógio falso" virou um `clock` injetado no `createTestServices` (o `jest.useFakeTimers` depois de montar a tela não move o setInterval já criado com timer real). Sem toque, a alternativa enviada é `''` (TIMED_OUT_ALTERNATIVE_ID): o schema aceita, o mock conta como errada e a dica cai na dica geral. O efeito do timer zerado ficou sem lista de dependências, com o comentário do porquê (o `submit` muda a cada render e o stateRef impede a resposta dobrada) | Nada |
+| F06-T02 Questão com timer por dificuldade e resposta na hora (S07) | `29c81c8` (vermelho) → `944780b` e `e057c23` (verde); `9f0137f` (vermelho) → `d62ee43` (verde) | O mock automático do jest-expo devolve undefined no randomUUID do expo-crypto; o jest.setup passou a gerar o uuid v4 pelo Node. A tentativa 001 não fez commit (o hook do Bash apontava para um guard.py que não existia no worktree). A tentativa 003 juntou os dois commits verdes num `wip` e citou aqui hashes fora do histórico, e a revisão barrou; nesta tentativa os dois commits originais voltaram por cherry-pick, com a hora de autoria original e hashes novos. A IA também importou o Ionicons direto na feature; a revisão barrou e o ícone passou para `Icon` em `src/ui`. No teste novo de dois toques, a IA primeiro disparou dois `fireEvent.press` sem esperar e o teste falhou pelo motivo errado (fila vazia); passou para o hook, e a guarda foi conferida trocando `stateRef` por `state` (o teste falha com 2 itens) | Nada |
+| F06-T03 Timer zerado: errada, gabarito e dica liberada | `f58cf94` (vermelho) → `8d5a643` (verde) | O "relógio falso" virou um `clock` injetado no `createTestServices` (o `jest.useFakeTimers` depois de montar a tela não move o setInterval já criado com timer real). Sem toque, a alternativa enviada é `''` (TIMED_OUT_ALTERNATIVE_ID): o schema aceita, o mock conta como errada e a dica cai na dica geral. O efeito do timer zerado ficou sem lista de dependências, com o comentário do porquê (o `submit` muda a cada render e o stateRef impede a resposta dobrada) | Nada |
 | F06-T04 Resultado do bloco (S10) | `c64f839` (vermelho) → `665ae78` (verde) | A primeira versão abria o resultado com um `useEffect` na fase `finished` e um `eslint-disable` de `exhaustive-deps`; antes do commit, a IA trocou por um aviso no `next` do `useBlockRun` (`onFinished` com o resumo), que dispara uma vez só e sem desligar regra do lint. Os pontos do resultado são os otimistas das 5 respostas; o total do aluno o servidor corrige depois | Nada |
