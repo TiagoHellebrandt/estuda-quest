@@ -1070,3 +1070,9 @@ QA: SKIPPED (QA disabled)
 - Arquivos: `mock/polyfills.test.ts`, `mock/polyfills.ts`, `index.ts`, `AI_LOG.md`, `devloop/queue.json`, `devloop/progress.md`.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npx jest mock/polyfills.test.ts` 4/4; `npx expo export --platform android` sem erro.
 - Aprendizado: com `AI_LOG.md merge=union` no `.gitattributes`, o cherry-pick do código não conflita mais; o caminho revert + cherry-pick continua o certo quando o `wip` junta teste e código.
+## 2026-12-13 - F11-T03 - Configurações e Notificações ligadas ao perfil (srv2170663/w2)
+
+- Feito: rotas `Settings` e `Notifications` (modais, `src/app/SettingsRoutes.tsx`); Perfil → Configurações → Notificações, Plano e Sair da conta. Preferências em `src/store/settings.ts` (persistidas). Notificações abre vazia (sem rota no contrato).
+- Sair da conta (`src/app/logout.ts`): envia a fila antes; com resposta pendente não sai e avisa; saindo, zera fila, totais e cache.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format). Teste `3630a80` vermelho antes do código `76f4e2f`.
+- Aprendizado: botão novo que chega a um caminho nunca usado (aqui, `auth.logout`) pede conferir o que sobra no aparelho. A lista de conquistas já animadas é por aparelho e não é zerada ao sair.
