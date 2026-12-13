@@ -1124,3 +1124,10 @@ REVIEW: FAIL
 - Commits: `4f3ce04` (deps), `278e63a` (teste vermelho: `Cannot find module`), `d2c6110` (código).
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npm run screens` 11/11 ok; `npx expo export --platform android` sem erro.
 - Aprendizado: `npm run screens -- <nome> --labels` lista as labels visíveis no fim da receita (e na falha, com `<nome>-failed.png`, fora do git); é o jeito de escrever passos novos. O Jest só transforma `.mjs` com o `transform` extra do `package.json`. O `babel-preset-expo` precisa estar no topo do `node_modules` para o `babel.config.js` (o Jest usa o preset interno do `expo` e não lê o `babel.config.js`). As questões do mock têm 4 alternativas; na primeira (química), a A é errada.
+
+## 2026-12-13 - F13-T01 - cabeçalho do jogo e barra de cinco abas (srv2170663/w1)
+
+- Feito: `GameHeader`, `TabBar`, `GameIcon` e `Flame` em `src/ui` (`react-native-svg`); `src/app/TabsNavigator.tsx` (bottom tabs, abre no Mapa), `MapRoute.tsx`, `useScreenErrorLayout.tsx`; `AchievementsScreen`; `src/store/useGameSeals.ts` e `seedTotals` no domínio; seta no cabeçalho nas telas por cima das abas; tokens novos com origem "protótipo".
+- Commits: `ae92767` (dep), `29e86d3` e `9c6d835` (vermelhos), `3ab7edb` e o seguinte (código).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npm run screens` map, missions, ranking e profile ok; `expo export --platform android` sem erro.
+- Para as próximas F13: rota nova de aba é `Tabs` (`popTo('Tabs', { screen: 'Map' })`); cabeçalho é `<Screen header={<GameHeader … {...useGameSeals()} />}>`; nos protótipos, `.gm` soma o contorno por fora (56 vira 62) e os `<a>` de 44 viram 46. O miolo do Mapa, Missões, Ranking e Perfil ainda é o antigo (T03, T07, T08, T09).
