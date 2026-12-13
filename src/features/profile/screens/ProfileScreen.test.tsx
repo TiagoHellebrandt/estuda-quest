@@ -50,3 +50,23 @@ describe('Selos no perfil (S15)', () => {
     expect(screen.queryByLabelText(/Conquista liberada/)).toBeNull();
   });
 });
+
+describe('Nível e roupas no perfil (S15)', () => {
+  it('mostra o nível e o XP que falta no nível', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 650; // nível 3 com 150 de 400
+    await open();
+    expect(await screen.findByText('Nível 3')).toBeOnTheScreen();
+    expect(screen.getByLabelText('XP do nível 3: 150 de 400')).toBeOnTheScreen();
+  });
+
+  it('roupa bloqueada aparece em sombra, sem o nome, com o nível que a libera', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 500; // nível 3: roupas dos níveis 2 e 3
+    await open();
+    expect(await screen.findByLabelText('Roupa liberada: Boné de estudante')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Roupa liberada: Óculos redondos')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Roupa bloqueada, libera no nível 4')).toBeOnTheScreen();
+    expect(screen.getByTestId('outfit-shadow-outfit-3')).toBeOnTheScreen();
+    expect(screen.queryByText('Moletom da turma')).toBeNull();
+    expect(screen.getAllByLabelText(/Roupa bloqueada/)).toHaveLength(5);
+  });
+});
