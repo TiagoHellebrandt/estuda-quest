@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F13-T06",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "37f92e0",
+  "at": "2026-12-13T23:15:01Z",
+  "wallSeconds": 455,
+  "agent": {
+    "turns": 41,
+    "costUsd": 1.9223561999999998,
+    "durationMs": 297644,
+    "inputTokens": 80,
+    "outputTokens": 18292,
+    "cacheReadTokens": 3592581,
+    "cacheWriteTokens": 104710,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 32,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: rebuilds two areas (resultado do bloco e conquistas) that already cover F06-T04 and F08-T03, with pixel-level prototype fidelity checked side by side.); last attempt, but fable already built 3 in 24 h (models.topPerDay)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 977,
+        "cpuSec": 11.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5302,
+        "cpuSec": 210.0,
+        "seconds": 303,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 754,
+        "cpuSec": 9.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 5518,
+        "cpuSec": 83.0,
+        "seconds": 30,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 2039,
+        "cpuSec": 6.0,
+        "seconds": 66,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5518,
+    "cpuSec": 319.0,
+    "sampleSeconds": 425,
+    "pressureAtStart": {
+      "memAvailMb": 5067,
+      "swapUsedMb": 0,
+      "load1": 4.19,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 24.75,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4442,
+      "swapUsedMb": 0,
+      "load1": 5.09,
+      "psiMemSome10": 0.32,
+      "psiCpuSome10": 44.23
+    }
+  }
+}
