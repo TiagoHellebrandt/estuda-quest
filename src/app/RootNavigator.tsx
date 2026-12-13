@@ -13,12 +13,16 @@ import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
 import { useMe } from '@/features/hint/hooks/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
+<<<<<<< HEAD
 import { DayMap } from '@/features/map/components/DayMap';
 import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
 import { LevelUpCelebration } from '@/features/profile/components/LevelUpCelebration';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
+=======
+import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
+>>>>>>> 3727a8d (wip: F08-T02 - previous work)
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
@@ -109,9 +113,20 @@ export function RootNavigator() {
               name="GamificationUnavailable"
               component={GamificationUnavailableScreen}
             />
+<<<<<<< HEAD
           )
         ) : expired ? (
           [login, welcome]
+=======
+            <Stack.Screen
+              name="Result"
+              component={ResultScreen}
+              options={{ presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen name="Plan" component={PlanScreen} options={{ presentation: 'modal' }} />
+            <Stack.Screen name="Profile" component={ProfileScreen} />
+          </>
+>>>>>>> 3727a8d (wip: F08-T02 - previous work)
         ) : (
           [welcome, login]
         )}

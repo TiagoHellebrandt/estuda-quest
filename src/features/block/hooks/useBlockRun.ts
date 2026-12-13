@@ -1,5 +1,7 @@
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 
+import { meQuery } from '@/api/me';
 import {
   answerQuestion,
   blockSummary,
@@ -22,7 +24,12 @@ import { useLeftApp } from './useLeftApp';
  * antes do toque, a questão conta como errada e entra na fila do mesmo jeito.
  */
 export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) => void) {
-  const { clock, queue, sender } = useServices();
+  const { clock, queue, sender, http } = useServices();
+  // O ×1,2 do otimista vem do último streak do servidor; sem /me ainda, sem multiplicador.
+  const streakActive = useQuery({
+    ...meQuery(http),
+    select: (me) => me.progress.streak.activeForMultiplier,
+  }).data;
   const [state, setState] = useState<BlockRunState>(startBlockRun);
   const stateRef = useRef(state); // dois toques antes do novo render contam uma vez só
   // answerId de cada questão respondida: a dica (S08) é pedida sobre essa resposta.
@@ -42,9 +49,7 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
     setState(next);
   };
 
-  // TODO(F08-T02): ligar o streak do /me aqui. Até lá o otimista fica sem o multiplicador e o
-  // servidor corrige sem piscar.
-  const context = { streakActive: false, leftApp };
+  const context = { streakActive: streakActive ?? false, leftApp };
 
   /** Grava a resposta decidida e a põe na fila; o mesmo estado (segundo toque) não faz nada. */
   const submit = (current: BlockRunState, next: BlockRunState) => {

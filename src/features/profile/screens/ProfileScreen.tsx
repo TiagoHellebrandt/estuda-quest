@@ -4,6 +4,7 @@ import { texts } from '@/content/pt-BR';
 import type { RootStackParams } from '@/lib/navigation';
 import { Button, Screen, ScreenState, Text } from '@/ui';
 
+<<<<<<< HEAD
 import { AchievementBadges } from '../components/AchievementBadges';
 import { LevelCard } from '../components/LevelCard';
 import { OutfitCollection } from '../components/OutfitCollection';
@@ -23,6 +24,17 @@ export function ProfileScreen({ navigation }: Props) {
       : achievements.isError || level.isError
         ? 'error'
         : 'loading';
+=======
+import { StreakCard } from '../components/StreakCard';
+import { useStreak } from '../hooks/useStreak';
+
+type Props = NativeStackScreenProps<RootStackParams, 'Profile'>;
+
+/** S15 Perfil, por enquanto com o streak (R03) e o streak perdido (S16). Selos e roupas vêm depois. */
+export function ProfileScreen({ navigation }: Props) {
+  const { query, online } = useStreak();
+  const status = query.data ? 'ready' : query.isError ? 'error' : 'loading';
+>>>>>>> 3727a8d (wip: F08-T02 - previous work)
 
   return (
     <Screen scroll>
@@ -30,6 +42,7 @@ export function ProfileScreen({ navigation }: Props) {
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
+<<<<<<< HEAD
         skeleton={<ProfileSkeleton />}
         error={{
           title: texts.profile.loadError,
@@ -49,6 +62,22 @@ export function ProfileScreen({ navigation }: Props) {
         ) : null}
         {level.data ? <OutfitCollection outfits={level.data.outfits} /> : null}
         {achievements.data ? <AchievementBadges unlocked={achievements.data} /> : null}
+=======
+        error={{
+          title: texts.profile.loadError,
+          retryLabel: texts.profile.retry,
+          onRetry: () => void query.refetch(),
+        }}
+      >
+        {query.data ? (
+          <StreakCard
+            current={query.data.current}
+            view={query.data.view}
+            online={online}
+            onRestart={() => navigation.navigate('Block', { afterBlockId: null })}
+          />
+        ) : null}
+>>>>>>> 3727a8d (wip: F08-T02 - previous work)
       </ScreenState>
       <Button
         variant="secondary"

@@ -846,3 +846,13 @@ REVIEW: FAIL
 - Testes: `src/app/map.test.tsx` (AppRoot + mock: baús aberto/liberado/trancado, abrir o bloco depois de andar); `a11y.test.tsx` entra pelo baú `mapText.chest(1, 'next')`. Commits `17e9c2f` (vermelho) → `daa3e5a` (verde).
 - Gates: `verify --quick` GREEN (typecheck 5s, lint 6s, unit 15s, format 3s), 466 testes.
 - Aprendizados: sem `renderMap` a lista P0 continua, e os testes da feature block seguem nela. Nos testes pelo `AppRoot`, prefira o baú 1 com o mock em `blocksCompleted = 0`: o personagem anda 150 ms por casa com timers reais, e baús longe passam do tempo do `findBy`. O label do baú do mapa é `mapText.chest(n, estado)` de `pt-BR.extras.ts`.
+## 2026-12-13 - F08-T02 - claimed de novo após MERGE CONFLICT (srv2170663/w2)
+- O harness juntou a tentativa anterior num `wip` (4122bf4) com conflito no AI_LOG (linha da F07-T04 entrou na integração). Seguindo o precedente da F07-T04/F08-T01: reset para a integração (c1430bc) e `git cherry-pick` dos originais na ordem: `5620d66 dbff75d afb0f2c` → `0e0003e bb610f2 d5bf25f` (testes vermelhos conferidos: módulos `streakView`/`ProfileScreen` ausentes e ×1,2 falhando), depois `e2cc5cb` → `04abd1c` (verde) e `94264e3` → `e989722` (AI_LOG).
+- Conflito do AI_LOG: mantidas as duas linhas (F07-T04 da integração e F08-T02), com os hashes da F08-T02 trocados pelos deste branch.
+- Gates: `verify --quick` verde (typecheck, lint, unit 350 testes, format).
+
+## 2026-12-13 - F08-T02 - claimed de novo após o segundo MERGE CONFLICT (srv2170663/w2)
+- O harness juntou de novo a tentativa num `wip` (6c94b78), agora com conflito no AI_LOG contra a linha da QC-01. Mesmo caminho: reset para a integração (5b60c8f) e `git cherry-pick` dos originais na ordem: `0e0003e bb610f2 d5bf25f` → `27ca2e7 e91b9a2 6daf091` (vermelho conferido: `streakView` e `ProfileScreen` ausentes, ×1,2 dá 15 em vez de 18), depois `04abd1c` → `849be14` (verde), `e989722` → `a1ceb7d` (AI_LOG, com as linhas da QC-01 e da F08-T02) e o commit de claim.
+- O código ficou idêntico ao do `wip` (diff vazio fora de AI_LOG e devloop).
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: rodar o teste vermelho com `--forceExit` e um arquivo por vez; sem isso o Jest não sai depois de falhar e o `timeout` mata tudo sem mostrar nada.

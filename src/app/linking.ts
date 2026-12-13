@@ -8,11 +8,11 @@ export const SCHEME = 'estudaquest';
 /**
  * Links do app. estudaquest://block abre o próximo bloco do aluno; o E2E do Maestro entra por
  * ele enquanto o Mapa não tem a lista de baús. Sem sessão, a tela do bloco não existe e o link
- * não leva a lugar nenhum.
+ * não leva a lugar nenhum. estudaquest://profile abre o perfil com o streak (S15, S16).
  */
 export const linking: LinkingOptions<RootStackParams> = {
   prefixes: [`${SCHEME}://`],
-  config: { screens: { Block: 'block' } },
+  config: { screens: { Block: 'block', Profile: 'profile' } },
   getStateFromPath(path, options) {
     const state = getStateFromPath(path, options);
     if (!state) return state;

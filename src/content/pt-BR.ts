@@ -26,6 +26,7 @@ export const texts = {
   map: {
     title: 'Mapa do dia',
     openProfile: 'Ver meu perfil',
+<<<<<<< HEAD
     openProfileA11y: 'Abrir o meu perfil com as conquistas',
     openRanking: 'Ver ranking',
     openRankingA11y: 'Abrir o ranking da semana',
@@ -79,6 +80,9 @@ export const texts = {
         'O servidor ainda não conta esta missão como concluída. Tente de novo daqui a pouco.',
       other: 'Não deu para resgatar agora. Tente de novo.',
     },
+=======
+    openProfileA11y: 'Abrir o meu perfil com o streak',
+>>>>>>> 3727a8d (wip: F08-T02 - previous work)
   },
   profile: {
     title: 'Meu perfil',
@@ -86,6 +90,7 @@ export const texts = {
     retry: 'Tentar de novo',
     back: 'Voltar',
     backA11y: 'Voltar para o mapa',
+<<<<<<< HEAD
     level: (level: number) => `Nível ${level}`,
     xp: (current: number, needed: number) => `${current} de ${needed} XP`,
     xpA11y: (level: number, current: number, needed: number) =>
@@ -124,6 +129,19 @@ export const texts = {
     close: 'Fechar a conquista',
     continue: 'Continuar',
     continueA11y: 'Continuar jogando',
+=======
+  },
+  streak: {
+    days: (n: number) => (n === 1 ? '1 dia de streak' : `${n} dias de streak`),
+    counted: 'Hoje já contou.',
+    pending: 'Responda hoje para manter o streak.',
+    none: 'Responda um bloco para começar o seu streak.',
+    offline: 'Atualiza quando a internet voltar.',
+    lostTitle: 'Streak perdido',
+    lostMessage: 'Sua sequência voltou para zero. Responda um bloco hoje para começar de novo.',
+    restart: 'Começar de novo',
+    restartA11y: 'Responder um bloco para começar um novo streak',
+>>>>>>> 3727a8d (wip: F08-T02 - previous work)
   },
   block: {
     progress: (n: number, total: number) => `Questão ${n} de ${total}`,
