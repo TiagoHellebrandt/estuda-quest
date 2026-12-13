@@ -1,0 +1,113 @@
+{
+  "feature": "app",
+  "story": "F10-T01",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "7d710a8",
+  "at": "2026-12-13T17:02:48Z",
+  "wallSeconds": 146,
+  "agent": {
+    "turns": 9,
+    "costUsd": 0.4305428,
+    "durationMs": 64581,
+    "inputTokens": 18,
+    "outputTokens": 5124,
+    "cacheReadTokens": 608708,
+    "cacheWriteTokens": 79599,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 12,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: wrapping existing routes with an ErrorBoundary that already exists, but it crosses two areas, the reporter wiring is unspecified, and acceptance is null.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 871,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3286,
+        "cpuSec": 36.0,
+        "seconds": 71,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 526,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2985,
+        "cpuSec": 32.0,
+        "seconds": 15,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 199,
+        "cpuSec": 1.0,
+        "seconds": 31,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3286,
+    "cpuSec": 80.0,
+    "sampleSeconds": 127,
+    "pressureAtStart": {
+      "memAvailMb": 11123,
+      "swapUsedMb": 0,
+      "load1": 1.27,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.18,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8162,
+      "swapUsedMb": 0,
+      "load1": 1.31,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 18.54
+    }
+  }
+}

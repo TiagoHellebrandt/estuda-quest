@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F10-T01",
+  "outcome": "conflict",
+  "why": "AI_LOG.md ",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "4abd804",
+  "at": "2026-12-13T17:00:19Z",
+  "wallSeconds": 246,
+  "agent": {
+    "turns": 11,
+    "costUsd": 0.5136585,
+    "durationMs": 140348,
+    "inputTokens": 20,
+    "outputTokens": 10505,
+    "cacheReadTokens": 705645,
+    "cacheWriteTokens": 84501,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 12,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: wrapping existing routes with an ErrorBoundary that already exists, but it crosses two areas, the reporter wiring is unspecified, and acceptance is null.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 966,
+        "cpuSec": 13.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2557,
+        "cpuSec": 68.0,
+        "seconds": 141,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 591,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 614,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2428,
+        "cpuSec": 20.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 354,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 204,
+        "cpuSec": 1.0,
+        "seconds": 40,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2557,
+    "cpuSec": 114.0,
+    "sampleSeconds": 217,
+    "pressureAtStart": {
+      "memAvailMb": 10308,
+      "swapUsedMb": 0,
+      "load1": 1.48,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 1.49,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8650,
+      "swapUsedMb": 0,
+      "load1": 3.26,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 24.76
+    }
+  }
+}

@@ -1173,7 +1173,8 @@
       "blockedOn": [
         "PR4-merged"
       ],
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T17:02:48Z"
     },
     {
       "id": "F10-T02",
