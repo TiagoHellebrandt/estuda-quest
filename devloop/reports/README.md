@@ -35,3 +35,4 @@
 - [035 F10-T01 — PASSED](035-F10-T01.md)
 - [036 QC-02 — PASSED](036-QC-02.md)
 - [037 F09-T01 — PASSED](037-F09-T01.md)
+- [038 F10-T06 — FAILED: red (work discarded)](038-F10-T06.md)
