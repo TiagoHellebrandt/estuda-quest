@@ -9,4 +9,6 @@ export type RootStackParams = {
   Result: { correct: number; total: number; points: number };
   /** Plano e dicas da IA (S17). */
   Plan: undefined;
+  /** Porta da feature flag desligada (S23). */
+  GamificationUnavailable: undefined;
 };

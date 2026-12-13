@@ -17,6 +17,9 @@ import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
 
+import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
+import { useGamificationFlag } from './useGamificationFlag';
+
 const Stack = createNativeStackNavigator<RootStackParams>();
 
 /** A questão com a dica encaixada: o bloco e a dica são features separadas e só se juntam aqui. */
@@ -40,8 +43,9 @@ export function RootNavigator() {
   const { session } = useServices();
   const status = useStore(session, (s) => s.status);
   const expired = useStore(session, (s) => s.signOutReason === 'expired');
+  const flag = useGamificationFlag(status === 'signedIn');
 
-  if (status === 'unknown') {
+  if (status === 'unknown' || (status === 'signedIn' && flag === 'loading')) {
     return (
       <ScreenState status="loading" loadingLabel={texts.loading}>
         {null}
@@ -55,20 +59,25 @@ export function RootNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {status === 'signedIn' ? (
-        <>
-          <Stack.Screen name="Map" component={MapScreen} />
-          <Stack.Screen
-            name="Block"
-            component={BlockRoute}
-            options={{ presentation: 'fullScreenModal' }}
-          />
-          <Stack.Screen
-            name="Result"
-            component={ResultScreen}
-            options={{ presentation: 'fullScreenModal' }}
-          />
-          <Stack.Screen name="Plan" component={PlanScreen} options={{ presentation: 'modal' }} />
-        </>
+        flag === 'on' ? (
+          <>
+            <Stack.Screen name="Map" component={MapScreen} />
+            <Stack.Screen
+              name="Block"
+              component={BlockRoute}
+              options={{ presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="Result"
+              component={ResultScreen}
+              options={{ presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen name="Plan" component={PlanScreen} options={{ presentation: 'modal' }} />
+          </>
+        ) : (
+          // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).
+          <Stack.Screen name="GamificationUnavailable" component={GamificationUnavailableScreen} />
+        )
       ) : expired ? (
         [login, welcome]
       ) : (

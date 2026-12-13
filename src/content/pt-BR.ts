@@ -79,6 +79,12 @@ export const texts = {
     pointsA11y: (points: number) => `${points} pontos no bloco`,
     backToMap: 'Voltar ao mapa',
   },
+  gamificationUnavailable: {
+    title: 'Gamificação indisponível',
+    message: 'Pontos, streak, missões e ranking estão desligados agora. Volte daqui a pouco.',
+    retry: 'Tentar de novo',
+    retryA11y: 'Buscar a gamificação de novo',
+  },
   offline: {
     message: 'Sem internet',
     detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',
