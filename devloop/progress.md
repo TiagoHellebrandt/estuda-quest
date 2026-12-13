@@ -1361,3 +1361,11 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-13 - F13-T09a - Perfil igual ao protótipo (srv2170663/w1)
+
+- Split: a F13-T09 virou F13-T09a (Perfil, S15, claimed) e F13-T09b (SubiuNivel, SubiuNivelMax, StreakPerdido e a semana do streak no perfil), na fila.
+- Feito: `ProfileHeader` (topo azul, personagem 80 num quadro 96 × 112, nome, nível + pontos da semana aninhados, barra de XP, seguidores/seguindo de 48 dp pelo `total` de `/me/followers` e `/me/following`, engrenagem), `StreakSummary` (gota apagada ou fogo aceso; perdido com o botão), "Abrir o primeiro baú" (só com 0 questões), `ProfileAchievements` (cadeado + o que falta, barra + "x de y", estrela + "Liberado hoje"), `Wardrobe` (3 colunas, sombras e roupas liberadas). Hook único `useProfile`; `useLevel`, `useStreak`, `LevelCard`, `OutfitCollection` e `StreakCard` saíram. Em `src/ui`: `PixelArt`, `OutfitArt`, `outfitSprites.ts` (as 7 roupas recortadas do HTML), `pixelSprites.ts` (gota e estrela), `Flame pixel`, `Button variant="primaryGame"`, ícones `lock` e `settings`; `PixelCharacter` e `Flame` exportados no index. Domínio: `achievementProgress`. Nomes das roupas = os do protótipo.
+- Testes ajustados: o topo do perfil é o nome do aluno (`header('Você')` nos testes do app); a pesquisa abre pela lupa do Ranking.
+- Commits: `99e3e42` (vermelho; levou junto a 1ª versão de `src/ui/outfitSprites.ts`, que é dado), `9a763bb` (código), `1101ee1` (fila).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format). `npm run screens -- profile` ok; lado a lado bate, fora o nome/aparência do demo e a faixa azul uns 13 px mais alta (toques de 48 dp e a engrenagem).
+- Aprendizados: o `__tests__/maestro.test.ts` chama toda função de `pt-BR.ts` com números (`fn(3, 5)`): texto com parâmetro não pode chamar método de string no argumento. Texto aninhado (`<Text>Nível 1 <Text>· …</Text></Text>`) quebra palavra a palavra como o HTML; o `getByText` acha o externo pelo texto inteiro e o interno pelo pedaço. Para recortar arte do protótipo, o script em `/tmp` leu os grupos `.mq` (silhueta) e `.sh` (roupa) de cada `<svg>` do guarda-roupa.
