@@ -727,7 +727,6 @@
       "id": "F06-T02",
       "title": "Questão com timer por dificuldade e resposta na hora (S07)",
       "priority": 28,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R01",
@@ -742,12 +741,25 @@
       ],
       "touches": [
         "src/features/block/screens/BlockScreen.tsx",
-        "src/features/block/hooks/useCountdown.ts"
+        "src/features/block/hooks/useCountdown.ts",
+        "src/features/block/hooks/useBlockRun.ts",
+        "src/features/block/components/AlternativeButton.tsx",
+        "src/features/block/components/AnswerFeedback.tsx",
+        "src/domain/blockRun.ts",
+        "src/ui/Icon.tsx",
+        "src/ui/index.ts",
+        "src/lib/uuid.ts",
+        "src/lib/navigation.ts",
+        "src/app/RootNavigator.tsx",
+        "src/content/pt-BR.ts",
+        "jest.setup.ts"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: toque mostra certo ou errado sem rede"
       ],
-      "notes": ""
+      "notes": "blockRun no domínio (6 testes), BlockScreen (3 testes: timer pela dificuldade; offline, toque mostra certo/errado e entra na fila com uuid v4; ícone), useBlockRun (dois toques contam uma vez) e Icon em src/ui (2 testes); verify --quick verde",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F06-T03",
