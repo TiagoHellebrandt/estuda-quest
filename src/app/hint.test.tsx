@@ -1,0 +1,71 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+
+import type { RootStackParams } from '@/lib/navigation';
+
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
+import { getMock, resetMock } from '../../mock/msw';
+import { setDeviceOnline } from '../../mock/offline';
+import { createTestServices, renderWithServices, type TestServices } from '../../test/utils';
+import { BlockRoute } from './RootNavigator';
+
+const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+const Stack = createNativeStackNavigator<RootStackParams>();
+const HINT_BUTTON = 'Ver uma dica para esta questão';
+
+/** Abre o bloco como o app abre: a rota Block com a dica encaixada pelo src/app. */
+async function openBlock(services: TestServices) {
+  await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+  await renderWithServices(
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Block" component={BlockRoute} initialParams={{ afterBlockId: null }} />
+      </Stack.Navigator>
+    </NavigationContainer>,
+    services,
+  );
+  const block = getMock().data.blocks.find((b) => b.index === 1)!;
+  await screen.findByText(block.questions[0].statement);
+  return block;
+}
+
+const option = (label: string, text: string) =>
+  screen.getByRole('button', { name: `Alternativa ${label}: ${text}` });
+
+beforeEach(() => {
+  resetMock({ seed: 2026, now: NOW, faults: 'off' });
+  setDeviceOnline(true);
+});
+
+describe('Dica só depois de errar (S08)', () => {
+  it('antes de responder, o botão da dica não existe', async () => {
+    await openBlock(createTestServices());
+    expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
+  });
+
+  it('acertar não libera a dica', async () => {
+    const block = await openBlock(createTestServices());
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    await fireEvent.press(option(right.label, right.text));
+    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
+  });
+
+  it('depois de errar, o botão aparece e a dica da alternativa marcada chega do servidor', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
+    await fireEvent.press(option(wrong.label, wrong.text));
+    expect(screen.getByText('Não foi dessa vez')).toBeOnTheScreen();
+    // a resposta já foi confirmada (esperar a fila é a F07-T04)
+    await waitFor(() => expect(services.queue.getState().queue.items).toHaveLength(0));
+
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+    const hint = getMock().data.hintFor(q1.id, wrong.id);
+    expect(await screen.findByText(hint, {}, { timeout: 5000 })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Parar a dica' })).toBeNull();
+  });
+});
