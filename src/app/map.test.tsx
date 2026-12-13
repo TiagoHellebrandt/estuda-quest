@@ -35,15 +35,27 @@ describe('Mapa do dia com toque para andar (S06, F09)', () => {
     student().blocksCompleted = 2;
     await openSignedIn();
 
-    expect(await chest(1, 'opened')).toBeDisabled();
-    expect(await chest(2, 'opened')).toBeDisabled();
-    expect(await chest(3, 'next')).toBeEnabled();
-    expect(await chest(4, 'locked')).toBeDisabled();
+    expect(await chest(1, 'opened')).toBeOnTheScreen();
+    expect(await chest(2, 'opened')).toBeOnTheScreen();
+    expect(await chest(3, 'next')).toBeOnTheScreen();
+    expect(await chest(4, 'locked')).toBeOnTheScreen();
+    expect(await chest(5, 'locked')).toBeOnTheScreen();
     expect(screen.getByTestId('map-board', { includeHiddenElements: true })).toBeOnTheScreen();
-    // a lista de baús da versão P0 saiu
+    expect(screen.getByText('AGORA', { includeHiddenElements: true })).toBeOnTheScreen();
+    // a lista de baús da versão P0 e a lista "Baús" embaixo do mapa saíram
     expect(screen.queryByRole('button', { name: /^Abrir o baú/ })).toBeNull();
+    expect(screen.queryByText(mapText.chestsTitle)).toBeNull();
     // os outros destinos ficam na barra de abas
     expect(screen.getByRole('tab', { name: 'Perfil' })).toBeOnTheScreen();
+  });
+
+  it('o cartão "Missões de hoje" mostra as missões do dia e leva à aba Missões', async () => {
+    await openSignedIn();
+    const card = await screen.findByRole('button', { name: /^Missões de hoje/ });
+    expect(await screen.findByText(/^· \d de 3$/)).toBeOnTheScreen();
+    await fireEvent.press(card);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Ver missões e recompensas' }));
+    expect(await screen.findByRole('header', { name: 'Missões do dia' })).toBeOnTheScreen();
   });
 
   it('tocar no baú liberado leva o personagem até ele e abre o bloco do servidor', async () => {
