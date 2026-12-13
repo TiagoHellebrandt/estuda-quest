@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T04",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "0609da2",
+  "at": "2026-12-13T23:21:23Z",
+  "wallSeconds": 500,
+  "agent": {
+    "turns": 38,
+    "costUsd": 1.795328,
+    "durationMs": 324192,
+    "inputTokens": 72,
+    "outputTokens": 17549,
+    "cacheReadTokens": 3213380,
+    "cacheWriteTokens": 100173,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 34,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 5
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: pixel-fidelity redesign of the quiz screen across many states (chest, progress, answer colors, leave sheet, opening animation), with a side-by-side visual check)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 998,
+        "cpuSec": 12.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5398,
+        "cpuSec": 279.0,
+        "seconds": 323,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 743,
+        "cpuSec": 8.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 729,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 5631,
+        "cpuSec": 98.0,
+        "seconds": 41,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 2046,
+        "cpuSec": 13.0,
+        "seconds": 81,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5631,
+    "cpuSec": 416.0,
+    "sampleSeconds": 476,
+    "pressureAtStart": {
+      "memAvailMb": 8321,
+      "swapUsedMb": 0,
+      "load1": 2.06,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 8.71,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 3916,
+      "swapUsedMb": 0,
+      "load1": 5.11,
+      "psiMemSome10": 0.62,
+      "psiCpuSome10": 48.41
+    }
+  }
+}
