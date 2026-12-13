@@ -2049,53 +2049,6 @@
       ]
     },
     {
-      "id": "F13-T09",
-      "title": "Perfil, subiu de nível e streak perdido iguais ao protótipo (S13, S15, S16)",
-      "spec": "docs/SDD.md",
-      "covers": [
-        "F08-T02",
-        "F08-T03",
-        "F08-T06",
-        "S13",
-        "S15",
-        "S16"
-      ],
-      "dependsOn": [
-        "F13-T01",
-        "F13-T02"
-      ],
-      "areas": [
-        "profile",
-        "level",
-        "streak"
-      ],
-      "touches": [
-        "src/features/profile/",
-        "src/ui/",
-        "src/content/pt-BR.ts",
-        "design-system/tokens.json",
-        "src/theme/"
-      ],
-      "priority": 10,
-      "notes": "Hoje: 'Meu perfil' com um cartão laranja de streak, nível em barra cinza, roupas em camisetas cinza e conquistas em chips. O protótipo: cabeçalho azul com o personagem num quadro, nome, nível, pontos da semana, barra de XP e seguidores; cartão '0 dias de streak' com a gota; 'Abrir o primeiro baú'; Conquistas 'N de 3' com cadeados; Guarda-roupa 'N de 7' com as sombras das roupas por nível.",
-      "acceptanceCriteria": [
-        "Cada parte do protótipo com os dados reais.",
-        "Subiu de nível, coleção completa e streak perdido como nos protótipos.",
-        "Referência: docs/prototype/screens/Perfil.png, docs/prototype/screens/PerfilNovo.png, docs/prototype/screens/SubiuNivel.png, docs/prototype/screens/SubiuNivelMax.png, docs/prototype/screens/StreakPerdido.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
-        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
-        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
-        "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
-        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
-      ],
-      "passes": false,
-      "prototypes": [
-        {
-          "name": "profile",
-          "prototype": "docs/prototype/screens/PerfilNovo.png"
-        }
-      ]
-    },
-    {
       "id": "F13-T10",
       "title": "Boas-vindas, Entrar e Criar avatar iguais ao protótipo (S01, S02, S05)",
       "spec": "docs/SDD.md",
@@ -2280,6 +2233,86 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-13T21:01:49Z"
+    },
+    {
+      "id": "F13-T09a",
+      "title": "Perfil igual ao protótipo (S15)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T02",
+        "F08-T03",
+        "F08-T06",
+        "S15"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F13-T02"
+      ],
+      "areas": [
+        "profile"
+      ],
+      "touches": [
+        "src/features/profile/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 10,
+      "notes": "Split de F13-T09. Evidência: teste vermelho 99e3e42, verify --quick verde (typecheck, lint, unit 697+, format), npm run screens -- profile gerou profile.png e profile-compare.png; AI_LOG diz o que difere.",
+      "acceptanceCriteria": [
+        "Cada parte do protótipo com os dados reais.",
+        "O perfil do aluno novo como PerfilNovo e, com progresso, as partes de Perfil que têm dado no contrato.",
+        "Referência: docs/prototype/screens/Perfil.png, docs/prototype/screens/PerfilNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "profile",
+          "prototype": "docs/prototype/screens/PerfilNovo.png"
+        }
+      ],
+      "claimed": true
+    },
+    {
+      "id": "F13-T09b",
+      "title": "Subiu de nível, coleção completa e streak perdido iguais ao protótipo (S13, S16), e a semana do streak no perfil",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T02",
+        "F08-T06",
+        "S13",
+        "S16"
+      ],
+      "dependsOn": [
+        "F13-T09a"
+      ],
+      "areas": [
+        "level",
+        "streak"
+      ],
+      "touches": [
+        "src/features/profile/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 10,
+      "notes": "Split de F13-T09 (o Perfil foi a F13-T09a). Falta: SubiuNivel e SubiuNivelMax (tela cheia marinha com o personagem, 'Você ganhou: <roupa>', coleção N de 7, próxima roupa, Vestir agora e Voltar às missões), StreakPerdido (cena com chuva e o cartão com recorde e 'Começar um novo streak hoje') e, no perfil, a semana do streak (S T Q Q S S D) de Perfil.dc.html se der para derivar do servidor.",
+      "acceptanceCriteria": [
+        "Subiu de nível, coleção completa e streak perdido com os dados reais.",
+        "Subiu de nível, coleção completa e streak perdido como nos protótipos.",
+        "Referência: docs/prototype/screens/SubiuNivel.png, docs/prototype/screens/SubiuNivelMax.png, docs/prototype/screens/StreakPerdido.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": []
     }
   ]
 }
