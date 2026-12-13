@@ -865,3 +865,11 @@ REVIEW: FAIL
 - pt-BR: textos da integração + bloco `streak`. AI_LOG: linhas da integração + a da F08-T02, com a nota desta resolução.
 - Gates: verify --quick verde (typecheck, lint, unit, format).
 - Aprendizado: no conflito, a parte da integração quase sempre já cobre rotas e botões; o que é da tarefa é o cartão e o texto.
+
+## 2026-12-13 - F10-T01 - Error Boundary por rota (srv2170663/w1)
+
+- Feito: `screenLayout` no `Stack.Navigator` (`src/app/RootNavigator.tsx`) envolve toda rota com o `ErrorBoundary` de `src/ui`, com `reporter.report` e o nome da rota. Textos em `texts.screenError` (`pt-BR.ts`, fora do `touches`). Teste: `src/app/errorBoundary.test.tsx`.
+- Commits: `2c9a6ee` e `de8aa00` (vermelho) → `f3067fc` (verde).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Limite conhecido: o aviso só tem "Tentar de novo". Nas rotas `fullScreenModal` (`Block`, `Result`) o iOS não tem gesto de voltar, então um erro que se repete ali só sai reabrindo o app. Um "Voltar ao mapa" no aviso pede mudança no `ErrorBoundary`: decisão do Tiago. Os avisos de conquista e nível, fora do navegador, não são rotas e não têm boundary.
+- Aprendizados: o `BackHandler` do Jest não tem `mockPressBack`; a tela de baixo segue montada e se alcança com `includeHiddenElements: true`.
