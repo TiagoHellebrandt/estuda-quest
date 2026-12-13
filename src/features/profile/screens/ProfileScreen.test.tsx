@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { screen } from '@testing-library/react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
+import { tokens } from '@/theme';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
@@ -65,7 +66,12 @@ describe('Nível e roupas no perfil (S15)', () => {
     expect(await screen.findByLabelText('Roupa liberada: Boné de estudante')).toBeOnTheScreen();
     expect(screen.getByLabelText('Roupa liberada: Óculos redondos')).toBeOnTheScreen();
     expect(screen.getByLabelText('Roupa bloqueada, libera no nível 4')).toBeOnTheScreen();
-    expect(screen.getByTestId('outfit-shadow-outfit-3')).toBeOnTheScreen();
+    // sombra com contraste: fundo claro e contorno tracejado, nunca o cinza do skeleton (4,3:1)
+    expect(screen.getByTestId('outfit-shadow-outfit-3')).toHaveStyle({
+      backgroundColor: tokens.color.background,
+      borderColor: tokens.color.border,
+      borderStyle: 'dashed',
+    });
     expect(screen.queryByText('Moletom da turma')).toBeNull();
     expect(screen.getAllByLabelText(/Roupa bloqueada/)).toHaveLength(5);
   });
