@@ -39,8 +39,8 @@ export function createTestServices(
     setTimer: () => () => undefined,
     queryRetry: 0,
     persistThrottleMs: 0,
-    // Desligado por padrão: só src/app/createAvatar.test.tsx passa pelo Criar avatar; os outros
-    // testes do app vão do login direto ao mapa.
+    // Desligado por padrão: o fluxo do Criar avatar tem teste próprio; os outros testes do app
+    // vão do login direto ao mapa.
     avatarOnFirstLogin: options.avatarOnFirstLogin ?? false,
   });
   return { ...services, network };
