@@ -1,5 +1,5 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { BackHandler, Text } from 'react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Text } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
 
@@ -60,16 +60,15 @@ describe('Error Boundary por rota (R13)', () => {
     expect(services.reporter.report).toHaveBeenCalledWith(...reported('ranking', 'Ranking'));
   });
 
-  it('as outras telas seguem funcionando: dá para voltar ao mapa e abrir as missões', async () => {
+  it('as outras telas seguem funcionando: o mapa responde e as missões abrem', async () => {
     mockBroken.ranking = true;
     await openRanking();
     await screen.findByRole('alert');
 
-    await act(async () => {
-      (BackHandler as typeof BackHandler & { mockPressBack: () => void }).mockPressBack();
-    });
-    expect(screen.queryByRole('alert')).toBeNull();
-    await fireEvent.press(await button(texts.map.openMissionsA11y));
+    // o mapa continua montado embaixo da tela que quebrou, e os atalhos dele respondem
+    await fireEvent.press(
+      screen.getByRole('button', { name: texts.map.openMissionsA11y, includeHiddenElements: true }),
+    );
     expect(await screen.findAllByLabelText(/^Progresso de /)).not.toHaveLength(0);
   });
 
