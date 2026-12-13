@@ -66,3 +66,4 @@
 - [066 F13-T04 — FAILED: red (the submission stays on devloop/app/F13-T04)](066-F13-T04.md)
 - [067 F13-T06 — FAILED: red (work kept on devloop/app/F13-T06 for a rescue)](067-F13-T06.md)
 - [068 F13-T04 — PASSED](068-F13-T04.md)
+- [069 QC-04 — FAILED: red (work discarded)](069-QC-04.md)

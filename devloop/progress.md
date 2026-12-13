@@ -1472,3 +1472,9 @@ REVIEW: FAIL
 - Aprendizados: para simular 409 numa tela, `server.use(http.post(`${API_URL}/answers`, …))` com o envelope
   `{ code, message, fields }`; o `jest.setup.ts` já faz `server.resetHandlers()` depois de cada teste. Para conflito
   grande em `tokens.json`, um merge de três vias em Python sobre o JSON é mais seguro que resolver os marcadores.
+
+## 2026-12-13T23:27:45Z - QC-04 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
