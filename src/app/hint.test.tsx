@@ -8,6 +8,7 @@ import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { getMock, resetMock } from '../../mock/msw';
 import { setDeviceOnline } from '../../mock/offline';
 import { createTestServices, renderWithServices, type TestServices } from '../../test/utils';
+import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { BlockRoute } from './RootNavigator';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
@@ -21,6 +22,7 @@ async function openBlock(services: TestServices) {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Block" component={BlockRoute} initialParams={{ afterBlockId: null }} />
+        <Stack.Screen name="Plan" component={PlanScreen} />
       </Stack.Navigator>
     </NavigationContainer>,
     services,
@@ -68,4 +70,32 @@ describe('Dica só depois de errar (S08)', () => {
     expect(await screen.findByText(hint, {}, { timeout: 5000 })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Parar a dica' })).toBeNull();
   });
+});
+
+describe('Limite do Freemium (R08, S17)', () => {
+  it('na 4ª dica, o botão some, o contador mostra 3 de 3 e o Plano abre', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+
+    for (const [i, question] of block.questions.slice(0, 4).entries()) {
+      await screen.findByText(question.statement);
+      const wrong = question.alternatives.find((a) => a.id !== question.correctAlternativeId)!;
+      await fireEvent.press(option(wrong.label, wrong.text));
+      await waitFor(() => expect(services.queue.getState().queue.items).toHaveLength(0));
+      if (i === 3) break;
+
+      expect(await screen.findByText(`${i} de 3 dicas hoje`)).toBeOnTheScreen();
+      await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+      const hint = getMock().data.hintFor(question.id, wrong.id);
+      expect(await screen.findByText(hint, {}, { timeout: 5000 })).toBeOnTheScreen();
+      expect(await screen.findByText(`${i + 1} de 3 dicas hoje`)).toBeOnTheScreen();
+      await fireEvent.press(screen.getByRole('button', { name: 'Próxima questão' }));
+    }
+
+    expect(await screen.findByText('3 de 3 dicas hoje')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Ver o Plano' }));
+    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
+  }, 30_000);
 });

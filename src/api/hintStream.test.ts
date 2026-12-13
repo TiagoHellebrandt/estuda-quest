@@ -215,3 +215,18 @@ describe('hintStream', () => {
     expect(await source.stream(wrongAnswer())).toEqual({ kind: 'fallback', reason: 'brokenJson' });
   });
 });
+
+describe('Cota no começo da dica', () => {
+  it('avisa a cota do servidor assim que o start chega, mesmo que a dica pare depois', async () => {
+    const quota = { used: 1, limit: 3, resetsAt: '2026-12-13T03:00:00.000Z' };
+    const { source, fire } = setup(
+      linesOf(JSON.stringify({ type: 'start', hintId: 'h-1', quota }), 'hang'),
+    );
+    const onQuota = jest.fn();
+    const outcome = source.stream(wrongAnswer(), { onQuota });
+    await tick();
+    expect(onQuota).toHaveBeenCalledWith(quota);
+    fire(HINT_IDLE_MS);
+    await expect(outcome).resolves.toEqual({ kind: 'fallback', reason: 'idleTimeout' });
+  });
+});

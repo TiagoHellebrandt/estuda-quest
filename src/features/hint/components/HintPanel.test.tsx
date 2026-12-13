@@ -1,8 +1,10 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import type { HintOutcome, HintSource, HintStreamOptions } from '@/api/hintStream';
 import type { HintRequest } from '@/domain/schemas';
 
+import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_PREMIUM_EMAIL } from '../../../../mock/core/db';
+import { getMock, resetMock } from '../../../../mock/msw';
 import { createTestServices, renderWithServices } from '../../../../test/utils';
 import { HintPanel } from './HintPanel';
 
@@ -12,6 +14,9 @@ const REQUEST: HintRequest = {
   answerId: '3f1c2d4e-5a6b-4c7d-8e9f-000000000001',
 };
 const QUOTA = { used: 1, limit: 3, resetsAt: '2026-12-13T03:00:00.000Z' };
+const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+const HINT_BUTTON = 'Ver uma dica para esta questão';
+const PLAN_BUTTON = 'Ver o Plano';
 
 /** Fonte de dica controlada pelo teste: manda pedaços e decide o fim. */
 function fakeSource() {
@@ -36,7 +41,7 @@ function fakeSource() {
 
 async function open(fake: ReturnType<typeof fakeSource>) {
   const services = { ...createTestServices(), hints: fake.source };
-  await renderWithServices(<HintPanel request={REQUEST} />, services);
+  await renderWithServices(<HintPanel request={REQUEST} onOpenPlan={jest.fn()} />, services);
   await fireEvent.press(screen.getByRole('button', { name: 'Ver uma dica para esta questão' }));
 }
 
@@ -86,5 +91,81 @@ describe('Dica dentro da questão (S08)', () => {
       ),
     ).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Parar a dica' })).toBeNull();
+  });
+});
+
+/** Painel com o aluno logado: a cota vem do GET /me do mock; a dica vem da fonte falsa. */
+async function openAs(email: string, used: number) {
+  getMock().db.findUserByEmail(email)!.hintsUsed.set('2026-12-12', used);
+  const fake = fakeSource();
+  const services = { ...createTestServices(), hints: fake.source };
+  await services.auth.login(email, DEMO_PASSWORD);
+  const onOpenPlan = jest.fn();
+  await renderWithServices(<HintPanel request={REQUEST} onOpenPlan={onOpenPlan} />, services);
+  return { fake, onOpenPlan };
+}
+
+const serverUses = (used: number) =>
+  getMock().db.findUserByEmail(DEMO_EMAIL)!.hintsUsed.set('2026-12-12', used);
+
+describe('Contador e limite de dicas (R08)', () => {
+  beforeEach(() => resetMock({ seed: 2026, now: NOW, faults: 'off' }));
+
+  it('o Freemium vê quantas dicas já usou hoje', async () => {
+    await openAs(DEMO_EMAIL, 1);
+    expect(await screen.findByText('1 de 3 dicas hoje')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: HINT_BUTTON })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: PLAN_BUTTON })).toBeNull();
+  });
+
+  it('sem cota, o botão da dica some e o caminho leva ao Plano', async () => {
+    const { onOpenPlan } = await openAs(DEMO_EMAIL, 3);
+    expect(await screen.findByText('3 de 3 dicas hoje')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: PLAN_BUTTON }));
+    expect(onOpenPlan).toHaveBeenCalledTimes(1);
+  });
+
+  it('o contador sobe no começo da dica, antes de o texto terminar', async () => {
+    const { fake } = await openAs(DEMO_EMAIL, 0);
+    await screen.findByText('0 de 3 dicas hoje');
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+    serverUses(1); // o servidor conta no start
+    await act(async () => fake.calls[0].options.onQuota?.(QUOTA));
+    expect(await screen.findByText('1 de 3 dicas hoje')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Parar a dica' })).toBeOnTheScreen();
+  });
+
+  it('dica devolvida pelo servidor não fica contada na tela', async () => {
+    const { fake } = await openAs(DEMO_EMAIL, 0);
+    await screen.findByText('0 de 3 dicas hoje');
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+    await act(async () => fake.calls[0].options.onQuota?.(QUOTA));
+    await screen.findByText('1 de 3 dicas hoje');
+
+    await fake.end({ kind: 'fallback', reason: 'brokenJson' }); // o servidor segue em 0
+    expect(await screen.findByText('0 de 3 dicas hoje')).toBeOnTheScreen();
+  });
+
+  it('o 429 mostra o limite com o caminho para o Plano, não a dica padrão', async () => {
+    const { fake } = await openAs(DEMO_EMAIL, 0);
+    await screen.findByText('0 de 3 dicas hoje');
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+    serverUses(3); // as 3 foram usadas em outro aparelho
+    await fake.end({ kind: 'fallback', reason: 'rejected', code: 'HINT_LIMIT_REACHED' });
+
+    expect(screen.getByText('Você já usou as dicas de hoje.')).toBeOnTheScreen();
+    expect(await screen.findByText('3 de 3 dicas hoje')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: PLAN_BUTTON })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
+    expect(screen.queryByText(/Releia o enunciado/)).toBeNull();
+  });
+
+  it('o Premium não tem contador nem limite', async () => {
+    await openAs(DEMO_PREMIUM_EMAIL, 9);
+    await waitFor(() => expect(getMock().db.accessTokens.size).toBeGreaterThan(0));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 100))); // o GET /me responde
+    expect(screen.queryByText(/dicas hoje/)).toBeNull();
+    expect(screen.getByRole('button', { name: HINT_BUTTON })).toBeOnTheScreen();
   });
 });
