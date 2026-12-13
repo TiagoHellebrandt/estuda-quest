@@ -1476,5 +1476,8 @@ REVIEW: FAIL
 ## 2026-12-13T23:27:45Z - QC-04 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
 ```
 agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
+## 2026-12-13T23:27:46Z - F13-T10 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (2 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.

@@ -1,0 +1,68 @@
+{
+  "feature": "app",
+  "story": "F13-T10",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "0ed87ad",
+  "at": "2026-12-13T23:27:46Z",
+  "wallSeconds": 1740,
+  "agent": {
+    "turns": 54,
+    "costUsd": 2.372801900000001,
+    "durationMs": 1664576,
+    "inputTokens": 78,
+    "outputTokens": 68974,
+    "cacheReadTokens": 7182699,
+    "cacheWriteTokens": 241159,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: UI screens (3 flows, pixel-matched prototype), avatar state, plus auth-field focus behavior; depends on F13-T02, touches auth and avatar areas but no caching or); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 485,
+        "cpuSec": 63.2,
+        "seconds": 55,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3936,
+        "cpuSec": 3245.2,
+        "seconds": 1665,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3936,
+    "cpuSec": 3308.4,
+    "sampleSeconds": 1720,
+    "pressureAtStart": {
+      "memAvailMb": 5652,
+      "swapUsedMb": 1385,
+      "load1": 26.89,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2375,
+      "swapUsedMb": 3995,
+      "load1": 34.67
+    }
+  }
+}
