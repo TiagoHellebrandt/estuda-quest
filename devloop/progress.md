@@ -1152,3 +1152,9 @@ visual check: the capture command failed (above): the screens of F13-T02 could n
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-13 - F13-T07 - Missões do dia como no protótipo (srv2170663/w1)
+
+- Feito: resumo com anel e prazo (`minutesToSpMidnight` no domínio; hora do servidor), cartão de nível, missões com ícone, selo, barra e resgate, aviso do servidor, "Como funciona" e "Ir para o mapa". Em `src/ui`: `ProgressRing`, `LockedItemArt`, `Card variant="panel"`, `Button variant="claim"` e `tall`, `ProgressBar variant="game"`, `Screen density="game"`, `Toast tone="inverse"`.
+- Commits: `9a4182d` (vermelho) e `5ecf55e` (código).
+- Gates: `verify --quick` GREEN; `npm run screens -- missions` ok; `expo export --platform android` sem erro.
+- Para as próximas F13: nas abas, use `Screen density="game"` (margem 12) e `Card variant="panel"`; o peso 800 do protótipo é desenhado em 900 (só há Inter 400/600/700/900). Para ver no print um estado que a conta zerada não tem, troque o `todayOf` do mock só para o print e desfaça.
