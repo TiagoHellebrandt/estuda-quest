@@ -8,11 +8,7 @@ import type { IconName } from './icons';
 import { Text } from './Text';
 
 export type ButtonVariant =
-<<<<<<< HEAD
-  'primary' | 'primaryGame' | 'secondary' | 'ghost' | 'game' | 'claim' | 'celebration';
-=======
-  'primary' | 'secondary' | 'outline' | 'ghost' | 'game' | 'claim' | 'celebration';
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
+  'primary' | 'primaryGame' | 'secondary' | 'outline' | 'ghost' | 'game' | 'claim' | 'celebration';
 
 export type ButtonProps = {
   label: string;

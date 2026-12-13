@@ -10,11 +10,8 @@ export { ConfirmSheet, type ConfirmSheetProps } from './ConfirmSheet';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { ErrorBoundary, type ErrorBoundaryProps } from './ErrorBoundary';
 export { ErrorPanel, type ErrorPanelProps } from './ErrorPanel';
-<<<<<<< HEAD
 export { Flame } from './Flame';
-=======
 export { FieldBackdrop, type FieldBackdropProps } from './FieldBackdrop';
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
 export { GameHeader, type GameHeaderProps } from './GameHeader';
 export { GameIcon, type GameIconProps } from './GameIcon';
 export type { GameIconName } from './gameIcons';

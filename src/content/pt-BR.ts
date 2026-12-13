@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import type { AchievementCode, Mission } from '@/domain/schemas';
-=======
-import type { Mission, Subject } from '@/domain/schemas';
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
+import type { AchievementCode, Mission, Subject } from '@/domain/schemas';
 
 // Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
 

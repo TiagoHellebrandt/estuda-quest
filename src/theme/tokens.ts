@@ -67,7 +67,6 @@ export const palette = {
   'avatar.roupa2': '#FF7240',
   'avatar.roupa3': '#C5FF40',
   'avatar.roupa4': '#F267D4',
-<<<<<<< HEAD
   'mapa.grama': '#A9D98F',
   'mapa.gramaXadrez': '#9FD185',
   'mapa.trilha': '#8A5A2B',
@@ -82,14 +81,8 @@ export const palette = {
   'mapa.bauCinzaContorno': '#242424',
   'mapa.bauCinzaTampa': '#5A5A5A',
   'mapa.bauCinzaMadeira': '#686868',
-=======
-  'mapa.grama': '#4E8F3E',
-  'mapa.trilha': '#F3E3B5',
-  'mapa.arvore': '#2F5D2A',
-  'mapa.agua': '#4FA3D9',
   'mapa.campo': '#A9D98F',
   'mapa.campoXadrez': '#9FD185',
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
   'pixel.contorno': '#1D1530',
   'pixel.brilho': '#F7FBFF',
   'pixel.sombra': '#141C26',
@@ -155,19 +148,16 @@ const color = {
   locked: palette['neutro.cinza50'],
   reading: palette['jogo.menta'],
   ringTrack: 'rgba(255, 255, 255, 0.25)', // neutro.brancoTrilho
-<<<<<<< HEAD
   // Perfil (protótipos PerfilNovo e Perfil)
   xp: palette['jogo.lima'],
   xpTrack: 'rgba(255, 255, 255, 0.55)', // neutro.brancoBarra
   lockedTag: palette['neutro.cinza200'],
   onLockedTag: palette['neutro.cinza700'], // 8,1 sobre a etiqueta
   ownedBorder: palette['suave.gelo'], // só decorativo: a roupa liberada tem nome e etiqueta
-=======
   parchment: palette['suave.pergaminho'], // cartão da questão (PerguntaAberta)
   field: palette['mapa.campo'], // chão atrás do pergaminho
   onAnswer: palette['neutro.branco'], // letra no quadrado da certa (5,13) e da errada (5,52)
   pipPending: palette['neutro.cinza300'], // traço das questões que faltam: decorativo
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -247,7 +237,6 @@ const map = {
   treeLight: palette['mapa.arvoreClara'],
   trunk: palette['mapa.tronco'],
   water: palette['mapa.agua'],
-<<<<<<< HEAD
   waterEdge: palette['mapa.aguaBorda'],
   shadow: palette['mapa.sombra'],
   outline: palette['pixel.contorno'],
@@ -269,7 +258,6 @@ const map = {
   lockedTagText: palette['app.ardosia'],
   coach: palette['marca.marinho'],
   onCoach: palette['neutro.branco'],
-=======
   field: palette['mapa.campo'],
   fieldCheck: palette['mapa.campoXadrez'],
 } as const;
@@ -279,7 +267,6 @@ const parchment = {
   rollLight: palette['jogo.pergaminhoClaro'],
   rollDark: palette['jogo.pergaminhoEscuro'],
   rollOutline: palette['pixel.contorno'],
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
 } as const;
 
 // Pixel art dos ícones do jogo (o fogo do streak), das cores do protótipo.
@@ -357,7 +344,6 @@ const typography = {
   tag: textStyle(11, 900, 1.21),
   bodyLong: textStyle(14, 400, 1.5),
   footnote: textStyle(12, 400, 1.45),
-<<<<<<< HEAD
   mapTag: textStyle(12, 700, 1.21),
   mapCardTitle: textStyle(15, 700, 1.21),
   mapCardCount: textStyle(15, 600, 1.21),
@@ -371,13 +357,11 @@ const typography = {
   outfitName: textStyle(12, 700, 1.2),
   achievementNote: textStyle(12, 600, 1.21),
   wardrobeNote: textStyle(13, 400, 1.45),
-=======
   statement: textStyle(19, 700, 1.35),
   miniSemi: textStyle(12, 600, 1.21),
   miniBold: textStyle(12, 700, 1.21),
   miniBlack: textStyle(12, 900, 1.21),
   sheetText: textStyle(15, 400, 1.45),
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
 } as const;
 
 export const tokens = {
@@ -452,7 +436,6 @@ export const tokens = {
     tagPaddingV: 3,
     tagPaddingH: 7,
     planButton: 52,
-<<<<<<< HEAD
     mapTile: 30,
     mapWidth: 390,
     mapHeight: 1230,
@@ -483,7 +466,6 @@ export const tokens = {
     outfitBorder: 2,
     dropPixel: 4,
     starPixel: 3,
-=======
     timer: 52,
     timerRadius: 21,
     timerStroke: 6,
@@ -493,7 +475,6 @@ export const tokens = {
     alternativeMin: 58,
     alternativeBorder: 2,
     chosenBorder: 3,
->>>>>>> ccb81d8 (wip: F13-T04 - previous work)
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
