@@ -544,6 +544,11 @@ const typography = {
   rowNameStrong: textStyle(15, 900, 1.21),
   podiumFirst: textStyle(28, 900, 1.21, true),
   podiumSecond: textStyle(22, 900, 1.21, true),
+  fieldNote: textStyle(13, 400, 1.21),
+  fieldNoteStrong: textStyle(13, 600, 1.21),
+  fieldNoteBold: textStyle(13, 700, 1.21),
+  lead: textStyle(15, 400, 1.5),
+  leadStrong: textStyle(15, 700, 1.21),
 } as const;
 
 export const tokens = {
@@ -572,6 +577,9 @@ export const tokens = {
     tag: 6,
     sheet: 24,
     rankRow: 14,
+    formCard: 20,
+    gameIcon: 14,
+    checkbox: 6,
   },
   size: {
     screenMargin: 20,
@@ -820,6 +828,17 @@ export const tokens = {
     avatarChipBorder: 2,
     avatarFooter: 84,
     avatarLockPaddingV: 10,
+    fieldHeight: 52,
+    fieldPadding: 14,
+    fieldBorder: 2,
+    formGap: 14,
+    formCardPaddingV: 14,
+    stepHeight: 6,
+    shortGap: 6,
+    checkbox: 28,
+    ruleIcon: 20,
+    rulesTop: 10,
+    gameIcon: 56,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

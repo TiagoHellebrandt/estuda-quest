@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
-import { TextInput, View, type TextInputProps } from 'react-native';
+import { Pressable, TextInput, View, type TextInputProps } from 'react-native';
 
 import { makeStyles } from '../theme/makeStyles';
 import { useTheme } from '../theme/useTheme';
+import { GameIcon } from './GameIcon';
 import { Text } from './Text';
 
 export type TextFieldProps = {
@@ -12,8 +13,12 @@ export type TextFieldProps = {
   accessibilityLabel?: string;
   value: string;
   onChangeText: (text: string) => void;
+  /** Nota fixa embaixo do campo (ex.: quem vê o apelido). */
+  hint?: string;
   error?: string;
   secure?: boolean;
+  /** Com `secure`, o olho dentro do campo mostra e esconde a senha; os textos são os labels dele. */
+  reveal?: { show: string; hide: string };
   placeholder?: string;
   /** Botão dentro do campo, à direita (o olho da senha). */
   trailing?: ReactNode;
@@ -37,8 +42,10 @@ export type TextFieldProps = {
 export function TextField({
   label,
   accessibilityLabel,
+  hint,
   error,
   secure = false,
+  reveal,
   autoCapitalize = 'none',
   trailing,
   variant = 'app',
@@ -49,7 +56,25 @@ export function TextField({
   const styles = useStyles();
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
+  const [shown, setShown] = useState(false);
   const form = variant === 'form';
+  const eye =
+    secure && reveal ? (
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={shown ? reveal.hide : reveal.show}
+        onPress={() => setShown((v) => !v)}
+        style={styles.eye}
+      >
+        <GameIcon
+          name={shown ? 'eyeOff' : 'eye'}
+          size={22}
+          color="textSecondary"
+          strokeWidth={2.1}
+        />
+      </Pressable>
+    ) : null;
+  const inside = trailing ?? eye;
   return (
     <View style={[styles.root, form && styles.formRoot]}>
       <Text variant={form ? 'label' : 'bodyStrong'}>{label}</Text>
@@ -66,7 +91,7 @@ export function TextField({
           }}
           accessibilityLabel={accessibilityLabel ?? label}
           accessibilityHint={error}
-          secureTextEntry={secure}
+          secureTextEntry={secure && !shown}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
           placeholderTextColor={theme.color.textSecondary}
@@ -75,12 +100,17 @@ export function TextField({
             styles.input,
             form && styles.formInput,
             form && focused && styles.formFocus,
-            trailing ? styles.withTrailing : null,
+            inside ? styles.withTrailing : null,
             error ? styles.inputError : null,
           ]}
         />
-        {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
+        {inside ? <View style={styles.trailing}>{inside}</View> : null}
       </View>
+      {hint ? (
+        <Text variant="fieldNote" color="textSecondary">
+          {hint}
+        </Text>
+      ) : null}
       {error ? (
         <View style={styles.errorRow}>
           <Ionicons
@@ -131,6 +161,12 @@ const useStyles = makeStyles((t) => ({
   },
   withTrailing: { paddingRight: t.size.loginFieldEye },
   trailing: { position: 'absolute', right: t.space[4] },
+  eye: {
+    width: t.touchTarget,
+    height: t.touchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   errorRow: { flexDirection: 'row', alignItems: 'center', gap: t.space[4] },
   errorText: { flex: 1 },
 }));

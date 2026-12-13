@@ -437,7 +437,7 @@ describe('tokens', () => {
       formGap: 'medida.formGap',
       formCardPaddingV: 'medida.cartaoFormVertical',
       stepHeight: 'medida.etapaAltura',
-      stepGap: 'medida.etapaGap',
+      shortGap: 'medida.gapCurto',
       checkbox: 'medida.caixaMarcar',
       ruleIcon: 'medida.regraIcone',
       rulesTop: 'medida.regrasTopo',

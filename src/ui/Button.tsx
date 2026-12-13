@@ -29,7 +29,8 @@ export type ButtonVariant =
   | 'linkSmall'
   | 'onSky'
   | 'result'
-  | 'outlineLight';
+  | 'outlineLight'
+  | 'formOutline';
 
 export type ButtonProps = {
   label: string;
@@ -71,6 +72,7 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   onSky: 'text',
   result: 'text',
   outlineLight: 'onCelebration',
+  formOutline: 'text',
 };
 
 // Os botões da dica usam o texto do protótipo (15 e 14 em negrito), não o de 16.
@@ -87,6 +89,7 @@ const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
   // os botões do resultado do bloco (17/900 e 15/700)
   result: 'resultButton',
   outlineLight: 'priceNote',
+  formOutline: 'leadStrong',
 };
 
 // Os links sublinhados do protótipo Entrar (.bl).
@@ -174,6 +177,13 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.color.text,
     borderWidth: t.size.alternativeBorder,
     minHeight: t.touchTarget,
+  },
+  // o .bs dos formulários (RecuperarSenha): fundo branco, contorno marinho de 2, texto de 15
+  formOutline: {
+    minHeight: t.touchTarget,
+    backgroundColor: t.color.surface,
+    borderColor: t.color.text,
+    borderWidth: t.size.fieldBorder,
   },
   ghost: { backgroundColor: 'transparent' },
   game: {

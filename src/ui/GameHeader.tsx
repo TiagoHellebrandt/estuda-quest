@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { makeStyles } from '../theme/makeStyles';
@@ -25,6 +26,8 @@ export type GameHeaderProps = {
   /** Dias de streak do servidor; sem valor (ainda carregando), o selo não aparece. */
   streak?: { days: number; accessibilityLabel: string };
   points?: { value: number; accessibilityLabel: (formatted: string) => string };
+  /** Algo da própria tela na ponta direita (ex.: o personagem do Criar conta). */
+  trailing?: ReactNode;
 };
 
 /** Cabeçalho das telas do jogo: seta ou título, sino, lupa e os selos de streak e de pontos. */
@@ -39,6 +42,7 @@ export function GameHeader({
   search,
   streak,
   points,
+  trailing,
 }: GameHeaderProps) {
   const styles = useStyles();
   return (
@@ -83,6 +87,7 @@ export function GameHeader({
           />
         </View>
       ) : null}
+      {trailing}
     </View>
   );
 }

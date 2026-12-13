@@ -76,6 +76,7 @@ export function SignUpRoute({ navigation }: NativeStackScreenProps<RootStackPara
     <SignUpScreen
       onSubmit={() => navigation.popTo('Login', { signUpUnavailable: true })}
       onGoToLogin={() => navigation.popTo('Login')}
+      onBack={() => navigation.goBack()}
     />
   );
 }
