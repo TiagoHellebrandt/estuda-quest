@@ -13,6 +13,8 @@ import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
 import { useMe } from '@/features/hint/hooks/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
+import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
+import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
@@ -56,33 +58,46 @@ export function RootNavigator() {
   const welcome = <Stack.Screen key="Welcome" name="Welcome" component={WelcomeScreen} />;
   const login = <Stack.Screen key="Login" name="Login" component={LoginScreen} />;
 
+  const gameOn = status === 'signedIn' && flag === 'on';
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {status === 'signedIn' ? (
-        flag === 'on' ? (
-          <>
-            <Stack.Screen name="Map" component={MapScreen} />
+    <>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        {status === 'signedIn' ? (
+          flag === 'on' ? (
+            <>
+              <Stack.Screen name="Map" component={MapScreen} />
+              <Stack.Screen
+                name="Block"
+                component={BlockRoute}
+                options={{ presentation: 'fullScreenModal' }}
+              />
+              <Stack.Screen
+                name="Result"
+                component={ResultScreen}
+                options={{ presentation: 'fullScreenModal' }}
+              />
+              <Stack.Screen
+                name="Plan"
+                component={PlanScreen}
+                options={{ presentation: 'modal' }}
+              />
+              <Stack.Screen name="Profile" component={ProfileScreen} />
+            </>
+          ) : (
+            // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).
             <Stack.Screen
-              name="Block"
-              component={BlockRoute}
-              options={{ presentation: 'fullScreenModal' }}
+              name="GamificationUnavailable"
+              component={GamificationUnavailableScreen}
             />
-            <Stack.Screen
-              name="Result"
-              component={ResultScreen}
-              options={{ presentation: 'fullScreenModal' }}
-            />
-            <Stack.Screen name="Plan" component={PlanScreen} options={{ presentation: 'modal' }} />
-          </>
+          )
+        ) : expired ? (
+          [login, welcome]
         ) : (
-          // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).
-          <Stack.Screen name="GamificationUnavailable" component={GamificationUnavailableScreen} />
-        )
-      ) : expired ? (
-        [login, welcome]
-      ) : (
-        [welcome, login]
-      )}
-    </Stack.Navigator>
+          [welcome, login]
+        )}
+      </Stack.Navigator>
+      {/* S11: a conquista anima por cima de qualquer tela, só com a gamificação ligada. */}
+      {gameOn ? <AchievementCelebration /> : null}
+    </>
   );
 }

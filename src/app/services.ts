@@ -9,6 +9,7 @@ import type { Reporter } from '@/lib/reporter';
 import type { SecureStorage } from '@/lib/secureStorage';
 import type { Services } from '@/lib/services';
 import type { KeyValueStorage } from '@/lib/storage';
+import { createCelebratedStore } from '@/store/celebrated';
 import { createQueueStore } from '@/store/queue';
 import { createQueueSender } from '@/store/queueSender';
 import { createSessionStore } from '@/store/session';
@@ -49,12 +50,16 @@ export function createServices(deps: ServiceDeps): Services {
   });
   auth.attach(http);
   const queue = createQueueStore(deps.storage);
+  const celebrated = createCelebratedStore(deps.storage);
   const sender = createQueueSender({
     queue,
     http,
     clock,
     reporter: deps.reporter,
     setTimer: deps.setTimer ?? systemTimer,
+    // Conquista que o servidor mandou: marca antes de animar, para a repetida não animar de novo.
+    onAnswer: (response) =>
+      celebrated.getState().receive(response.newAchievements.map((a) => a.code)),
   });
   const hints = createHintSource({
     open: deps.hintLines ?? createMockLines({ getAccessToken }),
@@ -68,6 +73,7 @@ export function createServices(deps: ServiceDeps): Services {
     session,
     queue,
     sender,
+    celebrated,
     network: deps.network,
     clock,
     reporter: deps.reporter,

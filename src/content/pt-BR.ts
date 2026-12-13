@@ -25,6 +25,35 @@ export const texts = {
   },
   map: {
     title: 'Mapa do dia',
+    openProfile: 'Ver meu perfil',
+    openProfileA11y: 'Abrir o meu perfil com as conquistas',
+  },
+  profile: {
+    title: 'Meu perfil',
+    loadError: 'Não deu para abrir o seu perfil',
+    retry: 'Tentar de novo',
+    back: 'Voltar',
+    backA11y: 'Voltar para o mapa',
+  },
+  achievements: {
+    title: 'Conquistas',
+    names: {
+      FIRST_PERFECT_BLOCK: 'Primeiro bloco perfeito',
+      STREAK_7: '7 dias de streak',
+      QUESTIONS_100: '100 questões',
+    },
+    descriptions: {
+      FIRST_PERFECT_BLOCK: 'Você acertou as 5 questões de um bloco.',
+      STREAK_7: 'Você respondeu 7 dias seguidos.',
+      QUESTIONS_100: 'Você já respondeu 100 questões.',
+    },
+    unlockedA11y: (name: string) => `Conquista liberada: ${name}`,
+    lockedA11y: (name: string) => `Conquista bloqueada: ${name}`,
+    celebrationTitle: 'Conquista desbloqueada!',
+    badgeHint: 'O selo já está no seu perfil.',
+    close: 'Fechar a conquista',
+    continue: 'Continuar',
+    continueA11y: 'Continuar jogando',
   },
   block: {
     progress: (n: number, total: number) => `Questão ${n} de ${total}`,

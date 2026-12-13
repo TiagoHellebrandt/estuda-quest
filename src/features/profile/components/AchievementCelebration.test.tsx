@@ -55,7 +55,7 @@ describe('Conquista desbloqueada (S11)', () => {
     await send(services, answer);
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
     expect(screen.getByText('100 questões')).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Fechar a conquista' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar jogando' }));
     expect(screen.queryByText(TITLE)).toBeNull();
   });
 

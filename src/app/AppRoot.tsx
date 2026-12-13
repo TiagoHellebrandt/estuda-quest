@@ -19,9 +19,13 @@ export function AppRoot({ services }: { services: Services }) {
   }, [services]);
 
   // Fila: reidrata do disco e envia ao abrir, ao voltar para a frente e quando a rede volta.
+  // As conquistas celebradas reidratam antes do envio, para a resposta repetida não animar.
   useEffect(() => {
     const flush = () => void services.sender.flush();
-    void services.queue.persist.rehydrate()?.then(flush);
+    void Promise.all([
+      services.queue.persist.rehydrate(),
+      services.celebrated.persist.rehydrate(),
+    ]).then(flush);
     const appState = AppState.addEventListener('change', (state) => {
       if (state === 'active') flush();
     });
