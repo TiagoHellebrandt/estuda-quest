@@ -1827,7 +1827,7 @@
     },
     {
       "id": "F13-T04",
-      "title": "Baú, pergaminho e questão iguais ao protótipo (S07)",
+      "title": "Pergaminho da questão e folha de sair do baú iguais ao protótipo (S07, parte a)",
       "spec": "docs/SDD.md",
       "covers": [
         "F06-T02",
@@ -1849,12 +1849,13 @@
         "src/ui/",
         "src/content/pt-BR.ts",
         "design-system/tokens.json",
-        "src/theme/"
+        "src/theme/",
+        "scripts/screens.recipes.mjs"
       ],
       "priority": 5,
-      "notes": "Hoje a questão é uma lista de botões brancos com 'A) texto' e o timer em barra azul. O protótipo: cabeçalho 'Baú N' com seta e os selos; traços de progresso das 5 questões; chip da disciplina; cronômetro redondo; alternativas com a letra num quadrado; estados 'CERTA' (verde) e 'SUA RESPOSTA' (vermelho); folha 'Sair do baú agora?' com 'Continuar respondendo' e 'Voltar ao mapa'; o baú abre e o pergaminho vira o cartão da questão.",
+      "notes": "Hoje a questão é uma lista de botões brancos com 'A) texto' e o timer em barra azul. O protótipo: cabeçalho 'Baú N' com seta e os selos; traços de progresso das 5 questões; chip da disciplina; cronômetro redondo; alternativas com a letra num quadrado; estados 'CERTA' (verde) e 'SUA RESPOSTA' (vermelho); folha 'Sair do baú agora?' com 'Continuar respondendo' e 'Voltar ao mapa'; o baú abre e o pergaminho vira o cartão da questão. Dividida em 13/12: esta parte faz o cartão do pergaminho (cabeçalho, traços, chip, cronômetro redondo, alternativas, estados, rodapé) e a folha de sair; a abertura do baú e do pergaminho (Carta, CartaContinuar) ficou na F13-T04b. Evidência (13/12): teste vermelho 7a45e8c → verde 5112bfa; verify --quick verde (typecheck, lint, 687 testes, prettier); npm run screens -- question wrong gerou os prints e o lado a lado. Nova tentativa (13/12): conflito com F13-T03/F13-T09a resolvido (2f3d3bb); bloqueio da revisão corrigido, teste vermelho 865be5b → verde 96628fc (409 não mostra 'Confirmado pelo servidor.'); verify --quick verde; prints question e wrong refeitos.",
       "acceptanceCriteria": [
-        "Cada estado do protótipo: aberta com o cronômetro cheio, escolhida, acertou rápido, errou com a certa marcada, tempo esgotado, última questão, e a folha de sair do baú.",
+        "Cada estado do protótipo: aberta com o cronômetro cheio, escolhida, acertou rápido, errou com a certa marcada, tempo esgotado, última questão, e a folha de sair do baú. (A abertura do baú e do pergaminho é da F13-T04b.)",
         "Certo e errado sempre com ícone e texto (regra do CLAUDE.md), sem cor de disciplina nas alternativas.",
         "Timer, pontos, fila offline e dica continuam com as mesmas regras e os mesmos testes de regra.",
         "Referência: docs/prototype/screens/Carta.png, docs/prototype/screens/CartaContinuar.png, docs/prototype/screens/PerguntaAberta.png, docs/prototype/screens/PerguntaEscolhida.png, docs/prototype/screens/PerguntaAcertou.png, docs/prototype/screens/PerguntaErrou.png, docs/prototype/screens/PerguntaTempo.png, docs/prototype/screens/PerguntaUltima.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
@@ -1863,7 +1864,6 @@
         "Print: npm run screens -- question wrong gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para question, wrong; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "question",
@@ -1873,7 +1873,9 @@
           "name": "wrong",
           "prototype": "docs/prototype/screens/PerguntaErrou.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T05",
@@ -2315,6 +2317,50 @@
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
       "prototypes": []
+    },
+    {
+      "id": "F13-T04b",
+      "title": "Baú e pergaminho abrindo iguais ao protótipo (S07, parte b)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F09-T03",
+        "S07"
+      ],
+      "dependsOn": [
+        "F13-T04",
+        "F13-T02"
+      ],
+      "areas": [
+        "block-question"
+      ],
+      "touches": [
+        "src/features/map/components/ChestReveal.tsx",
+        "src/features/block/",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "src/content/pt-BR.extras.ts",
+        "design-system/tokens.json",
+        "src/theme/",
+        "scripts/screens.recipes.mjs"
+      ],
+      "priority": 5,
+      "notes": "Parte b da F13-T04: o baú em pixel art no chão do mapa com o personagem chegando, a folha 'Chegou no baú N' com 'Abrir o baú', o baú aberto com os pergaminhos e 'Pegar o pergaminho N', e o pergaminho que desenrola (com 'Pular animação') e vira o cartão da questão. Reduzir movimento troca a animação por troca direta.",
+      "acceptanceCriteria": [
+        "Cada estado do protótipo: baú fechado com a folha 'Chegou no baú N', baú aberto com os pergaminhos e 'Pegar o pergaminho N', pergaminho desenrolando com 'Pular animação', e a volta ao baú no meio do bloco (CartaContinuar).",
+        "Timer, pontos, fila offline e dica continuam com as mesmas regras e os mesmos testes de regra; o timer só começa quando o pergaminho abre.",
+        "Referência: docs/prototype/screens/Carta.png e docs/prototype/screens/CartaContinuar.png, e a fonte em docs/prototype/source/Carta.dc.html e CartaContinuar.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo'. Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra (textos, labels, partes e estados), sem mudar as regras de negócio.",
+        "Print: npm run screens -- chest gera docs/prototype/app/chest.png e chest-compare.png (protótipo Carta à esquerda, app à direita); os PNG entram no commit.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "chest",
+          "prototype": "docs/prototype/screens/Carta.png"
+        }
+      ]
     }
   ]
 }
