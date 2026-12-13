@@ -1552,7 +1552,7 @@
       "dependsOn": [],
       "areas": [],
       "priority": 0,
-      "notes": "38 nits com status em nits.jsonl (19 done, 9 wontfix, 10 ask); vermelho 3ca7762 -> verde f2144ba; verify --quick verde (typecheck, lint, unit, format).",
+      "notes": "38 nits com status em nits.jsonl (20 done, 10 wontfix, 8 ask); vermelho 3ca7762 -> verde f2144ba; verify --quick verde (typecheck, lint, unit, format).",
       "acceptance": [
         "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
@@ -1570,12 +1570,13 @@
       "dependsOn": [],
       "areas": [],
       "priority": 0,
-      "notes": "",
+      "notes": "39 nits com status em nits.jsonl (21 done, 10 wontfix, 8 ask); vermelho 29e7433 -> verde d634ead; verify --quick verde (typecheck, lint, unit 548, format).",
       "acceptance": [
         "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
         "Behavior changes come with tests; nothing the specs do not ask for."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
