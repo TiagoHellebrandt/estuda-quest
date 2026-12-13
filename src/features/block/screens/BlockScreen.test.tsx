@@ -167,10 +167,10 @@ describe('Anti-cola (S09)', () => {
     expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
     expect(screen.getByLabelText('10 pontos')).toBeOnTheScreen(); // sem os 5 de rapidez
 
-    const answerId = services.queue.getState().queue.items[0]?.answer.answerId;
     await act(async () => services.sender.flush());
+    expect(services.queue.getState().queue.items).toHaveLength(0); // online, já foi enviada
     const stored = [...getMock().db.answers.values()].find((a) => a.request.questionId === q1.id);
-    expect(stored?.request).toMatchObject({ answerId, leftAppDuringQuestion: true });
+    expect(stored?.request).toMatchObject({ leftAppDuringQuestion: true });
     expect(stored?.response.points).toMatchObject({ speedBonus: 0, total: 10 });
     spy.mockRestore();
   });
