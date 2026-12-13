@@ -856,7 +856,6 @@
       "id": "F06-T06",
       "title": "Anti-cola com aviso neutro (S09)",
       "priority": 32,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R15"
@@ -868,12 +867,19 @@
         "block-question"
       ],
       "touches": [
-        "src/features/block/hooks/useLeftApp.ts"
+        "src/features/block/hooks/useLeftApp.ts",
+        "src/features/block/hooks/useLeftApp.test.tsx",
+        "src/features/block/hooks/useBlockRun.ts",
+        "src/features/block/screens/BlockScreen.tsx",
+        "src/features/block/screens/BlockScreen.test.tsx",
+        "src/content/pt-BR.ts"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: sair do app tira o bônus e registra"
       ],
-      "notes": ""
+      "notes": "useLeftApp (AppState background) tira o bônus, aviso neutro na questão e leftAppDuringQuestion gravado no mock; 4 testes novos; verify --quick verde",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F07-T01",
