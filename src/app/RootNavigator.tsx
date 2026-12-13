@@ -23,6 +23,7 @@ import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
 
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
+import { useStackScreenOptions } from './stackOptions';
 import { useGamificationFlag } from './useGamificationFlag';
 
 const Stack = createNativeStackNavigator<RootStackParams>();
@@ -49,6 +50,7 @@ export function RootNavigator() {
   const status = useStore(session, (s) => s.status);
   const expired = useStore(session, (s) => s.signOutReason === 'expired');
   const flag = useGamificationFlag(status === 'signedIn');
+  const screenOptions = useStackScreenOptions();
 
   if (status === 'unknown' || (status === 'signedIn' && flag === 'loading')) {
     return (
@@ -64,7 +66,7 @@ export function RootNavigator() {
   const gameOn = status === 'signedIn' && flag === 'on';
   return (
     <>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator screenOptions={screenOptions}>
         {status === 'signedIn' ? (
           flag === 'on' ? (
             <>
