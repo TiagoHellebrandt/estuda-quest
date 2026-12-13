@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 
 import type { Services } from '@/lib/services';
 
+import { linking } from './linking';
 import { OfflineGate } from './OfflineGate';
 import { Providers } from './Providers';
 import { RootNavigator } from './RootNavigator';
@@ -36,7 +37,7 @@ export function AppRoot({ services }: { services: Services }) {
   return (
     <Providers services={services}>
       <OfflineGate>
-        <NavigationContainer>
+        <NavigationContainer linking={linking}>
           <RootNavigator />
         </NavigationContainer>
       </OfflineGate>

@@ -2,6 +2,7 @@
   "expo": {
     "name": "Estuda Quest",
     "slug": "estuda-quest",
+    "scheme": "estudaquest",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,9 +14,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.estudaquest.app"
     },
     "android": {
+      "package": "com.estudaquest.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
