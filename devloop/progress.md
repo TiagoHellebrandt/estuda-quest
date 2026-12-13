@@ -182,3 +182,30 @@ Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/d
 BASE RED: gate(s) format lint typecheck unit also fail on the integration base 679d86a3 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-13T00:07:29Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              4s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              8s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**REVIEW: FAIL.** The code does what F06-T02 asks, but two project rules are broken.
+
+**What works:**
+- **Test first:** the failing tests are in their own earlier commit (`29c81c8`), before the code.
+- **Rule in the domain:** `src/domain/blockRun.ts` holds the logic as pure functions, with no React. A tap is judged right or wrong from the answer key that comes with the block, so no network is needed. Time past the limit counts as wrong, and a second tap does nothing.
+- **Queue:** each answer goes into the queue with a uuid v4 before any send.
+- **Tests that prove it:** the screen test turns the network off, taps an answer, checks "Você acertou!" and "15 pontos", checks that a second tap does not add to the queue, and checks the uuid v4 format. If the logic broke, these tests would fail.
+- **Accessibility and texts:** right and wrong always show an icon and a text, buttons have labels, and the student's texts are in `pt-BR.ts`.
+
+**What blocks:**
+1. **History and AI_LOG (`AI_LOG.md:290`).** The AI_LOG says the green commits are `b6c6989` and `b531218`. Those exist only on `origin/devloop/app/F06-T02`, which went another way. On this branch, the domain rule and the screen were folded into one commit, `wip: F06-T02 - previous work`. That breaks "um commit por passo real, sem squash" and "o histórico publicado não é reescrito". The AI_LOG also names commits that would never reach `main`. The source code is identical to `b531218`, so the fix is cheap.
+2. **Icon outside `src/ui` (`AnswerFeedback.tsx:1`).** It imports `Ionicons` from `@expo/vector-icons` directly. No other feature does this; until now only `src/ui` did. That breaks checklist item 2 in `docs/ARCHITECTURE.md`: "a tela usa só componentes de `src/ui`".
+
+The remaining notes are nits and do not block.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 290, "rule": "CLAUDE.md: commits um por passo real, histórico real sem squash, histórico publicado não é reescrito; AI_LOG só com o que de fato aconteceu", "problem": "A linha do F06-T02 cita b6c6989 e b531218 como commits verdes, mas eles só existem em origin/devloop/app/F06-T02, que divergiu. Neste branch, a regra do domínio e a tela foram juntadas num único 'wip: F06-T02 - previous work' (49c4337) em cima de 8898fcf. O main receberia um squash, e o AI_LOG apontaria para commits fora do histórico.", "fix": "Pôr b6c6989 e b531218 (o código é idêntico ao de 49c4337) sobre 8898fcf no lugar do commit wip, mantendo dois commits verdes reais, sem force-push no que já foi publicado. Se não der, corrigir o AI_LOG para os hashes que de fato vão para o main e registrar que o passo verde foi juntado."}, {"file": "src/features/block/components/AnswerFeedback.tsx", "line": 1, "rule": "ARCHITECTURE.md seção 10, item 2: a tela usa só componentes de src/ui e tokens do theme", "problem": "A feature importa Ionicons de @expo/vector-icons direto para o ícone de certo/errado. É a única feature que faz isso; até aqui só src/ui usa a biblioteca de ícones.", "fix": "Criar um componente Icon em src/ui (que recebe IconName e um tom do theme) ou reaproveitar um componente de src/ui que já aceite icon (Badge, Text com ícone), e usá-lo no AnswerFeedback."}], "nits": [{"file": "src/features/block/hooks/useBlockRun.ts", "line": 36, "rule": "pontos otimistas", "fix": "streakActive fixo em false deixa os pontos otimistas abaixo do servidor quando há streak; ok até F08-T02, mas vale um TODO ligado à tarefa."}, {"file": "devloop/queue.json", "line": 742, "rule": "touches", "fix": "A tarefa mexeu também em src/domain/blockRun.ts, components/*, hooks/useBlockRun.ts, lib/uuid.ts, RootNavigator e jest.setup; atualizar o touches ajuda o agendador a evitar conflitos."}, {"file": "src/features/block/screens/BlockScreen.test.tsx", "line": 66, "rule": "teste do comportamento", "fix": "O segundo toque cai num botão desabilitado, então o teste não chega à guarda de stateRef. Quem prova a guarda é só o teste do domínio; um teste de dois toques no mesmo render cobriria o hook."}, {"file": "src/features/block/hooks/useCountdown.ts", "line": 22, "rule": "clareza", "fix": "setState durante o render para reiniciar a contagem é válido, mas um comentário citando o padrão do React (ajustar o estado quando a prop muda) evita que alguém troque por um useEffect que mostra o tempo da questão anterior."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
