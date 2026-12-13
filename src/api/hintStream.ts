@@ -22,6 +22,8 @@ export type HintStreamOptions = {
   signal?: AbortSignal;
   /** O texto acumulado até aqui, a cada pedaço válido. */
   onText?: (text: string) => void;
+  /** A cota do servidor, no start: é quando a dica passa a contar. */
+  onQuota?: (quota: HintQuota) => void;
 };
 
 /** Porta da dica (ARCHITECTURE.md, seção 3, "L"): expo/fetch ou o hintLines do mock, mesma leitura. */
@@ -99,6 +101,7 @@ export function createHintSource(deps: {
           if (chunk.type === 'start') {
             if (started) throw new BrokenLine('start repetido');
             started = { hintId: chunk.hintId, quota: chunk.quota };
+            options.onQuota?.(chunk.quota);
           } else if (!started) {
             throw new BrokenLine(`${chunk.type} antes do start`);
           } else if (chunk.type === 'delta') {

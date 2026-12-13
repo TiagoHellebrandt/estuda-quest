@@ -7,4 +7,6 @@ export type RootStackParams = {
   Block: { afterBlockId: string | null };
   /** Resultado do bloco (S10): acertos e pontos otimistas; o servidor corrige o total depois. */
   Result: { correct: number; total: number; points: number };
+  /** Plano e dicas da IA (S17). */
+  Plan: undefined;
 };

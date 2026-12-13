@@ -1,28 +1,56 @@
 import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
+import { canRequestHint } from '@/domain/hints';
 import type { HintRequest } from '@/domain/schemas';
 import { makeStyles } from '@/theme';
 import { Button, Text } from '@/ui';
 
 import { useHint } from '../hooks/useHint';
+import { useMe } from '../hooks/useMe';
+import { HintCounter } from './HintCounter';
 
-export type HintPanelProps = { request: HintRequest };
+export type HintPanelProps = { request: HintRequest; onOpenPlan: () => void };
 
-/** S08: a dica da questão errada, em streaming, com Parar e a dica padrão quando a da IA falha. */
-export function HintPanel({ request }: HintPanelProps) {
+/**
+ * S08: a dica da questão errada, em streaming, com Parar e a dica padrão quando a da IA falha.
+ * Embaixo, o contador do Freemium; sem cota, o botão some e fica o caminho para o Plano (R08).
+ */
+export function HintPanel({ request, onOpenPlan }: HintPanelProps) {
   const styles = useStyles();
   const { view, ask, stop } = useHint(request);
+  const quota = useMe().data?.hintQuota;
+  // Sem a cota (ainda carregando ou /me com falha) o botão fica: quem barra é o servidor (429).
+  const exhausted = view.status === 'limit' || (quota ? !canRequestHint(quota) : false);
+
+  const footer = (
+    <>
+      {quota ? <HintCounter quota={quota} /> : null}
+      {exhausted && view.status !== 'streaming' ? (
+        <Button
+          variant="ghost"
+          label={texts.hint.plan}
+          accessibilityLabel={texts.hint.plan}
+          onPress={onOpenPlan}
+        />
+      ) : null}
+    </>
+  );
 
   if (view.status === 'idle') {
     return (
-      <Button
-        variant="secondary"
-        icon="bulb-outline"
-        label={texts.hint.ask}
-        accessibilityLabel={texts.hint.askA11y}
-        onPress={ask}
-      />
+      <View style={styles.idle}>
+        {exhausted ? null : (
+          <Button
+            variant="secondary"
+            icon="bulb-outline"
+            label={texts.hint.ask}
+            accessibilityLabel={texts.hint.askA11y}
+            onPress={ask}
+          />
+        )}
+        {footer}
+      </View>
     );
   }
 
@@ -34,6 +62,7 @@ export function HintPanel({ request }: HintPanelProps) {
       {view.status === 'streaming' && view.text ? <Text>{view.text.trim()}</Text> : null}
       {view.status === 'done' ? <Text>{view.text.trim()}</Text> : null}
       {view.status === 'fallback' ? <Text>{texts.hint.fallback}</Text> : null}
+      {view.status === 'limit' ? <Text>{texts.hint.limit}</Text> : null}
       {view.status === 'stopped' ? <Text color="textSecondary">{texts.hint.stopped}</Text> : null}
       {view.status === 'streaming' ? (
         <View style={styles.row}>
@@ -48,11 +77,13 @@ export function HintPanel({ request }: HintPanelProps) {
           />
         </View>
       ) : null}
+      {footer}
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
+  idle: { gap: t.space[8] },
   panel: {
     gap: t.space[8],
     padding: t.space[16],

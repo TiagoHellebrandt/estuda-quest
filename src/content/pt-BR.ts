@@ -56,6 +56,21 @@ export const texts = {
     // dica padrão: entra quando a da IA falha, atrasa ou chega quebrada; não depende da questão
     fallback:
       'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.',
+    counter: (used: number, limit: number) => `${used} de ${limit} dicas hoje`,
+    limit: 'Você já usou as dicas de hoje.',
+    plan: 'Ver o Plano',
+  },
+  plan: {
+    current: { freemium: 'Seu plano: Freemium', premium: 'Seu plano: Premium' },
+    title: 'Plano e dicas da IA',
+    freemium:
+      'Freemium: 3 dicas de IA por dia. A conta recomeça à meia-noite (horário de Brasília).',
+    premium: 'Premium: dicas de IA sem limite.',
+    unlimited: 'Você tem dicas sem limite.',
+    close: 'Fechar',
+    closeA11y: 'Fechar a tela do Plano',
+    loadError: 'Não deu para abrir o seu plano',
+    retry: 'Tentar de novo',
   },
   result: {
     title: 'Bloco concluído',

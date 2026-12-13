@@ -11,6 +11,8 @@ import { BlockScreen } from '@/features/block/screens/BlockScreen';
 import { MapScreen } from '@/features/block/screens/MapScreen';
 import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
+import { useMe } from '@/features/hint/hooks/useMe';
+import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
@@ -19,7 +21,15 @@ const Stack = createNativeStackNavigator<RootStackParams>();
 
 /** A questão com a dica encaixada: o bloco e a dica são features separadas e só se juntam aqui. */
 export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block'>) {
-  return <BlockScreen {...props} renderHint={(request) => <HintPanel request={request} />} />;
+  useMe(); // a cota já vem com o bloco: o botão da dica não aparece para depois sumir
+  return (
+    <BlockScreen
+      {...props}
+      renderHint={(request) => (
+        <HintPanel request={request} onOpenPlan={() => props.navigation.navigate('Plan')} />
+      )}
+    />
+  );
 }
 
 /**
@@ -57,6 +67,7 @@ export function RootNavigator() {
             component={ResultScreen}
             options={{ presentation: 'fullScreenModal' }}
           />
+          <Stack.Screen name="Plan" component={PlanScreen} options={{ presentation: 'modal' }} />
         </>
       ) : expired ? (
         [login, welcome]
