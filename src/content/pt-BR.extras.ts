@@ -35,3 +35,136 @@ export const avatarText = {
   save: 'Salvar personagem',
   saveError: 'Não deu para salvar. Tente de novo.',
 };
+
+export const accountText = {
+  signUpTitle: 'Criar conta',
+  signUpLead: 'Só o apelido e o personagem aparecem para os outros alunos.',
+  displayName: 'Apelido',
+  email: 'E-mail',
+  password: 'Senha',
+  confirm: 'Confirmar senha',
+  signUp: 'Criar minha conta',
+  haveAccount: 'Já tenho conta',
+  recoverTitle: 'Recuperar senha',
+  recoverLead: 'Mandamos um link para você criar uma senha nova.',
+  sendLink: 'Enviar link',
+  linkSent: 'Se esse e-mail tiver conta, você vai receber um link para criar uma senha nova.',
+  back: 'Voltar para o Entrar',
+  character: 'Seu personagem',
+  errors: {
+    required: 'Preencha este campo.',
+    tooShortName: 'Use pelo menos 2 letras.',
+    tooLongName: 'Use até 30 letras.',
+    tooShortPassword: 'Use pelo menos 8 caracteres.',
+    invalidEmail: 'Confira o e-mail: falta algo como nome@site.com.',
+    mismatch: 'As senhas não são iguais.',
+  },
+};
+
+const ACHIEVEMENT_NAME = {
+  FIRST_PERFECT_BLOCK: 'Bloco perfeito',
+  STREAK_7: '7 dias de streak',
+  QUESTIONS_100: '100 questões',
+} as const;
+
+export const socialText = {
+  searchTitle: 'Pesquisar alunos',
+  searchLabel: 'Apelido do aluno',
+  searchHint: 'Digite um apelido para achar outros alunos.',
+  searching: 'Buscando alunos',
+  noResults: 'Nenhum aluno com esse apelido',
+  noResultsHint: 'Confira como se escreve ou tente outro apelido.',
+  errorTitle: 'Não deu para buscar',
+  errorHint: 'Tente de novo em instantes.',
+  offlineTitle: 'Sem internet',
+  offlineHint: 'A busca volta quando a conexão voltar.',
+  retry: 'Tentar de novo',
+  openProfile: (s: { displayName: string; level: number }) =>
+    `${s.displayName}, nível ${s.level}. Abrir perfil`,
+  characterOf: (name: string) => `Personagem de ${name}`,
+  level: (level: number) => `Nível ${level}`,
+  weekPoints: (formatted: string) => `${formatted} pontos na semana`,
+  achievementName: (code: keyof typeof ACHIEVEMENT_NAME) => ACHIEVEMENT_NAME[code],
+  achievement: (code: keyof typeof ACHIEVEMENT_NAME, unlocked: boolean) =>
+    `${ACHIEVEMENT_NAME[code]}, ${unlocked ? 'conquistada' : 'ainda não conquistada'}`,
+  achievementsTitle: 'Selos',
+  followButton: 'Seguir',
+  followingButton: 'Seguindo',
+  follow: (name: string) => `Seguir ${name}`,
+  unfollow: (name: string) => `Deixar de seguir ${name}`,
+  followersCount: (n: number) => `${n} ${n === 1 ? 'seguidor' : 'seguidores'}`,
+  followingCount: (n: number) => `Seguindo ${n}`,
+  followersTab: 'Seguidores',
+  followingTab: 'Seguindo',
+  noFollowers: 'Ninguém segue ainda',
+  noFollowing: 'Ainda não segue ninguém',
+  noFollowsHint: 'Pesquise alunos pelo apelido para seguir.',
+};
+
+export const settingsText = {
+  title: 'Configurações',
+  notificationsSection: 'Notificações',
+  streakReminder: 'Lembrete de streak',
+  streakReminderHint: 'Um aviso no fim do dia, se você ainda não respondeu.',
+  dailyMissions: 'Missões do dia',
+  dailyMissionsHint: 'Um aviso quando as missões novas chegam.',
+  appSection: 'App',
+  sounds: 'Sons',
+  soundsHint: 'Som ao acertar e ao abrir um baú.',
+  reduceMotionNote:
+    'As animações seguem o "reduzir movimento" do seu celular, nos ajustes de acessibilidade.',
+  accountSection: 'Conta',
+  plan: 'Plano e dicas da IA',
+  logout: 'Sair da conta',
+  notificationsTitle: 'Notificações',
+  markAllRead: 'Marcar todas como lidas',
+  noNotifications: 'Nada por aqui ainda',
+  noNotificationsHint: 'Avisos de streak, missões e novos seguidores aparecem aqui.',
+  notification: (n: { title: string; when: string; read: boolean }) =>
+    `${n.title}. ${n.when}${n.read ? '' : '. Não lida'}`,
+};
+
+const FAULT_INFO: Record<string, { name: string; effect: string }> = {
+  answers500: {
+    name: 'Erro 500 depois de gravar',
+    effect: 'POST /answers grava e responde 500; o retry com o mesmo answerId não soma de novo.',
+  },
+  rankingShift: {
+    name: 'Troca de posição no ranking',
+    effect: 'Um aluno muda de página entre uma busca e outra; ele aparece uma vez só.',
+  },
+  token401: {
+    name: 'Token vence na 3ª resposta',
+    effect: 'Um 401 no meio do bloco renova o token uma vez só e repete as chamadas.',
+  },
+  missionsInvalid: {
+    name: 'Missões inválidas da IA',
+    effect: 'Campo a mais ou meta impossível; entram as missões padrão, sem erro na tela.',
+  },
+  hintStall: {
+    name: 'Dica para no meio',
+    effect: '5 s sem pedaço trocam o texto pela dica padrão.',
+  },
+  hintBrokenJson: {
+    name: 'Dica com JSON quebrado',
+    effect: 'Uma linha quebrada troca o texto pela dica padrão.',
+  },
+  offline: {
+    name: 'Simular sem internet',
+    effect: 'Toda chamada falha como rede caída; a fila guarda as respostas até voltar.',
+  },
+};
+
+const FAULT_MODE = { auto: 'Automático', on: 'Ligada', off: 'Desligada' } as const;
+
+export const faultsText = {
+  title: 'Painel de falhas',
+  lead: 'Só para a demonstração: liga e desliga as falhas do contrato no mock dentro do app.',
+  name: (key: string) => FAULT_INFO[key]?.name ?? key,
+  effect: (key: string) => FAULT_INFO[key]?.effect ?? '',
+  mode: (mode: keyof typeof FAULT_MODE) => FAULT_MODE[mode],
+  option: (key: string, mode: keyof typeof FAULT_MODE) =>
+    `${FAULT_INFO[key]?.name ?? key}: ${FAULT_MODE[mode]}`,
+  resetAll: 'Tudo no automático',
+  close: 'Fechar o painel',
+};
