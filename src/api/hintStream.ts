@@ -6,7 +6,7 @@ import { authenticate } from '../../mock/core/routes/auth';
 import { getMock } from '../../mock/msw';
 import { ApiError, type FetchFn } from './httpClient';
 
-export const HINT_IDLE_MS = 5_000; // sem nenhum pedaço
+export const HINT_IDLE_MS = 5_000; // sem pedaço novo; a contagem recomeça a cada pedaço
 export const HINT_TOTAL_MS = 20_000; // a dica inteira
 
 export type HintFallbackReason =
