@@ -2259,12 +2259,13 @@
       "dependsOn": [],
       "areas": [],
       "priority": 0,
-      "notes": "",
+      "notes": "28 nits com status (19 done, 7 wontfix, 2 ask, by QC-03); 110de11 (vermelho) -> d3ee264 (verde), cherry-pick sobre a base nova; verify --quick verde (typecheck, lint, unit, format).",
       "acceptance": [
         "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
         "Behavior changes come with tests; nothing the specs do not ask for."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
