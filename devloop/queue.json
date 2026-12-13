@@ -826,7 +826,8 @@
       ],
       "notes": "Teste c64f839 (vermelho) antes do código 665ae78; verify --quick verde (typecheck, lint, unit, format); ResultScreen mostra '3 de 5 acertos' e '45 pontos no bloco', e o BlockScreen abre o resultado depois da quinta questão",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:23:51Z"
     },
     {
       "id": "F06-T05",
