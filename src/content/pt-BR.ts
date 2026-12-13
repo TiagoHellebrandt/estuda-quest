@@ -190,10 +190,6 @@ export const texts = {
     pointsA11y: (points: number) => `${points} pontos no bloco`,
     backToMap: 'Voltar ao mapa',
   },
-  screenError: {
-    title: 'Algo deu errado nesta tela',
-    retry: 'Tentar de novo',
-  },
   gamificationUnavailable: {
     title: 'Gamificação indisponível',
     message: 'Pontos, streak, missões e ranking estão desligados agora. Volte daqui a pouco.',

@@ -2,7 +2,6 @@ import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
-import type { ReactElement } from 'react';
 import { useStore } from 'zustand';
 
 import { texts } from '@/content/pt-BR';
@@ -22,7 +21,7 @@ import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
-import { ErrorBoundary, ScreenState } from '@/ui';
+import { ScreenState } from '@/ui';
 
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
 import { useStackScreenOptions } from './stackOptions';
@@ -55,28 +54,6 @@ export function MapRoute(props: NativeStackScreenProps<RootStackParams, 'Map'>) 
   );
 }
 
-type ScreenLayoutArgs = { route: { name: string }; children: ReactElement };
-
-/**
- * Um Error Boundary por rota (R13): vale para toda tela da pilha, inclusive as novas. O erro fica
- * preso na tela que quebrou e vai para o reporter com o nome da rota.
- */
-function useScreenErrorLayout() {
-  const { reporter } = useServices();
-  return function screenLayout({ route, children }: ScreenLayoutArgs) {
-    return (
-      <ErrorBoundary
-        name={route.name}
-        title={texts.screenError.title}
-        retryLabel={texts.screenError.retry}
-        onError={reporter.report}
-      >
-        {children}
-      </ErrorBoundary>
-    );
-  };
-}
-
 /**
  * Um navegador só, com telas que dependem da sessão (fluxo de autenticação do React Navigation).
  * A primeira tela do grupo é a que abre: depois de a sessão expirar, Entrar vem antes.
@@ -87,7 +64,6 @@ export function RootNavigator() {
   const expired = useStore(session, (s) => s.signOutReason === 'expired');
   const flag = useGamificationFlag(status === 'signedIn');
   const screenOptions = useStackScreenOptions();
-  const screenLayout = useScreenErrorLayout();
 
   if (status === 'unknown' || (status === 'signedIn' && flag === 'loading')) {
     return (
@@ -103,7 +79,7 @@ export function RootNavigator() {
   const gameOn = status === 'signedIn' && flag === 'on';
   return (
     <>
-      <Stack.Navigator screenOptions={screenOptions} screenLayout={screenLayout}>
+      <Stack.Navigator screenOptions={screenOptions}>
         {status === 'signedIn' ? (
           flag === 'on' ? (
             <>
