@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F09-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "9210a86",
+  "at": "2026-12-13T20:19:19Z",
+  "wallSeconds": 381,
+  "agent": {
+    "turns": 28,
+    "costUsd": 1.1842072,
+    "durationMs": 263268,
+    "inputTokens": 52,
+    "outputTokens": 11324,
+    "cacheReadTokens": 1858196,
+    "cacheWriteTokens": 73235,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 11
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 4
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 26,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: duas \u00e1reas (block-question e map), componente de um PR existente a integrar, crit\u00e9rios de aceite vazios e gates visuais e de acessibilidade com movimento reduzi)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 866,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3135,
+        "cpuSec": 147.0,
+        "seconds": 269,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 622,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 754,
+        "cpuSec": 7.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 3115,
+        "cpuSec": 43.0,
+        "seconds": 27,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 195,
+        "cpuSec": 1.0,
+        "seconds": 20,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3135,
+    "cpuSec": 211.0,
+    "sampleSeconds": 351,
+    "pressureAtStart": {
+      "memAvailMb": 9659,
+      "swapUsedMb": 0,
+      "load1": 2.72,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 2.06,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 3966,
+      "swapUsedMb": 0,
+      "load1": 6.88,
+      "psiMemSome10": 3.14,
+      "psiCpuSome10": 65.16
+    }
+  }
+}

@@ -1464,7 +1464,8 @@
       ],
       "notes": "c44b9da vermelho → ca36626 verde; renderOpening no BlockScreen + ChestReveal no BlockRoute; quick gates verdes",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:19:19Z"
     },
     {
       "id": "F11-T01",
