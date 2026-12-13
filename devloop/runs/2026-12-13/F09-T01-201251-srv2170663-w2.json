@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F09-T01",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "5f8c325",
+  "at": "2026-12-13T20:12:51Z",
+  "wallSeconds": 219,
+  "agent": {
+    "turns": 14,
+    "costUsd": 0.6785327999999999,
+    "durationMs": 96225,
+    "inputTokens": 28,
+    "outputTokens": 3781,
+    "cacheReadTokens": 835604,
+    "cacheWriteTokens": 54460,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 5
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 23,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: liga uma tela de um PR j\u00e1 existente \u00e0 navega\u00e7\u00e3o de primeiro login (sess\u00e3o) e \u00e0 API PUT /me/avatar, cruzando as \u00e1reas avatar e app-nav.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 904,
+        "cpuSec": 16.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3274,
+        "cpuSec": 90.0,
+        "seconds": 101,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 438,
+        "cpuSec": 2.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 6,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 783,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 3017,
+        "cpuSec": 34.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 198,
+        "cpuSec": 1.0,
+        "seconds": 41,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3274,
+    "cpuSec": 149.0,
+    "sampleSeconds": 194,
+    "pressureAtStart": {
+      "memAvailMb": 9941,
+      "swapUsedMb": 0,
+      "load1": 0.82,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 1.08,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5443,
+      "swapUsedMb": 0,
+      "load1": 6.01,
+      "psiMemSome10": 6.46,
+      "psiCpuSome10": 59.42
+    }
+  }
+}

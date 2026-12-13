@@ -1400,7 +1400,8 @@
       ],
       "notes": "af86e16 vermelho → 55ee9b3 verde; conflito com a integração resolvido (MapRoute + Criar avatar no primeiro login, useMe em @/lib); quick gates verdes (559 testes)",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:12:51Z"
     },
     {
       "id": "F09-T02",
