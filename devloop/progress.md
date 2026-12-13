@@ -926,3 +926,27 @@ REVIEW: FAIL
 - Testes: `src/app/chestReveal.test.tsx` (AppRoot + mock: o baú abre antes da questão; reduzir movimento entra direto). Commits `c44b9da` (vermelho) → `ca36626` (verde).
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Aprendizado: a abertura soma 900 ms (300 + 600) antes da primeira questão. Teste que abre o bloco pelo `BlockRoute` ou `AppRoot` precisa de `findBy(..., {}, { timeout: 4000 })`; com o padrão de 1000 ms ele passa em ~950 ms e fica no limite (ajustados `hint`, `a11y` e `map`). Testes que montam o `BlockScreen` sozinho (sem `renderOpening`) não mudam.
+
+## 2026-12-13T20:22:44Z - F10-T06 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 8s)
+PASS  lint              6s  npx eslint . --max-warnings 0  (queued 2s)
+PASS  unit             15s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 5s)
+verify: ALL GREEN (4 gates)
+I couldn't run the gates here (running jest, eslint and tsc needs approval), so this review is from reading the code. The code looks fine; what fails is the commit history.
+
+**What the story asks for**
+- `mock/polyfills.ts` adds BroadcastChannel, Event, EventTarget, MessageEvent and CloseEvent only when they're missing. It has the fields the acceptance criteria ask for and no `any`.
+- `index.ts` imports `./mock/polyfills` first, with a comment saying why. `mock/native.ts` is unchanged.
+- `mock/polyfills.test.ts` deletes the five globals and loads the polyfill, `msw/native` and `./msw` in `jest.isolateModules`. It also checks that a global that already exists is left alone. Without the polyfill this test would fail, so it tests the real behaviour.
+
+**Blocking: the test-first commits aren't in this branch**
+This branch (`fbad3c5..HEAD`) has only `b60af62 wip: F10-T06 - previous work`, which brings test and code in one commit, plus a merge-conflict fix. The red commit `6a9a456` and the green commit `b30246f` that AI_LOG.md and the queue notes cite do exist, but only in the old history on `origin/devloop/app/F10-T06`. Neither is reachable from HEAD. The AI_LOG.md line even says these are "os hashes deste branch", which is false here.
+
+That breaks the first acceptance criterion ("commit vermelho antes") and the CLAUDE.md rule "o commit do teste vem antes do commit da regra. Histórico real, sem squash". It's the same problem the earlier attempt was thrown out for.
+
+{"blocking": [{"file": "mock/polyfills.test.ts", "line": 1, "rule": "CLAUDE.md: teste primeiro, o commit do teste vem antes do commit da regra, histórico real sem squash; critério de aceite 1 (commit vermelho antes)", "problem": "Em fbad3c5..HEAD o teste e o polyfill chegam juntos no commit 'wip: F10-T06 - previous work' (b60af62). Não há commit vermelho antes do código. Os commits 6a9a456 (vermelho) e b30246f (verde) citados no AI_LOG.md e nas notes da fila não são alcançáveis a partir do HEAD.", "fix": "Refazer o branch sobre fbad3c5: cherry-pick de 6a9a456 (teste, vermelho), depois de b30246f (código, verde), depois os registros (AI_LOG/progress/queue), sem o commit wip. Assim os hashes citados ficam corretos."}, {"file": "AI_LOG.md", "line": 378, "rule": "CLAUDE.md: AI_LOG só com o que de fato aconteceu", "problem": "A linha diz que 6a9a456 e o commit seguinte são 'os hashes deste branch', mas nenhum dos dois está no histórico do HEAD.", "fix": "Depois de refazer o histórico, conferir que os hashes citados são os do branch integrado."}], "nits": [{"file": "mock/polyfills.ts", "line": 40, "rule": "fidelidade", "fix": "stopPropagation poderia também marcar o evento como parado, se algum ouvinte do msw depender disso; hoje não faz nada, mas está documentado no código."}, {"file": "mock/polyfills.test.ts", "line": 63, "rule": "cobertura", "fix": "O teste de 'não troca um global que já existe' só confere Event; poderia conferir os quatro globais que existem no Jest."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
