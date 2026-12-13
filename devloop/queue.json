@@ -2172,7 +2172,7 @@
         "src/theme/"
       ],
       "priority": 12,
-      "notes": "Seguir Plano.png, Estados.png (carregando, erro e limite) e Offline.png (faixa 'Sem internet' com 'Ver fila').",
+      "notes": "Seguir Plano.png, Estados.png (carregando, erro e limite) e Offline.png (faixa 'Sem internet' com 'Ver fila'). | Evidência: quick gates verdes (typecheck, lint, 1 suíte jest completa, prettier); npm run screens -- plan gerou docs/prototype/app/plan.png e plan-compare.png; testes vermelhos em 27ce72b, código em 03d8e77. | Conflito com F13-T07 resolvido em 9cf6a14; quick gates verdes de novo e plan-compare.png regerado.",
       "acceptanceCriteria": [
         "Cada estado do protótipo; skeleton em vez de spinner como hoje.",
         "Adicionar a receita 'plan' ao scripts/screens.recipes.mjs.",
@@ -2182,13 +2182,14 @@
         "Print: npm run screens -- plan gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para plan; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "plan",
           "prototype": "docs/prototype/screens/Plano.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T12",
