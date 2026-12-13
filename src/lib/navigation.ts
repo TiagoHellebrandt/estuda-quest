@@ -1,7 +1,11 @@
 // Rotas do app. Ficam em src/lib porque as telas (features) não importam src/app.
 export type RootStackParams = {
   Welcome: undefined;
-  Login: undefined;
+  /** signUpUnavailable: voltou do Criar conta, que não tem rota no contrato. */
+  Login: { signUpUnavailable: boolean } | undefined;
+  /** Criar conta (S03) e Recuperar senha (S04), só tela. */
+  SignUp: undefined;
+  RecoverPassword: undefined;
   /** Criar avatar (S05), no primeiro login do aluno no aparelho. */
   CreateAvatar: undefined;
   Map: undefined;

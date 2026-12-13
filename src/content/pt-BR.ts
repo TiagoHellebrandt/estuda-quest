@@ -22,6 +22,10 @@ export const texts = {
     expired: 'Sua sessão expirou. Entre de novo.',
     invalidEmail: 'Digite um e-mail válido',
     shortPassword: 'A senha tem pelo menos 8 caracteres',
+    signUp: 'Criar conta',
+    recover: 'Esqueci minha senha',
+    signUpUnavailable:
+      'Nesta versão de demonstração a conta não é criada. Entre com a conta de demonstração.',
   },
   map: {
     title: 'Mapa do dia',

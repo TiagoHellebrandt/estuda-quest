@@ -7,6 +7,8 @@ import { useStore } from 'zustand';
 
 import { texts } from '@/content/pt-BR';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
+import { RecoverPasswordScreen } from '@/features/auth/screens/RecoverPasswordScreen';
+import { SignUpScreen } from '@/features/auth/screens/SignUpScreen';
 import { WelcomeScreen } from '@/features/auth/screens/WelcomeScreen';
 import { BlockScreen } from '@/features/block/screens/BlockScreen';
 import { MapScreen } from '@/features/block/screens/MapScreen';
@@ -65,6 +67,28 @@ export function MapRoute(props: NativeStackScreenProps<RootStackParams, 'Map'>) 
   );
 }
 
+/**
+ * S03 é só tela: o contrato não tem rota de cadastro. O envio volta ao Entrar avisando que a conta
+ * não foi criada, para o aluno não achar que já pode entrar com ela.
+ */
+export function SignUpRoute({ navigation }: NativeStackScreenProps<RootStackParams, 'SignUp'>) {
+  return (
+    <SignUpScreen
+      onSubmit={() => navigation.popTo('Login', { signUpUnavailable: true })}
+      onGoToLogin={() => navigation.popTo('Login')}
+    />
+  );
+}
+
+/** S04 é só tela: nenhum e-mail sai do aparelho, e a confirmação é a da própria tela. */
+export function RecoverPasswordRoute({
+  navigation,
+}: NativeStackScreenProps<RootStackParams, 'RecoverPassword'>) {
+  return (
+    <RecoverPasswordScreen onSubmit={() => undefined} onBack={() => navigation.popTo('Login')} />
+  );
+}
+
 type ScreenLayoutArgs = { route: { name: string }; children: ReactElement };
 
 /**
@@ -119,6 +143,10 @@ export function RootNavigator() {
 
   const welcome = <Stack.Screen key="Welcome" name="Welcome" component={WelcomeScreen} />;
   const login = <Stack.Screen key="Login" name="Login" component={LoginScreen} />;
+  const account = [
+    <Stack.Screen key="SignUp" name="SignUp" component={SignUpRoute} />,
+    <Stack.Screen key="RecoverPassword" name="RecoverPassword" component={RecoverPasswordRoute} />,
+  ];
 
   const gameOn = status === 'signedIn' && flag === 'on';
   return (
@@ -160,9 +188,9 @@ export function RootNavigator() {
             />
           )
         ) : expired ? (
-          [login, welcome]
+          [login, welcome, ...account]
         ) : (
-          [welcome, login]
+          [welcome, login, ...account]
         )}
       </Stack.Navigator>
       {/* S11 e S13: conquista e nível novo por cima de qualquer tela, só com a gamificação ligada. */}

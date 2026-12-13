@@ -1,13 +1,17 @@
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useStore } from 'zustand';
 
+import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { texts } from '@/content/pt-BR';
 import { Button, Screen, Text, TextField } from '@/ui';
 
 import { useLogin } from '../hooks/useLogin';
 
+type Props = NativeStackScreenProps<RootStackParams, 'Login'>;
+
 /** S02 Entrar. */
-export function LoginScreen() {
+export function LoginScreen({ navigation, route }: Props) {
   const { session } = useServices();
   const expired = useStore(session, (s) => s.signOutReason === 'expired');
   const login = useLogin();
@@ -15,6 +19,9 @@ export function LoginScreen() {
     <Screen scroll>
       <Text variant="title">{texts.login.title}</Text>
       {expired ? <Text accessibilityLiveRegion="polite">{texts.login.expired}</Text> : null}
+      {route.params?.signUpUnavailable ? (
+        <Text accessibilityLiveRegion="polite">{texts.login.signUpUnavailable}</Text>
+      ) : null}
       <TextField
         label={texts.login.email}
         accessibilityLabel={texts.login.emailA11y}
@@ -48,6 +55,18 @@ export function LoginScreen() {
         accessibilityLabel={texts.login.submitA11y}
         onPress={login.submit}
         disabled={login.sending}
+      />
+      <Button
+        variant="ghost"
+        label={texts.login.recover}
+        accessibilityLabel={texts.login.recover}
+        onPress={() => navigation.navigate('RecoverPassword')}
+      />
+      <Button
+        variant="ghost"
+        label={texts.login.signUp}
+        accessibilityLabel={texts.login.signUp}
+        onPress={() => navigation.navigate('SignUp')}
       />
     </Screen>
   );
