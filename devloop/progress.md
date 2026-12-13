@@ -1131,3 +1131,24 @@ REVIEW: FAIL
 - Commits: `ae92767` (dep), `29e86d3` e `9c6d835` (vermelhos), `3ab7edb` e o seguinte (código).
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npm run screens` map, missions, ranking e profile ok; `expo export --platform android` sem erro.
 - Para as próximas F13: rota nova de aba é `Tabs` (`popTo('Tabs', { screen: 'Map' })`); cabeçalho é `<Screen header={<GameHeader … {...useGameSeals()} />}>`; nos protótipos, `.gm` soma o contorno por fora (56 vira 62) e os `<a>` de 44 viram 46. O miolo do Mapa, Missões, Ranking e Perfil ainda é o antigo (T03, T07, T08, T09).
+
+## 2026-12-13T22:11:20Z - F13-T02 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, work discarded)
+```
+PASS  format            5s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+visual check: npm run screens -- avatar 
+
+> estuda-quest@1.0.0 screens
+> node scripts/screens.mjs avatar
+
+Subindo o app no navegador em http://localhost:55369…
+browserType.launch: Failed to launch chromium because executable doesn't exist at /usr/bin/google-chrome
+    at main (~/workspace/devloop-app-w1/scripts/screens.mjs:213:30) {
+  log: [],
+  name: 'Error'
+}
+visual check: the capture command failed (above): the screens of F13-T02 could not be compared with the prototypes.
+
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.

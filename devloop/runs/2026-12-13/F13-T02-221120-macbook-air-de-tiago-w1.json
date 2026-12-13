@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T02",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "36d954d",
+  "at": "2026-12-13T22:11:20Z",
+  "wallSeconds": 314,
+  "agent": {
+    "turns": 15,
+    "costUsd": 0.6739337999999999,
+    "durationMs": 252102,
+    "inputTokens": 30,
+    "outputTokens": 4088,
+    "cacheReadTokens": 848389,
+    "cacheWriteTokens": 52797,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: UI-fidelity sprite (pixel art SVG to prototype, 4 dirs + walk frames, level clothes), one component + data mapping; visual gate is the hard part.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 984,
+        "cpuSec": 45.2,
+        "seconds": 26,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3284,
+        "cpuSec": 701.8,
+        "seconds": 253,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 297,
+        "cpuSec": 3.4,
+        "seconds": 12,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 501,
+        "cpuSec": 2.1,
+        "seconds": 5,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3284,
+    "cpuSec": 752.5,
+    "sampleSeconds": 296,
+    "pressureAtStart": {
+      "memAvailMb": 5652,
+      "swapUsedMb": 716,
+      "load1": 2.13,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2539,
+      "swapUsedMb": 2637,
+      "load1": 22.22
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "feature": "app",
+  "story": "F06-T05",
+  "outcome": "quota",
+  "why": "agent usage limit",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "c866779",
+  "at": "2026-12-13T02:03:37Z",
+  "wallSeconds": 38,
+  "agent": {
+    "turns": 1,
+    "costUsd": 0,
+    "durationMs": 683,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "models": []
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: lista com dados de uma \u00e1rea s\u00f3, depende de F06-T01 j\u00e1 feito; `acceptance` vem nulo, ent\u00e3o o agente precisa inferir crit\u00e9rios da spec.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 885,
+        "cpuSec": 33.5,
+        "seconds": 21,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 885,
+    "cpuSec": 33.5,
+    "sampleSeconds": 21,
+    "pressureAtStart": {
+      "memAvailMb": 5570,
+      "swapUsedMb": 687,
+      "load1": 14.42,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4997,
+      "swapUsedMb": 687,
+      "load1": 15.54
+    }
+  }
+}
