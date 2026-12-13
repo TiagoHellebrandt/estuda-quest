@@ -6,7 +6,7 @@
   "cpuModel": "AMD EPYC 9355P 32-Core Processor",
   "cpus": 4,
   "ramGb": 16,
-  "diskFreeGb": 151,
+  "diskFreeGb": 150,
   "node": "v24.22.3",
   "docker": true,
   "dockerMemGb": 15.6,
@@ -17,6 +17,13 @@
     "build",
     "docker"
   ],
-  "speed": null,
-  "profiledAt": "2026-12-12T23:52:22Z"
+  "speed": {
+    "method": "node-sha256-1KiB",
+    "singleOpsPerSec": 481700,
+    "allCoresOpsPerSec": 1309300,
+    "threads": 4,
+    "load1AtBench": 1.68,
+    "at": "2026-12-13T00:47:00Z"
+  },
+  "profiledAt": "2026-12-13T00:47:00Z"
 }
