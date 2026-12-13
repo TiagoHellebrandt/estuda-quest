@@ -177,6 +177,29 @@ e push ao fim de cada fase.
 
 **Para quê:** sair da spec aprovada para o código, com o teste antes da regra visível no histórico.
 
+### 13. Integrar os PRs do Mac e destravar o CI (13/12/2026, Claude Code, fora do devloop)
+
+**Pedido do Tiago:** fazer o merge do PR #2 na `devloop/app/main`, resolver os conflitos dos PRs #3 e #4 e o CI
+vermelho do #4, integrar os dois, liberar as tarefas que esperavam cada PR e corrigir o teste que fazia o CI passar
+dos 15 minutos.
+
+**Como foi feito:** pelo Claude Code nesta sessão, fora do loop do devloop, porque é trabalho de integração entre
+branches e de CI, não uma tarefa da fila. Merge sem squash, com o CI verde antes de cada um.
+
+**Resultado:**
+
+- **PR #2 (F09):** sem conflito; merge em `45c56a6` e tarefas da F09 liberadas em `15493b8`.
+- **PR #4 (F10):** conflito só no índice de `src/ui`, que passou a exportar `ErrorBoundary` e `Icon` (`8e893f6`). O CI
+  vermelho vinha de testes de `blockRun` e `BlockScreen` que estavam na branch sem os módulos; com a
+  `devloop/app/main` junta, os módulos existem. Merge em `b979f02`; F10 e F12 liberadas em `c6f9569`.
+- **CI de 15 minutos (`35775e6`):** os testes passavam em cerca de um minuto, mas o Jest não saía. O TanStack agenda a
+  coleta de cada consulta sem tela para uma semana depois (o `gcTime` do app), e esse timer segurava o processo até o
+  GitHub cancelar o job. No setup do Jest, os timers do TanStack deixaram de segurar o processo; o app não mudou. Com
+  `--runInBand`, 16 arquivos travavam sozinhos; depois, a suíte inteira saiu em 26 s e o CI em cerca de 2 minutos.
+- **PR #3 (F11):** os dois lados tinham criado o `TextField`. A primeira junção uniu os dois (`0d6b4f7`); depois do
+  merge do #4, que já trazia a sua própria união, ficou a dele (`113b685`). Merge em `45fb37d`; F11 liberada em
+  `f25a46d`.
+
 ## Erros e invenções da IA
 
 | # | O que aconteceu | Como foi percebido | Correção |
