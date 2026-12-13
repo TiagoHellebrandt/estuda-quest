@@ -418,3 +418,35 @@ REVIEW: FAIL
 - Gates: verify --quick verde (typecheck, lint, unit, format)
 - Aprendizado: para simular saída do app no Jest, `jest.spyOn(AppState, 'addEventListener')` guardando o listener e chamando com 'background' e 'active' dentro de `act`
 - Aprendizado: online, a resposta sai da fila logo depois do toque; o teste que quer o servidor confere `getMock().db.answers`, não a fila
+
+## 2026-12-13T00:33:47Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              7s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+## Revisão do F07-T01: reprovada
+
+O código cumpre a tarefa, mas o histórico quebra a regra de teste primeiro. É a mesma razão que barrou a tentativa anterior.
+
+**O que bloqueia: histórico sem teste primeiro.** No intervalo revisado há só dois commits:
+- `9dcf521 wip: F07-T01 - previous work`, que junta `hintStream.test.ts`, `hintStream.ts`, AI_LOG, progresso e fila num commit só;
+- o commit de resolução do conflito.
+
+A linha nova do `AI_LOG.md` e as `notes` da fila citam `e948e57` (vermelho) → `5028717` → `ff8be68` (verde) → `5c7b2a0`. Nenhum desses commits está no histórico da branch: eles existem só em `origin/devloop/app/F07-T01`. Então o AI_LOG registra algo que não aconteceu neste histórico. Isso fere duas regras do CLAUDE.md: "o commit do teste vem antes do commit da regra. Histórico real, sem squash" e "Só o que de fato aconteceu". Comparei os arquivos de `src` do `wip` com os de `5c7b2a0`: são iguais, tirando as mudanças de `linking`/`AppRoot` que vieram do F10-T05. Como o trabalho bom já existe, a correção é só refazer a branch sobre a base atual com esses quatro commits, na ordem, no lugar do `wip`.
+
+**O código está certo:**
+- Cada falha termina na dica padrão (`fallback`): sem pedaço por 5 s, 20 s no total, JSON quebrado, linha fora do schema, pedaço antes do `start`, texto grande demais, stream sem `end`, rede caída e 429.
+- Parar devolve `stopped` sem deixar texto pela metade.
+- Cada linha passa pelo Zod (`HintChunk`), o tamanho máximo é conferido e o plano B pelo `hintLines` funciona.
+- Os 13 testes cobrem esses caminhos de verdade, com relógio manual e o mock por MSW.
+
+**Detalhes que não bloqueiam:**
+- `src/api/hintStream.ts:4-6`: o código do app importa direto de `mock/core`. O plano B do DATA-API justifica isso, mas convém deixar a ligação num único ponto de composição e confirmar que o lint libera esse import de propósito.
+- `src/api/hintStream.ts:95-96`: a espera de 5 s recomeça a cada pedaço, não só até o primeiro. É defensável, mas o comentário "sem nenhum pedaço" sugere só o primeiro. Vale alinhar o comentário com a SDD.
+
+{"blocking": [{"file": "src/api/hintStream.ts", "line": 1, "rule": "CLAUDE.md: teste primeiro, o commit do teste vem antes do commit da regra; histórico real, sem squash; AI_LOG só com o que de fato aconteceu", "problem": "Teste e código entraram juntos no commit 9dcf521 'wip: F07-T01 - previous work'. Os commits citados no AI_LOG.md e nas notes da fila (e948e57 vermelho, 5028717, ff8be68 verde, 5c7b2a0) não estão no histórico da branch, só em origin/devloop/app/F07-T01", "fix": "Refazer a branch sobre a base atual com e948e57, 5028717, ff8be68 e 5c7b2a0 na ordem (cherry-pick), no lugar do commit wip; manter o AI_LOG e as notes citando só hashes que estão no histórico"}], "nits": [{"file": "src/api/hintStream.ts", "line": 4, "rule": "ARCHITECTURE.md: camadas e dependências", "fix": "Deixar o import de mock/core (plano B) num único ponto de composição e confirmar que o lint libera esse import de propósito"}, {"file": "src/api/hintStream.ts", "line": 9, "rule": "clareza", "fix": "O tempo de 5 s recomeça a cada pedaço; alinhar o comentário 'sem nenhum pedaço' com a SDD"}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
