@@ -6,7 +6,7 @@ import { texts } from '@/content/pt-BR';
 import { avatarText } from '@/content/pt-BR.extras';
 import type { MeResponse } from '@/domain/schemas';
 import { CreateAvatarScreen } from '@/features/avatar/screens/CreateAvatarScreen';
-import { useMe } from '@/features/hint/hooks/useMe';
+import { useMe } from '@/lib/useMe';
 import { useServices } from '@/lib/services';
 import { Screen, ScreenState } from '@/ui';
 

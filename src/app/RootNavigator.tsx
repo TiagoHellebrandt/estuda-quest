@@ -119,35 +119,12 @@ export function RootNavigator() {
       <Stack.Navigator screenOptions={screenOptions} screenLayout={screenLayout}>
         {status === 'signedIn' ? (
           flag === 'on' ? (
-<<<<<<< HEAD
-            <>
-              <Stack.Screen name="Map" component={MapRoute} />
-              <Stack.Screen
-                name="Block"
-                component={BlockRoute}
-                options={{ presentation: 'fullScreenModal' }}
-              />
-              <Stack.Screen
-                name="Result"
-                component={ResultScreen}
-                options={{ presentation: 'fullScreenModal' }}
-              />
-              <Stack.Screen
-                name="Plan"
-                component={PlanScreen}
-                options={{ presentation: 'modal' }}
-              />
-              <Stack.Screen name="Profile" component={ProfileScreen} />
-              <Stack.Screen name="Ranking" component={RankingScreen} />
-              <Stack.Screen name="Missions" component={MissionsScreen} />
-            </>
-=======
             firstLogin ? (
               // S05: no primeiro login, só o Criar avatar; salvo, o grupo troca e abre o mapa.
               <Stack.Screen name="CreateAvatar" component={CreateAvatarRoute} />
             ) : (
               <>
-                <Stack.Screen name="Map" component={MapScreen} />
+                <Stack.Screen name="Map" component={MapRoute} />
                 <Stack.Screen
                   name="Block"
                   component={BlockRoute}
@@ -168,7 +145,6 @@ export function RootNavigator() {
                 <Stack.Screen name="Missions" component={MissionsScreen} />
               </>
             )
->>>>>>> eec351e (wip: F09-T01 - previous work)
           ) : (
             // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).
             <Stack.Screen
