@@ -1026,6 +1026,12 @@ REVIEW: FAIL
 - Feito: `ADR.md` condensado (mesma numeração 1 a 7 e "Extras", que o README cita), com "Limites conhecidos"; linha no `AI_LOG.md`.
 - Tarefa de documento: sem teste vermelho ("Não se aplica" no SDD). Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Para a sessão: os limites "Aparelho" (F10-T06) e "Visual e extras" (F13, F11-T02/T03) valem para este branch em 13/12. Antes da entrega, rever essas duas linhas do `ADR.md` conforme o que tiver entrado.
+
+## 2026-12-13 - F10-T06 - conflito no AI_LOG de novo (contra a F12-T02), mesmo caminho (srv2170663/w1)
+
+- O `wip` (`5a3df78`) voltou com conflito no `AI_LOG.md`, agora contra a linha da F12-T02. Como da outra vez: `git revert` do `wip` (`29637b7`), `git cherry-pick` do teste (`759a4c6`; 4 testes vermelhos, e com um `polyfills.ts` vazio não commitado, `ReferenceError: BroadcastChannel is not defined`) e depois do código (`964fb6d`), com as duas linhas do AI_LOG mantidas e os hashes trocados pelos deste branch (AI_LOG e notes do queue.json).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npx jest mock/polyfills.test.ts` 4/4; `npx expo export --platform android` sem erro.
+- Aprendizado: cada nova story integrada que escreve no fim do AI_LOG volta a dar conflito com este `wip`; o revert + cherry-pick resolve sem juntar teste e código.
 ## 2026-12-13 - F11-T02 - Pesquisa, perfil de outro aluno e seguidores (srv2170663/w2)
 
 - Feito: rotas `Search`, `PublicProfile` e `Follows` (`src/app/SocialRoutes.tsx`), botões no Perfil, `src/api/social.ts`, `features/social/hooks/useSocial.ts` e `cache.ts` (seguir otimista, volta se falhar).

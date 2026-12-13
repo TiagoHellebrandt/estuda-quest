@@ -1,3 +1,8 @@
+// Primeira importação, antes de tudo: o msw usa BroadcastChannel, Event, EventTarget, MessageEvent e
+// CloseEvent ao carregar, e o Hermes do Expo Go não tem nenhum deles. O App já traz o msw (via
+// src/api/hintStream.ts), então o polyfill não pode esperar o mock/native.
+import './mock/polyfills';
+
 import { registerRootComponent } from 'expo';
 
 import App from './src/app/App';
