@@ -628,3 +628,13 @@ REVIEW: FAIL
 - Gates: verify --quick verde (typecheck, lint, unit, format).
 - Aprendizado: um teste de tela vermelho com estado preso pode deixar o Jest sem sair; rode o teste novo com `timeout` antes do suite. Não use `pkill -f` com padrão largo: ele derruba o próprio comando.
 - Ajuste de `touches` de tarefas fechadas (N0008, N0024, N0026, N0031, N0033) é da sessão: marcado wontfix pelo loop.
+
+## F08-T03 (2026-12-13)
+
+- Feito: `toCelebrate` em `src/domain/achievements.ts` (anima só o código ainda não celebrado); `src/store/celebrated.ts` (Zustand persistido, só `celebrated` vai para o disco, `showing` é a fila da animação; `receive` marca antes de animar); `services.celebrated` ligado ao `onAnswer` do sender; o AppRoot reidrata `celebrated` junto com a fila antes do primeiro envio. S11 em `src/features/profile/components/AchievementCelebration.tsx` (Sheet + ZoomIn do Reanimated, sem zoom com reduzir movimento), montado no RootNavigator só com a flag ligada. S15: `ProfileScreen` com `AchievementBadges` (selo cheio ou com cadeado, label "Conquista liberada/bloqueada: ...").
+- Commits: `082f402` (teste vermelho) → `bc31860` (código) → AI_LOG.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizados:
+  - `replayed: true` não pode ser ignorado inteiro: no 500 depois de gravar, a repetida é a primeira resposta que chega. O que evita animar de novo é a lista `celebrated`.
+  - A F08-T02 (paralela) também cria `Profile`, `ProfileScreen`, `texts.profile` e o botão no mapa. Aqui as linhas de rota, navegação, mapa e `texts.map/profile` são as mesmas dela (só muda o label de a11y do botão e o comentário da rota); na fusão, o perfil junta o `StreakCard` dela e os `AchievementBadges` daqui.
+  - Nesta máquina, `npx jest <arquivo>` pode travar esperando o watchman: use `npx jest --no-watchman`. Um teste de tela sozinho também não sai do processo (timer do `gcTime` de 7 dias do TanStack); no `jest --ci` completo o worker é encerrado à força e o gate passa.
