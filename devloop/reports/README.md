@@ -21,3 +21,4 @@
 - [021 QC-01 — PASSED](021-QC-01.md)
 - [022 F08-T03 — PASSED](022-F08-T03.md)
 - [023 F08-T02 — FAILED: merge conflict (green work kept on devloop/app/F08-T02)](023-F08-T02.md)
+- [024 F08-T04 — PASSED](024-F08-T04.md)
