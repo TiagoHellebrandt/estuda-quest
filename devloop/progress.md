@@ -1457,3 +1457,18 @@ REVIEW: FAIL
   - `react-native-svg` guarda a cor processada: compare com `{ type: 0, payload: processColor(hex) }`.
   - O `jest` inteiro em paralelo com outros workers pode estourar tempo; por pasta passa. O gate do verify passou.
   - Os prints do protótipo de S07 trazem a folha e a faixa sem internet abertas (o render mostra todo `sc-if`): vale o HTML.
+
+## F13-T04 (2026-12-13, nova tentativa) — conflito de merge e bloqueio da revisão
+
+- Conflito com F13-T03 (mapa) e F13-T09a (perfil) resolvido em `2f3d3bb`: `tokens.json` por merge de três vias do
+  JSON (base `ecbb363`, integração `37f92e0`, tentativa `ccb81d8`; nenhum valor em choque); `tokens.ts`,
+  `tokens.test.ts`, `generate_preview.py`, `ui/index.ts`, `Button.tsx` e `pt-BR.ts` juntam os dois lados;
+  `preview.html` regerado pelo gerador.
+- Bloqueio da revisão (aviso "Confirmado pelo servidor." com 409/422): vermelho `865be5b` → verde `96628fc`.
+  `deliveryOf` e `SendOutcome` em `src/domain/queue.ts`; `outcomes` na store da fila (fora do `partialize`);
+  `earnsSpeedBonus` em `src/domain/points.ts`, usado por `calculatePoints` e pelo rótulo do bônus; texto
+  `block.rejected` em `pt-BR.ts`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format). `npm run screens -- question wrong` refeito.
+- Aprendizados: para simular 409 numa tela, `server.use(http.post(`${API_URL}/answers`, …))` com o envelope
+  `{ code, message, fields }`; o `jest.setup.ts` já faz `server.resetHandlers()` depois de cada teste. Para conflito
+  grande em `tokens.json`, um merge de três vias em Python sobre o JSON é mais seguro que resolver os marcadores.
