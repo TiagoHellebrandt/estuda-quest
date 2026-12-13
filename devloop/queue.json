@@ -1471,7 +1471,6 @@
       "id": "F11-T01",
       "title": "Ligar Criar conta e Recuperar senha do PR #3 (S03, S04) na entrada",
       "priority": 54,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R16"
@@ -1493,7 +1492,9 @@
         "Teste primeiro: a tela abre pela navegação real e fala com o mock",
         "Não recriar o que o Mac fez (src/features/auth/screens): só ligar"
       ],
-      "notes": ""
+      "notes": "Ligado: SignUp e RecoverPassword no grupo sem sessão, com botões no Entrar; accountScreens.test.tsx (3) pelo AppRoot, vermelho antes; verify --quick verde. Sem rota de cadastro no contrato: enviar volta ao Entrar com aviso.",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F11-T02",
