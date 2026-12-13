@@ -5,7 +5,7 @@ import type { HintRequest } from '@/domain/schemas';
 
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_PREMIUM_EMAIL } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
-import { createTestServices, renderWithServices } from '../../../../test/utils';
+import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
 import { HintPanel } from './HintPanel';
 
 const REQUEST: HintRequest = {
@@ -167,5 +167,102 @@ describe('Contador e limite de dicas (R08)', () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, 100))); // o GET /me responde
     expect(screen.queryByText(/dicas hoje/)).toBeNull();
     expect(screen.getByRole('button', { name: HINT_BUTTON })).toBeOnTheScreen();
+  });
+});
+
+const FALLBACK_TEXT =
+  'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.';
+
+let current: TestServices | null = null;
+
+/** Painel do Freemium com 1 de 3 usadas e os serviços à mão (rede e fila). */
+async function openWithServices() {
+  getMock().db.findUserByEmail(DEMO_EMAIL)!.hintsUsed.set('2026-12-12', 1);
+  const fake = fakeSource();
+  const services = { ...createTestServices(), hints: fake.source };
+  current = services;
+  await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+  await renderWithServices(<HintPanel request={REQUEST} onOpenPlan={jest.fn()} />, services);
+  await screen.findByText('1 de 3 dicas hoje');
+  return { fake, services };
+}
+
+const queued = (services: TestServices) =>
+  services.queue.getState().enqueue(
+    {
+      answerId: REQUEST.answerId,
+      blockId: 'b-1',
+      questionId: REQUEST.questionId,
+      alternativeId: REQUEST.alternativeId,
+      elapsedMs: 12_000,
+      answeredAtClient: '2026-12-12T15:00:00.000Z',
+      leftAppDuringQuestion: false,
+    },
+    10,
+  );
+
+describe('Dica offline e resposta ainda na fila (R06, R08)', () => {
+  beforeEach(() => resetMock({ seed: 2026, now: NOW, faults: 'off' }));
+  // a rede dos serviços também liga o onlineManager do TanStack, que é global: volta ao normal
+  afterEach(async () => {
+    await act(() => current?.network.set(true));
+  });
+
+  it('offline, a dica padrão aparece na hora e não gasta cota', async () => {
+    const { fake, services } = await openWithServices();
+    await act(() => services.network.set(false));
+
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+
+    expect(fake.calls).toHaveLength(0); // nem pede ao servidor
+    expect(screen.getByText(FALLBACK_TEXT)).toBeOnTheScreen();
+    expect(screen.getByText('1 de 3 dicas hoje')).toBeOnTheScreen();
+    expect(getMock().db.findUserByEmail(DEMO_EMAIL)!.hintsUsed.get('2026-12-12')).toBe(1);
+  });
+
+  it('online, com a resposta ainda na fila, a dica espera ela ser confirmada', async () => {
+    const { fake, services } = await openWithServices();
+    await act(() => queued(services));
+
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+    expect(fake.calls).toHaveLength(0);
+    expect(screen.getByText('Esperando a sua resposta chegar…')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Parar a dica' })).toBeOnTheScreen();
+
+    await act(() =>
+      services.queue
+        .getState()
+        .confirm(REQUEST.answerId, { totalPoints: 10, weekPoints: 10, questionsAnswered: 1 }),
+    );
+    await waitFor(() => expect(fake.calls).toHaveLength(1));
+    expect(fake.calls[0].req).toEqual(REQUEST);
+  });
+
+  it('se a rede cai durante a espera, entra a dica padrão sem pedir ao servidor', async () => {
+    const { fake, services } = await openWithServices();
+    await act(() => queued(services));
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+
+    await act(() => services.network.set(false));
+
+    expect(await screen.findByText(FALLBACK_TEXT)).toBeOnTheScreen();
+    expect(fake.calls).toHaveLength(0);
+    expect(screen.getByText('1 de 3 dicas hoje')).toBeOnTheScreen();
+  });
+
+  it('Parar durante a espera cancela, e a confirmação depois não pede a dica', async () => {
+    const { fake, services } = await openWithServices();
+    await act(() => queued(services));
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Parar a dica' }));
+    expect(screen.getByText('Você parou a dica.')).toBeOnTheScreen();
+    await act(() =>
+      services.queue
+        .getState()
+        .confirm(REQUEST.answerId, { totalPoints: 10, weekPoints: 10, questionsAnswered: 1 }),
+    );
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(fake.calls).toHaveLength(0);
   });
 });
