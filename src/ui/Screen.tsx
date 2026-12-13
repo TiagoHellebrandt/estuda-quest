@@ -11,6 +11,8 @@ export type ScreenProps = {
   background?: 'background' | 'question' | 'celebration';
   header?: ReactNode;
   banner?: ReactNode;
+  /** 'game': margem de 12 e espaço de 12 entre os blocos, como nas abas do protótipo. */
+  density?: 'app' | 'game';
   testID?: string;
 };
 
@@ -22,6 +24,7 @@ export function Screen({
   background = 'background',
   header,
   banner,
+  density = 'app',
   testID,
 }: ScreenProps) {
   const styles = useStyles();
@@ -45,7 +48,7 @@ export function Screen({
         <ScrollView
           testID="screen-content"
           style={styles.fill}
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, density === 'game' && styles.game]}
           keyboardShouldPersistTaps="handled"
         >
           {children}
@@ -74,4 +77,5 @@ const useStyles = makeStyles((t) => ({
     paddingBottom: t.space[24],
     gap: t.size.cardGap,
   },
+  game: { paddingHorizontal: t.size.headerMargin, paddingTop: t.space[4], gap: t.space[12] },
 }));

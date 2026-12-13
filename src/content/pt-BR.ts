@@ -73,14 +73,51 @@ export const texts = {
     progress: (value: number, target: number) => `${value} de ${target}`,
     progressA11y: (title: string, value: number, target: number) =>
       `Progresso de ${title}: ${value} de ${target}`,
-    reward: (xp: number) => `${xp} XP`,
-    claim: (xp: number) => `Resgatar ${xp} XP`,
+    reward: (xp: number) => `+${xp} XP`,
+    claim: (xp: number) => `Resgatar +${xp} XP`,
     claimA11y: (xp: number, title: string) => `Resgatar ${xp} XP de ${title}`,
     done: 'Concluída',
     doneA11y: (title: string) => `${title}: concluída`,
     claimed: 'Resgatada',
     claimedA11y: (title: string) => `${title}: resgatada`,
-    gained: (xp: number) => `+${xp} XP`,
+    summaryTitle: (done: number, total: number) =>
+      done === total
+        ? 'Todas feitas hoje'
+        : `${done} ${done === 1 ? 'missão feita' : 'missões feitas'}`,
+    summaryCount: (done: number, total: number) => `${done}/${total}`,
+    summaryA11y: (done: number, total: number) => `${done} de ${total} missões feitas`,
+    renews: (minutes: number) => {
+      const hours = Math.floor(minutes / 60);
+      const rest = `${minutes % 60} min`;
+      return `Renovam à meia-noite de Brasília · faltam ${hours ? `${hours} h ${rest}` : rest}`;
+    },
+    level: (level: number) => `Nível ${level}`,
+    xp: (current: number, needed: number) => `${current}/${needed} XP`,
+    xpA11y: (level: number, current: number, needed: number) =>
+      `XP do nível ${level}: ${current} de ${needed}`,
+    missingForOutfit: (xp: number, level: number) =>
+      `Faltam ${xp} XP para a roupa do nível ${level}.`,
+    missingForLevel: (xp: number, level: number) => `Faltam ${xp} XP para o nível ${level}.`,
+    fromAnswers: 'Feitas para você a partir das suas últimas respostas',
+    usual: 'Missões de sempre para hoje',
+    hints: {
+      ANSWER_QUESTIONS: 'Qualquer matéria vale',
+      CORRECT_ANSWERS: 'Em qualquer baú',
+      FAST_CORRECT: 'Rapidez com acerto conta',
+      COMPLETE_BLOCKS: 'Cada baú do mapa é um bloco',
+    },
+    howTitle: 'Como funciona',
+    steps: [
+      'Todo dia saem 3 missões novas, pensadas a partir das suas últimas respostas.',
+      'O progresso conta sozinho enquanto você abre baús no mapa.',
+      'Terminou uma missão? Toque em Resgatar e o XP entra na hora.',
+      'XP sobe o seu nível, e cada nível novo libera uma roupa. Missão não dá pontos no ranking: lá contam só as questões da semana.',
+    ],
+    goToMap: 'Ir para o mapa',
+    goToMapA11y: 'Ir para o mapa',
+    confirmed: (xp: number) => `+${xp} XP. Confirmado pelo servidor.`,
+    levelUp: (level: number, outfit: string) =>
+      `Nível ${level}! ${outfit} foi para o seu guarda-roupa.`,
     claimFailure: {
       notDone:
         'O servidor ainda não conta esta missão como concluída. Tente de novo daqui a pouco.',

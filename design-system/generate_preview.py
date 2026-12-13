@@ -79,6 +79,9 @@ PARES = [
     ("Dica de IA", "semantico.texto.principal", "semantico.quest.dicaIa"),
     ("Aba inativa (texto)", "semantico.texto.secundario", "semantico.fundo.cartao"),
     ("Aba ativa (texto)", "semantico.texto.link", "semantico.fundo.cartao"),
+    ("Missões da IA na tela", "semantico.texto.destaqueRoxo", "semantico.fundo.tela"),
+    ("Número do passo", "semantico.texto.destaqueRoxo", "semantico.fundo.passo"),
+    ("Ícone da missão", "semantico.texto.principal", "semantico.quest.missaoLeitura"),
     # Texto grande (28/900): mínimo 3, também pelo WCAG 1.4.3.
     ("Destaque no roxo (grande)", "cor.jogo.amarelo", "semantico.fundo.festa", 3.0),
 ]

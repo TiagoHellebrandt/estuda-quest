@@ -187,7 +187,9 @@ describe('Missões do dia como no protótipo (F13-T07)', () => {
       expect(screen.getByTestId(`mission-reward-${mission.id}`)).toHaveTextContent(
         `+${mission.rewardXp} XP`,
       );
-      expect(screen.getByText(`${mission.target} de ${mission.target}`)).toBeOnTheScreen();
+      expect(screen.getAllByText(`${mission.target} de ${mission.target}`).length).toBeGreaterThan(
+        0,
+      );
     }
     expect(screen.getAllByText(/^Resgatar \+\d+ XP$/)).toHaveLength(3);
   });

@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { z } from 'zod';
 
 import { ApiError } from '@/api/httpClient';
 import { ME_KEY } from '@/api/me';
 import { DEFAULT_MISSIONS } from '@/content/pt-BR';
+import { levelProgress } from '@/domain/level';
 import { missionProgress, pickMissions } from '@/domain/missions';
 import { ClaimResponse, type MeResponse, type Mission } from '@/domain/schemas';
 import { toSpDay } from '@/domain/time';
@@ -21,9 +22,10 @@ export type MissionView = {
   claimed: boolean;
   /** Só as missões do servidor têm resgate: as padrão ficam fora do POST /missions/claim. */
   claimable: boolean;
-  /** XP que o servidor deu neste resgate (0 se já estava resgatada). */
-  xpGained: number | null;
 };
+
+/** O que o servidor deu no último resgate, para o aviso na tela. */
+export type ClaimReward = { xp: number; level: number; newItemId: string | null };
 
 export type ClaimFailure = 'notDone' | 'other';
 
@@ -58,7 +60,8 @@ export function useMissions() {
     },
   });
 
-  const [claims, setClaims] = useState<Readonly<Record<string, number>>>({});
+  const [claims, setClaims] = useState<readonly string[]>([]);
+  const [reward, setReward] = useState<ClaimReward | null>(null);
   const [failure, setFailure] = useState<ClaimFailure | null>(null);
 
   const claim = useMutation({
@@ -71,9 +74,17 @@ export function useMissions() {
       }),
     onMutate: () => setFailure(null),
     onSuccess: (result, missionId) => {
-      setClaims((current) => ({ ...current, [missionId]: result.xpGained }));
-      queryClient.setQueryData<MeResponse>(ME_KEY, (old) =>
-        old ? { ...old, progress: { ...old.progress, xp: result.xp, level: result.level } } : old,
+      setClaims((current) => [...current, missionId]);
+      if (!result.alreadyClaimed) {
+        const { xpGained: xp, level, newItemId } = result;
+        setReward({ xp, level, newItemId });
+      }
+      queryClient.setQueryData<MeResponse>(
+        ME_KEY,
+        (old) =>
+          old ? { ...old, progress: { ...old.progress, xp: result.xp, level: result.level } } : old,
+        // o serverTime continua sendo o da última busca: o prazo das missões conta a partir dela
+        { updatedAt: queryClient.getQueryState(ME_KEY)?.dataUpdatedAt },
       );
       void queryClient.invalidateQueries({ queryKey: ME_KEY });
     },
@@ -89,19 +100,23 @@ export function useMissions() {
     missions.data && today
       ? missions.data.missions.map((mission) => {
           const progress = missionProgress(mission, today);
-          const xpGained = claims[mission.id];
           return {
             mission,
             ...progress,
-            claimed: xpGained !== undefined,
+            claimed: claims.includes(mission.id),
             claimable: missions.data.source === 'server',
-            xpGained: xpGained ?? null,
           };
         })
       : undefined;
 
   return {
     items,
+    source: missions.data?.source,
+    level: me.data ? levelProgress(me.data.progress.xp) : null,
+    serverTime: me.data?.serverTime ?? null,
+    serverTimeReceivedAt: me.dataUpdatedAt,
+    reward,
+    dismissReward: useCallback(() => setReward(null), []),
     isError: me.isError || missions.isError,
     retry: () => {
       void me.refetch();

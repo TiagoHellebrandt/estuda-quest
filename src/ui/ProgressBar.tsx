@@ -9,6 +9,8 @@ export type ProgressBarProps = {
   max: number;
   accessibilityLabel: string;
   tone?: ColorToken;
+  /** 'game': a barra grossa sobre o fundo claro das Missões. */
+  variant?: 'app' | 'game';
 };
 
 export function ProgressBar({
@@ -16,6 +18,7 @@ export function ProgressBar({
   max,
   accessibilityLabel,
   tone = 'primary',
+  variant = 'app',
 }: ProgressBarProps) {
   const styles = useStyles();
   const theme = useTheme();
@@ -28,7 +31,7 @@ export function ProgressBar({
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
       accessibilityValue={{ min: 0, max: safeMax, now }}
-      style={styles.track}
+      style={[styles.track, variant === 'game' && styles.game]}
     >
       <View
         testID="progress-fill"
@@ -45,5 +48,6 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: t.color.skeleton,
     overflow: 'hidden',
   },
+  game: { height: t.size.missionBar, backgroundColor: t.color.background },
   fill: { height: '100%', borderRadius: t.radius.pill },
 }));

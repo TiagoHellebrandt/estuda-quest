@@ -87,6 +87,10 @@ describe('tokens', () => {
       border: 'semantico.borda.controle',
       gameOutline: 'semantico.borda.jogo',
       inactive: 'semantico.icone.inativo',
+      accentText: 'semantico.texto.destaqueRoxo',
+      step: 'semantico.fundo.passo',
+      locked: 'semantico.fundo.bloqueado',
+      reading: 'semantico.quest.missaoLeitura',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -156,6 +160,7 @@ describe('tokens', () => {
       shortcut: 'raio.atalho',
       gameCard: 'raio.cartaoJogo',
       pill: 'raio.pilula',
+      tile: 'raio.icone',
     } as const;
     for (const [key, path] of Object.entries(radius)) {
       expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
@@ -189,6 +194,21 @@ describe('tokens', () => {
       tabGap: 'medida.abaGap',
       tabCenterGap: 'medida.abaCentralGap',
       tabCenterRise: 'medida.abaCentralSobe',
+      ring: 'medida.anel',
+      ringRadius: 'medida.anelRaio',
+      ringStroke: 'medida.anelTraco',
+      missionIcon: 'medida.missaoIcone',
+      sealBorder: 'medida.bordaSelo',
+      missionBar: 'medida.barraMissao',
+      outfitBoxWidth: 'medida.roupaLargura',
+      outfitBoxHeight: 'medida.roupaAltura',
+      outfitPixel: 'medida.pixelRoupa',
+      tallButton: 'medida.botaoAlto',
+      stepDot: 'medida.passo',
+      countWidth: 'medida.contagemLargura',
+      panelPaddingV: 'medida.cartaoRecuo',
+      listGap: 'medida.listaGap',
+      claimOutline: 'medida.contornoResgate',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -211,6 +231,18 @@ describe('tokens', () => {
       counter: 'contador',
       tab: 'aba',
       tabActive: 'abaAtiva',
+      summaryTitle: 'resumoTitulo',
+      ringCount: 'anelContagem',
+      cardTitle: 'cartaoTitulo',
+      itemTitle: 'itemTitulo',
+      note: 'nota',
+      noteBold: 'notaForte',
+      step: 'passoTexto',
+      reward: 'selinho',
+      fine: 'miudo',
+      fineSemi: 'miudoSemi',
+      fineBold: 'miudoForte',
+      fineBlack: 'miudoNegrito',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

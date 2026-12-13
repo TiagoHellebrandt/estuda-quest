@@ -7,7 +7,7 @@ import { useTheme } from '../theme/useTheme';
 import type { IconName } from './icons';
 import { Text } from './Text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'game';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'game' | 'claim';
 
 export type ButtonProps = {
   label: string;
@@ -17,6 +17,8 @@ export type ButtonProps = {
   variant?: ButtonVariant;
   disabled?: boolean;
   icon?: IconName;
+  /** O botão de 52 dos protótipos do jogo. */
+  tall?: boolean;
 };
 
 const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
@@ -24,6 +26,7 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   secondary: 'text',
   ghost: 'link',
   game: 'text',
+  claim: 'text',
 };
 
 export function Button({
@@ -34,6 +37,7 @@ export function Button({
   variant = 'primary',
   disabled = false,
   icon,
+  tall = false,
 }: ButtonProps) {
   const styles = useStyles();
   const theme = useTheme();
@@ -49,6 +53,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        tall && styles.tall,
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
@@ -57,7 +62,7 @@ export function Button({
         {icon ? (
           <Ionicons name={icon} size={20} color={theme.color[textColor]} accessible={false} />
         ) : null}
-        <Text variant="bodyStrong" color={textColor}>
+        <Text variant={tall ? 'itemTitle' : 'bodyStrong'} color={textColor}>
           {label}
         </Text>
       </View>
@@ -89,6 +94,13 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.pill,
     boxShadow: t.shadow.game,
   },
+  claim: {
+    backgroundColor: t.color.ranking,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+  },
+  tall: { minHeight: t.size.tallButton },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 }));

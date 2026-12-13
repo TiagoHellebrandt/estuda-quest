@@ -9,7 +9,7 @@ import type { IconName } from './icons';
 import { Text } from './Text';
 import { useReduceMotion } from './useReduceMotion';
 
-export type ToastTone = 'info' | 'success' | 'danger';
+export type ToastTone = 'info' | 'success' | 'danger' | 'inverse';
 
 export type ToastProps = {
   visible: boolean;
@@ -19,10 +19,14 @@ export type ToastProps = {
   duration?: number;
 };
 
-const LOOK: Record<ToastTone, { icon: IconName; text: ColorToken; surface: ColorToken }> = {
+type Look = { icon?: IconName; text: ColorToken; surface: ColorToken };
+
+const LOOK: Record<ToastTone, Look> = {
   info: { icon: 'information-circle', text: 'text', surface: 'surface' },
   success: { icon: 'checkmark-circle', text: 'success', surface: 'successSurface' },
   danger: { icon: 'close-circle', text: 'danger', surface: 'dangerSurface' },
+  // o aviso marinho dos protótipos do jogo, sem ícone
+  inverse: { text: 'onCelebration', surface: 'text' },
 };
 
 export function Toast({ visible, message, onHide, tone = 'info', duration = 3000 }: ToastProps) {
@@ -46,16 +50,26 @@ export function Toast({ visible, message, onHide, tone = 'info', duration = 3000
       accessibilityRole="alert"
       accessibilityLabel={message}
       accessibilityLiveRegion="polite"
-      style={[styles.box, { backgroundColor: theme.color[look.surface] }]}
+      style={[
+        styles.box,
+        tone === 'inverse' && styles.inverse,
+        { backgroundColor: theme.color[look.surface] },
+      ]}
     >
-      <Ionicons
-        testID={`toast-icon-${tone}`}
-        name={look.icon}
-        size={20}
-        color={theme.color[look.text]}
-        accessible={false}
-      />
-      <Text variant="bodyStrong" color={look.text} style={styles.text}>
+      {look.icon ? (
+        <Ionicons
+          testID={`toast-icon-${tone}`}
+          name={look.icon}
+          size={20}
+          color={theme.color[look.text]}
+          accessible={false}
+        />
+      ) : null}
+      <Text
+        variant={tone === 'inverse' ? 'noteBold' : 'bodyStrong'}
+        color={look.text}
+        style={styles.text}
+      >
         {message}
       </Text>
     </Animated.View>
@@ -73,6 +87,11 @@ const useStyles = makeStyles((t) => ({
     paddingVertical: t.space[12],
     borderRadius: t.radius.card,
     boxShadow: t.shadow.card,
+  },
+  inverse: {
+    marginHorizontal: t.space[16],
+    paddingVertical: t.size.panelPaddingV,
+    borderRadius: t.radius.alternative,
   },
   text: { flex: 1 },
 }));

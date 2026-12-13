@@ -23,3 +23,11 @@ export function weekStart(day: string): string {
   const weekday = atNoon(day).getUTCDay(); // 0 = domingo
   return addDays(day, -((weekday + 6) % 7));
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Minutos (para cima) que faltam para a meia-noite de Brasília: quando as missões renovam. */
+export function minutesToSpMidnight(utcMs: number): number {
+  const elapsed = (((utcMs + SP_OFFSET_MS) % DAY_MS) + DAY_MS) % DAY_MS;
+  return Math.ceil((DAY_MS - elapsed) / 60_000);
+}

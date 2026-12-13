@@ -9,7 +9,8 @@ export type GameTone = 'points' | 'streak' | 'achievement' | 'ranking' | 'celebr
 
 type Base = {
   children: ReactNode;
-  variant?: 'app' | 'game';
+  /** 'panel': o cartão branco arredondado das telas do jogo. */
+  variant?: 'app' | 'game' | 'panel';
   tone?: GameTone;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -63,6 +64,13 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.gameCard,
     boxShadow: t.shadow.gameStrong,
     padding: t.space[16],
+  },
+  panel: {
+    backgroundColor: t.color.surface,
+    borderRadius: t.radius.gameCard,
+    boxShadow: t.shadow.card,
+    paddingHorizontal: t.space[16],
+    paddingVertical: t.size.panelPaddingV,
   },
   touchable: { minHeight: t.touchTarget },
   pressed: { opacity: 0.9 },

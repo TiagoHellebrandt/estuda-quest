@@ -12,6 +12,13 @@ export const GAME_ICONS = {
   bell: ['M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'],
   back: ['M15 5l-7 7 7 7'],
   search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3'],
+  doc: ['M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6'],
+  target: [
+    'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  ],
+  flag: ['M4 21V4h13l-2 4 2 4H4'],
+  star: ['M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z'],
+  check: ['M5 12l5 5L20 7'],
 } as const;
 
 export type GameIconName = keyof typeof GAME_ICONS;

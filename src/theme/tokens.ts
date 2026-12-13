@@ -31,7 +31,10 @@ export const palette = {
   'suave.verde': '#EAFFF2',
   'suave.vermelho': '#FFEAEA',
   'suave.roxo': '#ECE0FF',
+  'suave.lavanda': '#EFE4FF',
   'neutro.branco': '#FFFFFF',
+  'neutro.brancoTrilho': '#FFFFFF',
+  'neutro.cinza50': '#F6F6FA',
   'neutro.cinza100': '#F4F4F4',
   'neutro.cinza300': '#D6DADD',
   'acessivel.azul': '#005C99',
@@ -56,6 +59,7 @@ export const palette = {
   'mapa.agua': '#4FA3D9',
   'pixel.contorno': '#1D1530',
   'pixel.brilho': '#F7FBFF',
+  'pixel.sombra': '#141C26',
 } as const;
 
 const color = {
@@ -95,6 +99,12 @@ const color = {
   divider: palette['app.borda'], // 1,37: só decorativo
   inactive: palette['app.inativo'],
   skeleton: palette['neutro.cinza300'],
+  // Missões do dia (protótipo)
+  accentText: palette['jogo.roxoEscuro'], // 4,8 na tela e 4,7 sobre o passo
+  step: palette['suave.lavanda'],
+  locked: palette['neutro.cinza50'],
+  reading: palette['jogo.menta'],
+  ringTrack: 'rgba(255, 255, 255, 0.25)', // neutro.brancoTrilho
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -146,6 +156,7 @@ const map = {
 const pixel = {
   outline: palette['pixel.contorno'],
   light: palette['pixel.brilho'],
+  shadow: palette['pixel.sombra'],
   flame: palette['jogo.laranja'],
   core: palette['jogo.amarelo'],
 } as const;
@@ -190,6 +201,18 @@ const typography = {
   counter: textStyle(15, 900, 1.21, true),
   tab: textStyle(11, 600, 1.21),
   tabActive: textStyle(11, 700, 1.21),
+  summaryTitle: textStyle(20, 900, 1.21),
+  ringCount: textStyle(20, 900, 1.21, true),
+  cardTitle: textStyle(16, 900, 1.21),
+  itemTitle: textStyle(16, 700, 1.21),
+  note: textStyle(14, 400, 1.21),
+  noteBold: textStyle(14, 700, 1.21),
+  step: textStyle(14, 400, 1.45),
+  reward: textStyle(14, 900, 1.21, true),
+  fine: textStyle(13, 400, 1.21),
+  fineSemi: textStyle(13, 600, 1.21),
+  fineBold: textStyle(13, 700, 1.21),
+  fineBlack: textStyle(13, 900, 1.21),
 } as const;
 
 export const tokens = {
@@ -208,6 +231,7 @@ export const tokens = {
     shortcut: 16,
     gameCard: 20,
     pill: 100,
+    tile: 12,
   },
   size: {
     screenMargin: 20,
@@ -238,12 +262,28 @@ export const tokens = {
     tabGap: 3,
     tabCenterGap: 2,
     tabCenterRise: 22,
+    ring: 72,
+    ringRadius: 29,
+    ringStroke: 9,
+    missionIcon: 44,
+    sealBorder: 2,
+    missionBar: 10,
+    outfitBoxWidth: 64,
+    outfitBoxHeight: 58,
+    outfitPixel: 4,
+    tallButton: 52,
+    stepDot: 26,
+    countWidth: 54,
+    panelPaddingV: 14,
+    listGap: 10,
+    claimOutline: 3,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
     card: '0px 2px 16px 0px rgba(0, 0, 0, 0.06)',
     game: '3px 3px 0px 0px #000000',
     gameStrong: '5px 6px 0px 0px #000000',
+    gameSmall: '2px 2px 0px 0px #000000',
   },
   textShadow: {
     highlight: {
