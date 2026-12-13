@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T11",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "7d84b79",
+  "at": "2026-12-13T22:28:13Z",
+  "wallSeconds": 318,
+  "agent": {
+    "turns": 23,
+    "costUsd": 0.9651843999999999,
+    "durationMs": 150723,
+    "inputTokens": 42,
+    "outputTokens": 8770,
+    "cacheReadTokens": 1368202,
+    "cacheWriteTokens": 64497,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 22,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: cross-cutting states (loading, error, offline) across several areas, depends on F13-T01, and the story already failed once (F13-T11 attempt failed red), so the )"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1010,
+        "cpuSec": 15.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3202,
+        "cpuSec": 52.0,
+        "seconds": 151,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 699,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 817,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 3039,
+        "cpuSec": 43.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 403,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 437,
+        "cpuSec": 6.0,
+        "seconds": 91,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3202,
+    "cpuSec": 129.0,
+    "sampleSeconds": 288,
+    "pressureAtStart": {
+      "memAvailMb": 6749,
+      "swapUsedMb": 0,
+      "load1": 1.84,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 24.81,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6396,
+      "swapUsedMb": 0,
+      "load1": 3.08,
+      "psiMemSome10": 0.68,
+      "psiCpuSome10": 42.17
+    }
+  }
+}

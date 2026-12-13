@@ -55,3 +55,4 @@
 - [055 F13-T02 — FAILED: red (work discarded)](055-F13-T02.md)
 - [056 F13-T07 — PASSED](056-F13-T07.md)
 - [057 F13-T11 — FAILED: red (work kept on devloop/app/F13-T11 for a fix-forward)](057-F13-T11.md)
+- [058 F13-T11 — PASSED](058-F13-T11.md)
