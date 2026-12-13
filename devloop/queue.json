@@ -1226,7 +1226,6 @@
       "id": "F10-T05",
       "title": "E2E com Maestro de um fluxo",
       "priority": 47,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R13"
@@ -1238,12 +1237,20 @@
         "e2e"
       ],
       "touches": [
-        ".maestro"
+        ".maestro",
+        "__tests__/maestro.test.ts",
+        "src/app/linking.ts",
+        "src/app/AppRoot.tsx",
+        "app.json",
+        "package.json",
+        "AI_LOG.md"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: o fluxo do bloco passa no Maestro"
       ],
-      "notes": ""
+      "notes": "verify --quick verde; __tests__/maestro.test.ts (6 testes) confere .maestro/block-flow.yaml contra o app; o Maestro não rodou aqui (sem emulador): rodar npm run e2e num build de desenvolvimento",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F12-T01",
