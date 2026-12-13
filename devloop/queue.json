@@ -932,7 +932,8 @@
       ],
       "notes": "HintPanel/useHint (6 testes: sem botão antes de responder e ao acertar; ao errar a dica do mock chega; streaming com Parar; Parar limpa o parcial; falha vira dica padrão) 2f17cf1 → 8c38b66; verify --quick verde. Mexeu também em src/app, src/lib/services.tsx, src/content e src/features/block (encaixe renderHint)",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:42:46Z"
     },
     {
       "id": "F07-T03",

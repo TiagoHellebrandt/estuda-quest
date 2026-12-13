@@ -12,3 +12,4 @@
 - [012 F07-T01 — FAILED: red (work discarded)](012-F07-T01.md)
 - [013 F07-T01 — PASSED](013-F07-T01.md)
 - [014 F08-T01 — FAILED: red, macbook-air-de-tiago environment (work kept on devloop/app/F08-T01 for a fix-forward)](014-F08-T01.md)
+- [015 F07-T02 — PASSED](015-F07-T02.md)
