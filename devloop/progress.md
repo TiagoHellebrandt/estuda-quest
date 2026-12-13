@@ -830,3 +830,12 @@ REVIEW: FAIL
 - Testes: um "Carregando ... (R13)" em cada teste de tela; helpers `holdApiReads()` e `expectSkeletonNotSpinner(testID)` em `test/utils.tsx`.
 - Gates: `verify --quick` GREEN (typecheck 3s, lint 4s, unit 10s, format 2s).
 - Aprendizado: o `Skeleton` do `src/ui` é oculto para a acessibilidade; no RNTL 14 o `queryByTestId` dele precisa de `{ includeHiddenElements: true }`, senão o "sumiu" passa sempre.
+
+## 2026-12-13 - F10-T03 - labels, 48 dp e reduzir movimento (srv2170663/w1)
+
+- Feito: auditoria `test/a11y.ts` (`expectEveryActionAccessible`, `inaccessibleActions`) que percorre a árvore a partir de `screen.container` e acusa toda ação (onClick/onPress/onResponderRelease/onChangeText) sem `accessibilityLabel` ou com altura (min/height + hitSlop) menor que 48 dp, e largura menor quando é fixa. Pula o que está fora da acessibilidade de propósito (`accessible={false}` + `no-hide-descendants`, o fundo da `Sheet`).
+- `src/app/a11y.test.tsx`: um caso prova que a auditoria pega toque fora da regra; os outros rodam em boas-vindas, entrar com erro, mapa, perfil, ranking, missões, questão errada com dica, resultado, plano e gamificação desligada. Todas já cumpriam.
+- O que faltava: a troca de tela. `src/app/stackOptions.ts` (`useStackScreenOptions`) dá `animation: 'none'` com reduzir movimento; o `RootNavigator` usa. Teste: `src/app/stackOptions.test.tsx`.
+- Commits: `d9a9e00` e `514b387` (vermelho, o segundo corrige um `render` sem `await`) → `0b0d724` (verde).
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 11s, format 2s).
+- Aprendizados: `screen.root` no RNTL 14 é só o primeiro elemento hospedeiro; para varrer a tela inteira (irmãos, folhas por cima) use `screen.container`. Rodar sozinho um arquivo que monta o `AppRoot` deixa o Jest aberto (já acontecia no `gamificationGate.test.tsx`): use `timeout` + `--forceExit` localmente, nunca um pipe para `tail`, que esconde a saída até o fim. Em teste novo, a auditoria pede estilo via `StyleSheet.create` (o lint barra estilo inline).
