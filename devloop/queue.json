@@ -957,7 +957,8 @@
       ],
       "notes": "HintPanel com contador e limite, 429 vira limite, PlanScreen (rota Plan); teste da 4ª dica em src/app/hint.test.tsx; 8770611 (vermelho) → 34a1611 (verde); verify --quick verde. Mexeu também em src/api, src/app, src/lib/navigation.ts e src/content",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:47:10Z"
     },
     {
       "id": "F07-T04",

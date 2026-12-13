@@ -14,3 +14,4 @@
 - [014 F08-T01 — FAILED: red, macbook-air-de-tiago environment (work kept on devloop/app/F08-T01 for a fix-forward)](014-F08-T01.md)
 - [015 F07-T02 — PASSED](015-F07-T02.md)
 - [016 F08-T01 — FAILED: red (work discarded)](016-F08-T01.md)
+- [017 F07-T03 — PASSED](017-F07-T03.md)
