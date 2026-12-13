@@ -1,1 +1,2 @@
 - [001 F06-T02 — FAILED: red (work discarded)](001-F06-T02.md)
+- [002 F06-T02 — FAILED: red, base red (work kept on devloop/app/F06-T02 for a fix-forward)](002-F06-T02.md)

@@ -166,3 +166,19 @@
 agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13T00:04:48Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, base red, work kept on devloop/app/F06-T02 for a fix-forward)
+```
+FAIL  typecheck         0s  npx tsc --noEmit  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-typecheck.log)  (queued 0s)
+bash: line 1: npx: command not found
+FAIL  lint              0s  npx eslint . --max-warnings 0  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-lint.log)  (queued 0s)
+bash: line 1: npx: command not found
+FAIL  unit              0s  npx jest --ci  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-unit.log)  (queued 0s)
+bash: line 1: npx: command not found
+FAIL  format            0s  npx prettier --check .  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-format.log)  (queued 0s)
+bash: line 1: npx: command not found
+Evidence (story): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-story
+Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-base
+BASE RED: gate(s) format lint typecheck unit also fail on the integration base 679d86a3 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
