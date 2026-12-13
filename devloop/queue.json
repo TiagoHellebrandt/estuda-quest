@@ -1141,7 +1141,8 @@
       ],
       "claimed": true,
       "notes": "5694385 (vermelho) → 4a8746b (verde) → 2941cdb (vermelho, contraste) → c9900be (verde); verify --quick GREEN (typecheck, lint, unit, format); roupa bloqueada com contraste 5,27 no texto e 3,23 no contorno",
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T03:43:43Z"
     },
     {
       "id": "F10-T01",
