@@ -67,9 +67,7 @@ export const palette = {
   'mapa.agua': '#4FA3D9',
   'pixel.contorno': '#1D1530',
   'pixel.brilho': '#F7FBFF',
-<<<<<<< HEAD
   'pixel.sombra': '#141C26',
-=======
   'pixel.bochecha': '#FF9DB0',
   'pixel.boca': '#8A2A3A',
   'pixel.sapato': '#3A2E4F',
@@ -77,7 +75,6 @@ export const palette = {
   'pixel.couro': '#8A5A2B',
   'pixel.lente': '#5EC8FF',
   'pixel.calcaSombra': '#2D4C64',
->>>>>>> 5c3b1b2 (wip: F13-T02 - previous work)
 } as const;
 
 const color = {
