@@ -450,3 +450,11 @@ A linha nova do `AI_LOG.md` e as `notes` da fila citam `e948e57` (vermelho) → 
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## F07-T01 (2026-12-13, w1, tentativa depois de duas reprovações por histórico)
+
+- O que foi feito: `git cherry-pick` dos commits reais da tentativa anterior sobre a base nova, na ordem: `1b0e401` (teste vermelho), `a327f10` (ajuste do teste), `a223d5d` (código), `1e2e4c6` (comentários), mais `48f6aad` (comentário do tempo de 5 s). Nenhum commit `wip`.
+- Arquivos: `src/api/hintStream.ts`, `src/api/hintStream.test.ts`, `AI_LOG.md`, `devloop/queue.json`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format); `npx jest src/api/hintStream` com 13 testes verdes. Depois de `a327f10` o teste falha por faltar `./hintStream`.
+- Aprendizado: se a tentativa anterior foi descartada mas os commits `test:`/`feat:` ainda existem como objetos (`git log -1 <hash>` do relatório), traga-os com `git cherry-pick` em vez de reescrever; os hashes mudam, então AI_LOG e `notes` citam só os de `git log` deste branch.
+- Não feito: o `touches` da fila continua só com `hintStream.ts` (o teste ao lado não está listado); ajuste de fila é da sessão. O import de `mock/core` em `src/api/hintStream.ts` (plano B) segue direto no arquivo; o lint passa.
