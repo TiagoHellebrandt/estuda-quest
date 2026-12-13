@@ -44,3 +44,4 @@
 - [044 F10-T06 — FAILED: red (work discarded)](044-F10-T06.md)
 - [045 F12-T01 — PASSED](045-F12-T01.md)
 - [046 F12-T02 — PASSED](046-F12-T02.md)
+- [047 F11-T02 — PASSED](047-F11-T02.md)

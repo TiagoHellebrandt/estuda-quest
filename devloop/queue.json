@@ -1531,7 +1531,8 @@
       ],
       "notes": "Ligado: rotas Search, PublicProfile e Follows pelo Perfil; socialScreens.test.tsx (5) pelo AppRoot, vermelho antes (afb5c96); verify --quick verde. Conferir: 3 rotas de lista e followers/followingCount acrescentados ao mock e ao DATA-API (SDD não mudou); listas só com os 50 primeiros.",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:44:01Z"
     },
     {
       "id": "F11-T03",

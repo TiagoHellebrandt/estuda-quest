@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F11-T02",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "4d1f15e",
+  "at": "2026-12-13T20:44:02Z",
+  "wallSeconds": 259,
+  "agent": {
+    "turns": 14,
+    "costUsd": 0.44823129999999994,
+    "durationMs": 141926,
+    "inputTokens": 22,
+    "outputTokens": 6545,
+    "cacheReadTokens": 702573,
+    "cacheWriteTokens": 78120,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 18,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 4
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: wiring three existing screens into social routes with test-first gates; the pattern matches F11-T01, but acceptance is null and the PR #3 screens may need adapt); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 876,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3497,
+        "cpuSec": 93.0,
+        "seconds": 146,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 655,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 706,
+        "cpuSec": 5.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2500,
+        "cpuSec": 29.0,
+        "seconds": 20,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 444,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 206,
+        "cpuSec": 1.0,
+        "seconds": 46,
+        "peakDockerMb": null
+      },
+      "qa": {
+        "peakRssMb": 8,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3497,
+    "cpuSec": 145.0,
+    "sampleSeconds": 238,
+    "pressureAtStart": {
+      "memAvailMb": 9315,
+      "swapUsedMb": 0,
+      "load1": 4.1,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 13.51,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6617,
+      "swapUsedMb": 0,
+      "load1": 5.3,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 35.79
+    }
+  }
+}
