@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F12-T02",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "7bf4d69",
+  "at": "2026-12-13T20:39:36Z",
+  "wallSeconds": 212,
+  "agent": {
+    "turns": 18,
+    "costUsd": 0.6071038000000001,
+    "durationMs": 109245,
+    "inputTokens": 22,
+    "outputTokens": 10357,
+    "cacheReadTokens": 861458,
+    "cacheWriteTokens": 104336,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 10
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 18,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: docs-only story: one-page ADR and AI_LOG written from existing records, with no app code or UI to test.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 897,
+        "cpuSec": 10.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3250,
+        "cpuSec": 40.0,
+        "seconds": 111,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 446,
+        "cpuSec": 5.0,
+        "seconds": 16,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 555,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 477,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2964,
+        "cpuSec": 34.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 194,
+        "cpuSec": 1.0,
+        "seconds": 20,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3250,
+    "cpuSec": 94.0,
+    "sampleSeconds": 188,
+    "pressureAtStart": {
+      "memAvailMb": 8644,
+      "swapUsedMb": 0,
+      "load1": 2.63,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 9.81,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6332,
+      "swapUsedMb": 0,
+      "load1": 4.98,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 41.8
+    }
+  }
+}

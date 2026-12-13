@@ -1345,7 +1345,8 @@
         "Não se aplica (documento); até uma página"
       ],
       "notes": "ADR reescrito (606 palavras), com a seção Limites conhecidos conferida no código, e linha no AI_LOG; documento, sem teste; verify --quick verde",
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:39:36Z"
     },
     {
       "id": "F12-T03",
