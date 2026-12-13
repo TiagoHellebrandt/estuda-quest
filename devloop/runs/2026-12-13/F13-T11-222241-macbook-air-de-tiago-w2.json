@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T11",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "b8dffdc",
+  "at": "2026-12-13T22:22:41Z",
+  "wallSeconds": 700,
+  "agent": {
+    "turns": 69,
+    "costUsd": 3.9146270000000003,
+    "durationMs": 642886,
+    "inputTokens": 132,
+    "outputTokens": 50183,
+    "cacheReadTokens": 8163235,
+    "cacheWriteTokens": 159724,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: acceptance \u00e9 null, revisita tr\u00eas hist\u00f3rias antigas (F07-T03, F10-T02, F05-T04) e exige fidelidade visual em v\u00e1rios estados mais a faixa offline.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1003,
+        "cpuSec": 42.2,
+        "seconds": 20,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3293,
+        "cpuSec": 525.3,
+        "seconds": 644,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 235,
+        "cpuSec": 2.0,
+        "seconds": 12,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 494,
+        "cpuSec": 1.9,
+        "seconds": 5,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3293,
+    "cpuSec": 571.4,
+    "sampleSeconds": 681,
+    "pressureAtStart": {
+      "memAvailMb": 5734,
+      "swapUsedMb": 1832,
+      "load1": 22.13,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2457,
+      "swapUsedMb": 2514,
+      "load1": 26.9
+    }
+  }
+}

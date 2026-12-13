@@ -1158,3 +1158,24 @@ REVIEW: FAIL
 - Commits: `9a4182d` (vermelho) e `5ecf55e` (código).
 - Gates: `verify --quick` GREEN; `npm run screens -- missions` ok; `expo export --platform android` sem erro.
 - Para as próximas F13: nas abas, use `Screen density="game"` (margem 12) e `Card variant="panel"`; o peso 800 do protótipo é desenhado em 900 (só há Inter 400/600/700/900). Para ver no print um estado que a conta zerada não tem, troque o `todayOf` do mock só para o print e desfaça.
+
+## 2026-12-13T22:22:41Z - F13-T11 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w2, red, work kept on devloop/app/F13-T11 for a fix-forward)
+```
+PASS  format            5s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+visual check: npm run screens -- plan 
+
+> estuda-quest@1.0.0 screens
+> node scripts/screens.mjs plan
+
+Subindo o app no navegador em http://localhost:55627…
+browserType.launch: Failed to launch chromium because executable doesn't exist at /usr/bin/google-chrome
+    at main (~/workspace/devloop-app-w2/scripts/screens.mjs:213:30) {
+  log: [],
+  name: 'Error'
+}
+visual check: the capture command failed (above): the screens of F13-T11 could not be compared with the prototypes.
+
+REVIEW: FAIL
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
