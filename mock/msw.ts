@@ -12,7 +12,7 @@ import { claim, missionsToday } from './core/routes/missions';
 import { flags, me, putAvatar } from './core/routes/progress';
 import { ranking } from './core/routes/ranking';
 import { invalid, type MockResult } from './core/routes/result';
-import { followList, profile, searchUsers, setFollow } from './core/routes/social';
+import { following, profile, searchUsers, setFollow } from './core/routes/social';
 import { isDeviceOnline } from './offline';
 
 // Os mesmos handlers rodam no Jest e dentro do app (msw/native).
@@ -132,20 +132,11 @@ export const handlers = [
     `/users`,
     withUser((user, _r, url) => searchUsers(core, user, url.searchParams)),
   ),
-  ...(['followers', 'following'] as const).flatMap((list) => [
-    route(
-      'get',
-      `/me/${list}`,
-      withUser((user, _r, url) => followList(core, user, user.id, list, url.searchParams)),
-    ),
-    route(
-      'get',
-      `/users/:id/${list}`,
-      withUser((user, _r, url) =>
-        followList(core, user, url.pathname.split('/')[2], list, url.searchParams),
-      ),
-    ),
-  ]),
+  route(
+    'get',
+    `/me/following`,
+    withUser((user, _r, url) => following(core, user, url.searchParams)),
+  ),
   route(
     'get',
     `/users/:id`,

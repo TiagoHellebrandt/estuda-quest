@@ -2,7 +2,6 @@ import { View } from 'react-native';
 
 import { socialText } from '../../../content/pt-BR.extras';
 import { makeStyles } from '../../../theme/makeStyles';
-import { Button } from '../../../ui/Button';
 import { Screen } from '../../../ui/Screen';
 import { ScreenState } from '../../../ui/ScreenState';
 import { Text } from '../../../ui/Text';
@@ -19,7 +18,6 @@ export type SearchScreenProps = {
   results: readonly StudentSummary[];
   onOpenProfile: (id: string) => void;
   onRetry: () => void;
-  onBack?: () => void;
 };
 
 // S18 Pesquisar alunos. Quem chama faz a busca (GET /users?query=) e passa o estado.
@@ -30,7 +28,6 @@ export function SearchScreen({
   results,
   onOpenProfile,
   onRetry,
-  onBack,
 }: SearchScreenProps) {
   const styles = useStyles();
   const searching = query.trim().length > 0;
@@ -67,14 +64,6 @@ export function SearchScreen({
           </View>
         </ScreenState>
       )}
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={socialText.back}
-          accessibilityLabel={socialText.back}
-          onPress={onBack}
-        />
-      ) : null}
     </Screen>
   );
 }

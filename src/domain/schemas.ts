@@ -293,8 +293,6 @@ export const PublicProfile = UserSummary.extend({
   weekPoints: z.int().min(0),
   streakCurrent: z.int().min(0),
   achievements: z.array(Achievement),
-  followers: z.int().min(0),
-  followingCount: z.int().min(0),
 });
 export type PublicProfile = z.infer<typeof PublicProfile>;
 

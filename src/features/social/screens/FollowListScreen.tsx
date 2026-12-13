@@ -2,11 +2,9 @@ import { View } from 'react-native';
 
 import { socialText } from '../../../content/pt-BR.extras';
 import { makeStyles } from '../../../theme/makeStyles';
-import { Button } from '../../../ui/Button';
 import { Chip } from '../../../ui/Chip';
+import { EmptyState } from '../../../ui/EmptyState';
 import { Screen } from '../../../ui/Screen';
-import { ScreenState } from '../../../ui/ScreenState';
-import { Text } from '../../../ui/Text';
 import { StudentRow } from '../components/StudentRow';
 import type { FollowTab, StudentSummary } from '../types';
 
@@ -16,12 +14,6 @@ export type FollowListScreenProps = {
   people: readonly StudentSummary[];
   onOpenProfile: (id: string) => void;
   onToggleFollow: (id: string, follow: boolean) => void;
-  status?: 'loading' | 'error' | 'offline' | 'ready';
-  onRetry?: () => void;
-  /** A linha do próprio aluno fica sem o botão de seguir. */
-  selfId?: string;
-  followFailed?: boolean;
-  onBack?: () => void;
 };
 
 const TABS: readonly { tab: FollowTab; label: string }[] = [
@@ -36,11 +28,6 @@ export function FollowListScreen({
   people,
   onOpenProfile,
   onToggleFollow,
-  status = 'ready',
-  onRetry = () => undefined,
-  selfId,
-  followFailed = false,
-  onBack,
 }: FollowListScreenProps) {
   const styles = useStyles();
   return (
@@ -56,46 +43,24 @@ export function FollowListScreen({
           />
         ))}
       </View>
-      {followFailed ? (
-        <Text accessibilityRole="alert" color="textSecondary">
-          {socialText.followError}
-        </Text>
-      ) : null}
-      <ScreenState
-        status={status === 'ready' && people.length === 0 ? 'empty' : status}
-        loadingLabel={socialText.loadingList}
-        error={{
-          title: socialText.listError,
-          message: socialText.errorHint,
-          retryLabel: socialText.retry,
-          onRetry,
-        }}
-        offline={{ title: socialText.offlineTitle, message: socialText.offlineLoadHint }}
-        empty={{
-          icon: 'people',
-          title: tab === 'followers' ? socialText.noFollowers : socialText.noFollowing,
-          message: socialText.noFollowsHint,
-        }}
-      >
+      {people.length === 0 ? (
+        <EmptyState
+          icon="people"
+          title={tab === 'followers' ? socialText.noFollowers : socialText.noFollowing}
+          message={socialText.noFollowsHint}
+        />
+      ) : (
         <View style={styles.list}>
           {people.map((p) => (
             <StudentRow
               key={p.id}
               student={p}
               onOpen={onOpenProfile}
-              onToggleFollow={p.id === selfId ? undefined : onToggleFollow}
+              onToggleFollow={onToggleFollow}
             />
           ))}
         </View>
-      </ScreenState>
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={socialText.back}
-          accessibilityLabel={socialText.back}
-          onPress={onBack}
-        />
-      ) : null}
+      )}
     </Screen>
   );
 }
