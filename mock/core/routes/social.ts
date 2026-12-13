@@ -16,6 +16,9 @@ const summary = (me: MockUser, user: MockUser) => ({
   following: me.following.has(user.id),
 });
 
+const followersOf = (core: MockCore, id: string) =>
+  core.db.users().filter((u) => u.following.has(id));
+
 function page(me: MockUser, list: MockUser[], params: URLSearchParams): MockResult {
   const parsed = RankingQuery.safeParse({
     page: params.get('page') ?? undefined,
@@ -47,6 +50,8 @@ export function profile(core: MockCore, me: MockUser, id: string): MockResult {
     weekPoints: user.weekPoints,
     streakCurrent: computeStreak(user.activeDays, serverDay(core)).current,
     achievements: user.achievements,
+    followers: followersOf(core, user.id).length,
+    followingCount: user.following.size,
   });
 }
 
@@ -58,9 +63,19 @@ export function setFollow(core: MockCore, me: MockUser, id: string, follow: bool
   return ok({ following: follow });
 }
 
-export const following = (core: MockCore, me: MockUser, params: URLSearchParams): MockResult =>
-  page(
-    me,
-    core.db.users().filter((u) => me.following.has(u.id)),
-    params,
-  );
+/** Seguidores ou seguindo de um aluno: id é o do próprio em /me/... */
+export function followList(
+  core: MockCore,
+  me: MockUser,
+  id: string,
+  list: 'followers' | 'following',
+  params: URLSearchParams,
+): MockResult {
+  const user = core.db.findUser(id);
+  if (!user) return fail(404, 'USER_NOT_FOUND', 'Aluno não encontrado');
+  const users =
+    list === 'followers'
+      ? followersOf(core, id)
+      : core.db.users().filter((u) => user.following.has(u.id));
+  return page(me, users, params);
+}

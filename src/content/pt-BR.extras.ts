@@ -81,6 +81,13 @@ export const socialText = {
   offlineTitle: 'Sem internet',
   offlineHint: 'A busca volta quando a conexão voltar.',
   retry: 'Tentar de novo',
+  back: 'Voltar',
+  loadingProfile: 'Abrindo o perfil',
+  profileError: 'Não deu para abrir esse perfil',
+  loadingList: 'Carregando a lista',
+  listError: 'Não deu para abrir a lista',
+  offlineLoadHint: 'Volte a tentar quando a conexão voltar.',
+  followError: 'Não deu para salvar. Tente de novo.',
   openProfile: (s: { displayName: string; level: number }) =>
     `${s.displayName}, nível ${s.level}. Abrir perfil`,
   characterOf: (name: string) => `Personagem de ${name}`,

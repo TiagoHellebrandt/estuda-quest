@@ -30,6 +30,18 @@ export function ProfileScreen({ navigation }: Props) {
   return (
     <Screen scroll>
       <Text variant="title">{texts.profile.title}</Text>
+      <Button
+        variant="secondary"
+        label={texts.profile.search}
+        accessibilityLabel={texts.profile.searchA11y}
+        onPress={() => navigation.navigate('Search')}
+      />
+      <Button
+        variant="secondary"
+        label={texts.profile.follows}
+        accessibilityLabel={texts.profile.followsA11y}
+        onPress={() => navigation.navigate('Follows', { userId: null, tab: 'followers' })}
+      />
       <ScreenState
         status={status}
         loadingLabel={texts.loading}

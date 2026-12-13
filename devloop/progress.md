@@ -1026,3 +1026,9 @@ REVIEW: FAIL
 - Feito: `ADR.md` condensado (mesma numeração 1 a 7 e "Extras", que o README cita), com "Limites conhecidos"; linha no `AI_LOG.md`.
 - Tarefa de documento: sem teste vermelho ("Não se aplica" no SDD). Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Para a sessão: os limites "Aparelho" (F10-T06) e "Visual e extras" (F13, F11-T02/T03) valem para este branch em 13/12. Antes da entrega, rever essas duas linhas do `ADR.md` conforme o que tiver entrado.
+## 2026-12-13 - F11-T02 - Pesquisa, perfil de outro aluno e seguidores (srv2170663/w2)
+
+- Feito: rotas `Search`, `PublicProfile` e `Follows` (`src/app/SocialRoutes.tsx`), botões no Perfil, `src/api/social.ts`, `features/social/hooks/useSocial.ts` e `cache.ts` (seguir otimista, volta se falhar).
+- Contrato: `followers` e `followingCount` no perfil público e `GET /me/followers`, `GET /users/:id/followers|following` no mock e no DATA-API. A SDD (R12, "4 sociais") não mudou: o Tiago confere.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format). Teste vermelho em commit próprio antes do código.
+- Aprendizado: tela do Mac sem cabeçalho precisa de `onBack` (a pilha tem `headerShown: false`); lista vazia precisa de `status` para não parecer vazia enquanto carrega.

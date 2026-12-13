@@ -86,6 +86,10 @@ export const texts = {
   },
   profile: {
     title: 'Meu perfil',
+    search: 'Pesquisar alunos',
+    searchA11y: 'Abrir a pesquisa de alunos',
+    follows: 'Seguidores e seguindo',
+    followsA11y: 'Abrir os meus seguidores e quem eu sigo',
     loadError: 'Não deu para abrir o seu perfil',
     retry: 'Tentar de novo',
     back: 'Voltar',
