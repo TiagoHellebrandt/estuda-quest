@@ -1203,7 +1203,6 @@
       "id": "F10-T03",
       "title": "Labels, área de toque de 48 dp e reduzir movimento",
       "priority": 45,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R13"
@@ -1218,12 +1217,17 @@
       ],
       "touches": [
         "src/features",
-        "src/ui"
+        "src/ui",
+        "src/app/RootNavigator.tsx",
+        "src/app/stackOptions.ts",
+        "test/a11y.ts"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: toda ação tem accessibilityLabel"
       ],
-      "notes": ""
+      "notes": "Auditoria test/a11y.ts (label + 48 dp) verde em 10 telas e prova que pega toque fora da regra; RootNavigator com animation 'none' sob reduzir movimento (stackOptions.test vermelho bf07780/715a1c4 -> verde 3b0df4e); verify --quick GREEN",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F10-T04",
