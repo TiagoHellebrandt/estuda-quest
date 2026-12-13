@@ -9,8 +9,8 @@ import type { OutfitView } from '../hooks/useLevel';
 export type OutfitCollectionProps = { outfits: readonly OutfitView[] };
 
 /**
- * As 7 roupas do perfil (S15). A liberada mostra o nome; a bloqueada aparece em sombra, sem o
- * nome, só com o nível que a libera.
+ * As 7 roupas do perfil (S15). A liberada mostra o nome; a bloqueada aparece em sombra (ícone
+ * cinza, fundo claro e contorno tracejado), sem o nome, só com o nível que a libera.
  */
 export function OutfitCollection({ outfits }: OutfitCollectionProps) {
   const styles = useStyles();
@@ -64,5 +64,11 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.card,
   },
   unlocked: { backgroundColor: t.color.selected },
-  shadow: { backgroundColor: t.color.skeleton },
+  // textSecondary sobre background dá 5,27; o contorno tracejado (border) dá 3,23. O skeleton (4,3) não passa.
+  shadow: {
+    backgroundColor: t.color.background,
+    borderColor: t.color.border,
+    borderStyle: 'dashed',
+    borderWidth: t.size.cardBorder,
+  },
 }));
