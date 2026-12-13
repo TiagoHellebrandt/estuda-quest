@@ -269,6 +269,10 @@ describe('tokens', () => {
       tag: 'etiqueta',
       bodyLong: 'apoioLongo',
       footnote: 'notaRodape',
+      mapTag: 'seloMapa',
+      mapCardTitle: 'tituloCartaoMapa',
+      mapCardCount: 'contagemCartaoMapa',
+      mapCardItem: 'missaoCartaoMapa',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

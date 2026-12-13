@@ -4,8 +4,8 @@
 type ChestState = 'opened' | 'next' | 'locked';
 
 const CHEST_STATE: Record<ChestState, string> = {
-  opened: 'aberto',
-  next: 'liberado',
+  opened: 'feito',
+  next: 'o de agora',
   locked: 'trancado',
 };
 
@@ -15,6 +15,20 @@ export const mapText = {
   chest: (index: number, state: ChestState) => `Baú ${index}, ${CHEST_STATE[state]}`,
   you: 'Seu personagem',
   lockedChest: 'Este baú abre depois do anterior.',
+  // S06 em pixel art (Trilha.dc.html)
+  board: 'Mapa do dia. Toque na trilha para o personagem andar até lá.',
+  coach: 'Toque no baú que brilha para ir até ele',
+  start: 'INÍCIO',
+  tagNow: 'AGORA',
+  tagDone: '5/5',
+  tagLocked: (index: number) => `BAÚ ${index}`,
+  lockedChestAt: (index: number, current: number) =>
+    `Baú ${index} está trancado. Termine o baú ${current} para abrir.`,
+  doneChest: (index: number) => `Baú ${index} já foi feito: 5 de 5 pergaminhos.`,
+  offTrail: 'Toque na trilha ou perto dela.',
+  missionsTitle: 'Missões de hoje',
+  missionsCount: (done: number, total: number) => `· ${done} de ${total}`,
+  missionsLink: 'Ver missões e recompensas',
   opening: (index: number) => `Abrindo o baú ${index}`,
 };
 

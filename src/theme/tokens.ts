@@ -61,10 +61,20 @@ export const palette = {
   'avatar.roupa2': '#FF7240',
   'avatar.roupa3': '#C5FF40',
   'avatar.roupa4': '#F267D4',
-  'mapa.grama': '#4E8F3E',
-  'mapa.trilha': '#F3E3B5',
-  'mapa.arvore': '#2F5D2A',
-  'mapa.agua': '#4FA3D9',
+  'mapa.grama': '#A9D98F',
+  'mapa.gramaXadrez': '#9FD185',
+  'mapa.trilha': '#8A5A2B',
+  'mapa.trilhaMiolo': '#EFD9A6',
+  'mapa.trilhaPedra': '#E1C68F',
+  'mapa.arvore': '#2F9E44',
+  'mapa.arvoreClara': '#5CC16B',
+  'mapa.tronco': '#7A4A22',
+  'mapa.agua': '#5EC8FF',
+  'mapa.aguaBorda': '#3AA6DD',
+  'mapa.sombra': '#14281E',
+  'mapa.bauCinzaContorno': '#242424',
+  'mapa.bauCinzaTampa': '#5A5A5A',
+  'mapa.bauCinzaMadeira': '#686868',
   'pixel.contorno': '#1D1530',
   'pixel.brilho': '#F7FBFF',
   'pixel.sombra': '#141C26',
@@ -196,12 +206,38 @@ const character = {
   black: palette['jogo.contorno'],
 } as const;
 
-// Mapa visto de cima (extra P1). Derivado; a trilha fica a 3:1 da grama.
+// Mapa do dia em pixel art (Trilha.dc.html). O contorno da trilha (path) fica a 3:1 da grama.
 const map = {
   grass: palette['mapa.grama'],
+  grassCheck: palette['mapa.gramaXadrez'],
   path: palette['mapa.trilha'],
+  pathFill: palette['mapa.trilhaMiolo'],
+  pathStone: palette['mapa.trilhaPedra'],
   tree: palette['mapa.arvore'],
+  treeLight: palette['mapa.arvoreClara'],
+  trunk: palette['mapa.tronco'],
   water: palette['mapa.agua'],
+  waterEdge: palette['mapa.aguaBorda'],
+  shadow: palette['mapa.sombra'],
+  outline: palette['pixel.contorno'],
+  wood: palette['pixel.couro'],
+  gold: palette['jogo.amarelo'],
+  lockedOutline: palette['mapa.bauCinzaContorno'],
+  lockedTrim: palette['mapa.bauCinzaTampa'],
+  lockedWood: palette['mapa.bauCinzaMadeira'],
+  lockedGold: palette['app.borda'],
+  flowerPink: palette['pixel.bochecha'],
+  flowerYellow: palette['jogo.amarelo'],
+  flowerWhite: palette['neutro.branco'],
+  label: palette['marca.marinho'],
+  nowTag: palette['jogo.amarelo'],
+  doneTag: palette['jogo.lima'],
+  doneCheck: palette['acessivel.verde'],
+  // o selo BAÚ N do protótipo: branco a 85% sobre o chão
+  lockedTagSurface: 'rgba(255, 255, 255, 0.85)',
+  lockedTagText: palette['app.ardosia'],
+  coach: palette['marca.marinho'],
+  onCoach: palette['neutro.branco'],
 } as const;
 
 // Pixel art dos ícones do jogo (o fogo do streak), das cores do protótipo.
@@ -276,6 +312,10 @@ const typography = {
   tag: textStyle(11, 900, 1.21),
   bodyLong: textStyle(14, 400, 1.5),
   footnote: textStyle(12, 400, 1.45),
+  mapTag: textStyle(12, 700, 1.21),
+  mapCardTitle: textStyle(15, 700, 1.21),
+  mapCardCount: textStyle(15, 600, 1.21),
+  mapCardItem: textStyle(14, 600, 1.21),
 } as const;
 
 export const tokens = {
@@ -349,6 +389,22 @@ export const tokens = {
     tagPaddingV: 3,
     tagPaddingH: 7,
     planButton: 52,
+    mapTile: 30,
+    mapWidth: 390,
+    mapHeight: 1230,
+    mapCheck: 26,
+    mapCardHeight: 60,
+    mapCardIcon: 34,
+    mapCardPaddingV: 8,
+    mapCardPaddingH: 14,
+    mapBar: 8,
+    mapItemBar: 6,
+    mapChevron: 22,
+    mapCount: 56,
+    mapTagPaddingH: 10,
+    mapCheckBadge: 26,
+    mapCoachPaddingV: 8,
+    mapCoachPaddingH: 12,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
@@ -356,6 +412,8 @@ export const tokens = {
     game: '3px 3px 0px 0px #000000',
     gameStrong: '5px 6px 0px 0px #000000',
     gameSmall: '2px 2px 0px 0px #000000',
+    mapCoach: '0px 4px 12px 0px rgba(0, 0, 0, 0.2)',
+    mapCard: '0px 2px 16px 0px rgba(0, 0, 0, 0.08)',
   },
   textShadow: {
     highlight: {

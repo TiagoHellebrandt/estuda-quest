@@ -1,10 +1,12 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { ReactNode } from 'react';
+import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
 import type { Avatar } from '@/domain/schemas';
 import type { RootStackParams } from '@/lib/navigation';
 import { useGameSeals } from '@/store/useGameSeals';
+import { makeStyles } from '@/theme/makeStyles';
 import { GameHeader, Screen, ScreenState } from '@/ui';
 
 import { ChestRow } from '../components/ChestRow';
@@ -28,11 +30,15 @@ type Props = NativeStackScreenProps<RootStackParams, 'Map'> & {
  * S06 Mapa do dia, a aba do meio.
  */
 export function MapScreen({ navigation, renderMap }: Props) {
+  const styles = useStyles();
   const map = useMap();
   const seals = useGameSeals();
+  // Com o mapa desenhado, ele ocupa a tela toda e o cabeçalho flutua por cima (Trilha.dc.html).
+  const drawn = renderMap !== undefined;
   return (
     <Screen
-      scroll
+      scroll={!drawn}
+      overlayHeader={drawn}
       header={
         // Com a sessão aberta, o título faz as vezes do logo: o toque longo abre o painel (S24).
         <GameHeader
@@ -50,7 +56,15 @@ export function MapScreen({ navigation, renderMap }: Props) {
       <ScreenState
         status={map.status}
         loadingLabel={texts.loading}
-        skeleton={<MapSkeleton />}
+        skeleton={
+          drawn ? (
+            <View style={styles.below}>
+              <MapSkeleton />
+            </View>
+          ) : (
+            <MapSkeleton />
+          )
+        }
         error={{ title: texts.map.loadError, retryLabel: texts.map.retry, onRetry: map.retry }}
       >
         {renderMap && map.blocksCompleted !== undefined && map.avatar
@@ -66,3 +80,12 @@ export function MapScreen({ navigation, renderMap }: Props) {
     </Screen>
   );
 }
+
+// Carregando com o cabeçalho por cima: o esqueleto começa abaixo dele, com a margem da tela.
+const useStyles = makeStyles((t) => ({
+  below: {
+    paddingTop: t.size.headerHeight,
+    paddingHorizontal: t.size.screenMargin,
+    gap: t.size.cardGap,
+  },
+}));

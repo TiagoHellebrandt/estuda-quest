@@ -97,6 +97,7 @@ PARES_UI = [
     ("Aba inativa na barra", "semantico.icone.inativo", "semantico.fundo.cartao"),
     ("Contorno de jogo na tela", "semantico.borda.jogo", "semantico.fundo.tela"),
     ("Trilha do mapa sobre a grama", "cor.mapa.trilha", "cor.mapa.grama"),
+    ("Trilha do mapa sobre o xadrez da grama", "cor.mapa.trilha", "cor.mapa.gramaXadrez"),
     ("Lâmpada de dica gasta", "semantico.quest.dicaGastaTraco", "semantico.quest.dicaGasta"),
     ("Lâmpada de dica que sobra", "semantico.texto.principal", "semantico.quest.pontos"),
 ]

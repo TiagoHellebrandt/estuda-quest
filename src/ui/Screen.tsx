@@ -18,6 +18,8 @@ export type ScreenProps = {
   topInsetColor?: ColorToken;
   /** Recuos do conteúdo quando o protótipo da tela pede outros. */
   contentStyle?: StyleProp<ViewStyle>;
+  /** O cabeçalho flutua sobre o conteúdo, que ocupa a tela toda sem margem (o mapa do dia). */
+  overlayHeader?: boolean;
   testID?: string;
 };
 
@@ -32,6 +34,7 @@ export function Screen({
   density = 'app',
   topInsetColor,
   contentStyle,
+  overlayHeader = false,
   testID,
 }: ScreenProps) {
   const styles = useStyles();
@@ -53,8 +56,17 @@ export function Screen({
         <View style={{ height: insets.top, backgroundColor: theme.color[topInsetColor] }} />
       ) : null}
       {banner}
-      {header}
-      {scroll ? (
+      {overlayHeader ? null : header}
+      {overlayHeader ? (
+        <View style={styles.fill}>
+          <View testID="screen-content" style={styles.fill}>
+            {children}
+          </View>
+          <View style={styles.overlay} pointerEvents="box-none">
+            {header}
+          </View>
+        </View>
+      ) : scroll ? (
         <ScrollView
           testID="screen-content"
           style={styles.fill}
@@ -79,6 +91,7 @@ export function Screen({
 const useStyles = makeStyles((t) => ({
   root: { flex: 1 },
   fill: { flex: 1 },
+  overlay: { position: 'absolute', left: 0, right: 0, top: 0 },
   // embaixo, a folga do protótipo (24): o botão do Mapa sobe 22 da barra de abas sobre a tela
   content: {
     paddingHorizontal: t.size.screenMargin,

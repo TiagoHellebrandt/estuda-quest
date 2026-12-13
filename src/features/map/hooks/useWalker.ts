@@ -13,6 +13,8 @@ export type Walker = {
   x: SharedValue<number>;
   y: SharedValue<number>;
   walk: (path: readonly Point[], onArrive?: () => void) => void;
+  /** Vira o personagem parado (ex.: para o baú, ao chegar). */
+  face: (facing: Facing) => void;
 };
 
 // O JS decide a casa de cada passo (e para onde o personagem olha); o Reanimated só desliza
@@ -76,5 +78,5 @@ export function useWalker(start: Point, stepMs = 150): Walker {
     [reduceMotion, stepMs, x, y],
   );
 
-  return { position, facing, walking, x, y, walk };
+  return { position, facing, walking, x, y, walk, face: setFacing };
 }
