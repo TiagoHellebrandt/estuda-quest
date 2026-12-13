@@ -14,7 +14,10 @@ export function WelcomeScreen({ navigation }: Props) {
   return (
     <Screen>
       <View style={styles.body}>
-        <Text variant="title">{texts.appName}</Text>
+        {/* O logo: o toque longo abre o painel de falhas do mock (S24), só para a demonstração. */}
+        <Text variant="title" onLongPress={() => navigation.navigate('Faults')}>
+          {texts.appName}
+        </Text>
         <Text color="textSecondary">{texts.welcome.subtitle}</Text>
       </View>
       <Button

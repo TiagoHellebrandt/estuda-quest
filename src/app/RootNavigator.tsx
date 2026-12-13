@@ -28,6 +28,7 @@ import { useServices } from '@/lib/services';
 import { ErrorBoundary, ScreenState } from '@/ui';
 
 import { CreateAvatarRoute } from './CreateAvatarRoute';
+import { FaultsRoute } from './FaultsRoute';
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
 import { useStackScreenOptions } from './stackOptions';
 import { useGamificationFlag } from './useGamificationFlag';
@@ -192,6 +193,8 @@ export function RootNavigator() {
         ) : (
           [welcome, login, ...account]
         )}
+        {/* S24: o painel de falhas abre por cima de qualquer grupo, pelo toque longo do logo. */}
+        <Stack.Screen name="Faults" component={FaultsRoute} options={{ presentation: 'modal' }} />
       </Stack.Navigator>
       {/* S11 e S13: conquista e nível novo por cima de qualquer tela, só com a gamificação ligada. */}
       {gameOn ? <AchievementCelebration /> : null}

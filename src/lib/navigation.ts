@@ -23,4 +23,6 @@ export type RootStackParams = {
   Plan: undefined;
   /** Porta da feature flag desligada (S23). */
   GamificationUnavailable: undefined;
+  /** Painel de falhas do mock (S24), escondido no toque longo do logo. */
+  Faults: undefined;
 };

@@ -30,7 +30,10 @@ export function MapScreen({ navigation, renderMap }: Props) {
   const map = useMap();
   return (
     <Screen scroll>
-      <Text variant="title">{texts.map.title}</Text>
+      {/* Com a sessão aberta, o título faz as vezes do logo: o toque longo abre o painel (S24). */}
+      <Text variant="title" onLongPress={() => navigation.navigate('Faults')}>
+        {texts.map.title}
+      </Text>
       <Button
         variant="secondary"
         label={texts.map.openProfile}
