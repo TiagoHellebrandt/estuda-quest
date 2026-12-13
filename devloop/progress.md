@@ -777,3 +777,8 @@ REVIEW: FAIL
 - O harness juntou de novo teste e código num `wip` (016cb51). Revert do `wip` + cherry-pick de `668f297` (teste) e `c3ae059` (código), com o mesmo conteúdo do `wip` (diff de código vazio).
 - Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 11s, format 2s).
 - Aprendizado: falha por ambiente de outra máquina não pede mudança de código; só reordenar o histórico e verificar de novo.
+## 2026-12-13 - F06-T05 - conflito de integração resolvido (srv2170663/w2)
+
+- O `wip` 499b088 trazia marcas de conflito contra a F08-T05 (missões) em `AI_LOG.md`, `pt-BR.ts` e `MapScreen.tsx`. Revert do `wip` (`7491781`) + cherry-pick do teste (`b3fe375`, 3 testes vermelhos pelo motivo certo) e do código (`69e5ba8`, conflito resolvido nele).
+- Resolução: `map.openMissions*` e as chaves dos baús juntas em `pt-BR.ts`; no `MapScreen`, os três botões (perfil, ranking, missões) acima do `ScreenState` com a lista de baús. AI_LOG: linha da F06-T05 depois da F08-T05, com os hashes deste branch.
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 10s, format 2s).
