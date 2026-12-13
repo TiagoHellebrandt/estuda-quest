@@ -11,7 +11,8 @@
     "e2e": "maestro test .maestro",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "screens": "node scripts/screens.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.3",
@@ -48,6 +49,7 @@
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "29.5.14",
     "@types/react": "~19.1.0",
+    "babel-preset-expo": "~54.0.12",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~10.0.0",
     "eslint-config-prettier": "^10.2.0",
@@ -71,6 +73,9 @@
       "^@/(.*)$": "<rootDir>/src/$1",
       "^msw/node$": "<rootDir>/node_modules/msw/lib/node/index.js",
       "^yaml$": "<rootDir>/node_modules/yaml/dist/index.js"
+    },
+    "transform": {
+      "\\.mjs$": "babel-jest"
     }
   }
 }

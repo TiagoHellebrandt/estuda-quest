@@ -24,9 +24,12 @@ describe('receitas do npm run screens', () => {
     expect(RECIPES[name]?.prototype).toBe(prototype);
   });
 
-  it.each(Object.entries(RECIPES))('a receita %s aponta para um protótipo que existe', (_, recipe) => {
-    expect(existsSync(join(SCREENS_DIR, `${recipe.prototype}.png`))).toBe(true);
-  });
+  it.each(Object.entries(RECIPES))(
+    'a receita %s aponta para um protótipo que existe',
+    (_, recipe) => {
+      expect(existsSync(join(SCREENS_DIR, `${recipe.prototype}.png`))).toBe(true);
+    },
+  );
 
   it.each(Object.entries(RECIPES))('a receita %s tem passos conhecidos', (_, recipe) => {
     expect(recipe.steps.length).toBeGreaterThan(0);

@@ -42,3 +42,6 @@ CLAUDE.local.md
 __pycache__/
 *.pyc
 .devloop/
+
+# Print de receita que falhou (npm run screens)
+docs/prototype/app/*-failed.png

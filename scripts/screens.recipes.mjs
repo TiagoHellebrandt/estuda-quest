@@ -1,0 +1,87 @@
+// Receitas do `npm run screens`: como chegar a cada tela do app no navegador e com qual protótipo de
+// docs/prototype/screens/ ela é comparada. Os passos entram pelas labels de acessibilidade (aria-label no web),
+// as mesmas que o leitor de tela lê. Quando a navegação mudar, ajuste os passos aqui.
+//
+// Cada passo é um objeto com uma chave só:
+// - { login: true }           entra com a conta de demonstração do mock (Boas-vindas → Entrar → conta);
+// - { tap: 'label' }          toca no primeiro elemento visível cuja label começa com o texto;
+// - { fill: ['label', 'x'] }  escreve no campo da label;
+// - { wait: 'label' }         espera o elemento aparecer;
+// - { gone: 'label' }         espera o elemento sumir;
+// - { pause: 500 }            espera um tempo fixo, em ms (animação).
+
+/** Tipos de passo que o scripts/screens.mjs sabe rodar. */
+export const STEP_KINDS = ['login', 'tap', 'fill', 'wait', 'gone', 'pause'];
+
+const login = { login: true };
+
+/** Do login ao Mapa: o primeiro login abre o Criar avatar, que é salvo como veio. */
+const toMap = [login, { tap: 'Salvar personagem' }, { wait: 'Baú 1' }];
+
+/** Do Mapa à primeira questão do primeiro baú. */
+const toQuestion = [...toMap, { tap: 'Baú 1' }, { wait: 'Alternativa A' }];
+
+/** Na primeira questão do mock (química, mistura homogênea), a A está errada. */
+const wrongFirst = { tap: 'Alternativa A: Água com areia' };
+
+/** @type {Record<string, { prototype: string, steps: Record<string, unknown>[] }>} */
+export const RECIPES = {
+  welcome: {
+    prototype: 'BoasVindas',
+    steps: [{ wait: 'Ir para a tela de entrar' }],
+  },
+  login: {
+    prototype: 'Entrar',
+    steps: [{ tap: 'Ir para a tela de entrar' }, { wait: 'Entrar na conta' }],
+  },
+  avatar: {
+    prototype: 'Avatar',
+    steps: [login, { wait: 'Salvar personagem' }],
+  },
+  map: {
+    prototype: 'Trilha',
+    steps: toMap,
+  },
+  question: {
+    prototype: 'PerguntaAberta',
+    steps: toQuestion,
+  },
+  wrong: {
+    prototype: 'PerguntaErrou',
+    steps: [...toQuestion, wrongFirst, { wait: 'Próxima questão' }],
+  },
+  hint: {
+    prototype: 'PerguntaDica',
+    steps: [...toQuestion, wrongFirst, { tap: 'Ver uma dica para esta questão' }, { pause: 3000 }],
+  },
+  result: {
+    prototype: 'Resultado',
+    steps: [
+      ...toQuestion,
+      ...[1, 2, 3, 4].flatMap(() => [
+        { tap: 'Alternativa A' },
+        { tap: 'Próxima questão' },
+        { wait: 'Alternativa A' },
+      ]),
+      { tap: 'Alternativa A' },
+      { tap: 'Próxima questão' },
+      { wait: 'Voltar ao mapa' },
+    ],
+  },
+  missions: {
+    prototype: 'Missoes',
+    steps: [...toMap, { tap: 'Abrir as missões do dia' }, { wait: 'Voltar para o mapa' }],
+  },
+  ranking: {
+    prototype: 'RankingNovo',
+    steps: [...toMap, { tap: 'Abrir o ranking da semana' }, { wait: 'Lista do ranking da semana' }],
+  },
+  profile: {
+    prototype: 'PerfilNovo',
+    steps: [
+      ...toMap,
+      { tap: 'Abrir o meu perfil com as conquistas' },
+      { wait: 'Abrir as configurações' },
+    ],
+  },
+};
