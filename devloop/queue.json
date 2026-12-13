@@ -798,7 +798,6 @@
       "id": "F06-T04",
       "title": "Resultado do bloco (S10)",
       "priority": 30,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R01",
@@ -811,12 +810,23 @@
         "block-result"
       ],
       "touches": [
-        "src/features/block/screens/ResultScreen.tsx"
+        "src/features/block/screens/ResultScreen.tsx",
+        "src/features/block/screens/ResultScreen.test.tsx",
+        "src/features/block/screens/BlockScreen.tsx",
+        "src/features/block/screens/BlockScreen.test.tsx",
+        "src/features/block/hooks/useBlockRun.ts",
+        "src/domain/blockRun.ts",
+        "src/domain/blockRun.test.ts",
+        "src/lib/navigation.ts",
+        "src/app/RootNavigator.tsx",
+        "src/content/pt-BR.ts"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: mostra acertos e pontos do bloco"
       ],
-      "notes": ""
+      "notes": "Teste c64f839 (vermelho) antes do código 665ae78; verify --quick verde (typecheck, lint, unit, format); ResultScreen mostra '3 de 5 acertos' e '45 pontos no bloco', e o BlockScreen abre o resultado depois da quinta questão",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F06-T05",
