@@ -618,3 +618,13 @@ REVIEW: FAIL
 - Arquivos: `src/features/hint/{hooks/useHint.ts,hooks/awaitConfirmed.ts,components/HintPanel.tsx,components/HintPanel.test.tsx}`, `src/content/pt-BR.ts`, `AI_LOG.md`.
 - Gates: `verify --quick` verde (typecheck, lint, unit, format).
 - Aprendizado: quando a revisão reprova só pelo histórico e os commits originais existem, cherry-pick na ordem e rodar o teste entre os dois.
+
+## QC-01 (2026-12-13)
+
+- Os 38 nits abertos receberam status em `devloop/nits.jsonl` (última linha por id; campo `resolution` ou `question`): 19 done, 9 wontfix, 10 ask.
+- Código: `key={block.id}` no BlockRun; aviso do anti-cola com `accessibilityLiveRegion="polite"`; `awaitConfirmed` virou `awaitOutOfQueue` (saída `outOfQueue`, que inclui resposta descartada pela fila); o plano B da dica usa o code e a message do 401 do mock; comentários (timedOut, hintUnlocked x canRequestHint, só background no anti-cola, SCHEME, um pedido de dica por questão).
+- Testes novos: `useCountdown.test.tsx`; casos em useLeftApp, BlockScreen (troca de bloco, live region), hintStream (tempo de 5 s recomeça, plano B sem sessão), hint (tempo acaba e a dica aparece), HintPanel (resposta descartada, Premium sem setTimeout, `texts.hint.fallback`).
+- Commits: `3ca7762` (vermelho) → `f2144ba` (verde) → `dd73e6b` (status e AI_LOG) → refactor do erro do plano B.
+- Gates: verify --quick verde (typecheck, lint, unit, format).
+- Aprendizado: um teste de tela vermelho com estado preso pode deixar o Jest sem sair; rode o teste novo com `timeout` antes do suite. Não use `pkill -f` com padrão largo: ele derruba o próprio comando.
+- Ajuste de `touches` de tarefas fechadas (N0008, N0024, N0026, N0031, N0033) é da sessão: marcado wontfix pelo loop.
