@@ -833,7 +833,6 @@
       "id": "F06-T05",
       "title": "Lista de baús do Mapa (S06, versão P0)",
       "priority": 31,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R01"
@@ -850,7 +849,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: baú aberto conforme blocksCompleted"
       ],
-      "notes": ""
+      "notes": "4d98ae9 (vermelho: 3 testes falham sem o código) -> 33a2cbe (verde); conflito com as missões resolvido; verify --quick GREEN",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F06-T06",
