@@ -1,5 +1,6 @@
 import {
   itemForLevel,
+  itemsBetween,
   levelFromXp,
   levelProgress,
   OUTFITS,
@@ -56,5 +57,17 @@ describe('levelProgress', () => {
     expect(levelProgress(0)).toEqual({ level: 1, current: 0, needed: 200 });
     expect(levelProgress(350)).toEqual({ level: 2, current: 150, needed: 300 });
     expect(levelProgress(500)).toEqual({ level: 3, current: 0, needed: 400 });
+  });
+});
+
+describe('itemsBetween', () => {
+  it('lista as roupas liberadas depois do nível visto, até o novo', () => {
+    expect(itemsBetween(1, 2, OUTFITS)).toEqual([OUTFITS[0].id]);
+    expect(itemsBetween(1, 4, OUTFITS)).toEqual([OUTFITS[0].id, OUTFITS[1].id, OUTFITS[2].id]);
+  });
+
+  it('depois do nível 8 não há roupa nova', () => {
+    expect(itemsBetween(8, 10, OUTFITS)).toEqual([]);
+    expect(itemsBetween(7, 10, OUTFITS)).toEqual([OUTFITS[6].id]);
   });
 });

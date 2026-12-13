@@ -233,7 +233,7 @@ describe('Dica offline e resposta ainda na fila (R06, R08)', () => {
     expect(fake.calls[0].req).toEqual(REQUEST);
   });
 
-  it('resposta descartada pela fila (4xx) também libera o pedido; o erro do servidor vira a dica padrão', async () => {
+  it('resposta descartada pela fila (4xx) também libera o pedido, e a dica padrão aparece no fim', async () => {
     const { fake, services } = await openWithServices();
     await act(() => queued(services));
     await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));

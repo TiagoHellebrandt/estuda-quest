@@ -101,6 +101,12 @@ describe('envio da fila', () => {
     expect(onDrained).toHaveBeenCalledTimes(1);
   });
 
+  it('fila que já estava vazia não chama onDrained: nada mudou no servidor', async () => {
+    const { sender, onDrained } = await setup();
+    await sender.flush();
+    expect(onDrained).not.toHaveBeenCalled();
+  });
+
   it('500 seguido de retry soma uma vez só', async () => {
     const { queue, sender, block, clock, timers } = await setup();
     queue.getState().enqueue(answerOf(block, 0, uuid(1)), optimistic(true));

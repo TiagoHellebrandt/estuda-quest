@@ -13,6 +13,7 @@ import {
   holdApiReads,
   renderWithServices,
 } from '../../../../test/utils';
+import { blockKey } from '../hooks/useBlock';
 import { BlockScreen } from './BlockScreen';
 import { MapScreen } from './MapScreen';
 
@@ -71,6 +72,23 @@ describe('Mapa do dia (S06)', () => {
     expect(screen.getAllByText('Aberto')).toHaveLength(1);
     await fireEvent.press(chest(2));
     expect(await screen.findByText(statement(2))).toBeOnTheScreen();
+  });
+
+  it('bloco salvo já feito e sem o próximo pré-carregado: busca o bloco certo no servidor', async () => {
+    const { services, goBack } = await openMap();
+    await screen.findByText('Baú 1');
+    await fireEvent.press(chest(1));
+    expect(await screen.findByText(statement(1))).toBeOnTheScreen();
+
+    student().blocksCompleted = 1;
+    await goBack();
+    // a pré-carga do bloco seguinte não ficou no cache (ex.: o app foi fechado antes)
+    const first = getMock().data.blocks.find((b) => b.index === 1)!;
+    services.queryClient.removeQueries({ queryKey: blockKey(first.id) });
+    expect(await screen.findByText('Baú 2')).toBeOnTheScreen();
+    await fireEvent.press(chest(2));
+    expect(await screen.findByText(statement(2))).toBeOnTheScreen();
+    expect(screen.queryByText(statement(1))).toBeNull();
   });
 
   it('se o progresso não carrega, avisa e deixa tentar de novo', async () => {

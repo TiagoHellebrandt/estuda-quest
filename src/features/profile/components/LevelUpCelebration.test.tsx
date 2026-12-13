@@ -51,6 +51,14 @@ describe('Subiu de nível (S13)', () => {
     expect(screen.queryByText(TITLE)).toBeNull();
   });
 
+  it('ao pular mais de um nível, lista todas as roupas liberadas no caminho', async () => {
+    const services = await open();
+    await reachLevel(services, 4);
+    expect(await screen.findByText('Nível 4')).toBeOnTheScreen();
+    expect(screen.getByText('Roupa nova: Boné de estudante')).toBeOnTheScreen();
+    expect(screen.getAllByText(/^Roupa nova: /)).toHaveLength(3);
+  });
+
   it('no nível 8, a última roupa fecha a coleção', async () => {
     const services = await open();
     await reachLevel(services, 8);

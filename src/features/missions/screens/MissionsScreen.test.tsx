@@ -87,6 +87,30 @@ describe('Missões do dia (S12)', () => {
     await waitFor(() => expect(services.queryClient.isFetching()).toBe(0));
   });
 
+  it('o servidor ainda não conta a missão (409 MISSION_NOT_DONE): avisa com ícone e texto, sem resgatar', async () => {
+    const user = demoUser();
+    user.today = { day: DAY, answered: 40, correct: 30, fastCorrect: 15, blocksCompleted: 4 };
+    const [first] = missionsFor(DAY);
+    await open();
+    const claim = await screen.findByRole('button', {
+      name: `Resgatar ${first.rewardXp} XP de ${first.title}`,
+    });
+    // o app viu a missão feita, mas o servidor ainda não conta o progresso
+    user.today = { day: DAY, answered: 0, correct: 0, fastCorrect: 0, blocksCompleted: 0 };
+    await act(async () => {
+      fireEvent.press(claim);
+    });
+    expect(
+      await screen.findByText(
+        'O servidor ainda não conta esta missão como concluída. Tente de novo daqui a pouco.',
+      ),
+    ).toBeOnTheScreen();
+    expect(
+      screen.getByTestId('claim-failure-icon', { includeHiddenElements: true }),
+    ).toBeOnTheScreen();
+    expect(user.xp).toBe(0);
+  });
+
   it('missão padrão concluída mostra o progresso, mas não oferece resgate que o servidor recusaria', async () => {
     getMock().faults.set('missionsInvalid', 'on');
     demoUser().today = { day: DAY, answered: 40, correct: 30, fastCorrect: 15, blocksCompleted: 4 };
