@@ -988,7 +988,6 @@
       "id": "F08-T01",
       "title": "Feature flag e porta do módulo (S23)",
       "priority": 37,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R07"
@@ -1007,7 +1006,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: flag desligada mostra indisponível"
       ],
-      "notes": ""
+      "notes": "Commits originais por cherry-pick sobre 3596b4e (26ec703 vermelho -> 1055e18 verde), Plan dentro da flag ligada; 5 testes em src/app/gamificationGate.test.tsx; verify --quick verde (336 testes)",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F08-T02",
