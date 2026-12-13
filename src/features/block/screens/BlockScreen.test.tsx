@@ -1,13 +1,15 @@
 import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { http, HttpResponse } from 'msw';
 import { AppState, Text, type AppStateStatus } from 'react-native';
 
 import { TIMED_OUT_ALTERNATIVE_ID } from '@/domain/blockRun';
 import type { RootStackParams } from '@/lib/navigation';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
-import { getMock, resetMock } from '../../../../mock/msw';
+import { API_URL, getMock, resetMock } from '../../../../mock/msw';
+import { server } from '../../../../mock/server';
 import { setDeviceOnline } from '../../../../mock/offline';
 import {
   createTestServices,
@@ -247,6 +249,33 @@ describe('Pergaminho como no protótipo (S07, F13-T04)', () => {
     expect(screen.getByRole('button', { name: NEXT })).toBeOnTheScreen();
     await act(async () => services.sender.flush());
     expect(await screen.findByText('Confirmado pelo servidor.')).toBeOnTheScreen();
+  });
+
+  it('o servidor recusou a resposta (409): o aviso não diz "Confirmado pelo servidor."', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    server.use(
+      http.post(`${API_URL}/answers`, () =>
+        HttpResponse.json(
+          {
+            code: 'ANSWER_CONFLICT',
+            message: 'Resposta repetida com outra alternativa',
+            fields: {},
+          },
+          { status: 409 },
+        ),
+      ),
+    );
+
+    await answer(right);
+    await act(async () => services.sender.flush());
+    expect(services.queue.getState().queue.items).toEqual([]);
+    expect(
+      await screen.findByText('O servidor não aceitou esta resposta. Os pontos dela não contam.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('Confirmado pelo servidor.')).toBeNull();
   });
 
   it('errou: a certa marcada, SUA RESPOSTA na escolhida, com ícone e texto', async () => {

@@ -71,4 +71,17 @@ describe('fila persistida', () => {
     store.getState().enqueue(answer(1), 15);
     expect(store.getState().queue.items).toHaveLength(1);
   });
+
+  it('guarda o resultado de cada envio: confirmada ou recusada', async () => {
+    const store = createQueueStore(createMemoryStorage());
+    await store.persist.rehydrate();
+    store.getState().enqueue(answer(1), 15);
+    store.getState().enqueue(answer(2), 15);
+    store.getState().confirm(answer(1).answerId, totals);
+    store.getState().drop(answer(2).answerId);
+    expect(store.getState().outcomes).toEqual({
+      [answer(1).answerId]: 'confirmed',
+      [answer(2).answerId]: 'dropped',
+    });
+  });
 });

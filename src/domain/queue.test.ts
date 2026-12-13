@@ -1,4 +1,11 @@
-import { emptyQueue, nextRetryDelayMs, nextToSend, queueReducer, type QueueState } from './queue';
+import {
+  deliveryOf,
+  emptyQueue,
+  nextRetryDelayMs,
+  nextToSend,
+  queueReducer,
+  type QueueState,
+} from './queue';
 import type { AnswerRequest } from './schemas';
 
 const answer = (n: number): AnswerRequest => ({
@@ -76,5 +83,24 @@ describe('nextRetryDelayMs', () => {
     expect([0, 1, 2, 3, 4, 5, 6, 10].map(nextRetryDelayMs)).toEqual([
       1_000, 2_000, 4_000, 8_000, 16_000, 30_000, 30_000, 30_000,
     ]);
+  });
+});
+
+describe('deliveryOf', () => {
+  it('na fila: salvando com rede, na fila sem rede', () => {
+    expect(deliveryOf({ inQueue: true, online: true })).toBe('saving');
+    expect(deliveryOf({ inQueue: true, online: false })).toBe('queued');
+  });
+
+  it('fora da fila e confirmada pelo servidor: confirmado', () => {
+    expect(deliveryOf({ inQueue: false, online: true, outcome: 'confirmed' })).toBe('saved');
+  });
+
+  it('fora da fila porque o servidor recusou (409 ou 422): nunca confirmado', () => {
+    expect(deliveryOf({ inQueue: false, online: true, outcome: 'dropped' })).toBe('rejected');
+  });
+
+  it('fora da fila sem notícia do servidor: não diz confirmado', () => {
+    expect(deliveryOf({ inQueue: false, online: true })).not.toBe('saved');
   });
 });

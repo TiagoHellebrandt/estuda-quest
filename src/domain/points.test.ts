@@ -1,4 +1,4 @@
-import { calculatePoints, clampElapsedMs } from './points';
+import { calculatePoints, clampElapsedMs, earnsSpeedBonus } from './points';
 
 const base = {
   correct: true,
@@ -59,5 +59,13 @@ describe('clampElapsedMs', () => {
 
   it('tempo negativo vira 0', () => {
     expect(clampElapsedMs(-5, 45_000)).toBe(0);
+  });
+});
+
+describe('earnsSpeedBonus', () => {
+  it('menos de 30 s e sem sair do app', () => {
+    expect(earnsSpeedBonus(29_999, false)).toBe(true);
+    expect(earnsSpeedBonus(30_000, false)).toBe(false);
+    expect(earnsSpeedBonus(10_000, true)).toBe(false);
   });
 });
