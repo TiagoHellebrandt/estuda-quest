@@ -6,8 +6,6 @@ import { authenticate } from '../../mock/core/routes/auth';
 import { getMock } from '../../mock/msw';
 import { ApiError, type FetchFn } from './httpClient';
 
-/** Porta da dica (ARCHITECTURE.md, seção 3, "L"): expo/fetch ou o hintLines do mock, mesma leitura. */
-
 export const HINT_IDLE_MS = 5_000; // sem nenhum pedaço
 export const HINT_TOTAL_MS = 20_000; // a dica inteira
 
@@ -26,6 +24,7 @@ export type HintStreamOptions = {
   onText?: (text: string) => void;
 };
 
+/** Porta da dica (ARCHITECTURE.md, seção 3, "L"): expo/fetch ou o hintLines do mock, mesma leitura. */
 export type HintSource = {
   stream: (req: HintRequest, options?: HintStreamOptions) => Promise<HintOutcome>;
 };
@@ -157,6 +156,8 @@ async function* readLines(body: ReadableStream<Uint8Array>): AsyncGenerator<stri
 
 const loadExpoFetch: FetchFn = async (url, init) => {
   const { fetch } = await import('expo/fetch');
+  // O Response do expo/fetch não declara todos os campos do Response da web, mas o que esta porta lê
+  // (ok, status, json() e body com getReader) ele tem; o cast só troca o nome do tipo.
   return fetch(url, init as Parameters<typeof fetch>[1]) as unknown as Response;
 };
 
