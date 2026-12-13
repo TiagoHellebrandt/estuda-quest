@@ -85,7 +85,7 @@
     "minFreeGb": 4,
     "leaseMin": 30
   },
-  "reviewDebtMax": 20,
+  "reviewDebtMax": 100,
   "reviewSince": "2000-01-01T00:00:00Z",
   "dailyCostCapUsd": null,
   "boardUrl": null,
