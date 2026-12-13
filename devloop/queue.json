@@ -939,7 +939,6 @@
       "id": "F07-T03",
       "title": "Contador, limite, 429 e caminho para o Plano (S17)",
       "priority": 35,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R08"
@@ -956,7 +955,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: na 4ª dica do Freemium, botão some e contador mostra 3 de 3"
       ],
-      "notes": ""
+      "notes": "HintPanel com contador e limite, 429 vira limite, PlanScreen (rota Plan); teste da 4ª dica em src/app/hint.test.tsx; 8770611 (vermelho) → 34a1611 (verde); verify --quick verde. Mexeu também em src/api, src/app, src/lib/navigation.ts e src/content",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F07-T04",
