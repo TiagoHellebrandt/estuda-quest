@@ -262,7 +262,7 @@ describe('Dica offline e resposta ainda na fila (R06, R08)', () => {
         .getState()
         .confirm(REQUEST.answerId, { totalPoints: 10, weekPoints: 10, questionsAnswered: 1 }),
     );
-    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    await act(async () => {}); // deixa a fila de promises andar
     expect(fake.calls).toHaveLength(0);
   });
 });

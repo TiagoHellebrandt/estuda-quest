@@ -5,7 +5,7 @@ import { ME_KEY } from '@/api/me';
 import type { HintQuota, HintRequest, MeResponse } from '@/domain/schemas';
 import { useServices } from '@/lib/services';
 
-import { awaitConfirmed } from './awaitConfirmed';
+import { awaitConfirmed, isQueued } from './awaitConfirmed';
 
 /** O que a tela mostra da dica. `fallback` = a dica padrão; `stopped` = o aluno tocou em Parar. */
 export type HintView =
@@ -41,7 +41,8 @@ export function useHint(request: HintRequest) {
     const controller = new AbortController();
     controllerRef.current = controller;
     if (!network.isOnline()) return setView({ status: 'fallback' });
-    setView({ status: 'waiting' });
+    // só mostra a espera se a resposta ainda está na fila: confirmada, vai direto ao texto
+    if (isQueued(queue, request.answerId)) setView({ status: 'waiting' });
     const wait = await awaitConfirmed(queue, network, request.answerId, controller.signal);
     if (wait === 'stopped') return;
     if (wait === 'offline') return setView({ status: 'fallback' });
