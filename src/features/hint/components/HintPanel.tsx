@@ -26,7 +26,7 @@ export function HintPanel({ request, onOpenPlan }: HintPanelProps) {
   const footer = (
     <>
       {quota ? <HintCounter quota={quota} /> : null}
-      {exhausted && view.status !== 'streaming' ? (
+      {exhausted && view.status !== 'streaming' && view.status !== 'waiting' ? (
         <Button
           variant="ghost"
           label={texts.hint.plan}
@@ -64,10 +64,10 @@ export function HintPanel({ request, onOpenPlan }: HintPanelProps) {
       {view.status === 'fallback' ? <Text>{texts.hint.fallback}</Text> : null}
       {view.status === 'limit' ? <Text>{texts.hint.limit}</Text> : null}
       {view.status === 'stopped' ? <Text color="textSecondary">{texts.hint.stopped}</Text> : null}
-      {view.status === 'streaming' ? (
+      {view.status === 'streaming' || view.status === 'waiting' ? (
         <View style={styles.row}>
           <Text variant="caption" color="textSecondary">
-            {texts.hint.writing}
+            {view.status === 'waiting' ? texts.hint.waiting : texts.hint.writing}
           </Text>
           <Button
             variant="secondary"

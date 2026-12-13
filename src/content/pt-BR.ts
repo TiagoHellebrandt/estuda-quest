@@ -49,6 +49,7 @@ export const texts = {
     askA11y: 'Ver uma dica para esta questão',
     title: 'Dica da IA',
     writing: 'Escrevendo…',
+    waiting: 'Esperando a sua resposta chegar…',
     stop: 'Parar',
     stopA11y: 'Parar a dica',
     stopped: 'Você parou a dica.',

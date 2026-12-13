@@ -5,9 +5,12 @@ import { ME_KEY } from '@/api/me';
 import type { HintQuota, HintRequest, MeResponse } from '@/domain/schemas';
 import { useServices } from '@/lib/services';
 
+import { awaitConfirmed } from './awaitConfirmed';
+
 /** O que a tela mostra da dica. `fallback` = a dica padrão; `stopped` = o aluno tocou em Parar. */
 export type HintView =
   | { status: 'idle' }
+  | { status: 'waiting' } // a resposta ainda está na fila: a dica espera o servidor confirmar
   | { status: 'streaming'; text: string }
   | { status: 'done'; text: string }
   | { status: 'fallback' }
@@ -18,9 +21,11 @@ export type HintView =
  * Pede a dica pela porta HintSource e acompanha o texto em streaming (S08). Parar cancela o pedido
  * e tira o texto parcial da tela. Sem cota (429) vira `limit`; as outras falhas, a dica padrão.
  * A cota do start já atualiza o contador e, no fim, o GET /me confirma (o servidor pode devolver).
+ * Offline entra a dica padrão, sem chamar o servidor nem gastar cota; com a resposta ainda na
+ * fila, a dica espera a confirmação (R06, R08).
  */
 export function useHint(request: HintRequest) {
-  const { hints } = useServices();
+  const { hints, queue, network } = useServices();
   const queryClient = useQueryClient();
   const [view, setView] = useState<HintView>({ status: 'idle' });
   const controllerRef = useRef<AbortController | null>(null);
@@ -35,6 +40,11 @@ export function useHint(request: HintRequest) {
     if (controllerRef.current) return; // um pedido por questão
     const controller = new AbortController();
     controllerRef.current = controller;
+    if (!network.isOnline()) return setView({ status: 'fallback' });
+    setView({ status: 'waiting' });
+    const wait = await awaitConfirmed(queue, network, request.answerId, controller.signal);
+    if (wait === 'stopped') return;
+    if (wait === 'offline') return setView({ status: 'fallback' });
     setView({ status: 'streaming', text: '' });
     const outcome = await hints.stream(request, {
       signal: controller.signal,
