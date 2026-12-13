@@ -1117,3 +1117,10 @@ REVIEW: FAIL
 - `devloop/nits.jsonl`: os 28 status (19 done, 7 wontfix, 2 ask) com os hashes deste branch (`634a0a5`). Nits da revisão: comentário do `avatarOnFirstLogin` sem nome de arquivo; espiar o barrel `@/ui` no `chestReveal.test.tsx` não dá (`Cannot redefine property: useReduceMotion`, o re-export do Babel não é configurável), então ficou no módulo `@/ui/useReduceMotion`.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Aprendizado: `jest.spyOn` num barrel não funciona; espie o módulo de origem, que o barrel lê ao vivo.
+
+## 2026-12-13 - F13-T00 - npm run screens: print das telas no Chrome e lado a lado com o protótipo (srv2170663/w1)
+
+- Feito: `react-native-web`, `react-dom`, `@expo/metro-runtime` (expo install), `playwright-core` e `babel-preset-expo ~54.0.12` (dev). `babel.config.js` com `unstable_transformImportMeta: true`; `src/lib/expoSecureStorage.web.ts` em memória; `scripts/screens.mjs` e `scripts/screens.recipes.mjs` com 11 receitas; prints em `docs/prototype/app/`.
+- Commits: `4f3ce04` (deps), `278e63a` (teste vermelho: `Cannot find module`), `d2c6110` (código).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npm run screens` 11/11 ok; `npx expo export --platform android` sem erro.
+- Aprendizado: `npm run screens -- <nome> --labels` lista as labels visíveis no fim da receita (e na falha, com `<nome>-failed.png`, fora do git); é o jeito de escrever passos novos. O Jest só transforma `.mjs` com o `transform` extra do `package.json`. O `babel-preset-expo` precisa estar no topo do `node_modules` para o `babel.config.js` (o Jest usa o preset interno do `expo` e não lê o `babel.config.js`). As questões do mock têm 4 alternativas; na primeira (química), a A é errada.
