@@ -90,7 +90,7 @@ function linesOf(...items: (string | 'hang')[]): LinesOpener {
 const start = JSON.stringify({
   type: 'start',
   hintId: 'h1',
-  quota: { day: '2026-12-12', used: 1, limit: 3 },
+  quota: { used: 1, limit: 3, resetsAt: '2026-12-13T03:00:00Z' },
 });
 const delta = (text: string) => JSON.stringify({ type: 'delta', text });
 const end = JSON.stringify({ type: 'end' });
