@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F06-T05",
+  "outcome": "conflict",
+  "why": "AI_LOG.md src/content/pt-BR.ts src/features/block/screens/MapScreen.tsx ",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "a619354",
+  "at": "2026-12-13T03:04:35Z",
+  "wallSeconds": 145,
+  "agent": {
+    "turns": 11,
+    "costUsd": 0.5820892000000001,
+    "durationMs": 55492,
+    "inputTokens": 22,
+    "outputTokens": 3399,
+    "cacheReadTokens": 589186,
+    "cacheWriteTokens": 49523,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 10,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: a prior attempt at F06-T05 went red (commit e4bee85), and the story has no acceptance criteria.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 919,
+        "cpuSec": 16.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2606,
+        "cpuSec": 36.0,
+        "seconds": 61,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 464,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 2030,
+        "cpuSec": 17.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 197,
+        "cpuSec": 1.0,
+        "seconds": 36,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2606,
+    "cpuSec": 71.0,
+    "sampleSeconds": 127,
+    "pressureAtStart": {
+      "memAvailMb": 10973,
+      "swapUsedMb": 0,
+      "load1": 0.17,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 1.91,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8887,
+      "swapUsedMb": 0,
+      "load1": 2.5,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 28.26
+    }
+  }
+}

@@ -24,3 +24,4 @@
 - [024 F08-T04 — PASSED](024-F08-T04.md)
 - [025 F06-T05 — FAILED: red, macbook-air-de-tiago environment (work kept on devloop/app/F06-T05 for a fix-forward)](025-F06-T05.md)
 - [026 F08-T05 — PASSED](026-F08-T05.md)
+- [027 F08-T06 — FAILED: red (work kept on devloop/app/F08-T06 for a fix-forward)](027-F08-T06.md)
