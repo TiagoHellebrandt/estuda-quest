@@ -1238,7 +1238,6 @@
       "id": "F10-T04",
       "title": "Ligar o painel de falhas do PR #4 (S24, feito no Mac): toque longo do logo abre e cada chave liga a falha no mock",
       "priority": 46,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R12"
@@ -1258,10 +1257,12 @@
         "Teste primeiro: cada chave liga a falha no mock",
         "Não recriar src/features/faults/screens/FaultPanelScreen: usar o do PR #4"
       ],
-      "notes": "",
+      "notes": "382c4ce (vermelho, 3 testes) → d0b890e (verde): toque longo no título das boas-vindas e do mapa abre a rota Faults; cada chave muda getMock().faults; verify --quick verde",
       "blockedOn": [
         "PR4-merged"
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F10-T05",
