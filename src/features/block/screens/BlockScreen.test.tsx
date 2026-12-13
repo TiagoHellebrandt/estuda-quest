@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { act, fireEvent, screen } from '@testing-library/react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
 
@@ -141,5 +142,36 @@ describe('Questão (S07)', () => {
     expect(await screen.findByText('5 de 5 acertos')).toBeOnTheScreen();
     expect(screen.getByLabelText('75 pontos no bloco')).toBeOnTheScreen();
     expect(services.queue.getState().queue.items).toHaveLength(5);
+  });
+});
+
+describe('Anti-cola (S09)', () => {
+  it('sair do app na questão tira o bônus de rapidez, mostra o aviso neutro e o servidor registra', async () => {
+    const listeners: ((state: AppStateStatus) => void)[] = [];
+    const spy = jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+      listeners.push(listener as (state: AppStateStatus) => void);
+      return { remove: () => undefined };
+    });
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+
+    await act(async () => listeners.forEach((l) => l('background')));
+    await act(async () => listeners.forEach((l) => l('active')));
+    expect(
+      screen.getByText('Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.'),
+    ).toBeOnTheScreen();
+
+    await fireEvent.press(option(right.label, right.text));
+    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
+    expect(screen.getByLabelText('10 pontos')).toBeOnTheScreen(); // sem os 5 de rapidez
+
+    const answerId = services.queue.getState().queue.items[0]?.answer.answerId;
+    await act(async () => services.sender.flush());
+    const stored = [...getMock().db.answers.values()].find((a) => a.request.questionId === q1.id);
+    expect(stored?.request).toMatchObject({ answerId, leftAppDuringQuestion: true });
+    expect(stored?.response.points).toMatchObject({ speedBonus: 0, total: 10 });
+    spy.mockRestore();
   });
 });
