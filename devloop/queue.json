@@ -2275,7 +2275,9 @@
           "prototype": "docs/prototype/screens/PerfilNovo.png"
         }
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-13T23:07:19Z"
     },
     {
       "id": "F13-T09b",
