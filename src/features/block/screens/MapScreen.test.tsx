@@ -50,7 +50,8 @@ describe('Mapa do dia (S06)', () => {
     expect(screen.getByText('Baú 2')).toBeOnTheScreen();
     expect(screen.getAllByText('Aberto')).toHaveLength(2);
     expect(chest(3)).toBeOnTheScreen();
-    expect(screen.getAllByRole('button')).toHaveLength(1);
+    // os outros botões do mapa (perfil, ranking) não contam
+    expect(screen.getAllByRole('button', { name: /^Abrir o baú/ })).toHaveLength(1);
   });
 
   it('ao voltar do bloco concluído, o baú abre e o próximo traz o bloco seguinte', async () => {
