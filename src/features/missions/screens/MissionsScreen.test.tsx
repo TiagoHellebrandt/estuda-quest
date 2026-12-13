@@ -1,17 +1,13 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { missionsFor } from '../../../../mock/core/routes/missions';
 import { getMock, resetMock } from '../../../../mock/msw';
-import {
-  createTestServices,
-  renderWithServices,
-  type TestServices,
-} from '../../../../test/utils';
+import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
 import { MissionsScreen } from './MissionsScreen';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
@@ -67,16 +63,21 @@ describe('Missões do dia (S12)', () => {
     const user = demoUser();
     user.today = { day: DAY, answered: 40, correct: 30, fastCorrect: 15, blocksCompleted: 4 };
     const [first] = missionsFor(DAY);
-    await open();
+    const services = await open();
     const claim = await screen.findByRole('button', {
       name: `Resgatar ${first.rewardXp} XP de ${first.title}`,
     });
-    fireEvent.press(claim);
+    // o resgate termina dentro do act: a resposta do servidor não chega fora dele
+    await act(async () => {
+      fireEvent.press(claim);
+    });
     expect(await screen.findByText(`+${first.rewardXp} XP`)).toBeOnTheScreen();
     expect(user.xp).toBe(first.rewardXp);
     expect(
       screen.queryByRole('button', { name: `Resgatar ${first.rewardXp} XP de ${first.title}` }),
     ).toBeNull();
     expect(screen.getByLabelText(`${first.title}: resgatada`)).toBeOnTheScreen();
+    // o /me é buscado de novo depois do resgate: espera terminar antes de fechar o teste
+    await waitFor(() => expect(services.queryClient.isFetching()).toBe(0));
   });
 });
