@@ -1,5 +1,8 @@
 import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {
+  createNativeStackNavigator,
+  type NativeStackScreenProps,
+} from '@react-navigation/native-stack';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
@@ -26,6 +29,14 @@ function BlockStub() {
   return <Text>Tela do bloco</Text>;
 }
 
+function MapStub() {
+  return <Text>Tela do mapa</Text>;
+}
+
+function FollowsStub({ route }: NativeStackScreenProps<RootStackParams, 'Follows'>) {
+  return <Text>{`Lista: ${route.params.tab}`}</Text>;
+}
+
 function setUser(days: string[], questionsAnswered: number) {
   const user = getMock().db.findUserByEmail(DEMO_EMAIL)!;
   user.activeDays = new Set(days);
@@ -40,6 +51,8 @@ async function open(): Promise<TestServices> {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Profile" component={ProfileScreen} />
         <Stack.Screen name="Block" component={BlockStub} />
+        <Stack.Screen name="Map" component={MapStub} />
+        <Stack.Screen name="Follows" component={FollowsStub} />
       </Stack.Navigator>
     </NavigationContainer>,
     services,
@@ -53,50 +66,130 @@ beforeEach(() => {
 });
 afterAll(() => setDeviceOnline(true));
 
-describe('Selos no perfil (S15)', () => {
-  it('a conquista liberada vira selo; as outras aparecem bloqueadas', async () => {
-    getMock().db.findUserByEmail(DEMO_EMAIL)!.achievements = [
-      { code: 'FIRST_PERFECT_BLOCK', unlockedAt: '2026-12-11T15:00:00.000Z' },
-    ];
+describe('Cabeçalho do perfil como em PerfilNovo.dc.html (S15)', () => {
+  it('mostra o personagem, o nome, o nível, os pontos da semana, o XP e os seguidores', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.weekPoints = 1318;
     await open();
+    expect(await screen.findByRole('header', { name: 'Você' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Seu personagem')).toBeOnTheScreen();
+    expect(screen.getByText('Nível 1')).toBeOnTheScreen();
+    expect(screen.getByText('· 1.318 pontos na semana')).toBeOnTheScreen();
+    expect(screen.getByText('0/200 XP')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Experiência até o nível 2: 0 de 200')).toBeOnTheScreen();
     expect(
-      await screen.findByLabelText('Conquista liberada: Primeiro bloco perfeito'),
+      await screen.findByRole('button', { name: 'Ver os seus 0 seguidores' }),
     ).toBeOnTheScreen();
-    expect(screen.getByLabelText('Conquista bloqueada: 7 dias de streak')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Conquista bloqueada: 100 questões')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Ver os 0 alunos que você segue' }),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Abrir as configurações' })).toBeOnTheScreen();
+    expect(screen.queryByText('Meu perfil')).toBeNull();
+    expect(screen.queryByText('Pesquisar alunos')).toBeNull();
   });
 
-  it('sem conquista, os três selos aparecem bloqueados', async () => {
+  it('o XP do nível vem do servidor: 650 de XP é o nível 3 com 150 de 400', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 650;
     await open();
-    expect(
-      await screen.findByLabelText('Conquista bloqueada: Primeiro bloco perfeito'),
-    ).toBeOnTheScreen();
-    expect(screen.queryByLabelText(/Conquista liberada/)).toBeNull();
+    expect(await screen.findByText('Nível 3')).toBeOnTheScreen();
+    expect(screen.getByText('150/400 XP')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Experiência até o nível 4: 150 de 400')).toBeOnTheScreen();
+  });
+
+  it('os seguidores e quem o aluno segue vêm do servidor e abrem a lista', async () => {
+    const other = getMock().db.findUserByEmail('aluno1@estudaquest.test')!;
+    const me = getMock().db.findUserByEmail(DEMO_EMAIL)!;
+    other.following.add(me.id);
+    me.following.add(other.id);
+    getMock().db.findUserByEmail('aluno2@estudaquest.test')!.following.add(me.id);
+    await open();
+    expect(await screen.findByText('2')).toBeOnTheScreen();
+    await fireEvent.press(
+      await screen.findByRole('button', { name: 'Ver o aluno que você segue' }),
+    );
+    expect(await screen.findByText('Lista: following')).toBeOnTheScreen();
   });
 });
 
-describe('Nível e roupas no perfil (S15)', () => {
-  it('mostra o nível e o XP que falta no nível', async () => {
-    getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 650; // nível 3 com 150 de 400
+describe('Aluno novo: streak zerado e o primeiro baú (PerfilNovo.dc.html)', () => {
+  it('mostra 0 dias de streak com a gota e o botão que abre o mapa', async () => {
+    setUser([], 0);
     await open();
-    expect(await screen.findByText('Nível 3')).toBeOnTheScreen();
-    expect(screen.getByLabelText('XP do nível 3: 150 de 400')).toBeOnTheScreen();
+    expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
+    expect(screen.getByText('Responda um baú hoje para acender o fogo.')).toBeOnTheScreen();
+    expect(screen.getByTestId('streak-drop')).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Abrir o primeiro baú' }));
+    expect(await screen.findByText('Tela do mapa')).toBeOnTheScreen();
   });
 
-  it('roupa bloqueada aparece em sombra, sem o nome, com o nível que a libera', async () => {
-    getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 500; // nível 3: roupas dos níveis 2 e 3
+  it('quem já respondeu não vê o botão do primeiro baú', async () => {
+    setUser(['2026-12-11'], 5);
     await open();
-    expect(await screen.findByLabelText('Roupa liberada: Boné de estudante')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Roupa liberada: Óculos redondos')).toBeOnTheScreen();
-    expect(screen.getByLabelText('Roupa bloqueada, libera no nível 4')).toBeOnTheScreen();
-    // sombra com contraste: fundo claro e contorno tracejado, nunca o cinza do skeleton (4,3:1)
-    expect(screen.getByTestId('outfit-shadow-outfit-3')).toHaveStyle({
-      backgroundColor: tokens.color.background,
-      borderColor: tokens.color.border,
+    expect(await screen.findByText('1 dia')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Abrir o primeiro baú' })).toBeNull();
+  });
+});
+
+describe('Conquistas no perfil (S15)', () => {
+  it('sem conquista: "0 de 3", cadeados e o que falta para cada uma', async () => {
+    setUser([], 0);
+    await open();
+    expect(await screen.findByRole('header', { name: 'Conquistas' })).toBeOnTheScreen();
+    expect(screen.getByText('· 0 de 3')).toBeOnTheScreen();
+    expect(screen.getByText('Primeiro bloco perfeito')).toBeOnTheScreen();
+    expect(screen.getByText('Falta acertar as 5 questões de um baú.')).toBeOnTheScreen();
+    expect(screen.getByText('7 dias de streak')).toBeOnTheScreen();
+    expect(screen.getByText('Falta responder 7 dias seguidos.')).toBeOnTheScreen();
+    expect(screen.getByText('100 questões')).toBeOnTheScreen();
+    expect(screen.getByText('Faltam 100 questões.')).toBeOnTheScreen();
+    expect(screen.getAllByLabelText(/^Conquista bloqueada/)).toHaveLength(3);
+  });
+
+  it('a liberada aparece cheia; as começadas mostram a barra com o quanto já foi', async () => {
+    setUser(['2026-12-09', '2026-12-10', '2026-12-11'], 78);
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.achievements = [
+      { code: 'FIRST_PERFECT_BLOCK', unlockedAt: '2026-12-12T12:00:00.000Z' },
+    ];
+    await open();
+    expect(
+      await screen.findByLabelText('Conquista liberada: Primeiro bloco perfeito. Liberado hoje'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('· 1 de 3')).toBeOnTheScreen();
+    expect(
+      screen.getByLabelText('Conquista bloqueada: 7 dias de streak. 3 de 7 dias'),
+    ).toBeOnTheScreen();
+    expect(screen.getByLabelText('Conquista bloqueada: 100 questões. 78 de 100')).toBeOnTheScreen();
+    expect(screen.getByText('78 de 100')).toBeOnTheScreen();
+  });
+});
+
+describe('Guarda-roupa no perfil (S15)', () => {
+  it('aluno novo: "0 de 7", o texto das sombras e as 7 sombras com o nível', async () => {
+    await open();
+    expect(await screen.findByRole('header', { name: 'Guarda-roupa' })).toBeOnTheScreen();
+    expect(screen.getByText('· 0 de 7')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'As sombras são as roupas que você ganha subindo de nível. A primeira chega no nível 2.',
+      ),
+    ).toBeOnTheScreen();
+    for (const level of [2, 3, 4, 5, 6, 7, 8]) {
+      expect(screen.getByLabelText(`Roupa escondida, libera no nível ${level}`)).toBeOnTheScreen();
+      expect(screen.getByText(`Nível ${level}`)).toBeOnTheScreen();
+    }
+    expect(screen.getByTestId('outfit-shadow-outfit-1')).toHaveStyle({
+      backgroundColor: tokens.color.locked,
       borderStyle: 'dashed',
     });
-    expect(screen.queryByText('Moletom da turma')).toBeNull();
-    expect(screen.getAllByLabelText(/Roupa bloqueada/)).toHaveLength(5);
+  });
+
+  it('a roupa liberada mostra o nome; a escondida, só a sombra', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 500; // nível 3: roupas dos níveis 2 e 3
+    await open();
+    expect(await screen.findByLabelText('Boné azul, liberada no nível 2')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Bolsa de explorador, liberada no nível 3')).toBeOnTheScreen();
+    expect(screen.getByText('· 2 de 7')).toBeOnTheScreen();
+    expect(screen.getAllByLabelText(/^Roupa escondida/)).toHaveLength(5);
+    expect(screen.queryByText('Óculos de proteção')).toBeNull();
   });
 });
 
@@ -107,7 +200,7 @@ describe('Carregando o perfil (R13)', () => {
     expectSkeletonNotSpinner('profile-skeleton');
     release();
     expect(
-      await screen.findByLabelText('Conquista bloqueada: Primeiro bloco perfeito'),
+      await screen.findByLabelText(/^Conquista bloqueada: Primeiro bloco perfeito/),
     ).toBeOnTheScreen();
     expect(screen.queryByTestId('profile-skeleton', { includeHiddenElements: true })).toBeNull();
   });
@@ -117,21 +210,22 @@ describe('Streak no perfil (R03)', () => {
   it('mostra o streak que o servidor mandou e pede a resposta de hoje', async () => {
     setUser(['2026-12-09', '2026-12-10', '2026-12-11'], 15);
     await open();
-    expect(await screen.findByText('3 dias de streak')).toBeOnTheScreen();
+    expect(await screen.findByText('3 dias')).toBeOnTheScreen();
+    expect(screen.getByText('SEQUÊNCIA DIÁRIA (STREAK) · VALE ×1,2 NOS PONTOS')).toBeOnTheScreen();
     expect(screen.getByText('Responda hoje para manter o streak.')).toBeOnTheScreen();
   });
 
   it('com o dia de hoje contado, diz que hoje já contou', async () => {
     setUser(['2026-12-10', '2026-12-11', '2026-12-12'], 15);
     await open();
-    expect(await screen.findByText('3 dias de streak')).toBeOnTheScreen();
+    expect(await screen.findByText('3 dias')).toBeOnTheScreen();
     expect(screen.getByText('Hoje já contou.')).toBeOnTheScreen();
   });
 
   it('offline, mantém o último valor do servidor e não soma a resposta da fila', async () => {
     setUser(['2026-12-11'], 5);
     const services = await open();
-    expect(await screen.findByText('1 dia de streak')).toBeOnTheScreen();
+    expect(await screen.findByText('1 dia')).toBeOnTheScreen();
 
     await act(async () => {
       setDeviceOnline(false);
@@ -151,8 +245,8 @@ describe('Streak no perfil (R03)', () => {
     });
 
     expect(await screen.findByText('Atualiza quando a internet voltar.')).toBeOnTheScreen();
-    expect(screen.getByText('1 dia de streak')).toBeOnTheScreen();
-    expect(screen.queryByText('2 dias de streak')).toBeNull();
+    expect(screen.getByText('1 dia')).toBeOnTheScreen();
+    expect(screen.queryByText('2 dias')).toBeNull();
   });
 });
 
@@ -172,7 +266,7 @@ describe('Streak perdido (S16)', () => {
     setUser([], 0);
     await open();
     expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
-    expect(screen.getByText('Responda um bloco para começar o seu streak.')).toBeOnTheScreen();
+    expect(screen.getByText('Responda um baú hoje para acender o fogo.')).toBeOnTheScreen();
     expect(screen.queryByText('Streak perdido')).toBeNull();
   });
 });

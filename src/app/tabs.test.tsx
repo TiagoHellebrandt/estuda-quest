@@ -12,6 +12,8 @@ import { AppRoot } from './AppRoot';
 
 // F13-T01: o cabeçalho do jogo e a barra de cinco abas, como em Trilha.png e Missoes.png.
 
+// O topo do perfil tem o nome do aluno de demonstração (PerfilNovo.dc.html).
+const PROFILE = 'Você';
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 
 const header = (name: string) => screen.findByRole('header', { name });
@@ -67,7 +69,7 @@ describe('Barra de abas (F13-T01)', () => {
     expect(screen.queryByText('Voltar')).toBeNull();
 
     await openTab('Perfil');
-    expect(await header(texts.profile.title)).toBeOnTheScreen();
+    expect(await header(PROFILE)).toBeOnTheScreen();
     expect(screen.queryByText('Voltar')).toBeNull();
 
     await openTab('Missões');
@@ -92,7 +94,7 @@ describe('Barra de abas (F13-T01)', () => {
     expectEveryActionAccessible();
 
     await press('Voltar para o perfil');
-    expect(await header(texts.profile.title)).toBeOnTheScreen();
+    expect(await header(PROFILE)).toBeOnTheScreen();
   });
 
   it('com a gamificação desligada, não há barra de abas', async () => {
@@ -152,7 +154,7 @@ describe('Cabeçalho do jogo (F13-T01)', () => {
     await openSignedIn();
     await header('Mapa de hoje');
     await openTab('Perfil');
-    await header(texts.profile.title);
+    await header(PROFILE);
 
     await press(texts.profile.settingsA11y);
     await header(settingsText.title);

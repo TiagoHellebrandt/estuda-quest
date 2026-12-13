@@ -14,6 +14,8 @@ import { AppRoot } from './AppRoot';
 
 // R16: pesquisa (S18), perfil de outro aluno (S19) e seguidores (S20), pela navegação real.
 
+// O topo do perfil tem o nome do aluno de demonstração (PerfilNovo.dc.html).
+const PROFILE = 'Você';
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 
 const button = (name: string) => screen.findByRole('button', { name });
@@ -43,11 +45,14 @@ async function openProfile() {
   await press('Entrar na conta');
   await header('Mapa de hoje');
   await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.profile }));
-  await header(texts.profile.title);
+  await header(PROFILE);
 }
 
+// A pesquisa abre pela lupa do Ranking (Ranking.dc.html); o perfil não tem mais o botão.
 async function search(text: string) {
-  await press(texts.profile.searchA11y);
+  await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.ranking }));
+  await header(texts.ranking.title);
+  await press(socialText.searchTitle);
   await header(socialText.searchTitle);
   await type(socialText.searchLabel, text);
 }
@@ -57,13 +62,13 @@ beforeEach(() => {
 });
 
 describe('Pesquisar alunos (S18)', () => {
-  it('busca sem resultado mostra o estado vazio, e volta ao perfil', async () => {
+  it('busca sem resultado mostra o estado vazio, e volta ao ranking', async () => {
     await openProfile();
     await search('xyzxyz');
     expect(await header(socialText.noResults)).toBeOnTheScreen();
     expectEveryActionAccessible();
     await press(socialText.back);
-    expect(await header(texts.profile.title)).toBeOnTheScreen();
+    expect(await header(texts.ranking.title)).toBeOnTheScreen();
   });
 
   it('erro do servidor deixa tentar de novo', async () => {
@@ -117,7 +122,7 @@ describe('Perfil de outro aluno e seguidores (S19, S20)', () => {
     const user = zuleica();
     me().following.add(user.id);
     await openProfile();
-    await press(texts.profile.followsA11y);
+    await press('Ver os seus 0 seguidores');
     expect(await header(socialText.noFollowers)).toBeOnTheScreen();
 
     await press(socialText.followingTab);
@@ -125,7 +130,7 @@ describe('Perfil de outro aluno e seguidores (S19, S20)', () => {
     expect(await header(socialText.noFollowing)).toBeOnTheScreen();
     expect(me().following.has(user.id)).toBe(false);
     await press(socialText.back);
-    expect(await header(texts.profile.title)).toBeOnTheScreen();
+    expect(await header(PROFILE)).toBeOnTheScreen();
   });
 
   it('se o servidor recusa, o botão volta e um aviso aparece', async () => {

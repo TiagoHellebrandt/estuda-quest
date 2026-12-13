@@ -1,4 +1,4 @@
-import { newAchievements, toCelebrate } from './achievements';
+import { achievementProgress, newAchievements, toCelebrate } from './achievements';
 import type { AchievementCode } from './schemas';
 
 const none = new Set<AchievementCode>();
@@ -49,5 +49,21 @@ describe('toCelebrate', () => {
 
   it('o mesmo código repetido na lista anima uma vez', () => {
     expect(toCelebrate(['QUESTIONS_100', 'QUESTIONS_100'], [])).toEqual(['QUESTIONS_100']);
+  });
+});
+
+describe('achievementProgress', () => {
+  it('mostra quanto falta para a marca de cada conquista', () => {
+    const now = { perfectBlocks: 0, streakCurrent: 3, questionsAnswered: 78 };
+    expect(achievementProgress('FIRST_PERFECT_BLOCK', now)).toEqual({ current: 0, target: 1 });
+    expect(achievementProgress('STREAK_7', now)).toEqual({ current: 3, target: 7 });
+    expect(achievementProgress('QUESTIONS_100', now)).toEqual({ current: 78, target: 100 });
+  });
+
+  it('passou da marca, para na marca', () => {
+    const now = { perfectBlocks: 4, streakCurrent: 12, questionsAnswered: 230 };
+    expect(achievementProgress('FIRST_PERFECT_BLOCK', now)).toEqual({ current: 1, target: 1 });
+    expect(achievementProgress('STREAK_7', now)).toEqual({ current: 7, target: 7 });
+    expect(achievementProgress('QUESTIONS_100', now)).toEqual({ current: 100, target: 100 });
   });
 });

@@ -15,6 +15,8 @@ import { AppRoot } from './AppRoot';
 
 // R16: Configurações (S21) e Notificações (S22), pela navegação real.
 
+// O topo do perfil tem o nome do aluno de demonstração (PerfilNovo.dc.html).
+const PROFILE = 'Você';
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 
 const button = (name: string) => screen.findByRole('button', { name });
@@ -37,7 +39,7 @@ async function openSettings(services: TestServices = createTestServices()) {
   const view = await render(<AppRoot services={services} />);
   await logIn(DEMO_EMAIL);
   await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.profile }));
-  await header(texts.profile.title);
+  await header(PROFILE);
   await press(texts.profile.settingsA11y);
   await header(settingsText.title);
   return view;
@@ -62,7 +64,7 @@ describe('Configurações pelo perfil (S21)', () => {
     await openSettings();
     expectEveryActionAccessible();
     await press(settingsText.back);
-    expect(await header(texts.profile.title)).toBeOnTheScreen();
+    expect(await header(PROFILE)).toBeOnTheScreen();
   });
 
   it('a chave desligada continua desligada ao reabrir a tela e o app', async () => {

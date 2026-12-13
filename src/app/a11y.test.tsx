@@ -104,7 +104,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
       fireEvent.press(await screen.findByRole('tab', { name }));
 
     await openTab('Perfil');
-    expect(await screen.findByRole('header', { name: 'Meu perfil' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Você' })).toBeOnTheScreen();
     expectEveryActionAccessible();
 
     await openTab('Ranking');

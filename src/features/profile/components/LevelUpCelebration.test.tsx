@@ -46,7 +46,7 @@ describe('Subiu de nível (S13)', () => {
     await reachLevel(services, 2);
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
     expect(screen.getByText('Nível 2')).toBeOnTheScreen();
-    expect(screen.getByText('Roupa nova: Boné de estudante')).toBeOnTheScreen();
+    expect(screen.getByText('Roupa nova: Boné azul')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Continuar jogando' }));
     expect(screen.queryByText(TITLE)).toBeNull();
   });
@@ -55,7 +55,7 @@ describe('Subiu de nível (S13)', () => {
     const services = await open();
     await reachLevel(services, 4);
     expect(await screen.findByText('Nível 4')).toBeOnTheScreen();
-    expect(screen.getByText('Roupa nova: Boné de estudante')).toBeOnTheScreen();
+    expect(screen.getByText('Roupa nova: Boné azul')).toBeOnTheScreen();
     expect(screen.getAllByText(/^Roupa nova: /)).toHaveLength(3);
   });
 
