@@ -763,3 +763,17 @@ I reviewed F08-T06 and it fails on one problem: the locked-outfit text doesn't m
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F06-T05 (retomada depois do conflito)
+
+- Feito: Mapa (S06 P0) sobre a integração nova. `src/domain/chests.ts` (`chestList`, `isBlockDone`), `useMap` (usa `meQuery`, busca de novo no foco), `ChestRow`; `MapScreen` mantém os botões de perfil e ranking acima da lista.
+- Commits: `d5af70a` (revert do `wip`) → `668f297` (teste vermelho) → `c3ae059` (código, conflitos resolvidos) → registros.
+- Limites: um baú aberto por bloco concluído mais o próximo (o contrato não informa o total; depois do último, o próximo baú cai no erro do BlockScreen); `['me']` não vai para o disco (app reaberto sem rede mostra o erro do mapa).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: quando o harness deixa um `wip` com teste e código juntos, `git revert` + `cherry-pick` dos commits originais (no branch remoto da tarefa) devolve a ordem sem reescrever histórico.
+
+## 2026-12-13 - F06-T05 - fix-forward (srv2170663/w2)
+
+- Causa da falha: MACHINE RED no MacBook (timeouts de 5 s do Jest em testes que passam em outra máquina). Nada no projeto mudou por isso.
+- O harness juntou de novo teste e código num `wip` (016cb51). Revert do `wip` + cherry-pick de `668f297` (teste) e `c3ae059` (código), com o mesmo conteúdo do `wip` (diff de código vazio).
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 11s, format 2s).
+- Aprendizado: falha por ambiente de outra máquina não pede mudança de código; só reordenar o histórico e verificar de novo.

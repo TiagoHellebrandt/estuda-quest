@@ -29,8 +29,17 @@ export const texts = {
     openProfileA11y: 'Abrir o meu perfil com as conquistas',
     openRanking: 'Ver ranking',
     openRankingA11y: 'Abrir o ranking da semana',
+<<<<<<< HEAD
     openMissions: 'Missões do dia',
     openMissionsA11y: 'Abrir as missões do dia',
+=======
+    chest: (n: number) => `Baú ${n}`,
+    opened: 'Aberto',
+    tapToOpen: 'Toque para abrir',
+    openA11y: (n: number) => `Abrir o baú ${n}`,
+    loadError: 'Não deu para abrir o mapa',
+    retry: 'Tentar de novo',
+>>>>>>> 7d58771 (wip: F06-T05 - previous work)
   },
   ranking: {
     title: 'Ranking da semana',
