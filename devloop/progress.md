@@ -856,3 +856,12 @@ REVIEW: FAIL
 - O código ficou idêntico ao do `wip` (diff vazio fora de AI_LOG e devloop).
 - Gates: `verify --quick` verde (typecheck, lint, unit, format).
 - Aprendizado: rodar o teste vermelho com `--forceExit` e um arquivo por vez; sem isso o Jest não sai depois de falhar e o `timeout` mata tudo sem mostrar nada.
+
+## F08-T02 (conflito de merge, 3ª vez) - 2026-12-13
+- O `wip` bd5d19f veio com marcadores em 7 arquivos. Resolvido em 63736dc, por cima do `wip`, sem reescrever a branch.
+- ProfileScreen: junta `useStreak` (StreakCard) com `useLevel`/`useAchievements` (LevelCard, roupas, selos) e o ProfileSkeleton; o status só fica pronto com os três.
+- ProfileScreen.test: as duas suítes juntas (selos, nível, skeleton, streak e streak perdido), com o stub do Block e `setDeviceOnline`.
+- RootNavigator, MapScreen, navigation.ts: vale a integração (o Profile já estava registrado e o botão do perfil já existia). Label do botão do perfil no Mapa mantido ("...com as conquistas"), porque map.test e a11y.test o usam.
+- pt-BR: textos da integração + bloco `streak`. AI_LOG: linhas da integração + a da F08-T02, com a nota desta resolução.
+- Gates: verify --quick verde (typecheck, lint, unit, format).
+- Aprendizado: no conflito, a parte da integração quase sempre já cobre rotas e botões; o que é da tarefa é o cartão e o texto.
