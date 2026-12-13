@@ -1440,7 +1440,6 @@
       "id": "F09-T03",
       "title": "Ligar o baú que vira questão do PR #2 (ChestReveal) na abertura do bloco",
       "priority": 53,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R15"
@@ -1463,7 +1462,9 @@
         "Teste primeiro: a tela abre pela navegação real e fala com o mock",
         "Não recriar o que o Mac fez (src/features/map/components/ChestReveal): só ligar"
       ],
-      "notes": ""
+      "notes": "c44b9da vermelho → ca36626 verde; renderOpening no BlockScreen + ChestReveal no BlockRoute; quick gates verdes",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F11-T01",
