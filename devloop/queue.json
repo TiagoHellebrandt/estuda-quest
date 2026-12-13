@@ -759,7 +759,8 @@
       ],
       "notes": "blockRun no domínio (6 testes), BlockScreen (3 testes: timer pela dificuldade; offline, toque mostra certo/errado e entra na fila com uuid v4; ícone), useBlockRun (dois toques contam uma vez) e Icon em src/ui (2 testes); verify --quick verde",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:12:51Z"
     },
     {
       "id": "F06-T03",
