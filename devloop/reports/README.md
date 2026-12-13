@@ -58,3 +58,4 @@
 - [058 F13-T11 — PASSED](058-F13-T11.md)
 - [059 F13-T02 — PASSED](059-F13-T02.md)
 - [060 F13-T12 — FAILED: red (work discarded)](060-F13-T12.md)
+- [061 F13-T03 — PASSED](061-F13-T03.md)

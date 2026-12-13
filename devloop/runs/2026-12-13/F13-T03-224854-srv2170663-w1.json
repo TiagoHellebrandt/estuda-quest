@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "961142c",
+  "at": "2026-12-13T22:48:54Z",
+  "wallSeconds": 985,
+  "agent": {
+    "turns": 98,
+    "costUsd": 6.252722,
+    "durationMs": 822062,
+    "inputTokens": 192,
+    "outputTokens": 77045,
+    "cacheReadTokens": 15102230,
+    "cacheWriteTokens": 211326,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 35,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: pixel-art fidelity to the prototype under a visual gate, plus touch movement and camera follow across two areas, on top of F13-T01/T02 (which needed a token-con)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 928,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 4839,
+        "cpuSec": 182.0,
+        "seconds": 826,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 648,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 580,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 4739,
+        "cpuSec": 83.0,
+        "seconds": 36,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 32,
+        "cpuSec": 0.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 518,
+        "cpuSec": 2.0,
+        "seconds": 75,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 4839,
+    "cpuSec": 284.0,
+    "sampleSeconds": 958,
+    "pressureAtStart": {
+      "memAvailMb": 9561,
+      "swapUsedMb": 0,
+      "load1": 3.65,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 15.77,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5304,
+      "swapUsedMb": 0,
+      "load1": 4.52,
+      "psiMemSome10": 1.19,
+      "psiCpuSome10": 43.82
+    }
+  }
+}

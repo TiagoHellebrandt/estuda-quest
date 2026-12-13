@@ -1822,7 +1822,8 @@
         }
       ],
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T22:48:54Z"
     },
     {
       "id": "F13-T04",
