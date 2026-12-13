@@ -41,3 +41,4 @@
 - [041 F11-T01 — PASSED](041-F11-T01.md)
 - [042 F10-T06 — FAILED: merge conflict (green work kept on devloop/app/F10-T06)](042-F10-T06.md)
 - [043 F10-T04 — PASSED](043-F10-T04.md)
+- [044 F10-T06 — FAILED: red (work discarded)](044-F10-T06.md)
