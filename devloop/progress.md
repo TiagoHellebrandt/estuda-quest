@@ -632,7 +632,7 @@ REVIEW: FAIL
 ## F08-T03 (2026-12-13)
 
 - Feito: `toCelebrate` em `src/domain/achievements.ts` (anima só o código ainda não celebrado); `src/store/celebrated.ts` (Zustand persistido, só `celebrated` vai para o disco, `showing` é a fila da animação; `receive` marca antes de animar); `services.celebrated` ligado ao `onAnswer` do sender; o AppRoot reidrata `celebrated` junto com a fila antes do primeiro envio. S11 em `src/features/profile/components/AchievementCelebration.tsx` (Sheet + ZoomIn do Reanimated, sem zoom com reduzir movimento), montado no RootNavigator só com a flag ligada. S15: `ProfileScreen` com `AchievementBadges` (selo cheio ou com cadeado, label "Conquista liberada/bloqueada: ...").
-- Commits: `082f402` (teste vermelho) → `bc31860` (código) → AI_LOG.
+- Commits: `724fdf8` (teste vermelho) → `cb0923d` (código) → AI_LOG.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Aprendizados:
   - `replayed: true` não pode ser ignorado inteiro: no 500 depois de gravar, a repetida é a primeira resposta que chega. O que evita animar de novo é a lista `celebrated`.

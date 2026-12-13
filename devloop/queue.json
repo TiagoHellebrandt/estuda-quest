@@ -1040,7 +1040,6 @@
       "id": "F08-T03",
       "title": "Conquista animada uma vez (S11) e selos no perfil (S15)",
       "priority": 39,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R04"
@@ -1059,7 +1058,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: resposta repetida não anima de novo"
       ],
-      "notes": ""
+      "notes": "724fdf8 (vermelho) -> cb0923d: toCelebrate no domínio, store celebrated persistido marcado antes de animar, S11 por cima das telas e selos no perfil; 4 testes da celebração (replayed, 500+retry, reabrir) e 2 dos selos verdes; verify --quick GREEN",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F08-T04",
