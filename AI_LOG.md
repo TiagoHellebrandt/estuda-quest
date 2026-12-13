@@ -253,6 +253,9 @@ teste em commit próprio antes do código, push a cada etapa, sem squash e sem m
 | Theme, provider, `useTheme`, `makeStyles` e fontes | `8fd7551` (vermelho) → `01b41cd` (verde) | Erro M2 | Nada |
 | Cores do personagem (`cor.avatar`, derivadas) | `103b765` (vermelho) → `4c2ab7e` (verde) | Nada | Nada |
 | 17 componentes de `src/ui` | Um par por componente, de `23702bf` a `2451eaa` | Erros M3 e M4 | Nada |
+| F09-T02 Mapa com toque para andar em 4 direções | `9e39ebe` → `9fa9061` (caminho), `cad1325` → `8e98693` (cores do mapa), `a101f13` → `aa41fdd` (Avatar virado), `6e2c536` → `acc802d` (mapa do dia), `c6f64db` → `6914309` (useWalker), `be91ed0` → `84cc499` (tela) | Nada | Nada |
+| F09-T03 Baú abre e o pergaminho vira a questão | `c051b90` → `9090ccb` | Nada | Nada |
+| F09-T01 Criar avatar (S05) | `1d19635` → `20c9d46` (regras), `05405fb` → `84353e8` (tela) | Erros M5 e M6 | Nada |
 
 | # | O que aconteceu | Como foi percebido | Correção |
 |---|---|---|---|
@@ -261,7 +264,15 @@ teste em commit próprio antes do código, push a cada etapa, sem squash e sem m
 | M3 | O teste do Skeleton buscava um elemento escondido do leitor de tela sem `includeHiddenElements` e usava `UNSAFE_queryByType`, que o RNTL 14 não tem mais. | Os testes falharam no commit do código. | Busca com `includeHiddenElements` e falta de spinner conferida pela role `progressbar`. |
 | M4 | O script de gates da IA não parava quando um teste falhava, e o commit do Skeleton saiu vermelho. | A IA, ao ler a saída depois do commit. | O commit ainda não tinha ido para o GitHub: foi corrigido com `--amend` antes do push, e o script passou a falhar junto com o teste. |
 
-Os erros M1 a M4 levam o prefixo M (Mac) para não colidir com a numeração da VPS; a numeração final sai na junção.
+| M5 | O teste vermelho de `toggleItem` esperava trocar o chapéu sem receber o catálogo, que é o único jeito de saber o lugar da roupa já vestida. A primeira tentativa de código escondia um mapa global para compensar. | A IA, ao ver o teste falhar e o atalho ficar frágil. | O catálogo virou argumento obrigatório, e o teste foi ajustado no commit do código (`20c9d46`), como diz a mensagem dele. |
+| M6 | O `onPress` de salvar devolvia a promessa do `onSave`, e o `fireEvent.press` do RNTL 14 esperava por ela: o teste de "botão desabilitado enquanto salva" travou até o tempo limite. | O teste estourou 5 s. | O toque dispara o salvamento sem devolver a promessa (`void save()`). |
+
+**Onde ficou a lógica da F09:** o `ARCHITECTURE.md` pede regra pura em `src/domain`, mas `src/domain` é da VPS. As
+regras puras do mapa e do editor ficaram em `src/features/map/logic` e `src/features/avatar/logic`, sem React e com
+teste próprio, e podem ir para o domínio na junção. O tipo `AvatarDraft` repete a forma do schema `Avatar` até o
+domínio publicar o `z.infer`. Os textos estão em `src/content/pt-BR.extras.ts`, para não colidir com o `pt-BR.ts`.
+
+Os erros M1 a M6 levam o prefixo M (Mac) para não colidir com a numeração da VPS; a numeração final sai na junção.
 
 ## Implementação pelo devloop
 

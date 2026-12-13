@@ -37,7 +37,16 @@ function dimension(path: string): number {
 
 describe('tokens', () => {
   it('a paleta traz todas as cores de cor.* com o hex do design system', () => {
-    const groups = ['marca', 'app', 'jogo', 'suave', 'neutro', 'acessivel', 'avatar'] as const;
+    const groups = [
+      'marca',
+      'app',
+      'jogo',
+      'suave',
+      'neutro',
+      'acessivel',
+      'avatar',
+      'mapa',
+    ] as const;
     for (const group of groups) {
       const names = Object.keys(node(`cor.${group}`)).filter((k) => !k.startsWith('$'));
       for (const name of names) {
@@ -103,13 +112,34 @@ describe('tokens', () => {
     );
   });
 
+  it('o mapa tem grama, trilha, árvore e água vindas de cor.mapa', () => {
+    expect(tokens.map.grass.toLowerCase()).toBe(hex('cor.mapa.grama'));
+    expect(tokens.map.path.toLowerCase()).toBe(hex('cor.mapa.trilha'));
+    expect(tokens.map.tree.toLowerCase()).toBe(hex('cor.mapa.arvore'));
+    expect(tokens.map.water.toLowerCase()).toBe(hex('cor.mapa.agua'));
+  });
+
+  it('a trilha se destaca da grama com contraste de pelo menos 3, porque mostra por onde andar', () => {
+    const luminance = (h: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => {
+        const c = parseInt(h.slice(i, i + 2), 16) / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const [a, b] = [luminance(tokens.map.path), luminance(tokens.map.grass)].sort((x, y) => y - x);
+    expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(3);
+  });
+
   it('todo token de cor diz a origem: observado, aproximado ou derivado', () => {
     const tipos = new Set(['observado', 'aproximado', 'derivado']);
-    const names = Object.keys(node('cor.avatar')).filter((k) => !k.startsWith('$'));
-    for (const name of names) {
-      const ext = node(`cor.avatar.${name}`)['$extensions'] as Json;
-      const origem = ext['br.estudaquest.origem'] as { tipo: string };
-      expect(tipos.has(origem.tipo)).toBe(true);
+    for (const group of ['avatar', 'mapa']) {
+      const names = Object.keys(node(`cor.${group}`)).filter((k) => !k.startsWith('$'));
+      for (const name of names) {
+        const ext = node(`cor.${group}.${name}`)['$extensions'] as Json;
+        const origem = ext['br.estudaquest.origem'] as { tipo: string };
+        expect(tipos.has(origem.tipo)).toBe(true);
+      }
     }
   });
 

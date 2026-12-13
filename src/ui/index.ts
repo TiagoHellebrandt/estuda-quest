@@ -1,7 +1,7 @@
 // Componentes base do design system (ARCHITECTURE.md, seção 4). Só recebem props e devolvem
 // eventos: não buscam dado, não leem store e não conhecem regra de negócio.
 export { AnimatedNumber, formatNumber, type AnimatedNumberProps } from './AnimatedNumber';
-export { Avatar, type AvatarProps } from './Avatar';
+export { Avatar, type AvatarProps, type Facing } from './Avatar';
 export { Badge, type BadgeProps, type BadgeTone } from './Badge';
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export { Card, type CardProps, type GameTone } from './Card';

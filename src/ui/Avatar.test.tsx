@@ -60,4 +60,30 @@ describe('Avatar', () => {
     );
     expect(screen.getByText('boné')).toBeOnTheScreen();
   });
+
+  describe('virado para as 4 direções, para andar no mapa', () => {
+    const eyes = () => screen.queryAllByTestId('avatar-eye', { includeHiddenElements: true });
+
+    it('de frente (padrão), os dois olhos aparecem', async () => {
+      await render(<Avatar {...look} accessibilityLabel="Personagem" />);
+      expect(eyes()).toHaveLength(2);
+    });
+
+    it('de costas, sem olhos e com o cabelo cobrindo a cabeça', async () => {
+      await render(<Avatar {...look} facing="up" accessibilityLabel="Personagem" />);
+      expect(eyes()).toHaveLength(0);
+      expect(screen.getByTestId('avatar-hair')).toHaveStyle({ height: 64 * 0.5 });
+    });
+
+    it('de lado, um olho só, do lado para onde anda', async () => {
+      const { rerender } = await render(
+        <Avatar {...look} facing="left" accessibilityLabel="Personagem" />,
+      );
+      expect(eyes()).toHaveLength(1);
+      expect(screen.getByTestId('avatar-head')).toHaveStyle({ justifyContent: 'flex-start' });
+      await rerender(<Avatar {...look} facing="right" accessibilityLabel="Personagem" />);
+      expect(eyes()).toHaveLength(1);
+      expect(screen.getByTestId('avatar-head')).toHaveStyle({ justifyContent: 'flex-end' });
+    });
+  });
 });
