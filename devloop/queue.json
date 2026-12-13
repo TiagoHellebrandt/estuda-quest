@@ -1703,7 +1703,25 @@
         "Print: npm run screens -- map missions ranking profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para map, missions, ranking, profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "map",
+          "prototype": "docs/prototype/screens/Trilha.png"
+        },
+        {
+          "name": "missions",
+          "prototype": "docs/prototype/screens/Missoes.png"
+        },
+        {
+          "name": "ranking",
+          "prototype": "docs/prototype/screens/RankingNovo.png"
+        },
+        {
+          "name": "profile",
+          "prototype": "docs/prototype/screens/PerfilNovo.png"
+        }
+      ]
     },
     {
       "id": "F13-T02",
@@ -1741,7 +1759,13 @@
         "Print: npm run screens -- avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "avatar",
+          "prototype": "docs/prototype/screens/Avatar.png"
+        }
+      ]
     },
     {
       "id": "F13-T03",
@@ -1781,7 +1805,13 @@
         "Print: npm run screens -- map gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para map; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "map",
+          "prototype": "docs/prototype/screens/Trilha.png"
+        }
+      ]
     },
     {
       "id": "F13-T04",
@@ -1821,7 +1851,17 @@
         "Print: npm run screens -- question wrong gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para question, wrong; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "question",
+          "prototype": "docs/prototype/screens/PerguntaAberta.png"
+        },
+        {
+          "name": "wrong",
+          "prototype": "docs/prototype/screens/PerguntaErrou.png"
+        }
+      ]
     },
     {
       "id": "F13-T05",
@@ -1860,7 +1900,13 @@
         "Print: npm run screens -- hint gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para hint; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "hint",
+          "prototype": "docs/prototype/screens/PerguntaDica.png"
+        }
+      ]
     },
     {
       "id": "F13-T06",
@@ -1901,7 +1947,13 @@
         "Print: npm run screens -- result gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para result; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "result",
+          "prototype": "docs/prototype/screens/Resultado.png"
+        }
+      ]
     },
     {
       "id": "F13-T07",
@@ -1934,7 +1986,13 @@
         "Print: npm run screens -- missions gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para missions; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "missions",
+          "prototype": "docs/prototype/screens/Missoes.png"
+        }
+      ]
     },
     {
       "id": "F13-T08",
@@ -1968,7 +2026,13 @@
         "Print: npm run screens -- ranking gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para ranking; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "ranking",
+          "prototype": "docs/prototype/screens/RankingNovo.png"
+        }
+      ]
     },
     {
       "id": "F13-T09",
@@ -2009,7 +2073,13 @@
         "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "profile",
+          "prototype": "docs/prototype/screens/PerfilNovo.png"
+        }
+      ]
     },
     {
       "id": "F13-T10",
@@ -2048,7 +2118,21 @@
         "Print: npm run screens -- welcome login avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para welcome, login, avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "welcome",
+          "prototype": "docs/prototype/screens/BoasVindas.png"
+        },
+        {
+          "name": "login",
+          "prototype": "docs/prototype/screens/Entrar.png"
+        },
+        {
+          "name": "avatar",
+          "prototype": "docs/prototype/screens/Avatar.png"
+        }
+      ]
     },
     {
       "id": "F13-T11",
@@ -2088,7 +2172,13 @@
         "Print: npm run screens -- plan gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para plan; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "plan",
+          "prototype": "docs/prototype/screens/Plano.png"
+        }
+      ]
     },
     {
       "id": "F13-T12",
@@ -2137,7 +2227,25 @@
         "Print: npm run screens -- signup recover search settings gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para signup, recover, search, settings; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false
+      "passes": false,
+      "prototypes": [
+        {
+          "name": "signup",
+          "prototype": "docs/prototype/screens/CriarConta.png"
+        },
+        {
+          "name": "recover",
+          "prototype": "docs/prototype/screens/RecuperarSenha.png"
+        },
+        {
+          "name": "search",
+          "prototype": "docs/prototype/screens/PesquisarVazio.png"
+        },
+        {
+          "name": "settings",
+          "prototype": "docs/prototype/screens/Configuracoes.png"
+        }
+      ]
     }
   ]
 }
