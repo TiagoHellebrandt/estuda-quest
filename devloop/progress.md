@@ -1032,3 +1032,9 @@ REVIEW: FAIL
 - Contrato: `followers` e `followingCount` no perfil público e `GET /me/followers`, `GET /users/:id/followers|following` no mock e no DATA-API. A SDD (R12, "4 sociais") não mudou: o Tiago confere.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format). Teste vermelho em commit próprio antes do código.
 - Aprendizado: tela do Mac sem cabeçalho precisa de `onBack` (a pilha tem `headerShown: false`); lista vazia precisa de `status` para não parecer vazia enquanto carrega.
+
+## 2026-12-13 - F11-T02 - Conflito de merge resolvido (srv2170663/w2)
+
+- Feito: `git revert` do `wip` (5085dca) e `git cherry-pick` dos três commits originais, na ordem (teste `afb5c96`, depois código e registro). Conflito só no `AI_LOG.md`: ficaram todas as linhas. Os 5 testes da tela falharam antes do código. No `ADR.md`, saiu "pesquisa, seguidores" dos limites.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format); testes do social 19/19.
+- Aprendizado: se o harness juntar teste e código num `wip`, desfazer com `git revert` e trazer os commits originais (estão no `git reflog`); o revisor reprova o histórico sem o teste antes.

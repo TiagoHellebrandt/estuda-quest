@@ -52,7 +52,7 @@ envelope, porque o conteúdo é revisado no lote.
 - **Erros:** o reporter só escreve no console em desenvolvimento. O Sentry nativo pediria build próprio. No iOS, um erro
   que se repete no bloco ou no resultado só sai reabrindo o app.
 - **Aparelho:** o E2E com Maestro nunca rodou; abrir no Expo Go depende de polyfills (F10-T06), a conferir no celular.
-- **Visual e extras (13/12):** as telas ainda não são fiéis ao protótipo (F13), e pesquisa, seguidores, configurações e
+- **Visual e extras (13/12):** as telas ainda não são fiéis ao protótipo (F13), e configurações e
   notificações não estão ligadas (F11).
 
 ## Extras, fora da entrega obrigatória
