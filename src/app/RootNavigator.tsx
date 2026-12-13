@@ -4,6 +4,7 @@ import { useStore } from 'zustand';
 import { texts } from '@/content/pt-BR';
 import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { WelcomeScreen } from '@/features/auth/screens/WelcomeScreen';
+import { BlockScreen } from '@/features/block/screens/BlockScreen';
 import { MapScreen } from '@/features/block/screens/MapScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
@@ -34,7 +35,14 @@ export function RootNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {status === 'signedIn' ? (
-        <Stack.Screen name="Map" component={MapScreen} />
+        <>
+          <Stack.Screen name="Map" component={MapScreen} />
+          <Stack.Screen
+            name="Block"
+            component={BlockScreen}
+            options={{ presentation: 'fullScreenModal' }}
+          />
+        </>
       ) : expired ? (
         [login, welcome]
       ) : (

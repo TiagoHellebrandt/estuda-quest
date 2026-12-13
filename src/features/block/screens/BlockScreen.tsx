@@ -1,0 +1,73 @@
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+
+import { texts } from '@/content/pt-BR';
+import type { BlockAnswer } from '@/domain/blockRun';
+import type { Alternative, Block, Question } from '@/domain/schemas';
+import type { RootStackParams } from '@/lib/navigation';
+import { Screen, ScreenState, Text, Timer } from '@/ui';
+
+import { AlternativeButton, type AlternativeState } from '../components/AlternativeButton';
+import { AnswerFeedback } from '../components/AnswerFeedback';
+import { useBlock } from '../hooks/useBlock';
+import { useBlockRun } from '../hooks/useBlockRun';
+
+type Props = NativeStackScreenProps<RootStackParams, 'Block'>;
+
+/** S07 Questão com timer pela dificuldade. O bloco vem salvo, então responde mesmo offline. */
+export function BlockScreen({ route }: Props) {
+  const query = useBlock(route.params.afterBlockId);
+  const status = query.data ? 'ready' : query.isError ? 'error' : 'loading';
+  return (
+    <Screen background="question" scroll>
+      <ScreenState
+        status={status}
+        loadingLabel={texts.loading}
+        error={{
+          title: texts.block.loadError,
+          retryLabel: texts.block.retry,
+          onRetry: () => void query.refetch(),
+        }}
+      >
+        {query.data ? <BlockRun block={query.data} /> : null}
+      </ScreenState>
+    </Screen>
+  );
+}
+
+function alternativeState(
+  alternative: Alternative,
+  question: Question,
+  given: BlockAnswer | undefined,
+): AlternativeState {
+  if (!given) return 'idle';
+  if (alternative.id === question.correctAlternativeId) return 'right';
+  return alternative.id === given.alternativeId ? 'wrong' : 'locked';
+}
+
+function BlockRun({ block }: { block: Block }) {
+  const run = useBlockRun(block);
+  if (run.phase === 'finished') return <Text variant="title">{texts.block.finished}</Text>;
+  const { question, given, remainingMs } = run;
+  return (
+    <>
+      <Text variant="caption" color="textSecondary">
+        {texts.block.progress(run.index + 1, block.questions.length)}
+      </Text>
+      <Timer
+        remainingMs={remainingMs}
+        totalMs={question.timeLimitSec * 1000}
+        accessibilityLabel={texts.block.timeLeftA11y(Math.ceil(remainingMs / 1000))}
+      />
+      <Text variant="bodyStrong">{question.statement}</Text>
+      {question.alternatives.map((alternative) => (
+        <AlternativeButton
+          key={alternative.id}
+          alternative={alternative}
+          state={alternativeState(alternative, question, given)}
+          onPress={run.answer}
+        />
+      ))}
+      {given ? <AnswerFeedback question={question} given={given} onNext={run.next} /> : null}
+    </>
+  );
+}

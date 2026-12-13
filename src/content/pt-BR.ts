@@ -26,6 +26,22 @@ export const texts = {
   map: {
     title: 'Mapa do dia',
   },
+  block: {
+    progress: (n: number, total: number) => `Questão ${n} de ${total}`,
+    timeLeftA11y: (seconds: number) => `Tempo restante: ${seconds} segundos`,
+    alternative: (label: string, text: string) => `${label}) ${text}`,
+    alternativeA11y: (label: string, text: string) => `Alternativa ${label}: ${text}`,
+    rightHint: 'Resposta certa',
+    wrongHint: 'Sua resposta, errada',
+    right: 'Você acertou!',
+    wrong: 'Não foi dessa vez',
+    rightAnswer: (label: string) => `A resposta certa é a ${label}`,
+    points: (total: number) => `+${total}`,
+    next: 'Próxima questão',
+    finished: 'Bloco concluído',
+    loadError: 'Não deu para abrir o bloco',
+    retry: 'Tentar de novo',
+  },
   offline: {
     message: 'Sem internet',
     detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',

@@ -3,4 +3,6 @@ export type RootStackParams = {
   Welcome: undefined;
   Login: undefined;
   Map: undefined;
+  /** Bloco do baú: o que vem depois de afterBlockId (null = o próximo do aluno). */
+  Block: { afterBlockId: string | null };
 };
