@@ -3,7 +3,7 @@
 Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) Mobile da Estuda.com.
 
 **Etapa atual:** design system, protótipos e spec aprovados; a implementação segue pelo devloop, na ordem do
-[SDD](docs/SDD.md).
+[SDD](docs/SDD.md). O que falta está na fila, em [devloop/queue.json](devloop/queue.json).
 
 - [Design system](design-system/README.md)
 - [Requisitos do case](docs/REQUIREMENTS.md)
@@ -12,6 +12,19 @@ Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) 
 - [Registro do uso de IA](AI_LOG.md)
 - [Protótipos](#protótipos)
 - [Regras para a IA](CLAUDE.md)
+
+## Como rodar
+
+Com Node 24 (o mesmo do CI) e o app Expo Go no celular:
+
+```bash
+npm ci
+npx expo start
+```
+
+A API é simulada dentro do app. Conta de demonstração: `aluno@estudaquest.test` (ou `premium@estudaquest.test`), senha
+`estuda123`. O painel de falhas abre com um toque longo no título "Estuda Quest" (boas-vindas) ou "Mapa do dia".
+`npm test` roda os testes.
 
 ## Protótipos
 
@@ -52,13 +65,39 @@ porque cortaria o público jovem e tem custo. Detalhes no [ADR](ADR.md), em "Ext
 
 ## Como trabalhei
 
-O Tiago coordenou tudo pelo Claude Duet, no celular, ligado a uma sessão do Claude Code numa VPS. A IA executa e ele
-decide: cada etapa (design system, protótipos, spec) só avança com a aprovação dele. Na fase do código, o trabalho
-segue pelo devloop, um ciclo de agentes guiado pela spec, com o teste antes da regra. Ele revisa o código de tempos em
-tempos. O registro dos prompts, dos erros da IA e do que foi recusado está no [AI_LOG](AI_LOG.md).
+O Tiago coordenou o trabalho pelo Claude Duet, no celular, ligado a uma sessão do Claude Code numa VPS. A IA executa e
+ele decide: cada etapa (design system, protótipos, spec) só avançou com a aprovação dele. Na fase do código, ele revisa o
+que saiu de tempos em tempos.
 
-**Plano de qualidade:** SonarQube para acompanhar bugs, código duplicado e cobertura, na versão Community em Docker na
-VPS ou no SonarCloud.
+1. **Antes do código:** design system, protótipos no Claude Design e [spec](docs/SDD.md), com duas revisões por
+   subagentes que não tinham participado do trabalho.
+2. **Código, pelo devloop:** um ciclo de agentes guiado pela spec. A spec vira uma [fila](devloop/queue.json) de tarefas
+   pequenas. Para cada uma, um agente começa sem a conversa anterior, escreve o teste, faz o commit vermelho e só então o
+   código. Depois rodam lint, typecheck, Prettier e testes, e um revisor independente lê o diff. A tarefa só passa com
+   tudo verde.
+3. **Em paralelo:** a VPS e um Mac trabalharam em tarefas diferentes, cada uma no seu branch.
+4. **Conferência no celular:** o Tiago abriu o app no Expo Go e viu que as telas não seguiam o protótipo. Testes e
+   revisor tinham passado, porque conferiam as regras e não o visual. A spec passou a exigir a fidelidade, com o print
+   do app ao lado do protótipo, e entrou uma fase só para isso (F13, na fila).
+
+Nem tudo saiu em linha reta. A junção dos PRs do Mac e o conserto do CI foram feitos na sessão, fora do loop. Em algumas
+tarefas, um commit `wip:` juntou o que devia estar separado; quando isso misturou teste e código, houve casos desfeitos
+com `revert` e refeitos na ordem. O registro dos prompts, dos erros da IA e do que foi recusado está no
+[AI_LOG](AI_LOG.md).
+
+## Plano de qualidade com SonarQube
+
+Ainda não está ligado: é o próximo passo depois da entrega. Hoje o CI roda lint, typecheck, Prettier e testes.
+
+- **Onde:** SonarQube Cloud (antigo SonarCloud), que é gratuito para repositório público e analisa pull requests. A
+  alternativa é o SonarQube Community em Docker na VPS, que exige manter o servidor.
+- **O que medir:** bugs, vulnerabilidades, code smells, código duplicado e cobertura, em `src/` e `mock/`, com os
+  arquivos `*.test.*` marcados como teste.
+- **Como:** o CI roda `npx jest --ci --coverage`, gera `coverage/lcov.info` e o scanner envia o relatório
+  (`sonar.javascript.lcov.reportPaths`). O token fica nos segredos do GitHub Actions, nunca no repositório.
+- **Regra de entrada, só para código novo:** nenhum bug ou vulnerabilidade, cobertura de pelo menos 80% e no máximo 3%
+  de duplicação. Se não passar, o merge não entra.
+- **Ordem:** primeiro só medir e anotar o ponto de partida; depois ligar o bloqueio.
 
 ## Histórico
 
