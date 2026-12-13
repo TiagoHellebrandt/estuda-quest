@@ -116,7 +116,8 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     await fireEvent.press(await button(mapText.chest(1, 'next')));
     const block = getMock().data.blocks.find((b) => b.index === 1)!;
     const q1 = block.questions[0];
-    await screen.findByText(q1.statement);
+    // o baú abre e o pergaminho sobe antes da questão (F09-T03)
+    await screen.findByText(q1.statement, {}, { timeout: 4000 });
     expectEveryActionAccessible();
 
     const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;

@@ -51,6 +51,7 @@ describe('Mapa do dia com toque para andar (S06, F09)', () => {
   it('tocar no baú liberado leva o personagem até ele e abre o bloco do servidor', async () => {
     await openSignedIn();
     await fireEvent.press(await chest(1, 'next'));
-    expect(await screen.findByText(statement(1))).toBeOnTheScreen();
+    // o personagem anda, o baú abre e o pergaminho sobe antes da questão (F09-T03)
+    expect(await screen.findByText(statement(1), {}, { timeout: 4000 })).toBeOnTheScreen();
   });
 });

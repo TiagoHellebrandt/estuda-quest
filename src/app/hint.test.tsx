@@ -14,6 +14,8 @@ import { BlockRoute } from './RootNavigator';
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 const Stack = createNativeStackNavigator<RootStackParams>();
 const HINT_BUTTON = 'Ver uma dica para esta questão';
+// O baú abre (300 ms) e o pergaminho sobe (600 ms) antes da primeira questão (F09-T03).
+const CHEST_REVEAL_WAIT = { timeout: 4000 };
 
 /** Abre o bloco como o app abre: a rota Block com a dica encaixada pelo src/app. */
 async function openBlock(services: TestServices) {
@@ -28,7 +30,7 @@ async function openBlock(services: TestServices) {
     services,
   );
   const block = getMock().data.blocks.find((b) => b.index === 1)!;
-  await screen.findByText(block.questions[0].statement);
+  await screen.findByText(block.questions[0].statement, {}, CHEST_REVEAL_WAIT);
   return block;
 }
 

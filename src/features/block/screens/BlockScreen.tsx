@@ -1,6 +1,6 @@
 import { StackActions, useNavigation, type NavigationProp } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { texts } from '@/content/pt-BR';
 import { hintUnlocked, type BlockAnswer } from '@/domain/blockRun';
@@ -17,10 +17,19 @@ import { useBlockRun } from '../hooks/useBlockRun';
 /** Encaixe da dica (S08): o src/app passa o painel da feature hint, que o bloco não importa. */
 export type RenderHint = (request: HintRequest) => ReactNode;
 
-type Props = NativeStackScreenProps<RootStackParams, 'Block'> & { renderHint?: RenderHint };
+/**
+ * Encaixe da abertura do baú (F09-T03): o src/app passa o baú da feature map, que o bloco não
+ * importa. A questão (e o timer) só começa quando a abertura chama onDone.
+ */
+export type RenderOpening = (request: { blockIndex: number; onDone: () => void }) => ReactNode;
+
+type Props = NativeStackScreenProps<RootStackParams, 'Block'> & {
+  renderHint?: RenderHint;
+  renderOpening?: RenderOpening;
+};
 
 /** S07 Questão com timer pela dificuldade. O bloco vem salvo, então responde mesmo offline. */
-export function BlockScreen({ route, renderHint }: Props) {
+export function BlockScreen({ route, renderHint, renderOpening }: Props) {
   const query = useBlock(route.params.afterBlockId);
   const status = query.data ? 'ready' : query.isError ? 'error' : 'loading';
   return (
@@ -37,11 +46,31 @@ export function BlockScreen({ route, renderHint }: Props) {
       >
         {/* key: outro bloco na mesma tela começa do zero, sem o estado do anterior */}
         {query.data ? (
-          <BlockRun key={query.data.id} block={query.data} renderHint={renderHint} />
+          <OpenedBlock
+            key={query.data.id}
+            block={query.data}
+            renderHint={renderHint}
+            renderOpening={renderOpening}
+          />
         ) : null}
       </ScreenState>
     </Screen>
   );
+}
+
+type OpenedBlockProps = {
+  block: Block;
+  renderHint?: RenderHint;
+  renderOpening?: RenderOpening;
+};
+
+/** O baú abre primeiro; a questão monta depois, para o timer não correr durante a animação. */
+function OpenedBlock({ block, renderHint, renderOpening }: OpenedBlockProps) {
+  const [opened, setOpened] = useState(!renderOpening);
+  if (!opened && renderOpening) {
+    return renderOpening({ blockIndex: block.index, onDone: () => setOpened(true) });
+  }
+  return <BlockRun block={block} renderHint={renderHint} />;
 }
 
 function alternativeState(

@@ -14,6 +14,7 @@ import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
 import { useMe } from '@/lib/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
+import { ChestReveal } from '@/features/map/components/ChestReveal';
 import { DayMap } from '@/features/map/components/DayMap';
 import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
@@ -31,7 +32,10 @@ import { useGamificationFlag } from './useGamificationFlag';
 
 const Stack = createNativeStackNavigator<RootStackParams>();
 
-/** A questão com a dica encaixada: o bloco e a dica são features separadas e só se juntam aqui. */
+/**
+ * A questão com a dica e a abertura do baú encaixadas: bloco, dica e mapa são features separadas e
+ * só se juntam aqui.
+ */
 export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block'>) {
   useMe(); // a cota já vem com o bloco: o botão da dica não aparece para depois sumir
   return (
@@ -39,6 +43,9 @@ export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block
       {...props}
       renderHint={(request) => (
         <HintPanel request={request} onOpenPlan={() => props.navigation.navigate('Plan')} />
+      )}
+      renderOpening={({ blockIndex, onDone }) => (
+        <ChestReveal blockIndex={blockIndex} onDone={onDone} />
       )}
     />
   );
