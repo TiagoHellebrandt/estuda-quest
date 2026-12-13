@@ -8,6 +8,7 @@ export { Card, type CardProps, type GameTone } from './Card';
 export { Chip, type ChipProps } from './Chip';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { ErrorBoundary, type ErrorBoundaryProps } from './ErrorBoundary';
+export { Icon, type IconProps } from './Icon';
 export { IconButton, type IconButtonProps } from './IconButton';
 export type { IconName } from './icons';
 export { OfflineBanner, type OfflineBannerProps } from './OfflineBanner';

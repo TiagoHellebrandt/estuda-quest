@@ -5,12 +5,16 @@ obrigatória ([README](README.md)). Design system aprovado à parte, em [design-
 
 ## 1. Expo SDK 54 (RN 0.81) em vez do CLI puro
 
-**Contexto:** o Tiago conhece o React Native CLI, base do app da Estuda.com, e ele fazia sentido quando o Expo limitava
-o código nativo. Hoje o `npx expo prebuild` (Continuous Native Generation) gera `android/` e `ios/` com acesso total
-quando o projeto precisar, então o projeto não fica preso ao Expo (o antigo `expo eject` saiu da ferramenta e foi
-substituído pelo prebuild).
-**Decisão:** Expo SDK 54 (`expo@~54.0.38`), com React Native 0.81.5 e React 19.1.0. **Motivo:** atualização OTA pelo
-EAS Update, sem passar pela loja, e teste rápido no Android pelo Expo Go.
+**Contexto:** o Tiago sempre trabalhou com o React Native CLI e sabe usá-lo (é a base do app da Estuda.com). Escolher
+o Expo aqui é decisão consciente, não falta de opção.
+**Decisão:** Expo SDK 54 (`expo@~54.0.38`), com React Native 0.81.5 e React 19.1.0. **Motivos:**
+- Acesso nativo sem sair do Expo: o `npx expo prebuild` gera `android/` e `ios/` quando o projeto precisar, e dá
+  para mexer nelas ou usar config plugins (o antigo `expo eject` foi substituído pelo prebuild).
+- Atualização OTA pelo EAS Update, sem passar pela loja.
+- Teste no celular na hora, pelo Expo Go com QR Code, sem compilar o app inteiro.
+- A documentação oficial do React Native recomenda começar apps novos com um framework e cita o Expo
+  ([environment-setup](https://reactnative.dev/docs/environment-setup), consultada em 13/12/2026).
+
 **Custo aceito:** dependência do ecossistema e das versões do Expo; alguns módulos nativos pedem um development build
 no lugar do Expo Go. Se o time preferir o CLI, o Tiago trabalha com ele sem problema.
 
@@ -34,7 +38,8 @@ reenvio usa o mesmo uuid e o servidor ignora a duplicata. Até o servidor confir
 ## 5. API mock
 
 MSW dentro do app, com os mesmos handlers no Jest e as falhas do PDF: um comando só (`npx expo start`), sem servidor
-à parte. **Risco:** confirmar na spec que o MSW intercepta o `expo/fetch`; se não, a dica ganha um mock próprio.
+à parte. **Risco:** o MSW pode não interceptar o `expo/fetch`; nesse caso a porta da dica chama direto o gerador do mock
+([DATA-API](docs/DATA-API.md)), e o resto do app não muda.
 
 ## 6. Dica de IA: pré-gerada em lote, servida em streaming
 

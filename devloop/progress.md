@@ -160,3 +160,682 @@
 - src/lib/queryPersistence.ts: persiste só a raiz 'block'
 - src/app/Providers.tsx compartilhado entre o AppRoot e os testes
 - ARCHITECTURE diz que só queue, celebrated e flags vão para o AsyncStorage; o DATA-API pede os blocos salvos. Segui o DATA-API (blocos pelo persister do TanStack), sem copiar dado do TanStack para o Zustand
+
+## 2026-12-12T23:53:30Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13T00:04:48Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, base red, work kept on devloop/app/F06-T02 for a fix-forward)
+```
+FAIL  typecheck         0s  npx tsc --noEmit  (log: ./.devloop/logs/gate-typecheck.log)  (queued 0s)
+bash: line 1: npx: command not found
+FAIL  lint              0s  npx eslint . --max-warnings 0  (log: ./.devloop/logs/gate-lint.log)  (queued 0s)
+bash: line 1: npx: command not found
+FAIL  unit              0s  npx jest --ci  (log: ./.devloop/logs/gate-unit.log)  (queued 0s)
+bash: line 1: npx: command not found
+FAIL  format            0s  npx prettier --check .  (log: ./.devloop/logs/gate-format.log)  (queued 0s)
+bash: line 1: npx: command not found
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-story
+Evidence (base): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-base
+BASE RED: gate(s) format lint typecheck unit also fail on the integration base 679d86a3 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-13T00:07:29Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              4s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              8s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**REVIEW: FAIL.** The code does what F06-T02 asks, but two project rules are broken.
+
+**What works:**
+- **Test first:** the failing tests are in their own earlier commit (`29c81c8`), before the code.
+- **Rule in the domain:** `src/domain/blockRun.ts` holds the logic as pure functions, with no React. A tap is judged right or wrong from the answer key that comes with the block, so no network is needed. Time past the limit counts as wrong, and a second tap does nothing.
+- **Queue:** each answer goes into the queue with a uuid v4 before any send.
+- **Tests that prove it:** the screen test turns the network off, taps an answer, checks "Você acertou!" and "15 pontos", checks that a second tap does not add to the queue, and checks the uuid v4 format. If the logic broke, these tests would fail.
+- **Accessibility and texts:** right and wrong always show an icon and a text, buttons have labels, and the student's texts are in `pt-BR.ts`.
+
+**What blocks:**
+1. **History and AI_LOG (`AI_LOG.md:290`).** The AI_LOG says the green commits are `b6c6989` and `b531218`. Those exist only on `origin/devloop/app/F06-T02`, which went another way. On this branch, the domain rule and the screen were folded into one commit, `wip: F06-T02 - previous work`. That breaks "um commit por passo real, sem squash" and "o histórico publicado não é reescrito". The AI_LOG also names commits that would never reach `main`. The source code is identical to `b531218`, so the fix is cheap.
+2. **Icon outside `src/ui` (`AnswerFeedback.tsx:1`).** It imports `Ionicons` from `@expo/vector-icons` directly. No other feature does this; until now only `src/ui` did. That breaks checklist item 2 in `docs/ARCHITECTURE.md`: "a tela usa só componentes de `src/ui`".
+
+The remaining notes are nits and do not block.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 290, "rule": "CLAUDE.md: commits um por passo real, histórico real sem squash, histórico publicado não é reescrito; AI_LOG só com o que de fato aconteceu", "problem": "A linha do F06-T02 cita b6c6989 e b531218 como commits verdes, mas eles só existem em origin/devloop/app/F06-T02, que divergiu. Neste branch, a regra do domínio e a tela foram juntadas num único 'wip: F06-T02 - previous work' (49c4337) em cima de 8898fcf. O main receberia um squash, e o AI_LOG apontaria para commits fora do histórico.", "fix": "Pôr b6c6989 e b531218 (o código é idêntico ao de 49c4337) sobre 8898fcf no lugar do commit wip, mantendo dois commits verdes reais, sem force-push no que já foi publicado. Se não der, corrigir o AI_LOG para os hashes que de fato vão para o main e registrar que o passo verde foi juntado."}, {"file": "src/features/block/components/AnswerFeedback.tsx", "line": 1, "rule": "ARCHITECTURE.md seção 10, item 2: a tela usa só componentes de src/ui e tokens do theme", "problem": "A feature importa Ionicons de @expo/vector-icons direto para o ícone de certo/errado. É a única feature que faz isso; até aqui só src/ui usa a biblioteca de ícones.", "fix": "Criar um componente Icon em src/ui (que recebe IconName e um tom do theme) ou reaproveitar um componente de src/ui que já aceite icon (Badge, Text com ícone), e usá-lo no AnswerFeedback."}], "nits": [{"file": "src/features/block/hooks/useBlockRun.ts", "line": 36, "rule": "pontos otimistas", "fix": "streakActive fixo em false deixa os pontos otimistas abaixo do servidor quando há streak; ok até F08-T02, mas vale um TODO ligado à tarefa."}, {"file": "devloop/queue.json", "line": 742, "rule": "touches", "fix": "A tarefa mexeu também em src/domain/blockRun.ts, components/*, hooks/useBlockRun.ts, lib/uuid.ts, RootNavigator e jest.setup; atualizar o touches ajuda o agendador a evitar conflitos."}, {"file": "src/features/block/screens/BlockScreen.test.tsx", "line": 66, "rule": "teste do comportamento", "fix": "O segundo toque cai num botão desabilitado, então o teste não chega à guarda de stateRef. Quem prova a guarda é só o teste do domínio; um teste de dois toques no mesmo render cobriria o hook."}, {"file": "src/features/block/hooks/useCountdown.ts", "line": 22, "rule": "clareza", "fix": "setState durante o render para reiniciar a contagem é válido, mas um comentário citando o padrão do React (ajustar o estado quando a prop muda) evita que alguém troque por um useEffect que mostra o tempo da questão anterior."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13T00:11:17Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, base red, work kept on devloop/app/F07-T01 for a fix-forward)
+```
+FAIL  typecheck         3s  npx tsc --noEmit  (log: ./.devloop/logs/gate-typecheck.log)  (queued 0s)
+src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
+src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
+FAIL  lint              4s  npx eslint . --max-warnings 0  (log: ./.devloop/logs/gate-lint.log)  (queued 0s)
+
+./src/domain/blockRun.test.ts
+  1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
+
+./src/features/block/screens/BlockScreen.test.tsx
+  11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
+
+✖ 2 problems (2 errors, 0 warnings)
+
+FAIL  unit              9s  npx jest --ci  (log: ./.devloop/logs/gate-unit.log)  (queued 0s)
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+    > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+        | ^
+      2 | import type { Block } from './schemas';
+      3 |
+      4 | const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/domain/blockRun.test.ts:1:1)
+
+FAIL src/features/block/screens/BlockScreen.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './BlockScreen' from 'src/features/block/screens/BlockScreen.test.tsx'
+
+    However, Jest was able to find:
+    	'./BlockScreen.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       9 | import { setDeviceOnline } from '../../../../mock/offline';
+      10 | import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+    > 11 | import { BlockScreen } from './BlockScreen';
+         | ^
+      12 |
+      13 | const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+      14 | const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/features/block/screens/BlockScreen.test.tsx:11:1)
+
+
+Test Suites: 2 failed, 48 passed, 50 total
+Tests:       284 passed, 284 total
+Snapshots:   0 total
+Time:        8.097 s, estimated 25 s
+Ran all test suites.
+PASS  format            1s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001011Z-F07-T01-w2-story
+Evidence (base): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001054Z-F07-T01-w2-base
+BASE RED: gate(s) lint typecheck unit also fail on the integration base fa180678 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F06-T02 (2026-12-13, tentativa 004)
+
+- src/domain/blockRun.ts (startBlockRun, answerQuestion, nextQuestion): certo ou errado pelo gabarito do bloco; tempo cortado no limite, e no limite conta como errada
+- features/block: BlockScreen (rota Block com afterBlockId), useBlockRun (enfileira com uuid v4 e chama sender.flush), useCountdown (relógio injetado, tique de 250 ms, recomeça pela chave da questão), AlternativeButton e AnswerFeedback
+- src/ui/Icon.tsx: ícone decorativo com cor por token. Feature nenhuma importa `@expo/vector-icons`; só `src/ui`
+- src/lib/uuid.ts com o randomUUID do expo-crypto; no Jest, o jest.setup troca pelo do Node (o mock do jest-expo devolve undefined)
+- streakActive vai false no otimista até o /me existir (TODO da F08-T02 no useBlockRun)
+- Depois da 5ª questão a tela mostra só "Bloco concluído": o resultado é a F06-T04; o timer zerado é a F06-T03 (useCountdown já expõe remainingMs)
+- O que a revisão 003 barrou e como ficou: os dois commits verdes da tentativa 002 voltaram por cherry-pick (`e188d39`, `4b0bac7`), sem commit `wip`; o AI_LOG cita só hashes deste branch; o ícone saiu da feature
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: quando o trabalho de uma tentativa é descartado, os commits ainda existem no repositório; `git cherry-pick <hash>` traz cada passo de volta com a hora de autoria original. Nunca juntar num `wip` nem citar no AI_LOG hash que não está no branch
+- Aprendizado: no RNTL 14 o `fireEvent.press` é assíncrono; dois toques "no mesmo render" se testam no hook, chamando a mesma função duas vezes dentro de um `act`
+- Aprendizado: rodar um arquivo de teste só (useBlock ou BlockScreen) deixa o Jest aberto depois do fim (já acontecia na base); a suíte inteira com --ci sai normal
+
+## 2026-12-13T00:15:01Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, base red, work kept on devloop/app/F07-T01 for a fix-forward)
+```
+FAIL  typecheck         3s  npx tsc --noEmit  (log: ./.devloop/logs/gate-typecheck.log)  (queued 0s)
+src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
+src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
+FAIL  lint              4s  npx eslint . --max-warnings 0  (log: ./.devloop/logs/gate-lint.log)  (queued 0s)
+
+./src/domain/blockRun.test.ts
+  1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
+
+./src/features/block/screens/BlockScreen.test.tsx
+  11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
+
+✖ 2 problems (2 errors, 0 warnings)
+
+FAIL  unit              7s  npx jest --ci  (log: ./.devloop/logs/gate-unit.log)  (queued 0s)
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+    > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+        | ^
+      2 | import type { Block } from './schemas';
+      3 |
+      4 | const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/domain/blockRun.test.ts:1:1)
+
+FAIL src/features/block/screens/BlockScreen.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './BlockScreen' from 'src/features/block/screens/BlockScreen.test.tsx'
+
+    However, Jest was able to find:
+    	'./BlockScreen.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       9 | import { setDeviceOnline } from '../../../../mock/offline';
+      10 | import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+    > 11 | import { BlockScreen } from './BlockScreen';
+         | ^
+      12 |
+      13 | const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+      14 | const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/features/block/screens/BlockScreen.test.tsx:11:1)
+
+
+Test Suites: 2 failed, 48 passed, 50 total
+Tests:       284 passed, 284 total
+Snapshots:   0 total
+Time:        6.279 s, estimated 7 s
+Ran all test suites.
+PASS  format            3s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001405Z-F07-T01-w2-story
+Evidence (base): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001441Z-F07-T01-w2-base
+BASE RED: gate(s) lint typecheck unit also fail on the integration base d0d71701 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F06-T03 (2026-12-13)
+
+- src/domain/blockRun.ts: `timeUp` (responde com TIMED_OUT_ALTERNATIVE_ID = '' e elapsedMs no limite, então errada e 0 pontos), `timedOut` em BlockAnswer e `hintUnlocked` (dica liberada quando não acertou), para a F07-T02 usar
+- useBlockRun: `submit` comum ao toque e ao timer zerado; efeito sem lista de dependências chama `timeUp` quando o countdown chega a 0 na fase de questão; o stateRef impede a resposta dobrada
+- AnswerFeedback mostra "Tempo esgotado" (texto em pt-BR.ts) além do errado e do gabarito; o BlockScreen não mudou
+- test/utils.tsx: `createTestServices({ clock })` para o relógio falso nas telas
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: para testar timer de tela, injetar o clock em vez de `jest.useFakeTimers` depois de montar; o setInterval real de 250 ms lê o clock falso e o `findByText` espera o tique
+## F06-T04 (2026-12-13)
+
+- src/domain/blockRun.ts: `blockSummary(block, state)` devolve `{ correct, total, points }` (pontos otimistas somados)
+- Rota `Result: { correct, total, points }` em src/lib/navigation.ts e no RootNavigator (fullScreenModal)
+- ResultScreen (S10): cartão de jogo com "Bloco concluído", "3 de 5 acertos" e o selo de pontos (label "45 pontos no bloco"); "Voltar ao mapa" faz `popTo('Map')`
+- useBlockRun(block, onFinished): o `next` que termina o bloco chama onFinished uma vez com o resumo; o BlockScreen faz `StackActions.replace('Result', resumo)`, então voltar não reabre a questão
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: navegar ao fim de um fluxo pelo evento (callback no hook) evita `useEffect` com `eslint-disable` de dependências
+- Aprendizado: para rodar só alguns arquivos de teste aqui, `npx jest --ci --forceExit <arquivos>` (sem o --forceExit o Jest fica aberto)
+
+## 2026-12-13T00:24:58Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
+```
+PASS  typecheck         4s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              9s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+I'm blocking this review, but only because of the git history. The code itself is fine.
+
+**Code (meets the story):**
+- `src/api/hintStream.ts` handles every case in the acceptance criteria: Parar, 5 s with no chunk, 20 s in total, broken JSON, a line outside `HintChunk`, a chunk before `start`, text over 600 characters, a stream with no `end`, network failure, 429 and plan B through `hintLines`. Each failure ends in the default hint (`fallback`), and Parar ends in `stopped`.
+- Every line goes through Zod (`HintChunk.safeParse`), and timers and the abort are always cleaned up in `finally`.
+- `src/api` importing from `mock/core` is allowed here: `docs/DATA-API.md:14,19` and `docs/ARCHITECTURE.md:48` approve plan B.
+- The 13 tests exercise the behaviour (injected timer, MSW, mock faults) and would fail without the code.
+- I did not run the tests. The 13/13 pass and the green `verify --quick` (tsc, eslint, jest, prettier) come from the story's notes.
+
+**What blocks it (a project rule is broken):**
+- On this branch, the test and the code arrive together in a single `wip: F07-T01 - previous work` commit (`c358447`). That breaks "Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash".
+- The `AI_LOG.md` line cites `4380a75`, `dcd548a` and `01c7be7`, which are not in this branch's history. That is the same problem the review blocked in F06-T02, attempt 003.
+- The real commits do exist on `origin/devloop/app/F07-T01`: red `4380a75`, then the test fix `dcd548a`, then green `01c7be7`. So the work itself is fine; the harness is squashing it when it resumes a story, and the AI_LOG says this happened three times.
+
+**Nits (not blocking):**
+- `src/api/hintStream.ts:9` has a loose doc comment that isn't attached to any declaration.
+- The story's `touches` field in `devloop/queue.json` was widened from inside the story.
+- `loadExpoFetch` uses an `as unknown as Response` cast; a comment saying why it is safe would help.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 292, "rule": "CLAUDE.md: Teste primeiro, o commit do teste vem antes do commit da regra. Histórico real, sem squash", "problem": "No intervalo revisado, teste e implementação chegam juntos num único commit `wip: F07-T01 - previous work` (c358447), e a linha do AI_LOG cita 4380a75, dcd548a e 01c7be7, que não estão no histórico deste branch (só em origin/devloop/app/F07-T01). Mesmo caso que a revisão barrou na F06-T02, tentativa 003.", "fix": "Refazer o branch sobre be93070 com os commits originais 4380a75 (vermelho), dcd548a (correção do teste) e 01c7be7 (verde), seguidos do chore que resolve o conflito do AI_LOG, sem `wip`. Ou citar no AI_LOG os hashes que de fato ficarem no histórico. E corrigir no harness o passo de retomada que junta os commits."}], "nits": [{"file": "src/api/hintStream.ts", "line": 9, "rule": "estilo", "fix": "O comentário /** Porta da dica ... */ está solto; mover para cima de createHintSource ou de HintSource."}, {"file": "devloop/queue.json", "line": 884, "rule": "processo", "fix": "O worker ampliou o touches da própria tarefa; o ajuste de fila deveria vir da sessão, não do loop."}, {"file": "src/api/hintStream.ts", "line": 160, "rule": "TypeScript strict", "fix": "Explicar num comentário por que o `as unknown as Response` do expo/fetch é seguro, ou tipar um adaptador mínimo (ok, status, json, body)."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## F10-T05 (2026-12-13)
+
+- .maestro/block-flow.yaml: abre limpo, entra com a conta de demonstração, abre `estudaquest://block`, responde 5 questões (alternativa A), vê "x de 5 acertos" e volta ao Mapa. `npm run e2e` roda `maestro test .maestro`
+- src/app/linking.ts: `linking` do NavigationContainer (prefixo `estudaquest://`, `block` → Block com `afterBlockId: null`); app.json com `scheme`, `android.package` e `ios.bundleIdentifier` = com.estudaquest.app
+- __tests__/maestro.test.ts: confere o fluxo contra o app (appId, link → rota Block, cada seletor lido como regex contra os textos de pt-BR.ts, conta do mock)
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Limite: o Maestro não rodou nesta máquina (sem Maestro, Java nem emulador). Falta rodar `npx expo run:android` + `npm run e2e` num aparelho
+- Aprendizado: quando a F06-T05 puser o baú no Mapa, o fluxo pode trocar o `openLink` pelo toque no baú; o teste do Maestro barra texto que não existe em pt-BR.ts
+- Aprendizado: o Maestro procura o texto também no accessibilityLabel; usar os labels de pt-BR.ts (ex.: "Entrar na conta") evita ambiguidade entre títulos e botões com o mesmo texto
+
+## F06-T06 (2026-12-13)
+
+- src/features/block/hooks/useLeftApp.ts: marca a questão quando o AppState vai para `background` com a questão aberta; recomeça pela chave da questão (mesmo padrão do useCountdown); questão já respondida não marca
+- useBlockRun passa `leftApp` ao calculatePoints (otimista sem os 5 de rapidez) e em `leftAppDuringQuestion` da fila; o mock já guardava o request em `db.answers`
+- BlockScreen mostra o aviso neutro (`texts.block.leftApp`) na questão marcada
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: para simular saída do app no Jest, `jest.spyOn(AppState, 'addEventListener')` guardando o listener e chamando com 'background' e 'active' dentro de `act`
+- Aprendizado: online, a resposta sai da fila logo depois do toque; o teste que quer o servidor confere `getMock().db.answers`, não a fila
+
+## 2026-12-13T00:33:47Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              7s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+## Revisão do F07-T01: reprovada
+
+O código cumpre a tarefa, mas o histórico quebra a regra de teste primeiro. É a mesma razão que barrou a tentativa anterior.
+
+**O que bloqueia: histórico sem teste primeiro.** No intervalo revisado há só dois commits:
+- `9dcf521 wip: F07-T01 - previous work`, que junta `hintStream.test.ts`, `hintStream.ts`, AI_LOG, progresso e fila num commit só;
+- o commit de resolução do conflito.
+
+A linha nova do `AI_LOG.md` e as `notes` da fila citam `e948e57` (vermelho) → `5028717` → `ff8be68` (verde) → `5c7b2a0`. Nenhum desses commits está no histórico da branch: eles existem só em `origin/devloop/app/F07-T01`. Então o AI_LOG registra algo que não aconteceu neste histórico. Isso fere duas regras do CLAUDE.md: "o commit do teste vem antes do commit da regra. Histórico real, sem squash" e "Só o que de fato aconteceu". Comparei os arquivos de `src` do `wip` com os de `5c7b2a0`: são iguais, tirando as mudanças de `linking`/`AppRoot` que vieram do F10-T05. Como o trabalho bom já existe, a correção é só refazer a branch sobre a base atual com esses quatro commits, na ordem, no lugar do `wip`.
+
+**O código está certo:**
+- Cada falha termina na dica padrão (`fallback`): sem pedaço por 5 s, 20 s no total, JSON quebrado, linha fora do schema, pedaço antes do `start`, texto grande demais, stream sem `end`, rede caída e 429.
+- Parar devolve `stopped` sem deixar texto pela metade.
+- Cada linha passa pelo Zod (`HintChunk`), o tamanho máximo é conferido e o plano B pelo `hintLines` funciona.
+- Os 13 testes cobrem esses caminhos de verdade, com relógio manual e o mock por MSW.
+
+**Detalhes que não bloqueiam:**
+- `src/api/hintStream.ts:4-6`: o código do app importa direto de `mock/core`. O plano B do DATA-API justifica isso, mas convém deixar a ligação num único ponto de composição e confirmar que o lint libera esse import de propósito.
+- `src/api/hintStream.ts:95-96`: a espera de 5 s recomeça a cada pedaço, não só até o primeiro. É defensável, mas o comentário "sem nenhum pedaço" sugere só o primeiro. Vale alinhar o comentário com a SDD.
+
+{"blocking": [{"file": "src/api/hintStream.ts", "line": 1, "rule": "CLAUDE.md: teste primeiro, o commit do teste vem antes do commit da regra; histórico real, sem squash; AI_LOG só com o que de fato aconteceu", "problem": "Teste e código entraram juntos no commit 9dcf521 'wip: F07-T01 - previous work'. Os commits citados no AI_LOG.md e nas notes da fila (e948e57 vermelho, 5028717, ff8be68 verde, 5c7b2a0) não estão no histórico da branch, só em origin/devloop/app/F07-T01", "fix": "Refazer a branch sobre a base atual com e948e57, 5028717, ff8be68 e 5c7b2a0 na ordem (cherry-pick), no lugar do commit wip; manter o AI_LOG e as notes citando só hashes que estão no histórico"}], "nits": [{"file": "src/api/hintStream.ts", "line": 4, "rule": "ARCHITECTURE.md: camadas e dependências", "fix": "Deixar o import de mock/core (plano B) num único ponto de composição e confirmar que o lint libera esse import de propósito"}, {"file": "src/api/hintStream.ts", "line": 9, "rule": "clareza", "fix": "O tempo de 5 s recomeça a cada pedaço; alinhar o comentário 'sem nenhum pedaço' com a SDD"}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## F07-T01 (2026-12-13, w1, tentativa depois de duas reprovações por histórico)
+
+- O que foi feito: `git cherry-pick` dos commits reais da tentativa anterior sobre a base nova, na ordem: `1b0e401` (teste vermelho), `a327f10` (ajuste do teste), `a223d5d` (código), `1e2e4c6` (comentários), mais `48f6aad` (comentário do tempo de 5 s). Nenhum commit `wip`.
+- Arquivos: `src/api/hintStream.ts`, `src/api/hintStream.test.ts`, `AI_LOG.md`, `devloop/queue.json`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format); `npx jest src/api/hintStream` com 13 testes verdes. Depois de `a327f10` o teste falha por faltar `./hintStream`.
+- Aprendizado: se a tentativa anterior foi descartada mas os commits `test:`/`feat:` ainda existem como objetos (`git log -1 <hash>` do relatório), traga-os com `git cherry-pick` em vez de reescrever; os hashes mudam, então AI_LOG e `notes` citam só os de `git log` deste branch.
+- Não feito: o `touches` da fila continua só com `hintStream.ts` (o teste ao lado não está listado); ajuste de fila é da sessão. O import de `mock/core` em `src/api/hintStream.ts` (plano B) segue direto no arquivo; o lint passa.
+
+## 2026-12-13T00:39:21Z - F08-T01 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, macbook-air-de-tiago environment, work kept on devloop/app/F08-T01 for a fix-forward)
+```
+FAIL  typecheck        13s  npx tsc --noEmit  (log: /Users/tiagohellebrandt/workspace/devloop-app-w1/.devloop/logs/gate-typecheck.log)  (queued 0s)
+src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
+src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
+FAIL  lint             21s  npx eslint . --max-warnings 0  (log: /Users/tiagohellebrandt/workspace/devloop-app-w1/.devloop/logs/gate-lint.log)  (queued 0s)
+
+/Users/tiagohellebrandt/workspace/devloop-app-w1/src/domain/blockRun.test.ts
+  1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
+
+/Users/tiagohellebrandt/workspace/devloop-app-w1/src/features/block/screens/BlockScreen.test.tsx
+  11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
+
+✖ 2 problems (2 errors, 0 warnings)
+
+FAIL  unit             78s  npx jest --ci  (log: /Users/tiagohellebrandt/workspace/devloop-app-w1/.devloop/logs/gate-unit.log)  (queued 0s)
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+    > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+        | ^
+      2 | import type { Block } from './schemas';
+      3 |
+      4 | const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/domain/blockRun.test.ts:1:1)
+
+FAIL src/features/block/screens/BlockScreen.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './BlockScreen' from 'src/features/block/screens/BlockScreen.test.tsx'
+
+    However, Jest was able to find:
+    	'./BlockScreen.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       9 | import { setDeviceOnline } from '../../../../mock/offline';
+      10 | import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+    > 11 | import { BlockScreen } from './BlockScreen';
+         | ^
+      12 |
+      13 | const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+      14 | const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/features/block/screens/BlockScreen.test.tsx:11:1)
+
+
+Test Suites: 2 failed, 48 passed, 50 total
+Tests:       276 passed, 276 total
+Snapshots:   0 total
+Time:        66.152 s
+Ran all test suites.
+PASS  format            7s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T002445Z-F08-T01-w1-story
+Evidence (base): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T002927Z-F08-T01-w1-base
+MACHINE RED: gate(s) lint typecheck unit fail on macbook-air-de-tiago on the integration base b386a822, which another machine passed: this machine's environment (memory, a tool), not the code. Do not change the project for it. This does not count toward parking; macbook-air-de-tiago now leaves these gates to a verifying peer (clear: rm /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/machine-leave).
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F07-T02 (2026-12-13)
+
+- src/features/hint: `useHint(request)` (idle, streaming, done, fallback, stopped; um pedido por questão; desmontar aborta) e `HintPanel` (botão "Ver dica", "Dica da IA" com "Escrevendo…" e Parar, dica padrão de pt-BR.ts)
+- `Services.hints: HintSource`; `createServices` usa `createMockLines` (plano B) e aceita `hintLines` para trocar
+- Bloco: `useBlockRun` devolve o `answerId` da questão respondida; `BlockScreen` recebe `renderHint` e só chama com `hintUnlocked(given)`; `AnswerFeedback` tem o encaixe `hint`
+- src/app/RootNavigator: `BlockRoute` junta bloco e dica (as features não se importam)
+- Testes: src/features/hint/components/HintPanel.test.tsx (fonte falsa) e src/app/hint.test.tsx (integração com o mock)
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: duas features que precisam se juntar na mesma tela se encontram no src/app, por um encaixe (render prop); o teste da junção fica em src/app
+- Para a F07-T03/T04: o `useHint` é o lugar do contador, do 429 e da espera da fila; hoje pedir a dica antes de a resposta chegar ao servidor dá 409 e cai na dica padrão
+
+## 2026-12-13T00:44:35Z - F08-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              4s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              7s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**Revisão da F08-T01: FAIL.** O código funciona, mas o histórico de commits quebra a regra de teste primeiro.
+
+**O que está certo:**
+- Com a flag desligada, aparece a S23 "indisponível" e somem Mapa, Bloco e Resultado. Com a flag ligada, o mapa abre.
+- Sem valor salvo e sem resposta do servidor, a flag começa desligada.
+- Quando o servidor falha, vale o último valor salvo, guardado no disco pela persistência do TanStack.
+- "Tentar de novo" busca a flag outra vez com `refetchQueries`, sem montar outra consulta. Isso evita o laço da primeira versão, e enquanto busca de novo a tela continua na S23, sem piscar.
+- A resposta passa pelo Zod (`Flags`). Os textos estão em `pt-BR.ts`, o botão tem label e a tela usa `Screen` e `EmptyState` de `src/ui`.
+- Os testes cobrem flag desligada, flag ligada, flag desligada por padrão, tentar de novo e último valor salvo. Eles reprovariam se a porta tivesse o defeito.
+
+**Problema que bloqueia: histórico**
+- Na faixa revisada, o teste e o código entram juntos num único commit `wip` (`3568976`). O próprio AI_LOG admite que os commits originais ficaram fora do branch.
+- Isso quebra a regra do CLAUDE.md: "o commit do teste vem antes do commit da regra. Histórico real, sem squash". A F07-T01 foi reprovada duas vezes pelo mesmo motivo.
+- Os commits originais existem em `origin/devloop/app/F08-T01`: `9239c6c` (teste vermelho), `52ac737` (código) e `35b17f6` (AI_LOG).
+- **Correção:** trazer esses commits com `git cherry-pick`, na ordem, em vez do `wip`. Depois, aplicar a resolução do conflito (Block e Result dentro da flag) como um commit próprio e citar no AI_LOG só hashes que estão no branch. Foi o mesmo caminho que fez a F07-T01 passar.
+
+**Pontos menores, que não bloqueiam:**
+- O diff mexe em três arquivos fora do `touches` da tarefa: `src/lib/navigation.ts`, `src/lib/queryPersistence.ts` e `src/content/pt-BR.ts`. As mudanças são necessárias, mas o `touches` deve ser ampliado pela sessão.
+- O `docs/ARCHITECTURE.md` diz que a flag fica numa fatia `flags` do Zustand. O código guarda a flag na persistência do TanStack, que só vale por 7 dias: depois de uma semana sem rede, a flag volta a desligada. Vale registrar o desvio no ADR ou atualizar o documento.
+- Em `src/app/gamificationGate.test.tsx`, o import de `@/lib/secureStorage` está no meio dos imports relativos. É só ordem de imports.
+
+{"blocking": [{"file": "src/app/gamificationGate.test.tsx", "line": 1, "rule": "CLAUDE.md: Teste primeiro — o commit do teste vem antes do commit da regra; histórico real, sem squash", "problem": "Na faixa revisada, teste e código entram juntos num único commit 'wip: F08-T01 - previous work' (3568976). Não há commit vermelho antes do verde, e o AI_LOG admite que os commits originais ficaram fora do branch. A F07-T01 foi reprovada pelo mesmo motivo.", "fix": "Trazer os commits originais de origin/devloop/app/F08-T01 com git cherry-pick, na ordem: 9239c6c (teste vermelho), 52ac737 (código), 35b17f6 (AI_LOG). Depois, aplicar a resolução do conflito (Block e Result dentro da flag) como commit próprio, tirar o wip e citar no AI_LOG só hashes do branch."}], "nits": [{"file": "devloop/queue.json", "line": 998, "rule": "touches da tarefa", "fix": "O diff mexe em src/lib/navigation.ts, src/lib/queryPersistence.ts e src/content/pt-BR.ts, fora do touches (src/app, src/api/flags.ts). Pedir à sessão para ampliar o touches."}, {"file": "src/lib/queryPersistence.ts", "line": 13, "rule": "docs/ARCHITECTURE.md (flags numa fatia do Zustand, persistida)", "fix": "A flag fica na persistência do TanStack, que só vale por 7 dias (maxAge): depois de uma semana sem rede, o último valor some e a flag volta a desligada. Registrar o desvio no ADR ou atualizar o ARCHITECTURE.md."}, {"file": "src/app/gamificationGate.test.tsx", "line": 10, "rule": "ordem de imports", "fix": "Juntar o import de '@/lib/secureStorage' aos outros imports '@/'."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## F07-T03 (2026-12-13)
+
+- `src/api/me.ts`: `ME_KEY` e `meQuery(http)`; toda feature que precisar do `GET /me` usa este (a do hint é `features/hint/hooks/useMe.ts`)
+- `HintStreamOptions.onQuota` avisa a cota no `start`; `useHint` grava no cache do `me` e invalida no fim; 429 vira o estado `limit`
+- `HintPanel` pede `onOpenPlan`; rota `Plan` (modal) com `features/hint/screens/PlanScreen`
+- Arquivos: src/api/{hintStream,me}.ts, src/features/hint, src/app/RootNavigator.tsx, src/lib/navigation.ts, src/content/pt-BR.ts
+- Commits: a183028 (vermelho), 9b0108a (verde). Gates: verify --quick verde
+- Para a F07-T04: offline sem `me` em cache o botão aparece sem contador (o `me` não vai para o disco)
+
+## F08-T01 (2026-12-13, conflito de merge)
+
+- O harness juntou de novo a tentativa num `wip` com conflitos (AI_LOG, RootNavigator, navigation). Em vez de resolver dentro do `wip` (a revisão 016 barrou isso), o branch voltou para 3596b4e e os commits originais vieram por cherry-pick, na ordem: cd9780d (vermelho, 4 testes falham), 3590b12 (verde), a8a0785 (AI_LOG), 85619a1 (ordem dos imports)
+- Resolução: a rota `Plan` da F07-T03 fica dentro da flag ligada, junto de Map, Block e Result; `RootStackParams` tem `Plan` e `GamificationUnavailable`
+- Gates: verify --quick verde (typecheck, lint, 336 testes, format)
+- Para próximas tentativas: se vier outro `wip` com conflito, repetir o cherry-pick dos originais de origin/devloop/app/F08-T01
+
+## 2026-12-13T00:56:55Z - F07-T04 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              8s  npx jest --ci  (queued 0s)
+PASS  format            1s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+Diff lido. Falta só conferir o histórico de commits contra a regra do teste primeiro.
+
+**Resultado: a revisão reprova a F07-T04, só por causa do histórico de commits.** O código está correto.
+
+**O que está certo:**
+- **Offline:** o `useHint` mostra a dica padrão sem chamar `hints.stream`. A cota não muda, e o teste confere isso no contador e no banco do mock. É exatamente o critério de aceite.
+- **Online, com a resposta ainda na fila:** o `awaitConfirmed` ouve a fila e a rede. A dica sai quando a resposta é confirmada. Se a rede cai durante a espera, entra a dica padrão. Se o aluno toca em Parar, a espera é cancelada.
+- **Testes:** os quatro casos testam comportamento de verdade e falhariam se o bug voltasse.
+- **Regras da arquitetura:** tudo dentro de `src/features/hint`, sem importar o interior de outra feature. O texto novo está em `pt-BR.ts` e o painel usa só componentes de `src/ui`.
+
+**O motivo da reprovação:** no branch, teste e código entraram juntos num único commit `wip` (`1d7d824`). O CLAUDE.md pede que o commit do teste venha antes do commit da regra, com histórico real. Os commits certos existem: `22c2198` (vermelho) e `3cabf13` (verde), em `origin/devloop/app/F07-T04`. Só que não estão no histórico deste branch. O próprio AI_LOG registra isso, e a F07-T01 já foi reprovada pelo mesmo motivo.
+
+**Como corrigir:** refazer o branch a partir de `3596b4e`, trazendo com `git cherry-pick` o `22c2198` e depois o `3cabf13`. Por último, um commit com os registros, resolvendo o conflito do AI_LOG como já foi feito. Na linha da F07-T04 no AI_LOG, citar esses hashes no lugar do `wip`.
+
+**Detalhes que não bloqueiam:**
+- O teste "Parar durante a espera" espera 20 ms de verdade com `setTimeout`. Basta deixar a fila de promises andar, o que é mais estável.
+- Quando a resposta já foi confirmada, a tela passa por "Esperando…" por um instante antes de ir para "Escrevendo…". Dá para conferir a fila antes de mostrar o estado de espera.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 312, "rule": "CLAUDE.md: Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash", "problem": "Teste e código da F07-T04 entraram juntos num único commit 'wip' (1d7d824). Os commits originais vermelho 22c2198 e verde 3cabf13 existem em origin/devloop/app/F07-T04, mas não no histórico deste branch, então o histórico integrado não mostra o teste antes da regra (o mesmo motivo que reprovou a F07-T01)", "fix": "Refazer o branch a partir de 3596b4e com git cherry-pick 22c2198 e depois 3cabf13, e então um commit com os registros (AI_LOG, progress, queue), resolvendo o conflito do AI_LOG como já foi feito; na linha da F07-T04 citar 22c2198 → 3cabf13 no lugar do wip"}], "nits": [{"file": "src/features/hint/components/HintPanel.test.tsx", "line": 265, "rule": "testes estáveis", "fix": "Trocar a espera real de 20 ms com setTimeout por deixar a fila de promises andar (ex.: await act(async () => {}))"}, {"file": "src/features/hint/hooks/useHint.ts", "line": 44, "rule": "sem piscar", "fix": "Conferir se a resposta ainda está na fila antes de mostrar o estado de espera, para a tela não passar por 'Esperando…' quando a resposta já foi confirmada"}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13 - F07-T04 - claimed (srv2170663/w1)
+- A tentativa anterior foi reprovada só pelo histórico (teste e código num `wip`). Nesta, `git cherry-pick 22c2198` (teste vermelho: 4 falhas pelo motivo certo, conferido) e depois `3cabf13` (verde): hashes novos `e5f020f` → `735c013`.
+- Nits da revisão em `b4d2ebf`: `isQueued` exportado de `awaitConfirmed.ts`; o `useHint` só mostra "Esperando…" se a resposta ainda está na fila; o teste do Parar troca a espera de 20 ms por `await act(async () => {})`.
+- Arquivos: `src/features/hint/{hooks/useHint.ts,hooks/awaitConfirmed.ts,components/HintPanel.tsx,components/HintPanel.test.tsx}`, `src/content/pt-BR.ts`, `AI_LOG.md`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: quando a revisão reprova só pelo histórico e os commits originais existem, cherry-pick na ordem e rodar o teste entre os dois.
+
+## QC-01 (2026-12-13)
+
+- Os 38 nits abertos receberam status em `devloop/nits.jsonl` (última linha por id; campo `resolution` ou `question`): 19 done, 9 wontfix, 10 ask.
+- Código: `key={block.id}` no BlockRun; aviso do anti-cola com `accessibilityLiveRegion="polite"`; `awaitConfirmed` virou `awaitOutOfQueue` (saída `outOfQueue`, que inclui resposta descartada pela fila); o plano B da dica usa o code e a message do 401 do mock; comentários (timedOut, hintUnlocked x canRequestHint, só background no anti-cola, SCHEME, um pedido de dica por questão).
+- Testes novos: `useCountdown.test.tsx`; casos em useLeftApp, BlockScreen (troca de bloco, live region), hintStream (tempo de 5 s recomeça, plano B sem sessão), hint (tempo acaba e a dica aparece), HintPanel (resposta descartada, Premium sem setTimeout, `texts.hint.fallback`).
+- Commits: `3ca7762` (vermelho) → `f2144ba` (verde) → `dd73e6b` (status e AI_LOG) → refactor do erro do plano B.
+- Gates: verify --quick verde (typecheck, lint, unit, format).
+- Aprendizado: um teste de tela vermelho com estado preso pode deixar o Jest sem sair; rode o teste novo com `timeout` antes do suite. Não use `pkill -f` com padrão largo: ele derruba o próprio comando.
+- Ajuste de `touches` de tarefas fechadas (N0008, N0024, N0026, N0031, N0033) é da sessão: marcado wontfix pelo loop.
+
+## F08-T03 (2026-12-13)
+
+- Feito: `toCelebrate` em `src/domain/achievements.ts` (anima só o código ainda não celebrado); `src/store/celebrated.ts` (Zustand persistido, só `celebrated` vai para o disco, `showing` é a fila da animação; `receive` marca antes de animar); `services.celebrated` ligado ao `onAnswer` do sender; o AppRoot reidrata `celebrated` junto com a fila antes do primeiro envio. S11 em `src/features/profile/components/AchievementCelebration.tsx` (Sheet + ZoomIn do Reanimated, sem zoom com reduzir movimento), montado no RootNavigator só com a flag ligada. S15: `ProfileScreen` com `AchievementBadges` (selo cheio ou com cadeado, label "Conquista liberada/bloqueada: ...").
+- Commits: `724fdf8` (teste vermelho) → `cb0923d` (código) → AI_LOG.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizados:
+  - `replayed: true` não pode ser ignorado inteiro: no 500 depois de gravar, a repetida é a primeira resposta que chega. O que evita animar de novo é a lista `celebrated`.
+  - A F08-T02 (paralela) também cria `Profile`, `ProfileScreen`, `texts.profile` e o botão no mapa. Aqui as linhas de rota, navegação, mapa e `texts.map/profile` são as mesmas dela (só muda o label de a11y do botão e o comentário da rota); na fusão, o perfil junta o `StreakCard` dela e os `AchievementBadges` daqui.
+  - Nesta máquina, `npx jest <arquivo>` pode travar esperando o watchman: use `npx jest --no-watchman`. Um teste de tela sozinho também não sai do processo (timer do `gcTime` de 7 dias do TanStack); no `jest --ci` completo o worker é encerrado à força e o gate passa.
+
+## 2026-12-13T01:45:56Z - F08-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, merge conflict, green work kept on devloop/app/F08-T02)
+```
+conflict: merge conflict 3 times
+**F08-T02 passes review: nothing blocks it.**
+
+- **Acceptance criterion ("mostra só o valor do servidor") is met.** `useStreak` reads only `GET /me` and doesn't use the queue or the device clock. The offline test queues an answer and checks the screen still shows "1 dia de streak", not "2 dias".
+- **Test-first history is correct.** The failing test is `27ca2e7`, two test fixes follow (`e91b9a2`, `6daf091`), and the code comes in `849be14`. Nothing is squashed.
+- **The rule is in a pure function.** `src/domain/streakView.ts` holds it and has its own unit tests. Every learner-facing text is in `pt-BR.ts`, every button has an accessibility label, and the black-outline game card is used only for the streak, which the design rules allow.
+- **The ×1.2 multiplier is wired up.** The optimistic score now uses `activeForMultiplier` from the server's `/me`, which removes the `TODO(F08-T02)` in `useBlockRun`. It has a test (15 becomes 18).
+
+Nits (none blocking):
+1. **Scope:** the story's `touches` lists only `src/features/profile`, but the change also edits `src/domain`, `src/features/block`, `src/app`, `src/lib` and `src/content`. The edits make sense (the TODO was tagged for this story), but `touches` should be updated so parallel-work conflict detection stays accurate.
+2. **`streakView` too broad:** it shows "Streak perdido" whenever the streak is 0 and the learner has answered at least once. That includes someone who only answered on a Sunday (which never counts) or whose streak broke months ago. Prototype 38 isn't in the repo, so this rule should be confirmed with the author or recorded as a decision.
+3. **No Error Boundary:** `ProfileScreen` has none. No screen has one yet, so this isn't a regression from this story, but the rule is still unmet.
+4. **Temporary entry point:** the "Ver meu perfil" button on the Map is a stand-in until the tabs exist. It should get a TODO pointing to the story that removes it.
+
+{"blocking": [], "nits": [{"file": "devloop/queue.json", "line": 1031, "rule": "touches da tarefa", "fix": "Incluir src/domain/streakView.ts, src/features/block/hooks/useBlockRun.ts, src/features/block/screens/MapScreen.tsx, src/app, src/lib/navigation.ts e src/content/pt-BR.ts no touches da F08-T02"}, {"file": "src/domain/streakView.ts", "line": 12, "rule": "regra de produto sem protótipo", "fix": "Confirmar com o autor (ou registrar no ADR) que streak 0 com questionsAnswered>0 é sempre 'perdido', inclusive para quem só respondeu num domingo ou perdeu o streak há muito tempo"}, {"file": "src/features/profile/screens/ProfileScreen.tsx", "line": 13, "rule": "Error Boundary por tela", "fix": "Envolver a tela num Error Boundary quando o padrão existir (nenhuma tela tem ainda)"}, {"file": "src/features/block/screens/MapScreen.tsx", "line": 14, "rule": "entrada provisória", "fix": "Deixar um TODO com o id da tarefa das abas que tira o botão Ver meu perfil do Mapa"}]}
+REVIEW: PASS
+QA: SKIPPED (QA disabled)
+```
+- Next attempt: continues from the green work; it resolves the conflict on the new base.
+## F08-T04 (2026-12-13)
+
+- Feito: `src/features/ranking/hooks/useRanking.ts` (`useInfiniteQuery`, chave `['ranking']`, 20 por página, `select` junta as páginas com `mergeRankingPages` e pega o `me` da resposta mais nova; `refresh` corta o cache para a página 1 e busca de novo). `RankingRow` (linha com posição, avatar, nome e pontos; a minha em cartão de jogo tom `ranking`), `RankingList` (FlatList com `onEndReached` e `RefreshControl`) e `RankingScreen` (S14: lista, minha linha fixa ou "Você ainda não pontuou nesta semana", vazio "Ninguém pontuou nesta semana ainda"). Rota `Ranking` no RootNavigator (dentro da flag ligada), botão "Ver ranking" no mapa, textos em `texts.ranking`.
+- Commits: `a339b50` (teste vermelho) → `8bd27aa` (código) → AI_LOG.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizados:
+  - O teste do aluno repetido vai no hook (`renderHook` + `fetchNextPage`), não na tela: a FlatList no Jest só renderiza as primeiras linhas, e a repetida fica na fronteira das páginas (posição 20/21).
+  - Com `rankingShift` ligado, a página 2 traz o último da página 1 de novo: a lista junta tem 2 × perPage − 1 linhas. Contar as linhas prova que a falha aconteceu.
+  - A F08-T02/T03 e esta mexem nas mesmas linhas de `navigation.ts`, `RootNavigator` e `MapScreen` (um botão por tela até as abas): na fusão, manter todos os botões e rotas.
+
+## 2026-12-13T01:49:31Z - F06-T05 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w2, red, macbook-air-de-tiago environment, work kept on devloop/app/F06-T05 for a fix-forward)
+```
+PASS  typecheck       104s  npx tsc --noEmit  (queued 0s)
+PASS  lint             89s  npx eslint . --max-warnings 0  (queued 0s)
+FAIL  unit            302s  npx jest --ci  (log: /Users/tiagohellebrandt/workspace/devloop-app-w2/.devloop/logs/gate-unit.log)  (queued 0s)
+FAIL src/ui/EmptyState.test.tsx (26.335 s)
+  ● EmptyState › mostra título e mensagem, com o título como cabeçalho
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      4 |
+      5 | describe('EmptyState', () => {
+    > 6 |   it('mostra título e mensagem, com o título como cabeçalho', async () => {
+        |   ^
+      7 |     await render(<EmptyState icon="search" title="Nenhum aluno" message="Tente outro nome." />);
+      8 |     expect(screen.getByRole('header', { name: 'Nenhum aluno' })).toBeOnTheScreen();
+      9 |     expect(screen.getByText('Tente outro nome.')).toBeOnTheScreen();
+
+      at it (src/ui/EmptyState.test.tsx:6:3)
+      at Object.describe (src/ui/EmptyState.test.tsx:5:1)
+
+FAIL __tests__/App.test.tsx (53.122 s)
+  ● App › renderiza a tela inicial com o nome do app
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      4 |
+      5 | describe('App', () => {
+    > 6 |   it('renderiza a tela inicial com o nome do app', async () => {
+        |   ^
+      7 |     await render(<App />);
+      8 |
+      9 |     expect(await screen.findByText('Estuda Quest')).toBeOnTheScreen();
+
+      at it (__tests__/App.test.tsx:6:3)
+      at Object.describe (__tests__/App.test.tsx:5:1)
+
+
+Test Suites: 9 failed, 44 passed, 53 total
+Tests:       13 failed, 279 passed, 292 total
+Snapshots:   0 total
+Time:        267.24 s
+Ran all test suites.
+PASS  format           34s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T012651Z-F06-T05-w2-story
+Evidence (base): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T014259Z-F06-T05-w2-base
+MACHINE RED: gate(s) unit fail on macbook-air-de-tiago on the integration base be930708, which another machine passed: this machine's environment (memory, a tool), not the code. Do not change the project for it. This does not count toward parking; macbook-air-de-tiago now leaves these gates to a verifying peer (clear: rm /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/machine-leave).
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## F08-T05 — conflito de integração resolvido (12/12/2026, worker 2, macbook-air-de-tiago)
+
+- O harness deixou a tentativa num `wip` com marcas de conflito contra a F08-T04 (ranking). Como nas F07-T01, F07-T04 e F08-T01, o branch voltou para a base `6e4a1f7` e os commits originais vieram por `git cherry-pick`, na ordem: `1aaa4eb` (vermelho), `398ca81` (ajuste do teste), `d7e1665` (vermelho), `587ee37` (verde, onde o conflito foi resolvido). Nenhum commit `wip`.
+- Conflito: `RootNavigator` (rotas Ranking e Missions), `navigation.ts` (os dois tipos), `pt-BR.ts` (`map.openRanking*` e `map.openMissions*`, blocos `ranking` e `missions`), `MapScreen` (dois botões; comentário cita perfil, ranking e missões). AI_LOG: linha da F08-T05 depois da F08-T04, com os hashes deste branch.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: o mapa junta botões de várias tarefas até as abas; em conflito, manter um `<Button>` por destino.
+
+## 2026-12-13T03:20:42Z - F08-T06 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work kept on devloop/app/F08-T06 for a fix-forward)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit             10s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+I reviewed F08-T06 and it fails on one problem: the locked-outfit text doesn't meet the project's 4.5:1 contrast rule. Everything else is in order. I worked out the contrast by hand (running the script needed approval), and I didn't run the tests.
+
+**Blocking: contrast of the locked outfit (`src/features/profile/components/OutfitCollection.tsx:43` and `:67`)**
+- The "Nível N" caption uses the `textSecondary` color (#546572) on the `skeleton` color (#D6DADD). That gives about 4.3:1, below the 4.5:1 the project requires for normal text.
+- `skeleton` is the loading-placeholder color. Using it as the background of real content also misleads the reader.
+- The design-system generator only checks the token pairs it knows, so it doesn't catch this combination.
+- **Fix:** give the locked outfit a light background that already passes with `textSecondary` (for example the surface or card color, with the shadow look carried by the gray icon). Or use the `text` color on the gray background.
+
+**What's correct**
+- The story does what it asks: the profile shows level, an XP bar and 7 outfits, with locked ones shaded, no name and the unlock level.
+- The "Subiu de nível" popup shows the new outfit, "Coleção completa!" at level 8, and only appears when the level rises after the app opens.
+- The test commit (6c9f142) came before the code commit (324809c). The code commit adjusted the test by adding `await` to `act`, and `AI_LOG.md` records that.
+- `levelProgress` is a pure domain function with its own test.
+- Level and unlocked outfits come from `/me`, so the server is the source of truth.
+- The popup sits behind the feature flag and turns off reduced-motion animation.
+- All text is in `pt-BR.ts`.
+- The popup unmounts on logout, so the level it last saw resets and the next login doesn't trigger a false "level up".
+
+**Nits (non-blocking)**
+- `ProfileScreen.test.tsx:68`: the "shadow" test only checks the `testID` and the missing name. It would still pass without the shaded look. Checking the background style would cover it.
+- `LevelUpCelebration.tsx:21`: a jump of several levels at once only shows the last level's outfit, and that's not documented.
+- The diff changes `src/domain/level.ts`, `pt-BR.ts` and `RootNavigator.tsx`, which are outside the story's `touches` (only `src/features/profile`). `AI_LOG.md` records it, but `touches` should be updated.
+
+{"blocking": [{"file": "src/features/profile/components/OutfitCollection.tsx", "line": 67, "rule": "CLAUDE.md Design: contraste mínimo 4,5 no texto", "problem": "A legenda 'Nível N' da roupa bloqueada usa textSecondary (#546572) sobre color.skeleton (#D6DADD), cerca de 4,3:1, abaixo do 4,5:1 exigido. O skeleton também é o token de 'carregando', usado aqui como fundo de conteúdo real.", "fix": "Dar à roupa bloqueada um fundo claro que já passa com textSecondary (superfície ou card), com a sombra feita pelo ícone cinza, ou usar a cor de texto 'text' sobre o fundo cinza. Depois, conferir o contraste."}], "nits": [{"file": "src/features/profile/screens/ProfileScreen.test.tsx", "line": 68, "rule": "teste que prova o comportamento", "fix": "O teste da sombra só confere o testID e a falta do nome; conferir também o estilo de sombra (fundo) da roupa bloqueada."}, {"file": "src/features/profile/components/LevelUpCelebration.tsx", "line": 21, "rule": "spec S13", "fix": "Pular vários níveis de uma vez mostra só a roupa do último nível; documentar ou mostrar todas as roupas novas."}, {"file": "devloop/queue.json", "line": 1132, "rule": "touches", "fix": "Incluir src/domain/level.ts, src/content/pt-BR.ts e src/app/RootNavigator.tsx no touches, já que a tarefa mexeu neles."}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F06-T05 (retomada depois do conflito)
+
+- Feito: Mapa (S06 P0) sobre a integração nova. `src/domain/chests.ts` (`chestList`, `isBlockDone`), `useMap` (usa `meQuery`, busca de novo no foco), `ChestRow`; `MapScreen` mantém os botões de perfil e ranking acima da lista.
+- Commits: `d5af70a` (revert do `wip`) → `668f297` (teste vermelho) → `c3ae059` (código, conflitos resolvidos) → registros.
+- Limites: um baú aberto por bloco concluído mais o próximo (o contrato não informa o total; depois do último, o próximo baú cai no erro do BlockScreen); `['me']` não vai para o disco (app reaberto sem rede mostra o erro do mapa).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: quando o harness deixa um `wip` com teste e código juntos, `git revert` + `cherry-pick` dos commits originais (no branch remoto da tarefa) devolve a ordem sem reescrever histórico.
+
+## 2026-12-13 - F06-T05 - fix-forward (srv2170663/w2)
+
+- Causa da falha: MACHINE RED no MacBook (timeouts de 5 s do Jest em testes que passam em outra máquina). Nada no projeto mudou por isso.
+- O harness juntou de novo teste e código num `wip` (016cb51). Revert do `wip` + cherry-pick de `668f297` (teste) e `c3ae059` (código), com o mesmo conteúdo do `wip` (diff de código vazio).
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 11s, format 2s).
+- Aprendizado: falha por ambiente de outra máquina não pede mudança de código; só reordenar o histórico e verificar de novo.
+## 2026-12-13 - F06-T05 - conflito de integração resolvido (srv2170663/w2)
+
+- O `wip` 499b088 trazia marcas de conflito contra a F08-T05 (missões) em `AI_LOG.md`, `pt-BR.ts` e `MapScreen.tsx`. Revert do `wip` (`7491781`) + cherry-pick do teste (`b3fe375`, 3 testes vermelhos pelo motivo certo) e do código (`69e5ba8`, conflito resolvido nele).
+- Resolução: `map.openMissions*` e as chaves dos baús juntas em `pt-BR.ts`; no `MapScreen`, os três botões (perfil, ranking, missões) acima do `ScreenState` com a lista de baús. AI_LOG: linha da F06-T05 depois da F08-T05, com os hashes deste branch.
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 10s, format 2s).
+
+## 2026-12-13T03:39:25Z - F08-T06 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         4s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              9s  npx jest --ci  (queued 0s)
+PASS  format            3s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+A revisão reprovou (**REVIEW: FAIL**). O código da F08-T06 está correto. O motivo é o histórico do branch.
+
+**O bloqueio: o histórico local se afastou do branch já publicado.**
+- O `origin/devloop/app/F08-T06` tem o teste vermelho `6c9f142` antes do código verde `324809c`. São os dois commits que o `AI_LOG.md` cita.
+- O branch local não descende deles. Partiu de `829b929` com um único `21a73d8 wip: F08-T06 - previous work`, que junta o teste e o código.
+- O `AI_LOG.md` aponta para hashes que não estão nessa linha. Integrar o branch como está quebra duas regras do CLAUDE.md: "teste primeiro, histórico real, sem squash" e "o histórico publicado não é reescrito".
+- **Como corrigir:** refazer o branch sobre `829b929` como na F08-T05. Trazer `6c9f142` e `324809c` com `git cherry-pick` e depois aplicar `a364832` e `fbda5f7` por cima, na ordem. A alternativa é partir de `origin/devloop/app/F08-T06` e aplicar o fix-forward depois.
+
+**O código e os critérios estão certos:**
+- A roupa bloqueada aparece em sombra, sem o nome. O teste confere o estilo: contraste 5,27 no texto e 3,23 no contorno.
+- O nível e as roupas liberadas vêm do `/me`, a regra nova (`levelProgress`) está no domínio, os textos estão em `pt-BR.ts`, cada toque tem label e o aviso de nível fica atrás da feature flag.
+- O fix do contraste veio com o teste vermelho antes do verde.
+
+**Detalhes que não bloqueiam:**
+- `useLevelUp.ts`: o nível visto fica guardado num `useRef` e não é zerado na troca de aluno. Se outro aluno de nível maior entrar no mesmo aparelho, o aviso pode aparecer sem ter havido subida.
+- `LevelCard`: o nível vem do servidor, mas a barra é calculada pelo XP. Se os dois divergirem, a barra pode não bater com o nível mostrado.
+- `LevelUpCelebration`: usa o card com contorno e sombra dura. A regra limita esse estilo a pontos, streak, missões, conquistas e ranking; vale confirmar se "nível" entra em "pontos".
+
+{"blocking": [{"file": "devloop/queue.json", "line": 1117, "rule": "CLAUDE.md: teste primeiro, histórico real sem squash; o histórico publicado não é reescrito", "problem": "O branch local substituiu os commits já publicados em origin/devloop/app/F08-T06 (6c9f142 vermelho -> 324809c verde) por um único 'wip: F08-T06 - previous work' (21a73d8) com teste e código juntos. Os hashes citados no AI_LOG não estão nesta linha, e integrar o branch reescreve o histórico publicado.", "fix": "Refazer o branch sobre 829b929 trazendo 6c9f142 e 324809c com git cherry-pick, na ordem, e depois a364832 e fbda5f7 (como na F08-T05), ou partir de origin/devloop/app/F08-T06 e aplicar o fix-forward por cima."}], "nits": [{"file": "src/features/profile/hooks/useLevelUp.ts", "line": 15, "rule": "robustez", "fix": "Zerar seen.current quando o /me some (logout) ou muda o id do aluno, para a troca de aluno não parecer subida de nível."}, {"file": "src/features/profile/hooks/useLevel.ts", "line": 19, "rule": "vale o servidor", "fix": "Se progress.level divergir de levelProgress(xp).level, a barra não bate com o nível mostrado; considerar calcular current/needed a partir do nível do servidor."}, {"file": "src/features/profile/components/LevelUpCelebration.tsx", "line": 31, "rule": "contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking", "fix": "Confirmar se o card 'game' no aviso de nível está dentro da regra (nível como pontos) ou usar o card padrão."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13 - F08-T06 - histórico refeito depois do trabalho descartado (srv2170663/w1)
+
+- Causa da falha: só o histórico. O harness tinha juntado teste e código num `wip`, e a revisão reprovou por isso; o código estava aprovado.
+- Feito: sobre a base nova (`7296fee`, já com a F06-T05), `git cherry-pick` dos quatro commits originais, na ordem, rodando os testes entre eles: `1aa6327` (teste, 3 vermelhos pelo motivo certo: falta `levelProgress`, `LevelUpCelebration` e o nível no perfil) → `7390df1` (código) → `f617a0c` (teste do contraste, 1 vermelho) → `08614df` (fundo claro e contorno tracejado). Nenhum commit `wip`.
+- Conflito só no `AI_LOG.md` (linha da F06-T05): as duas linhas ficaram, a da F08-T06 depois, com os hashes deste branch.
+- Arquivos: `src/domain/level.ts` (`levelProgress`), `src/features/profile` (`LevelCard`, `OutfitCollection`, `LevelUpCelebration`, `useLevel`, `useLevelUp`, `ProfileScreen`), `pt-BR.ts`, `RootNavigator.tsx`; `touches` da fila atualizado.
+- Gates: `verify --quick` GREEN (typecheck 5s, lint 4s, unit 11s, format 2s).
+- Nits da revisão, sem mudança de código: o `LevelUpCelebration` só é montado com `status === 'signedIn'` (RootNavigator), então desmonta no logout e o nível visto zera na troca de aluno; o card `game` do aviso segue o mesmo padrão do aviso de conquista. A barra calculada pelo XP com o nível vindo do servidor continua como limite conhecido.
+- Aprendizado: os commits de uma tentativa descartada continuam no repositório local (`git cat-file -t <hash>`); os hashes estão no relatório em `devloop/reports/`. Trazer com `cherry-pick` um a um e rodar o teste antes de trazer o código.
+
+## 2026-12-13 - F10-T02 - conflito do wip resolvido com cherry-pick (srv2170663/w1)
+
+- Feito: skeleton com a forma de cada tela no `ScreenState` (prop `skeleton`): `MapSkeleton` e `BlockSkeleton` (block), `MissionsSkeleton`, `RankingSkeleton`, `ProfileSkeleton`, `PlanSkeleton` (hint). Medidas pelos tokens.
+- Retomada (MERGE CONFLICT): em vez de resolver dentro do `wip`, o branch voltou para `4bcb3cf` e os commits originais vieram por `git cherry-pick`: `14bfbc1` → `952cece` (teste, 6 vermelhos pelo motivo certo) e `c85a91a` → `8e837a4` (código). Conflitos no `ProfileScreen` e no teste dele: ficaram nível, roupas (F08-T06) e o skeleton; no AI_LOG, a linha da F10-T02 depois das da F08-T06.
+- Testes: um "Carregando ... (R13)" em cada teste de tela; helpers `holdApiReads()` e `expectSkeletonNotSpinner(testID)` em `test/utils.tsx`.
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 4s, unit 10s, format 2s).
+- Aprendizado: o `Skeleton` do `src/ui` é oculto para a acessibilidade; no RNTL 14 o `queryByTestId` dele precisa de `{ includeHiddenElements: true }`, senão o "sumiu" passa sempre.
+
+## 2026-12-13 - F10-T03 - labels, 48 dp e reduzir movimento (srv2170663/w1)
+
+- Feito: auditoria `test/a11y.ts` (`expectEveryActionAccessible`, `inaccessibleActions`) que percorre a árvore a partir de `screen.container` e acusa toda ação (onClick/onPress/onResponderRelease/onChangeText) sem `accessibilityLabel` ou com altura (min/height + hitSlop) menor que 48 dp, e largura menor quando é fixa. Pula o que está fora da acessibilidade de propósito (`accessible={false}` + `no-hide-descendants`, o fundo da `Sheet`).
+- `src/app/a11y.test.tsx`: um caso prova que a auditoria pega toque fora da regra; os outros rodam em boas-vindas, entrar com erro, mapa, perfil, ranking, missões, questão errada com dica, resultado, plano e gamificação desligada. Todas já cumpriam.
+- O que faltava: a troca de tela. `src/app/stackOptions.ts` (`useStackScreenOptions`) dá `animation: 'none'` com reduzir movimento; o `RootNavigator` usa. Teste: `src/app/stackOptions.test.tsx`.
+- Commits: `d9a9e00` e `514b387` (vermelho, o segundo corrige um `render` sem `await`) → `0b0d724` (verde).
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 11s, format 2s).
+- Aprendizados: `screen.root` no RNTL 14 é só o primeiro elemento hospedeiro; para varrer a tela inteira (irmãos, folhas por cima) use `screen.container`. Rodar sozinho um arquivo que monta o `AppRoot` deixa o Jest aberto (já acontecia no `gamificationGate.test.tsx`): use `timeout` + `--forceExit` localmente, nunca um pipe para `tail`, que esconde a saída até o fim. Em teste novo, a auditoria pede estilo via `StyleSheet.create` (o lint barra estilo inline).

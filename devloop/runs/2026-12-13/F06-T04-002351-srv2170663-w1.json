@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F06-T04",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "5fb5019",
+  "at": "2026-12-13T00:23:51Z",
+  "wallSeconds": 44,
+  "agent": {
+    "turns": 25,
+    "costUsd": 1.2498469999999997,
+    "durationMs": 259777,
+    "inputTokens": 48,
+    "outputTokens": 12690,
+    "cacheReadTokens": 1789915,
+    "cacheWriteTokens": 79734,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: tela de resultado com dados de um bloco, depende de F06-T02 e n\u00e3o tem crit\u00e9rios de aceite preenchidos no story.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 969,
+        "cpuSec": 14.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2153,
+        "cpuSec": 27.0,
+        "seconds": 263,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 389,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1053,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 199,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 190,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2153,
+    "cpuSec": 46.0,
+    "sampleSeconds": 313,
+    "pressureAtStart": {
+      "memAvailMb": 11149,
+      "swapUsedMb": 0,
+      "load1": 3.92,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.87,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9480,
+      "swapUsedMb": 0,
+      "load1": 4.02,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 29.22
+    }
+  }
+}

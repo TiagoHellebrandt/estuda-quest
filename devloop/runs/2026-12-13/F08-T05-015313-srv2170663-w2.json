@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F08-T05",
+  "outcome": "conflict",
+  "why": "src/app/RootNavigator.tsx src/content/pt-BR.ts src/features/block/screens/MapScreen.tsx src/lib/navigation.ts ",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "6e4a1f7",
+  "at": "2026-12-13T01:53:13Z",
+  "wallSeconds": 431,
+  "agent": {
+    "turns": 44,
+    "costUsd": 2.013265,
+    "durationMs": 335515,
+    "inputTokens": 86,
+    "outputTokens": 22301,
+    "cacheReadTokens": 3773065,
+    "cacheWriteTokens": 101536,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 9,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: XP redemption must be idempotent and server-authoritative, the silent fallback needs Zod-validated missions, and acceptance criteria are null)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 865,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2642,
+        "cpuSec": 92.0,
+        "seconds": 338,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 233,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 628,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2454,
+        "cpuSec": 22.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 196,
+        "cpuSec": 1.0,
+        "seconds": 41,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2642,
+    "cpuSec": 129.0,
+    "sampleSeconds": 404,
+    "pressureAtStart": {
+      "memAvailMb": 11258,
+      "swapUsedMb": 0,
+      "load1": 0.82,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.36,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8675,
+      "swapUsedMb": 0,
+      "load1": 3.06,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 15.34
+    }
+  }
+}

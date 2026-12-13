@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F08-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "64a9ab6",
+  "at": "2026-12-13T01:39:05Z",
+  "wallSeconds": 1669,
+  "agent": {
+    "turns": 48,
+    "costUsd": 2.6141884,
+    "durationMs": 1581869,
+    "inputTokens": 94,
+    "outputTokens": 29312,
+    "cacheReadTokens": 5020782,
+    "cacheWriteTokens": 127927,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 9,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one feature slice across two areas (achievements animation with reduce-motion, profile badges), tests first, depends on F08-T01)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 868,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2425,
+        "cpuSec": 54.0,
+        "seconds": 1586,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 644,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 649,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 1419,
+        "cpuSec": 7.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 59,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 194,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2425,
+    "cpuSec": 82.0,
+    "sampleSeconds": 1641,
+    "pressureAtStart": {
+      "memAvailMb": 9018,
+      "swapUsedMb": 0,
+      "load1": 1.64,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 17.91,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9018,
+      "swapUsedMb": 0,
+      "load1": 1.97,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.4
+    }
+  }
+}

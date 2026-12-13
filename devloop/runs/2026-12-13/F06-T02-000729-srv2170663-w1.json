@@ -1,0 +1,113 @@
+{
+  "feature": "app",
+  "story": "F06-T02",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "b386a82",
+  "at": "2026-12-13T00:07:29Z",
+  "wallSeconds": 155,
+  "agent": {
+    "turns": 12,
+    "costUsd": 0.6288803999999999,
+    "durationMs": 58636,
+    "inputTokens": 24,
+    "outputTokens": 4148,
+    "cacheReadTokens": 661722,
+    "cacheWriteTokens": 51685,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one area with a timer and local feedback, but it leans on fake timers and an optimistic answer before the server confirms.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 4,
+        "cpuSec": 0.0,
+        "seconds": 0,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1147,
+        "cpuSec": 6.0,
+        "seconds": 61,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 294,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1642,
+        "cpuSec": 18.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 198,
+        "cpuSec": 1.0,
+        "seconds": 61,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1642,
+    "cpuSec": 25.0,
+    "sampleSeconds": 137,
+    "pressureAtStart": {
+      "memAvailMb": 11331,
+      "swapUsedMb": 0,
+      "load1": 0.54,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.12,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9486,
+      "swapUsedMb": 0,
+      "load1": 2.84,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 22.44
+    }
+  }
+}

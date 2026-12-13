@@ -1,6 +1,8 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { QUERY_STORAGE_KEY } from '@/lib/queryPersistence';
 import { createMemorySecureStorage } from '@/lib/secureStorage';
+import { createMemoryStorage } from '@/lib/storage';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { resetMock } from '../../mock/msw';
@@ -13,12 +15,13 @@ const BANNER =
   'Sem internet. Suas respostas ficam salvas e o streak atualiza quando a internet voltar.';
 
 async function signIn(services: TestServices) {
-  await render(<AppRoot services={services} />);
+  const view = await render(<AppRoot services={services} />);
   await fireEvent.press(await screen.findByRole('button', { name: 'Ir para a tela de entrar' }));
   await fireEvent.changeText(screen.getByLabelText('Seu e-mail'), DEMO_EMAIL);
   await fireEvent.changeText(screen.getByLabelText('Sua senha'), DEMO_PASSWORD);
   await fireEvent.press(screen.getByRole('button', { name: 'Entrar na conta' }));
   await screen.findByRole('header', { name: 'Mapa do dia' });
+  return view;
 }
 
 beforeEach(() => {
@@ -41,10 +44,14 @@ describe('sem internet', () => {
   });
 
   it('abrir o app sem rede, com sessão salva, entra no app com a faixa em vez de voltar ao login', async () => {
+    // Já abriu o app com rede antes: a sessão e o último valor da flag ficaram salvos.
     const secure = createMemorySecureStorage();
-    await createTestServices({ secure }).auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    const storage = createMemoryStorage();
+    const first = await signIn(createTestServices({ secure, storage }));
+    await waitFor(async () => expect(await storage.getItem(QUERY_STORAGE_KEY)).toMatch('flags'));
+    first.unmount();
 
-    const reopened = createTestServices({ secure });
+    const reopened = createTestServices({ secure, storage });
     reopened.network.set(false);
     setDeviceOnline(false);
     await render(<AppRoot services={reopened} />);

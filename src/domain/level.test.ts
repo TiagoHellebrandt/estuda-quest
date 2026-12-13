@@ -1,4 +1,11 @@
-import { itemForLevel, levelFromXp, OUTFITS, unlockedItems, xpToNext } from './level';
+import {
+  itemForLevel,
+  levelFromXp,
+  levelProgress,
+  OUTFITS,
+  unlockedItems,
+  xpToNext,
+} from './level';
 
 describe('xpToNext', () => {
   it('do nível N para o N + 1 são (N + 1) × 100 XP', () => {
@@ -41,5 +48,13 @@ describe('roupas', () => {
     expect(unlockedItems(12, OUTFITS)).toHaveLength(7);
     expect(itemForLevel(8, OUTFITS)).toBe(OUTFITS[6].id);
     expect(itemForLevel(9, OUTFITS)).toBeNull();
+  });
+});
+
+describe('levelProgress', () => {
+  it('diz o XP já feito no nível e quanto o nível pede', () => {
+    expect(levelProgress(0)).toEqual({ level: 1, current: 0, needed: 200 });
+    expect(levelProgress(350)).toEqual({ level: 2, current: 150, needed: 300 });
+    expect(levelProgress(500)).toEqual({ level: 3, current: 0, needed: 400 });
   });
 });

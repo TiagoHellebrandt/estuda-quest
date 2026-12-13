@@ -1,0 +1,70 @@
+{
+  "feature": "app",
+  "story": "F06-T02",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "5310a47",
+  "at": "2026-12-12T23:53:30Z",
+  "wallSeconds": 59,
+  "agent": {
+    "turns": 9,
+    "costUsd": 0.6344650000000001,
+    "durationMs": 31322,
+    "inputTokens": 16,
+    "outputTokens": 2945,
+    "cacheReadTokens": 466985,
+    "cacheWriteTokens": 60263,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one area with a timer and local feedback, but it leans on fake timers and an optimistic answer before the server confirms.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 4,
+        "cpuSec": 0.0,
+        "seconds": 0,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 185,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 185,
+    "cpuSec": 1.0,
+    "sampleSeconds": 30,
+    "pressureAtStart": {
+      "memAvailMb": 11461,
+      "swapUsedMb": 0,
+      "load1": 0.23,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.2,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 11394,
+      "swapUsedMb": 0,
+      "load1": 0.23,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.2
+    }
+  }
+}

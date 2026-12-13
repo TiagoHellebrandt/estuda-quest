@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F07-T01",
+  "outcome": "conflict",
+  "why": "AI_LOG.md ",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "b3bca93",
+  "at": "2026-12-13T00:18:54Z",
+  "wallSeconds": 154,
+  "agent": {
+    "turns": 13,
+    "costUsd": 0.6775026000000001,
+    "durationMs": 67728,
+    "inputTokens": 26,
+    "outputTokens": 5152,
+    "cacheReadTokens": 726713,
+    "cacheWriteTokens": 53627,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: streaming with abort, two timeouts, broken-JSON fallback, and no acceptance criteria written yet)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 852,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1984,
+        "cpuSec": 20.0,
+        "seconds": 70,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 471,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 579,
+        "cpuSec": 3.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1421,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 242,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 193,
+        "cpuSec": 1.0,
+        "seconds": 41,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1984,
+    "cpuSec": 41.0,
+    "sampleSeconds": 137,
+    "pressureAtStart": {
+      "memAvailMb": 9313,
+      "swapUsedMb": 0,
+      "load1": 3.24,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 24.04,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9312,
+      "swapUsedMb": 0,
+      "load1": 4.02,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 30.83
+    }
+  }
+}

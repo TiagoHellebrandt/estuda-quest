@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F08-T06",
+  "outcome": "quota",
+  "why": "agent usage limit",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "c866779",
+  "at": "2026-12-13T02:02:09Z",
+  "wallSeconds": 897,
+  "agent": {
+    "turns": 44,
+    "costUsd": 2.0484814,
+    "durationMs": 813453,
+    "inputTokens": 88,
+    "outputTokens": 22970,
+    "cacheReadTokens": 3791527,
+    "cacheWriteTokens": 103803,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 14,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: detec\u00e7\u00e3o de subida de n\u00edvel depende da resposta do servidor, toca duas \u00e1reas (profile e level), n\u00e3o tem crit\u00e9rio de aceite e exige gates visuais e de anima\u00e7\u00e3o c)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 876,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2715,
+        "cpuSec": 97.0,
+        "seconds": 816,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 534,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 630,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 1856,
+        "cpuSec": 16.0,
+        "seconds": 16,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 200,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2715,
+    "cpuSec": 132.0,
+    "sampleSeconds": 872,
+    "pressureAtStart": {
+      "memAvailMb": 11185,
+      "swapUsedMb": 0,
+      "load1": 1.31,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.48,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8555,
+      "swapUsedMb": 0,
+      "load1": 3.49,
+      "psiMemSome10": 0.18,
+      "psiCpuSome10": 38.52
+    }
+  }
+}

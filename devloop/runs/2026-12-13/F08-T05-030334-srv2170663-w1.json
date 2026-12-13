@@ -1,0 +1,59 @@
+{
+  "feature": "app",
+  "story": "F08-T05",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "27de645",
+  "at": "2026-12-13T03:03:34Z",
+  "wallSeconds": 86,
+  "agent": {},
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: XP redemption must be idempotent and server-authoritative, the silent fallback needs Zod-validated missions, and acceptance criteria are null)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 922,
+        "cpuSec": 19.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 201,
+        "cpuSec": 1.0,
+        "seconds": 50,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 922,
+    "cpuSec": 20.0,
+    "sampleSeconds": 60,
+    "pressureAtStart": {
+      "memAvailMb": 11213,
+      "swapUsedMb": 0,
+      "load1": 0.01,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.12,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9240,
+      "swapUsedMb": 0,
+      "load1": 2.5,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 29.85
+    }
+  }
+}

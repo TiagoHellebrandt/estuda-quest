@@ -1,4 +1,4 @@
-import { newAchievements } from './achievements';
+import { newAchievements, toCelebrate } from './achievements';
 import type { AchievementCode } from './schemas';
 
 const none = new Set<AchievementCode>();
@@ -33,5 +33,21 @@ describe('newAchievements', () => {
     expect(
       newAchievements(all, new Set<AchievementCode>(['FIRST_PERFECT_BLOCK', 'STREAK_7'])),
     ).toEqual(['QUESTIONS_100']);
+  });
+});
+
+describe('toCelebrate', () => {
+  it('anima só o código que ainda não foi celebrado', () => {
+    expect(toCelebrate(['FIRST_PERFECT_BLOCK', 'STREAK_7'], ['STREAK_7'])).toEqual([
+      'FIRST_PERFECT_BLOCK',
+    ]);
+  });
+
+  it('resposta repetida com a conquista já celebrada não anima de novo', () => {
+    expect(toCelebrate(['QUESTIONS_100'], ['QUESTIONS_100'])).toEqual([]);
+  });
+
+  it('o mesmo código repetido na lista anima uma vez', () => {
+    expect(toCelebrate(['QUESTIONS_100', 'QUESTIONS_100'], [])).toEqual(['QUESTIONS_100']);
   });
 });

@@ -1,8 +1,13 @@
-import { render } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
+import { http } from 'msw';
 import type { ReactElement, ReactNode } from 'react';
 
+import { API_URL } from '../mock/msw';
+import { server } from '../mock/server';
 import { Providers } from '../src/app/Providers';
 import { createServices, type Services } from '../src/app/services';
+import { texts } from '../src/content/pt-BR';
+import type { Clock } from '../src/lib/clock';
 import { createManualNetwork, type ManualNetwork } from '../src/lib/network';
 import { createMemorySecureStorage, type SecureStorage } from '../src/lib/secureStorage';
 import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
@@ -12,7 +17,7 @@ import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
 export type TestServices = Services & { network: ManualNetwork };
 
 export function createTestServices(
-  options: { secure?: SecureStorage; storage?: KeyValueStorage } = {},
+  options: { secure?: SecureStorage; storage?: KeyValueStorage; clock?: Clock } = {},
 ): TestServices {
   const network = createManualNetwork(true);
   const services = createServices({
@@ -20,6 +25,7 @@ export function createTestServices(
     secure: options.secure ?? createMemorySecureStorage(),
     storage: options.storage ?? createMemoryStorage(),
     network,
+    clock: options.clock,
     reporter: { report: jest.fn() },
     setTimer: () => () => undefined,
     queryRetry: 0,
@@ -34,4 +40,30 @@ export function TestProviders({ services, children }: { services: Services; chil
 
 export function renderWithServices(ui: ReactElement, services: Services = createTestServices()) {
   return render(<TestProviders services={services}>{ui}</TestProviders>);
+}
+
+/**
+ * Segura toda leitura (GET) da API: a tela fica em "carregando" até chamar a função devolvida.
+ * Ao soltar, o handler não responde e a requisição segue para o mock de sempre.
+ */
+export function holdApiReads(): () => void {
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  server.use(
+    http.get(`${API_URL}/*`, async () => {
+      await gate;
+      return undefined;
+    }),
+  );
+  return () => release();
+}
+
+/** Carregando mostra o skeleton da tela (com o rótulo "Carregando", ocupado), nunca um spinner. */
+export function expectSkeletonNotSpinner(testID: string) {
+  // o skeleton fica fora da árvore de acessibilidade: a busca inclui os ocultos
+  expect(screen.getAllByTestId(testID, { includeHiddenElements: true }).length).toBeGreaterThan(0);
+  expect(screen.getByLabelText(texts.loading)).toBeBusy();
+  expect(JSON.stringify(screen.toJSON())).not.toContain('"type":"ActivityIndicator"');
 }

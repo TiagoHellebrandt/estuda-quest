@@ -286,7 +286,7 @@ Com o SDD executado inteiro, a nota estimada é 9,0 de 10 (era 8,8 antes de regi
 
 | Critério do PDF | Como o SDD cobre | Nota | O que tira do 10 |
 | --- | --- | --- | --- |
-| Stack obrigatória | Expo SDK 54 com RN 0.81 como decisão consciente no ADR: conhece o CLI, prebuild gera android/ e ios/, EAS Update e Expo Go | 9,5 | Um avaliador que siga o PDF ao pé da letra ainda pode tirar um pouco por não ser o CLI |
+| Stack obrigatória | Expo SDK 54 com RN 0.81 como decisão consciente no ADR: sempre usou o CLI, prebuild gera android/ e ios/, EAS Update, Expo Go com QR Code e a doc oficial do RN recomenda um framework | 9,5 | Um avaliador que siga o PDF ao pé da letra ainda pode tirar um pouco por não ser o CLI |
 | TDD visível no histórico | Teste antes da regra em toda tarefa, horários reais | 9 | Commits em sequência muito rápida ainda parecem gerados |
 | Regras em funções puras | 10 tarefas da F02 em src/domain | 10 | Nada |
 | Error Boundary por tela, pronto para Sentry | F10-T01 | 9 | Só a interface, sem conta Sentry real |

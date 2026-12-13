@@ -1,0 +1,36 @@
+# E2E do fluxo do bloco (F10-T05): entrar, abrir o bloco, responder as 5 questões e ver o resultado.
+# Roda num build de desenvolvimento com o mock ligado (o Expo Go tem outro appId):
+#   npx expo run:android   (ou run:ios)
+#   maestro test .maestro/block-flow.yaml
+# O Mapa ainda não tem o baú (F06-T05); o bloco abre pelo link estudaquest://block.
+# Os textos vêm de src/content/pt-BR.ts e __tests__/maestro.test.ts confere cada um.
+appId: com.estudaquest.app
+name: Fluxo do bloco
+---
+- launchApp:
+    clearState: true
+- tapOn: 'Ir para a tela de entrar'
+- tapOn: 'Seu e-mail'
+- inputText: 'aluno@estudaquest.test'
+- tapOn: 'Sua senha'
+- inputText: 'estuda123'
+- hideKeyboard
+- tapOn: 'Entrar na conta'
+- extendedWaitUntil:
+    visible: 'Mapa do dia'
+    timeout: 15000
+- openLink: 'estudaquest://block'
+- repeat:
+    times: 5
+    commands:
+      - extendedWaitUntil:
+          visible: 'Questão \d de 5'
+          timeout: 15000
+      - tapOn: 'Alternativa A: .*'
+      - tapOn: 'Próxima questão'
+- extendedWaitUntil:
+    visible: '\d de 5 acertos'
+    timeout: 15000
+- assertVisible: 'Bloco concluído'
+- tapOn: 'Voltar ao mapa'
+- assertVisible: 'Mapa do dia'

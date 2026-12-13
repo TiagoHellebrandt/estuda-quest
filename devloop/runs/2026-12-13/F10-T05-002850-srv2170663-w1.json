@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F10-T05",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "030ff9b",
+  "at": "2026-12-13T00:28:50Z",
+  "wallSeconds": 33,
+  "agent": {
+    "turns": 20,
+    "costUsd": 1.2039680000000001,
+    "durationMs": 165647,
+    "inputTokens": 38,
+    "outputTokens": 15443,
+    "cacheReadTokens": 1332980,
+    "cacheWriteTokens": 78545,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 9,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: e2e Maestro precisa de emulador e build do Expo, o gate de e2e \u00e9 fr\u00e1gil, e `acceptance` est\u00e1 nulo.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 942,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1979,
+        "cpuSec": 22.0,
+        "seconds": 171,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 465,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 1953,
+        "cpuSec": 18.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 193,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1979,
+    "cpuSec": 52.0,
+    "sampleSeconds": 227,
+    "pressureAtStart": {
+      "memAvailMb": 10687,
+      "swapUsedMb": 0,
+      "load1": 2.59,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.11,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8862,
+      "swapUsedMb": 0,
+      "load1": 2.59,
+      "psiMemSome10": 11.69,
+      "psiCpuSome10": 35.14
+    }
+  }
+}

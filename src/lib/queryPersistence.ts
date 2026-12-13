@@ -6,8 +6,11 @@ import type { KeyValueStorage } from './storage';
 
 export const QUERY_STORAGE_KEY = 'estudaquest.queries';
 
-/** Só estas consultas vão para o disco: o bloco atual e o próximo, para responder sem internet. */
-const PERSISTED_ROOTS = new Set(['block']);
+/**
+ * Só estas consultas vão para o disco: o bloco atual e o próximo, para responder sem internet,
+ * e a flag da gamificação, que vale o último valor salvo.
+ */
+const PERSISTED_ROOTS = new Set(['block', 'flags']);
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function createQueryClient(options: { retry?: number } = {}): QueryClient {

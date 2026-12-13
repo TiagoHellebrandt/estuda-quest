@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F08-T04",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "21c7b33",
+  "at": "2026-12-13T01:47:05Z",
+  "wallSeconds": 44,
+  "agent": {
+    "turns": 36,
+    "costUsd": 1.7687482000000005,
+    "durationMs": 332742,
+    "inputTokens": 70,
+    "outputTokens": 20211,
+    "cacheReadTokens": 2946441,
+    "cacheWriteTokens": 96870,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 9,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: a paginated list page with a fixed own row and empty state, following the F08-T01 query pattern; acceptance is null, so it could drift toward hard.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 875,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2640,
+        "cpuSec": 38.0,
+        "seconds": 338,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 449,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 2141,
+        "cpuSec": 16.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 195,
+        "cpuSec": 1.0,
+        "seconds": 36,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2640,
+    "cpuSec": 65.0,
+    "sampleSeconds": 399,
+    "pressureAtStart": {
+      "memAvailMb": 10849,
+      "swapUsedMb": 0,
+      "load1": 0.81,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.43,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8664,
+      "swapUsedMb": 0,
+      "load1": 1.79,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 18.74
+    }
+  }
+}

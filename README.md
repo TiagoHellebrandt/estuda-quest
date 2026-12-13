@@ -2,15 +2,34 @@
 
 Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) Mobile da Estuda.com.
 
-**Etapa atual:** design system, protótipos (feitos no Claude Design, fora deste repositório) e spec aprovados. A
-implementação começa pelo devloop, na ordem do [SDD](docs/SDD.md).
+**Etapa atual:** design system, protótipos e spec aprovados; a implementação segue pelo devloop, na ordem do
+[SDD](docs/SDD.md).
 
 - [Design system](design-system/README.md)
 - [Requisitos do case](docs/REQUIREMENTS.md)
 - [Spec (SDD)](docs/SDD.md) e [dados e API simulada](docs/DATA-API.md)
 - [Decisões (ADR)](ADR.md)
 - [Registro do uso de IA](AI_LOG.md)
+- [Protótipos](#protótipos)
 - [Regras para a IA](CLAUDE.md)
+
+## Protótipos
+
+São 40 telas e estados, feitos no Claude Design e aprovados antes da spec. O protótipo é clicável, mas o link é
+privado: não há endereço público. Abaixo, nove telas do fluxo principal, em 390 × 844 (pasta
+[docs/prototype](docs/prototype)).
+
+| Boas-vindas | Mapa do dia | Questão aberta |
+|---|---|---|
+| ![Boas-vindas](docs/prototype/01-welcome.png) | ![Mapa do dia](docs/prototype/02-map.png) | ![Questão aberta](docs/prototype/03-question.png) |
+| **Errou: certa marcada** | **Dica da IA, só depois de errar** | **Resultado do bloco** |
+| ![Errou](docs/prototype/04-wrong-answer.png) | ![Dica depois de errar](docs/prototype/05-hint-after-wrong.png) | ![Resultado](docs/prototype/06-block-result.png) |
+| **Missões do dia** | **Ranking da semana** | **Sem internet** |
+| ![Missões](docs/prototype/07-daily-missions.png) | ![Ranking](docs/prototype/08-ranking.png) | ![Sem internet](docs/prototype/09-offline.png) |
+
+No resultado, o bloco perfeito com streak soma `(5 × 10 + 3 × 5) × 1,2 = 78`, a fórmula do [ADR](ADR.md) (decisão 2).
+O aviso de desempate do ranking é anterior à decisão final: vale a regra do [ADR](ADR.md) (decisão 3), quem chegou
+primeiro à pontuação.
 
 ## Escopo e extras
 
