@@ -566,3 +566,11 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## F07-T03 (2026-12-13)
+
+- `src/api/me.ts`: `ME_KEY` e `meQuery(http)`; toda feature que precisar do `GET /me` usa este (a do hint é `features/hint/hooks/useMe.ts`)
+- `HintStreamOptions.onQuota` avisa a cota no `start`; `useHint` grava no cache do `me` e invalida no fim; 429 vira o estado `limit`
+- `HintPanel` pede `onOpenPlan`; rota `Plan` (modal) com `features/hint/screens/PlanScreen`
+- Arquivos: src/api/{hintStream,me}.ts, src/features/hint, src/app/RootNavigator.tsx, src/lib/navigation.ts, src/content/pt-BR.ts
+- Commits: a183028 (vermelho), 9b0108a (verde). Gates: verify --quick verde
+- Para a F07-T04: offline sem `me` em cache o botão aparece sem contador (o `me` não vai para o disco)
