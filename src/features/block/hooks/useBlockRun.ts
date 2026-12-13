@@ -32,7 +32,8 @@ export function useBlockRun(block: Block) {
     const next = answerQuestion(block, current, {
       alternativeId,
       elapsedMs: Math.round(countdown.elapsedMs()),
-      // O multiplicador do streak entra com o /me (F08-T02); o servidor corrige sem piscar.
+      // TODO(F08-T02): ligar o streak do /me aqui. Até lá o otimista fica sem o multiplicador e
+      // o servidor corrige sem piscar.
       streakActive: false,
       leftApp: false,
     });

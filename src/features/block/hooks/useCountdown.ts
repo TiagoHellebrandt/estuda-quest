@@ -19,7 +19,9 @@ export function useCountdown(totalMs: number, resetKey: string, running: boolean
   }));
   const [now, setNow] = useState(run.startedAt);
 
-  // Questão nova: recomeça já neste render, sem mostrar o tempo da anterior.
+  // Questão nova: recomeça já neste render, sem mostrar o tempo da anterior. É o padrão do React
+  // de ajustar o estado quando a prop muda; num useEffect o tempo da questão anterior apareceria
+  // por um render.
   if (run.key !== resetKey) {
     const startedAt = clock.now();
     setRun({ key: resetKey, startedAt, stoppedAt: null });
