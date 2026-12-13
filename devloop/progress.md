@@ -839,3 +839,10 @@ REVIEW: FAIL
 - Commits: `d9a9e00` e `514b387` (vermelho, o segundo corrige um `render` sem `await`) → `0b0d724` (verde).
 - Gates: `verify --quick` GREEN (typecheck 3s, lint 5s, unit 11s, format 2s).
 - Aprendizados: `screen.root` no RNTL 14 é só o primeiro elemento hospedeiro; para varrer a tela inteira (irmãos, folhas por cima) use `screen.container`. Rodar sozinho um arquivo que monta o `AppRoot` deixa o Jest aberto (já acontecia no `gamificationGate.test.tsx`): use `timeout` + `--forceExit` localmente, nunca um pipe para `tail`, que esconde a saída até o fim. Em teste novo, a auditoria pede estilo via `StyleSheet.create` (o lint barra estilo inline).
+
+## 2026-12-13 - F09-T02 - mapa do PR #2 ligado no lugar da lista de baús (srv2170663/w2)
+
+- Feito: `src/features/map/components/DayMap.tsx` (corpo do `MapScreen` do PR #2, sem `Screen` nem título; o `MapScreen` da map agora é `Screen` + título + `DayMap`). A tela do mapa da feature block ganhou `renderMap` (`MapBoardRequest`: `blocksCompleted`, `avatar`, `onOpenChest`); `useMap` expõe `blocksCompleted` e `avatar` do `/me`. `MapRoute` no `RootNavigator` encaixa o `DayMap` (mesmo padrão do `BlockRoute` com a dica).
+- Testes: `src/app/map.test.tsx` (AppRoot + mock: baús aberto/liberado/trancado, abrir o bloco depois de andar); `a11y.test.tsx` entra pelo baú `mapText.chest(1, 'next')`. Commits `17e9c2f` (vermelho) → `daa3e5a` (verde).
+- Gates: `verify --quick` GREEN (typecheck 5s, lint 6s, unit 15s, format 3s), 466 testes.
+- Aprendizados: sem `renderMap` a lista P0 continua, e os testes da feature block seguem nela. Nos testes pelo `AppRoot`, prefira o baú 1 com o mock em `blocksCompleted = 0`: o personagem anda 150 ms por casa com timers reais, e baús longe passam do tempo do `findBy`. O label do baú do mapa é `mapText.chest(n, estado)` de `pt-BR.extras.ts`.
