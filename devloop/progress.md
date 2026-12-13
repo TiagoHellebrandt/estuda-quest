@@ -409,3 +409,12 @@ REVIEW: FAIL
 - Limite: o Maestro não rodou nesta máquina (sem Maestro, Java nem emulador). Falta rodar `npx expo run:android` + `npm run e2e` num aparelho
 - Aprendizado: quando a F06-T05 puser o baú no Mapa, o fluxo pode trocar o `openLink` pelo toque no baú; o teste do Maestro barra texto que não existe em pt-BR.ts
 - Aprendizado: o Maestro procura o texto também no accessibilityLabel; usar os labels de pt-BR.ts (ex.: "Entrar na conta") evita ambiguidade entre títulos e botões com o mesmo texto
+
+## F06-T06 (2026-12-13)
+
+- src/features/block/hooks/useLeftApp.ts: marca a questão quando o AppState vai para `background` com a questão aberta; recomeça pela chave da questão (mesmo padrão do useCountdown); questão já respondida não marca
+- useBlockRun passa `leftApp` ao calculatePoints (otimista sem os 5 de rapidez) e em `leftAppDuringQuestion` da fila; o mock já guardava o request em `db.answers`
+- BlockScreen mostra o aviso neutro (`texts.block.leftApp`) na questão marcada
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: para simular saída do app no Jest, `jest.spyOn(AppState, 'addEventListener')` guardando o listener e chamando com 'background' e 'active' dentro de `act`
+- Aprendizado: online, a resposta sai da fila logo depois do toque; o teste que quer o servidor confere `getMock().db.answers`, não a fila
