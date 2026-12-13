@@ -91,6 +91,6 @@ describe('Carregando o perfil (R13)', () => {
     expect(
       await screen.findByLabelText('Conquista bloqueada: Primeiro bloco perfeito'),
     ).toBeOnTheScreen();
-    expect(screen.queryByTestId('profile-skeleton')).toBeNull();
+    expect(screen.queryByTestId('profile-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });

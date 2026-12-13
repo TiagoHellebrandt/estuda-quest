@@ -78,6 +78,6 @@ describe('Carregando o ranking (R13)', () => {
     expectSkeletonNotSpinner('ranking-skeleton');
     release();
     expect(await screen.findByLabelText('1º lugar, Aluno 6, 120 pontos')).toBeOnTheScreen();
-    expect(screen.queryByTestId('ranking-skeleton')).toBeNull();
+    expect(screen.queryByTestId('ranking-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });

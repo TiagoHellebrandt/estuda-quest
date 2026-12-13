@@ -7,6 +7,7 @@ import { makeStyles } from '@/theme';
 import { Button, Screen, ScreenState, Text } from '@/ui';
 
 import { MissionCard } from '../components/MissionCard';
+import { MissionsSkeleton } from '../components/MissionsSkeleton';
 import { useMissions } from '../hooks/useMissions';
 
 type Props = NativeStackScreenProps<RootStackParams, 'Missions'>;
@@ -24,6 +25,7 @@ export function MissionsScreen({ navigation }: Props) {
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
+        skeleton={<MissionsSkeleton />}
         error={{ title: t.loadError, retryLabel: t.retry, onRetry: retry }}
       >
         <View style={styles.list}>

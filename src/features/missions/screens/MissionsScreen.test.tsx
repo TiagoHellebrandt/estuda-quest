@@ -106,6 +106,6 @@ describe('Carregando as missões (R13)', () => {
     expectSkeletonNotSpinner('missions-skeleton');
     release();
     expect(await screen.findByText(first.title)).toBeOnTheScreen();
-    expect(screen.queryByTestId('missions-skeleton')).toBeNull();
+    expect(screen.queryByTestId('missions-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });

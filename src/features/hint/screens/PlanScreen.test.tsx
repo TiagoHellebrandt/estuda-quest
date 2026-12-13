@@ -73,6 +73,6 @@ describe('Carregando o plano (R13)', () => {
     expectSkeletonNotSpinner('plan-skeleton');
     release();
     expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
-    expect(screen.queryByTestId('plan-skeleton')).toBeNull();
+    expect(screen.queryByTestId('plan-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });

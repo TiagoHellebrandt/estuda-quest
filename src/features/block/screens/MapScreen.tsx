@@ -5,6 +5,7 @@ import type { RootStackParams } from '@/lib/navigation';
 import { Button, Screen, ScreenState, Text } from '@/ui';
 
 import { ChestRow } from '../components/ChestRow';
+import { MapSkeleton } from '../components/MapSkeleton';
 import { useMap } from '../hooks/useMap';
 
 type Props = NativeStackScreenProps<RootStackParams, 'Map'>;
@@ -39,6 +40,7 @@ export function MapScreen({ navigation }: Props) {
       <ScreenState
         status={map.status}
         loadingLabel={texts.loading}
+        skeleton={<MapSkeleton />}
         error={{ title: texts.map.loadError, retryLabel: texts.map.retry, onRetry: map.retry }}
       >
         {map.chests.map((chest) => (

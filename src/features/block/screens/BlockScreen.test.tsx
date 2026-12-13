@@ -231,6 +231,6 @@ describe('Carregando o bloco (R13)', () => {
     release();
     const block = getMock().data.blocks.find((b) => b.index === 1)!;
     expect(await screen.findByText(block.questions[0].statement)).toBeOnTheScreen();
-    expect(screen.queryByTestId('block-skeleton')).toBeNull();
+    expect(screen.queryByTestId('block-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });

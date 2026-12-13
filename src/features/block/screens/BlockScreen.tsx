@@ -10,6 +10,7 @@ import { Screen, ScreenState, Text, Timer } from '@/ui';
 
 import { AlternativeButton, type AlternativeState } from '../components/AlternativeButton';
 import { AnswerFeedback } from '../components/AnswerFeedback';
+import { BlockSkeleton } from '../components/BlockSkeleton';
 import { useBlock } from '../hooks/useBlock';
 import { useBlockRun } from '../hooks/useBlockRun';
 
@@ -27,6 +28,7 @@ export function BlockScreen({ route, renderHint }: Props) {
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
+        skeleton={<BlockSkeleton />}
         error={{
           title: texts.block.loadError,
           retryLabel: texts.block.retry,

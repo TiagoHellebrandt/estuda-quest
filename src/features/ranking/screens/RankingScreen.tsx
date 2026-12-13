@@ -6,6 +6,7 @@ import { Button, Card, Screen, ScreenState, Text } from '@/ui';
 
 import { RankingList } from '../components/RankingList';
 import { RankingRow } from '../components/RankingRow';
+import { RankingSkeleton } from '../components/RankingSkeleton';
 import { useRanking } from '../hooks/useRanking';
 
 type Props = NativeStackScreenProps<RootStackParams, 'Ranking'>;
@@ -29,6 +30,7 @@ export function RankingScreen({ navigation }: Props) {
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
+        skeleton={<RankingSkeleton />}
         error={{
           title: texts.ranking.loadError,
           retryLabel: texts.ranking.retry,

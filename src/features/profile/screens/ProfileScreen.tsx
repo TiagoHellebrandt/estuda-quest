@@ -7,6 +7,7 @@ import { Button, Screen, ScreenState, Text } from '@/ui';
 import { AchievementBadges } from '../components/AchievementBadges';
 import { LevelCard } from '../components/LevelCard';
 import { OutfitCollection } from '../components/OutfitCollection';
+import { ProfileSkeleton } from '../components/ProfileSkeleton';
 import { useAchievements } from '../hooks/useAchievements';
 import { useLevel } from '../hooks/useLevel';
 
@@ -29,6 +30,7 @@ export function ProfileScreen({ navigation }: Props) {
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
+        skeleton={<ProfileSkeleton />}
         error={{
           title: texts.profile.loadError,
           retryLabel: texts.profile.retry,

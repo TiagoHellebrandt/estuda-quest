@@ -62,7 +62,8 @@ export function holdApiReads(): () => void {
 
 /** Carregando mostra o skeleton da tela (com o rótulo "Carregando", ocupado), nunca um spinner. */
 export function expectSkeletonNotSpinner(testID: string) {
-  expect(screen.getAllByTestId(testID).length).toBeGreaterThan(0);
+  // o skeleton fica fora da árvore de acessibilidade: a busca inclui os ocultos
+  expect(screen.getAllByTestId(testID, { includeHiddenElements: true }).length).toBeGreaterThan(0);
   expect(screen.getByLabelText(texts.loading)).toBeBusy();
   expect(JSON.stringify(screen.toJSON())).not.toContain('"type":"ActivityIndicator"');
 }

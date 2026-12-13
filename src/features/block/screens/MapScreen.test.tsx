@@ -100,6 +100,6 @@ describe('Carregando o mapa (R13)', () => {
     expectSkeletonNotSpinner('map-skeleton');
     release();
     expect(await screen.findByText('Baú 1')).toBeOnTheScreen();
-    expect(screen.queryByTestId('map-skeleton')).toBeNull();
+    expect(screen.queryByTestId('map-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });
