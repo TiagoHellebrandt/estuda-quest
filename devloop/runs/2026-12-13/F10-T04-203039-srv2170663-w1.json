@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F10-T04",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "fd3cf41",
+  "at": "2026-12-13T20:30:39Z",
+  "wallSeconds": 269,
+  "agent": {
+    "turns": 26,
+    "costUsd": 1.2544386000000003,
+    "durationMs": 161902,
+    "inputTokens": 46,
+    "outputTokens": 11586,
+    "cacheReadTokens": 1737593,
+    "cacheWriteTokens": 84377,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 2
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 15,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 4
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: integra o trabalho de outro PR com conflito de merge j\u00e1 registrado (F10-T06 falhou), sem crit\u00e9rios de aceite, e exige fidelidade visual ao prot\u00f3tipo)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 860,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2708,
+        "cpuSec": 50.0,
+        "seconds": 167,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 635,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 575,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 2746,
+        "cpuSec": 26.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 197,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2746,
+    "cpuSec": 93.0,
+    "sampleSeconds": 238,
+    "pressureAtStart": {
+      "memAvailMb": 10047,
+      "swapUsedMb": 0,
+      "load1": 1.59,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.17,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 7125,
+      "swapUsedMb": 0,
+      "load1": 3.05,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 18.23
+    }
+  }
+}
