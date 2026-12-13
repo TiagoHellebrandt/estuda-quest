@@ -791,7 +791,8 @@
       ],
       "notes": "timeUp e hintUnlocked no domínio (2 testes); BlockScreen com clock falso zera, marca errada, mostra Tempo esgotado e o gabarito, entra na fila com alternativeId vazio e o toque depois não conta; verify --quick verde",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:17:24Z"
     },
     {
       "id": "F06-T04",
