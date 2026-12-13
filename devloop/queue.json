@@ -1576,7 +1576,9 @@
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
         "Behavior changes come with tests; nothing the specs do not ask for."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-13T17:10:06Z"
     }
   ]
 }

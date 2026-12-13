@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "QC-02",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "24e13f4",
+  "at": "2026-12-13T17:10:06Z",
+  "wallSeconds": 48,
+  "agent": {
+    "turns": 72,
+    "costUsd": 3.7735787999999992,
+    "durationMs": 506398,
+    "inputTokens": 142,
+    "outputTokens": 44539,
+    "cacheReadTokens": 8322474,
+    "cacheWriteTokens": 152217,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 11,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: 39 mixed nits across several areas, each needing its own test-first step, and every gate must stay green)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 859,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2809,
+        "cpuSec": 142.0,
+        "seconds": 510,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 625,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 673,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2774,
+        "cpuSec": 22.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 196,
+        "cpuSec": 1.0,
+        "seconds": 35,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2809,
+    "cpuSec": 184.0,
+    "sampleSeconds": 576,
+    "pressureAtStart": {
+      "memAvailMb": 10456,
+      "swapUsedMb": 0,
+      "load1": 3.02,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 17.89,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 7093,
+      "swapUsedMb": 0,
+      "load1": 5.71,
+      "psiMemSome10": 3.66,
+      "psiCpuSome10": 65.48
+    }
+  }
+}
