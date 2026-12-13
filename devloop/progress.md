@@ -822,3 +822,11 @@ REVIEW: FAIL
 - Gates: `verify --quick` GREEN (typecheck 5s, lint 4s, unit 11s, format 2s).
 - Nits da revisão, sem mudança de código: o `LevelUpCelebration` só é montado com `status === 'signedIn'` (RootNavigator), então desmonta no logout e o nível visto zera na troca de aluno; o card `game` do aviso segue o mesmo padrão do aviso de conquista. A barra calculada pelo XP com o nível vindo do servidor continua como limite conhecido.
 - Aprendizado: os commits de uma tentativa descartada continuam no repositório local (`git cat-file -t <hash>`); os hashes estão no relatório em `devloop/reports/`. Trazer com `cherry-pick` um a um e rodar o teste antes de trazer o código.
+
+## 2026-12-13 - F10-T02 - conflito do wip resolvido com cherry-pick (srv2170663/w1)
+
+- Feito: skeleton com a forma de cada tela no `ScreenState` (prop `skeleton`): `MapSkeleton` e `BlockSkeleton` (block), `MissionsSkeleton`, `RankingSkeleton`, `ProfileSkeleton`, `PlanSkeleton` (hint). Medidas pelos tokens.
+- Retomada (MERGE CONFLICT): em vez de resolver dentro do `wip`, o branch voltou para `4bcb3cf` e os commits originais vieram por `git cherry-pick`: `14bfbc1` → `952cece` (teste, 6 vermelhos pelo motivo certo) e `c85a91a` → `8e837a4` (código). Conflitos no `ProfileScreen` e no teste dele: ficaram nível, roupas (F08-T06) e o skeleton; no AI_LOG, a linha da F10-T02 depois das da F08-T06.
+- Testes: um "Carregando ... (R13)" em cada teste de tela; helpers `holdApiReads()` e `expectSkeletonNotSpinner(testID)` em `test/utils.tsx`.
+- Gates: `verify --quick` GREEN (typecheck 3s, lint 4s, unit 10s, format 2s).
+- Aprendizado: o `Skeleton` do `src/ui` é oculto para a acessibilidade; no RNTL 14 o `queryByTestId` dele precisa de `{ includeHiddenElements: true }`, senão o "sumiu" passa sempre.
