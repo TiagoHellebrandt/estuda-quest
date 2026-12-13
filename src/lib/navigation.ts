@@ -27,6 +27,10 @@ export type RootStackParams = {
   PublicProfile: { userId: string };
   /** Seguidores e seguindo (S20); userId null = os do próprio aluno. */
   Follows: { userId: string | null; tab: 'followers' | 'following' };
+  /** Configurações (S21). */
+  Settings: undefined;
+  /** Notificações (S22), só tela. */
+  Notifications: undefined;
   /** Porta da feature flag desligada (S23). */
   GamificationUnavailable: undefined;
   /** Painel de falhas do mock (S24), escondido no toque longo do logo. */

@@ -30,6 +30,7 @@ import { ErrorBoundary, ScreenState } from '@/ui';
 import { CreateAvatarRoute } from './CreateAvatarRoute';
 import { FaultsRoute } from './FaultsRoute';
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
+import { NotificationsRoute, SettingsRoute } from './SettingsRoutes';
 import { FollowsRoute, PublicProfileRoute, SearchRoute } from './SocialRoutes';
 import { useStackScreenOptions } from './stackOptions';
 import { useGamificationFlag } from './useGamificationFlag';
@@ -183,6 +184,16 @@ export function RootNavigator() {
                 <Stack.Screen name="Search" component={SearchRoute} />
                 <Stack.Screen name="PublicProfile" component={PublicProfileRoute} />
                 <Stack.Screen name="Follows" component={FollowsRoute} />
+                <Stack.Screen
+                  name="Settings"
+                  component={SettingsRoute}
+                  options={{ presentation: 'modal' }}
+                />
+                <Stack.Screen
+                  name="Notifications"
+                  component={NotificationsRoute}
+                  options={{ presentation: 'modal' }}
+                />
               </>
             )
           ) : (

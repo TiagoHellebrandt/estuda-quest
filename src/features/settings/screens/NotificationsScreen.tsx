@@ -23,6 +23,7 @@ export type NotificationItem = {
 export type NotificationsScreenProps = {
   items: readonly NotificationItem[];
   onMarkAllRead: () => void;
+  onBack?: () => void;
 };
 
 const ICON: Record<NotificationKind, IconName> = {
@@ -33,7 +34,7 @@ const ICON: Record<NotificationKind, IconName> = {
 };
 
 // S22 Notificações: só a tela, com os avisos que quem chama passar.
-export function NotificationsScreen({ items, onMarkAllRead }: NotificationsScreenProps) {
+export function NotificationsScreen({ items, onMarkAllRead, onBack }: NotificationsScreenProps) {
   const styles = useStyles();
   const theme = useTheme();
   const unread = items.some((i) => !i.read);
@@ -81,6 +82,14 @@ export function NotificationsScreen({ items, onMarkAllRead }: NotificationsScree
           ))}
         </View>
       )}
+      {onBack ? (
+        <Button
+          variant="secondary"
+          label={settingsText.back}
+          accessibilityLabel={settingsText.back}
+          onPress={onBack}
+        />
+      ) : null}
     </Screen>
   );
 }

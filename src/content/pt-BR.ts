@@ -90,6 +90,8 @@ export const texts = {
     searchA11y: 'Abrir a pesquisa de alunos',
     follows: 'Seguidores e seguindo',
     followsA11y: 'Abrir os meus seguidores e quem eu sigo',
+    settings: 'Configurações',
+    settingsA11y: 'Abrir as configurações',
     loadError: 'Não deu para abrir o seu perfil',
     retry: 'Tentar de novo',
     back: 'Voltar',

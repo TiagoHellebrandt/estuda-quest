@@ -21,6 +21,8 @@ export type QueueStoreState = {
   fail: (answerId: string, now: number) => void;
   /** Totais vindos do servidor por outro caminho (GET /me), se forem mais novos. */
   setConfirmed: (totals: Totals) => void;
+  /** O aluno saiu da conta: fila e totais não passam para o próximo. */
+  reset: () => void;
 };
 
 const ZERO: Totals = { totalPoints: 0, weekPoints: 0, questionsAnswered: 0 };
@@ -31,6 +33,7 @@ export const createQueueStore = (storage: KeyValueStorage) =>
       (set) => ({
         queue: emptyQueue,
         totals: { confirmed: ZERO, pending: {} },
+        reset: () => set({ queue: emptyQueue, totals: { confirmed: ZERO, pending: {} } }),
         enqueue: (answer, points) =>
           set((s) => {
             if (s.queue.items.some((i) => i.answer.answerId === answer.answerId)) return s;

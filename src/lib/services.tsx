@@ -9,6 +9,7 @@ import type { CelebratedStore } from '@/store/celebrated';
 import type { QueueStore } from '@/store/queue';
 import type { QueueSender } from '@/store/queueSender';
 import type { SessionStore } from '@/store/session';
+import type { SettingsStore } from '@/store/settings';
 
 import type { Clock } from './clock';
 import type { Network } from './network';
@@ -27,6 +28,7 @@ export type Services = {
   sender: QueueSender;
   celebrated: CelebratedStore;
   avatarSetup: AvatarSetupStore;
+  settings: SettingsStore;
   /** Primeiro login de um aluno no aparelho abre o Criar avatar (S05). */
   avatarOnFirstLogin: boolean;
   network: Network;

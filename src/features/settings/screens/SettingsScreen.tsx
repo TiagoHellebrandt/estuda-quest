@@ -15,10 +15,22 @@ export type SettingsScreenProps = {
   onChange: (key: keyof SettingsValues, value: boolean) => void;
   onOpenPlan: () => void;
   onLogout: () => void;
+  onOpenNotifications?: () => void;
+  onBack?: () => void;
+  /** Sair agora perderia respostas na fila: a tela avisa. */
+  logoutBlocked?: boolean;
 };
 
 // S21 Configurações: só a tela; quem chama guarda os valores. Sem push de verdade.
-export function SettingsScreen({ values, onChange, onOpenPlan, onLogout }: SettingsScreenProps) {
+export function SettingsScreen({
+  values,
+  onChange,
+  onOpenPlan,
+  onLogout,
+  onOpenNotifications,
+  onBack,
+  logoutBlocked = false,
+}: SettingsScreenProps) {
   const styles = useStyles();
   return (
     <Screen scroll>
@@ -41,6 +53,15 @@ export function SettingsScreen({ values, onChange, onOpenPlan, onLogout }: Setti
           onChange={(v) => onChange('dailyMissions', v)}
         />
       </Card>
+      {onOpenNotifications ? (
+        <Button
+          variant="secondary"
+          icon="notifications-outline"
+          label={settingsText.openNotifications}
+          accessibilityLabel={settingsText.openNotifications}
+          onPress={onOpenNotifications}
+        />
+      ) : null}
 
       <Text variant="subtitle">{settingsText.appSection}</Text>
       <Card>
@@ -72,7 +93,20 @@ export function SettingsScreen({ values, onChange, onOpenPlan, onLogout }: Setti
           accessibilityLabel={settingsText.logout}
           onPress={onLogout}
         />
+        {logoutBlocked ? (
+          <Text accessibilityRole="alert" color="textSecondary">
+            {settingsText.logoutPending}
+          </Text>
+        ) : null}
       </View>
+      {onBack ? (
+        <Button
+          variant="secondary"
+          label={settingsText.back}
+          accessibilityLabel={settingsText.back}
+          onPress={onBack}
+        />
+      ) : null}
     </Screen>
   );
 }

@@ -42,6 +42,12 @@ export function ProfileScreen({ navigation }: Props) {
         accessibilityLabel={texts.profile.followsA11y}
         onPress={() => navigation.navigate('Follows', { userId: null, tab: 'followers' })}
       />
+      <Button
+        variant="secondary"
+        label={texts.profile.settings}
+        accessibilityLabel={texts.profile.settingsA11y}
+        onPress={() => navigation.navigate('Settings')}
+      />
       <ScreenState
         status={status}
         loadingLabel={texts.loading}

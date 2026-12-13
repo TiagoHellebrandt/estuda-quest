@@ -17,6 +17,7 @@ import { createCelebratedStore } from '@/store/celebrated';
 import { createQueueStore } from '@/store/queue';
 import { createQueueSender } from '@/store/queueSender';
 import { createSessionStore } from '@/store/session';
+import { createSettingsStore } from '@/store/settings';
 
 export type { Services };
 
@@ -88,6 +89,7 @@ export function createServices(deps: ServiceDeps): Services {
     sender,
     celebrated,
     avatarSetup: createAvatarSetupStore(deps.storage),
+    settings: createSettingsStore(deps.storage),
     avatarOnFirstLogin: deps.avatarOnFirstLogin ?? true,
     network: deps.network,
     clock,
