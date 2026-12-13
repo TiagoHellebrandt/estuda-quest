@@ -1063,3 +1063,10 @@ REVIEW: PASS
 QA: SKIPPED (QA disabled)
 ```
 - Next attempt: continues from the green work; it resolves the conflict on the new base.
+
+## 2026-12-13 - F10-T06 - wip desfeito de novo depois do conflito de merge (srv2170663/w1)
+
+- A revisão tinha passado; só o merge deu conflito. O harness trouxe tudo num `wip` (`cc7f0a0`). Feito: `git revert` do `wip` (`31c27e4`), `git cherry-pick` do teste (`fa06e82`; 4 testes vermelhos: sem o arquivo, "Cannot find module"; com um `polyfills.ts` vazio não commitado, `ReferenceError: BroadcastChannel is not defined`) e depois do código (`b3a8a51`). O AI_LOG, agora com merge union, entrou sem conflito; hashes trocados pelos deste branch no AI_LOG e nas notes do queue.json; `claimed: true`.
+- Arquivos: `mock/polyfills.test.ts`, `mock/polyfills.ts`, `index.ts`, `AI_LOG.md`, `devloop/queue.json`, `devloop/progress.md`.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npx jest mock/polyfills.test.ts` 4/4; `npx expo export --platform android` sem erro.
+- Aprendizado: com `AI_LOG.md merge=union` no `.gitattributes`, o cherry-pick do código não conflita mais; o caminho revert + cherry-pick continua o certo quando o `wip` junta teste e código.
