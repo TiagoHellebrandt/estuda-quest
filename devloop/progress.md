@@ -581,3 +581,33 @@ REVIEW: FAIL
 - Resolução: a rota `Plan` da F07-T03 fica dentro da flag ligada, junto de Map, Block e Result; `RootStackParams` tem `Plan` e `GamificationUnavailable`
 - Gates: verify --quick verde (typecheck, lint, 336 testes, format)
 - Para próximas tentativas: se vier outro `wip` com conflito, repetir o cherry-pick dos originais de origin/devloop/app/F08-T01
+
+## 2026-12-13T00:56:55Z - F07-T04 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit              8s  npx jest --ci  (queued 0s)
+PASS  format            1s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+Diff lido. Falta só conferir o histórico de commits contra a regra do teste primeiro.
+
+**Resultado: a revisão reprova a F07-T04, só por causa do histórico de commits.** O código está correto.
+
+**O que está certo:**
+- **Offline:** o `useHint` mostra a dica padrão sem chamar `hints.stream`. A cota não muda, e o teste confere isso no contador e no banco do mock. É exatamente o critério de aceite.
+- **Online, com a resposta ainda na fila:** o `awaitConfirmed` ouve a fila e a rede. A dica sai quando a resposta é confirmada. Se a rede cai durante a espera, entra a dica padrão. Se o aluno toca em Parar, a espera é cancelada.
+- **Testes:** os quatro casos testam comportamento de verdade e falhariam se o bug voltasse.
+- **Regras da arquitetura:** tudo dentro de `src/features/hint`, sem importar o interior de outra feature. O texto novo está em `pt-BR.ts` e o painel usa só componentes de `src/ui`.
+
+**O motivo da reprovação:** no branch, teste e código entraram juntos num único commit `wip` (`1d7d824`). O CLAUDE.md pede que o commit do teste venha antes do commit da regra, com histórico real. Os commits certos existem: `22c2198` (vermelho) e `3cabf13` (verde), em `origin/devloop/app/F07-T04`. Só que não estão no histórico deste branch. O próprio AI_LOG registra isso, e a F07-T01 já foi reprovada pelo mesmo motivo.
+
+**Como corrigir:** refazer o branch a partir de `3596b4e`, trazendo com `git cherry-pick` o `22c2198` e depois o `3cabf13`. Por último, um commit com os registros, resolvendo o conflito do AI_LOG como já foi feito. Na linha da F07-T04 no AI_LOG, citar esses hashes no lugar do `wip`.
+
+**Detalhes que não bloqueiam:**
+- O teste "Parar durante a espera" espera 20 ms de verdade com `setTimeout`. Basta deixar a fila de promises andar, o que é mais estável.
+- Quando a resposta já foi confirmada, a tela passa por "Esperando…" por um instante antes de ir para "Escrevendo…". Dá para conferir a fila antes de mostrar o estado de espera.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 312, "rule": "CLAUDE.md: Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash", "problem": "Teste e código da F07-T04 entraram juntos num único commit 'wip' (1d7d824). Os commits originais vermelho 22c2198 e verde 3cabf13 existem em origin/devloop/app/F07-T04, mas não no histórico deste branch, então o histórico integrado não mostra o teste antes da regra (o mesmo motivo que reprovou a F07-T01)", "fix": "Refazer o branch a partir de 3596b4e com git cherry-pick 22c2198 e depois 3cabf13, e então um commit com os registros (AI_LOG, progress, queue), resolvendo o conflito do AI_LOG como já foi feito; na linha da F07-T04 citar 22c2198 → 3cabf13 no lugar do wip"}], "nits": [{"file": "src/features/hint/components/HintPanel.test.tsx", "line": 265, "rule": "testes estáveis", "fix": "Trocar a espera real de 20 ms com setTimeout por deixar a fila de promises andar (ex.: await act(async () => {}))"}, {"file": "src/features/hint/hooks/useHint.ts", "line": 44, "rule": "sem piscar", "fix": "Conferir se a resposta ainda está na fila antes de mostrar o estado de espera, para a tela não passar por 'Esperando…' quando a resposta já foi confirmada"}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
