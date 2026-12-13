@@ -3,3 +3,4 @@
 - [003 F06-T02 — FAILED: red (work discarded)](003-F06-T02.md)
 - [004 F07-T01 — FAILED: red, base red (work kept on devloop/app/F07-T01 for a fix-forward)](004-F07-T01.md)
 - [005 F06-T02 — PASSED](005-F06-T02.md)
+- [006 F07-T01 — FAILED: red, base red (work kept on devloop/app/F07-T01 for a fix-forward)](006-F07-T01.md)
