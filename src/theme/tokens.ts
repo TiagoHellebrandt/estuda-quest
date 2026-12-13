@@ -54,6 +54,8 @@ export const palette = {
   'mapa.trilha': '#F3E3B5',
   'mapa.arvore': '#2F5D2A',
   'mapa.agua': '#4FA3D9',
+  'pixel.contorno': '#1D1530',
+  'pixel.brilho': '#F7FBFF',
 } as const;
 
 const color = {
@@ -140,13 +142,22 @@ const map = {
   water: palette['mapa.agua'],
 } as const;
 
-export type FontWeight = 400 | 700 | 900;
+// Pixel art dos ícones do jogo (o fogo do streak), das cores do protótipo.
+const pixel = {
+  outline: palette['pixel.contorno'],
+  light: palette['pixel.brilho'],
+  flame: palette['jogo.laranja'],
+  core: palette['jogo.amarelo'],
+} as const;
+
+export type FontWeight = 400 | 600 | 700 | 900;
 
 // No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
 // Os nomes são os do @expo-google-fonts/inter, carregados em ./fonts.
 export function fontFamily(weight: FontWeight | number, italic: boolean): string {
   if (weight >= 900) return italic ? 'Inter_900Black_Italic' : 'Inter_900Black';
   if (weight >= 700) return italic ? 'Inter_700Bold_Italic' : 'Inter_700Bold';
+  if (weight >= 600) return italic ? 'Inter_600SemiBold_Italic' : 'Inter_600SemiBold';
   return italic ? 'Inter_400Regular_Italic' : 'Inter_400Regular';
 }
 
@@ -174,6 +185,11 @@ const typography = {
   bodyStrong: textStyle(16, 700, 1.5),
   caption: textStyle(14, 400, 1.4),
   badge: textStyle(12, 900, 1.2, true),
+  headerTitle: textStyle(20, 700, 1.21),
+  headerLabel: textStyle(14, 700, 1.21),
+  counter: textStyle(15, 900, 1.21, true),
+  tab: textStyle(11, 600, 1.21),
+  tabActive: textStyle(11, 700, 1.21),
 } as const;
 
 export const tokens = {
@@ -181,6 +197,7 @@ export const tokens = {
   subject,
   avatar,
   map,
+  pixel,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
   radius: {
@@ -202,6 +219,25 @@ export const tokens = {
     gameBorder: 3,
     cardBorder: 1,
     cardGap: 16,
+    headerHeight: 64,
+    headerMargin: 12,
+    headerButton: 44,
+    bellButton: 40,
+    tabBarHeight: 76,
+    tabCenter: 56,
+    headerGap: 10,
+    sealGap: 5,
+    pointsGap: 6,
+    sealInset: 7,
+    sealPadding: 10,
+    pointsPaddingV: 5,
+    pointsPaddingH: 11,
+    diamond: 10,
+    flamePixel: 2.5,
+    tabBarPadding: 6,
+    tabGap: 3,
+    tabCenterGap: 2,
+    tabCenterRise: 22,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

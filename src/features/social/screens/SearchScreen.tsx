@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { socialText } from '../../../content/pt-BR.extras';
 import { makeStyles } from '../../../theme/makeStyles';
-import { Button } from '../../../ui/Button';
+import { GameHeader } from '../../../ui/GameHeader';
 import { Screen } from '../../../ui/Screen';
 import { ScreenState } from '../../../ui/ScreenState';
 import { Text } from '../../../ui/Text';
@@ -36,8 +36,15 @@ export function SearchScreen({
   const searching = query.trim().length > 0;
   const shown = status === 'ready' && results.length === 0 ? 'empty' : status;
   return (
-    <Screen scroll>
-      <Text variant="title">{socialText.searchTitle}</Text>
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={socialText.searchTitle}
+          back={onBack ? { accessibilityLabel: socialText.back, onPress: onBack } : undefined}
+        />
+      }
+    >
       <TextField
         label={socialText.searchLabel}
         value={query}
@@ -67,14 +74,6 @@ export function SearchScreen({
           </View>
         </ScreenState>
       )}
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={socialText.back}
-          accessibilityLabel={socialText.back}
-          onPress={onBack}
-        />
-      ) : null}
     </Screen>
   );
 }

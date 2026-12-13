@@ -6,6 +6,7 @@ import { formatNumber } from '../../../ui/AnimatedNumber';
 import { Avatar } from '../../../ui/Avatar';
 import { Badge } from '../../../ui/Badge';
 import { Button } from '../../../ui/Button';
+import { GameHeader } from '../../../ui/GameHeader';
 import { Screen } from '../../../ui/Screen';
 import { Text } from '../../../ui/Text';
 import { FollowButton } from '../components/FollowButton';
@@ -33,7 +34,15 @@ export function PublicProfileScreen({
   const styles = useStyles();
   const points = formatNumber(profile.weekPoints);
   return (
-    <Screen scroll>
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={socialText.profileTitle}
+          back={onBack ? { accessibilityLabel: socialText.back, onPress: onBack } : undefined}
+        />
+      }
+    >
       <View style={styles.hero}>
         <Avatar
           {...profile.avatar}
@@ -93,14 +102,6 @@ export function PublicProfileScreen({
           );
         })}
       </View>
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={socialText.back}
-          accessibilityLabel={socialText.back}
-          onPress={onBack}
-        />
-      ) : null}
     </Screen>
   );
 }

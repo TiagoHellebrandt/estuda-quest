@@ -30,7 +30,7 @@ async function logIn() {
   await type('Seu e-mail', DEMO_EMAIL);
   await type('Sua senha', DEMO_PASSWORD);
   await press('Entrar na conta');
-  expect(await header('Mapa do dia')).toBeOnTheScreen();
+  expect(await header('Mapa de hoje')).toBeOnTheScreen();
 }
 
 beforeEach(() => {

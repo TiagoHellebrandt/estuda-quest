@@ -13,7 +13,7 @@ import {
 } from '@/features/social/hooks/useSocial';
 import type { RootStackParams } from '@/lib/navigation';
 import { useMe } from '@/lib/useMe';
-import { Button, Screen, ScreenState } from '@/ui';
+import { GameHeader, Screen, ScreenState } from '@/ui';
 
 /** S18 ligada a GET /users?query=. */
 export function SearchRoute({ navigation }: NativeStackScreenProps<RootStackParams, 'Search'>) {
@@ -44,7 +44,15 @@ export function PublicProfileRoute({
 
   if (!profile) {
     return (
-      <Screen scroll>
+      <Screen
+        scroll
+        header={
+          <GameHeader
+            title={socialText.profileTitle}
+            back={{ accessibilityLabel: socialText.back, onPress: () => navigation.goBack() }}
+          />
+        }
+      >
         <ScreenState
           status={status}
           loadingLabel={socialText.loadingProfile}
@@ -58,12 +66,6 @@ export function PublicProfileRoute({
         >
           {null}
         </ScreenState>
-        <Button
-          variant="secondary"
-          label={socialText.back}
-          accessibilityLabel={socialText.back}
-          onPress={() => navigation.goBack()}
-        />
       </Screen>
     );
   }

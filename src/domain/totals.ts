@@ -18,6 +18,17 @@ export const isNewerTotals = (
   current: { questionsAnswered: number },
 ): boolean => incoming.questionsAnswered >= current.questionsAnswered;
 
+/**
+ * Totais do GET /me: entram só sem resposta pendente (o servidor pode já ter contado uma que ainda
+ * soma como otimista) e se não forem mais velhos que os confirmados.
+ */
+export function seedTotals(state: TotalsState, server: Totals): TotalsState {
+  const pending = Object.keys(state.pending).length > 0;
+  return pending || !isNewerTotals(server, state.confirmed)
+    ? state
+    : { ...state, confirmed: server };
+}
+
 export const addPending = (state: TotalsState, answerId: string, points: number): TotalsState => ({
   ...state,
   pending: { ...state.pending, [answerId]: points },

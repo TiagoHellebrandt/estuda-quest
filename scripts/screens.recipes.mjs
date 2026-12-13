@@ -70,18 +70,14 @@ export const RECIPES = {
   },
   missions: {
     prototype: 'Missoes',
-    steps: [...toMap, { tap: 'Abrir as missões do dia' }, { wait: 'Voltar para o mapa' }],
+    steps: [...toMap, { tap: 'Missões' }, { wait: 'Voltar para o mapa' }],
   },
   ranking: {
     prototype: 'RankingNovo',
-    steps: [...toMap, { tap: 'Abrir o ranking da semana' }, { wait: 'Lista do ranking da semana' }],
+    steps: [...toMap, { tap: 'Ranking' }, { wait: 'Lista do ranking da semana' }],
   },
   profile: {
     prototype: 'PerfilNovo',
-    steps: [
-      ...toMap,
-      { tap: 'Abrir o meu perfil com as conquistas' },
-      { wait: 'Abrir as configurações' },
-    ],
+    steps: [...toMap, { tap: 'Perfil' }, { wait: 'Abrir as configurações' }],
   },
 };

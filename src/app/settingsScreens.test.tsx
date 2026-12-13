@@ -30,13 +30,13 @@ async function logIn(email: string) {
   await type('Seu e-mail', email);
   await type('Sua senha', DEMO_PASSWORD);
   await press('Entrar na conta');
-  await header('Mapa do dia');
+  await header('Mapa de hoje');
 }
 
 async function openSettings(services: TestServices = createTestServices()) {
   const view = await render(<AppRoot services={services} />);
   await logIn(DEMO_EMAIL);
-  await press(texts.map.openProfileA11y);
+  await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.profile }));
   await header(texts.profile.title);
   await press(texts.profile.settingsA11y);
   await header(settingsText.title);

@@ -4,6 +4,7 @@ import { settingsText } from '../../../content/pt-BR.extras';
 import { makeStyles } from '../../../theme/makeStyles';
 import { Button } from '../../../ui/Button';
 import { Card } from '../../../ui/Card';
+import { GameHeader } from '../../../ui/GameHeader';
 import { Screen } from '../../../ui/Screen';
 import { Text } from '../../../ui/Text';
 import { SettingSwitch } from '../components/SettingSwitch';
@@ -33,9 +34,15 @@ export function SettingsScreen({
 }: SettingsScreenProps) {
   const styles = useStyles();
   return (
-    <Screen scroll>
-      <Text variant="title">{settingsText.title}</Text>
-
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={settingsText.title}
+          back={onBack ? { accessibilityLabel: settingsText.back, onPress: onBack } : undefined}
+        />
+      }
+    >
       <Text variant="subtitle">{settingsText.notificationsSection}</Text>
       <Card>
         <SettingSwitch
@@ -99,14 +106,6 @@ export function SettingsScreen({
           </Text>
         ) : null}
       </View>
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={settingsText.back}
-          accessibilityLabel={settingsText.back}
-          onPress={onBack}
-        />
-      ) : null}
     </Screen>
   );
 }

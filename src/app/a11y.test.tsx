@@ -36,7 +36,7 @@ async function openSignedIn() {
   const services = createTestServices();
   await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
   await openApp(services);
-  expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+  expect(await screen.findByRole('header', { name: 'Mapa de hoje' })).toBeOnTheScreen();
   await button(mapText.chest(1, 'next'));
   return services;
 }
@@ -97,22 +97,26 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     expectEveryActionAccessible();
   });
 
-  it('mapa, perfil, ranking e missões', async () => {
+  it('mapa, perfil, ranking, missões e conquistas', async () => {
     await openSignedIn();
     expectEveryActionAccessible();
+    const openTab = async (name: string) =>
+      fireEvent.press(await screen.findByRole('tab', { name }));
 
-    await fireEvent.press(await button('Abrir o meu perfil com as conquistas'));
+    await openTab('Perfil');
     expect(await screen.findByRole('header', { name: 'Meu perfil' })).toBeOnTheScreen();
     expectEveryActionAccessible();
-    await fireEvent.press(screen.getAllByRole('button', { name: 'Voltar para o mapa' })[0]);
 
-    await fireEvent.press(await button('Abrir o ranking da semana'));
+    await openTab('Ranking');
     await screen.findByLabelText('Lista do ranking da semana');
     expectEveryActionAccessible();
-    await fireEvent.press(screen.getAllByRole('button', { name: 'Voltar para o mapa' })[0]);
 
-    await fireEvent.press(await button('Abrir as missões do dia'));
+    await openTab('Missões');
     await screen.findAllByLabelText(/^Progresso de /);
+    expectEveryActionAccessible();
+
+    await openTab('Conquistas');
+    expect(await screen.findByRole('header', { name: 'Conquistas' })).toBeOnTheScreen();
     expectEveryActionAccessible();
   });
 

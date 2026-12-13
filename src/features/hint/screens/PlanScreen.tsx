@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import { texts } from '@/content/pt-BR';
 import { useMe } from '@/lib/useMe';
 import { makeStyles } from '@/theme';
-import { Button, Card, Screen, ScreenState, Text } from '@/ui';
+import { Card, GameHeader, Screen, ScreenState, Text } from '@/ui';
 
 import { HintCounter } from '../components/HintCounter';
 import { PlanSkeleton } from '../components/PlanSkeleton';
@@ -16,8 +16,15 @@ export function PlanScreen() {
   const status = query.data ? 'ready' : query.isError ? 'error' : 'loading';
 
   return (
-    <Screen scroll>
-      <Text variant="title">{texts.plan.title}</Text>
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={texts.plan.title}
+          back={{ accessibilityLabel: texts.plan.closeA11y, onPress: () => navigation.goBack() }}
+        />
+      }
+    >
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
@@ -45,12 +52,6 @@ export function PlanScreen() {
           </>
         ) : null}
       </ScreenState>
-      <Button
-        variant="secondary"
-        label={texts.plan.close}
-        accessibilityLabel={texts.plan.closeA11y}
-        onPress={() => navigation.goBack()}
-      />
     </Screen>
   );
 }

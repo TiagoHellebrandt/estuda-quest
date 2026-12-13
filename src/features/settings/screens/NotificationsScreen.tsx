@@ -7,6 +7,7 @@ import { useTheme } from '../../../theme/useTheme';
 import { Button } from '../../../ui/Button';
 import { EmptyState } from '../../../ui/EmptyState';
 import type { IconName } from '../../../ui/icons';
+import { GameHeader } from '../../../ui/GameHeader';
 import { Screen } from '../../../ui/Screen';
 import { Text } from '../../../ui/Text';
 
@@ -39,8 +40,15 @@ export function NotificationsScreen({ items, onMarkAllRead, onBack }: Notificati
   const theme = useTheme();
   const unread = items.some((i) => !i.read);
   return (
-    <Screen scroll>
-      <Text variant="title">{settingsText.notificationsTitle}</Text>
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={settingsText.notificationsTitle}
+          back={onBack ? { accessibilityLabel: settingsText.back, onPress: onBack } : undefined}
+        />
+      }
+    >
       {unread ? (
         <Button
           variant="ghost"
@@ -82,14 +90,6 @@ export function NotificationsScreen({ items, onMarkAllRead, onBack }: Notificati
           ))}
         </View>
       )}
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={settingsText.back}
-          accessibilityLabel={settingsText.back}
-          onPress={onBack}
-        />
-      ) : null}
     </Screen>
   );
 }

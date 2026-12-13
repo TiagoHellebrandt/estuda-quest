@@ -80,12 +80,6 @@ export function ProfileScreen({ navigation }: Props) {
         {level.data ? <OutfitCollection outfits={level.data.outfits} /> : null}
         {achievements.data ? <AchievementBadges unlocked={achievements.data} /> : null}
       </ScreenState>
-      <Button
-        variant="secondary"
-        label={texts.profile.back}
-        accessibilityLabel={texts.profile.backA11y}
-        onPress={() => navigation.goBack()}
-      />
     </Screen>
   );
 }

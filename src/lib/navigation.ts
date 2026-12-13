@@ -1,5 +1,17 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+
 // Rotas do app. Ficam em src/lib porque as telas (features) não importam src/app.
+/** As cinco abas, na ordem da barra. As telas delas navegam entre si pelo nome. */
+export type TabParams = Pick<
+  RootStackParams,
+  'Missions' | 'Ranking' | 'Map' | 'Achievements' | 'Profile'
+>;
+
 export type RootStackParams = {
+  /** A barra de abas; as outras telas abrem por cima dela. */
+  Tabs: NavigatorScreenParams<TabParams> | undefined;
+  /** Conquistas (S11), aba. */
+  Achievements: undefined;
   Welcome: undefined;
   /** signUpUnavailable: voltou do Criar conta, que não tem rota no contrato. */
   Login: { signUpUnavailable: boolean } | undefined;

@@ -20,7 +20,7 @@ async function signIn(services: TestServices) {
   await fireEvent.changeText(screen.getByLabelText('Seu e-mail'), DEMO_EMAIL);
   await fireEvent.changeText(screen.getByLabelText('Sua senha'), DEMO_PASSWORD);
   await fireEvent.press(screen.getByRole('button', { name: 'Entrar na conta' }));
-  await screen.findByRole('header', { name: 'Mapa do dia' });
+  await screen.findByRole('header', { name: 'Mapa de hoje' });
   return view;
 }
 
@@ -55,7 +55,7 @@ describe('sem internet', () => {
     reopened.network.set(false);
     setDeviceOnline(false);
     await render(<AppRoot services={reopened} />);
-    expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Mapa de hoje' })).toBeOnTheScreen();
     expect(screen.getByRole('alert', { name: BANNER })).toBeOnTheScreen();
   });
 });

@@ -10,7 +10,7 @@ const CHEST_STATE: Record<ChestState, string> = {
 };
 
 export const mapText = {
-  title: 'Mapa do dia',
+  title: 'Mapa de hoje',
   chestsTitle: 'Baús',
   chest: (index: number, state: ChestState) => `Baú ${index}, ${CHEST_STATE[state]}`,
   you: 'Seu personagem',
@@ -71,6 +71,8 @@ const ACHIEVEMENT_NAME = {
 
 export const socialText = {
   searchTitle: 'Pesquisar alunos',
+  profileTitle: 'Perfil',
+  followsTitle: 'Seguidores e seguindo',
   searchLabel: 'Apelido do aluno',
   searchHint: 'Digite um apelido para achar outros alunos.',
   searching: 'Buscando alunos',

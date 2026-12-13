@@ -2,8 +2,8 @@ import { View } from 'react-native';
 
 import { socialText } from '../../../content/pt-BR.extras';
 import { makeStyles } from '../../../theme/makeStyles';
-import { Button } from '../../../ui/Button';
 import { Chip } from '../../../ui/Chip';
+import { GameHeader } from '../../../ui/GameHeader';
 import { Screen } from '../../../ui/Screen';
 import { ScreenState } from '../../../ui/ScreenState';
 import { Text } from '../../../ui/Text';
@@ -44,7 +44,15 @@ export function FollowListScreen({
 }: FollowListScreenProps) {
   const styles = useStyles();
   return (
-    <Screen scroll>
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={socialText.followsTitle}
+          back={onBack ? { accessibilityLabel: socialText.back, onPress: onBack } : undefined}
+        />
+      }
+    >
       <View style={styles.tabs}>
         {TABS.map((t) => (
           <Chip
@@ -88,14 +96,6 @@ export function FollowListScreen({
           ))}
         </View>
       </ScreenState>
-      {onBack ? (
-        <Button
-          variant="secondary"
-          label={socialText.back}
-          accessibilityLabel={socialText.back}
-          onPress={onBack}
-        />
-      ) : null}
     </Screen>
   );
 }

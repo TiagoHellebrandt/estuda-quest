@@ -46,6 +46,7 @@ describe('tokens', () => {
       'acessivel',
       'avatar',
       'mapa',
+      'pixel',
     ] as const;
     for (const group of groups) {
       const names = Object.keys(node(`cor.${group}`)).filter((k) => !k.startsWith('$'));
@@ -169,6 +170,25 @@ describe('tokens', () => {
       gameBorder: 'medida.bordaJogo',
       cardBorder: 'medida.bordaCartao',
       cardGap: 'medida.cartaoGap',
+      headerHeight: 'medida.cabecalhoAltura',
+      headerMargin: 'medida.cabecalhoMargem',
+      headerButton: 'medida.botaoCabecalho',
+      bellButton: 'medida.sino',
+      tabBarHeight: 'medida.barraAbasAltura',
+      tabCenter: 'medida.abaCentral',
+      headerGap: 'medida.cabecalhoGap',
+      sealGap: 'medida.seloGap',
+      pointsGap: 'medida.pontosGap',
+      sealInset: 'medida.seloRecuo',
+      sealPadding: 'medida.seloMargem',
+      pointsPaddingV: 'medida.pontosVertical',
+      pointsPaddingH: 'medida.pontosHorizontal',
+      diamond: 'medida.losango',
+      flamePixel: 'medida.pixelFogo',
+      tabBarPadding: 'medida.abaRecuo',
+      tabGap: 'medida.abaGap',
+      tabCenterGap: 'medida.abaCentralGap',
+      tabCenterRise: 'medida.abaCentralSobe',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -186,6 +206,11 @@ describe('tokens', () => {
       bodyStrong: 'corpoForte',
       caption: 'apoio',
       badge: 'selo',
+      headerTitle: 'tituloCabecalho',
+      headerLabel: 'rotuloCabecalho',
+      counter: 'contador',
+      tab: 'aba',
+      tabActive: 'abaAtiva',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

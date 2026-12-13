@@ -53,7 +53,7 @@ describe('Boas-vindas e Entrar', () => {
     await renderApp();
     await goToLogin();
     await fillAndSubmit(DEMO_EMAIL, DEMO_PASSWORD);
-    expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Mapa de hoje' })).toBeOnTheScreen();
   });
 
   it('login errado mostra a mensagem e continua em Entrar', async () => {
@@ -78,7 +78,7 @@ describe('Boas-vindas e Entrar', () => {
     const services = await renderApp();
     await goToLogin();
     await fillAndSubmit(DEMO_EMAIL, DEMO_PASSWORD);
-    await screen.findByRole('header', { name: 'Mapa do dia' });
+    await screen.findByRole('header', { name: 'Mapa de hoje' });
     getMock().clock.advance(61 * 60 * 1000);
     getMock().db.refreshTokens.clear();
     let failure: unknown;

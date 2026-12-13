@@ -15,7 +15,7 @@ import { createTestServices, type TestServices } from '../../test/utils';
 import { AppRoot } from './AppRoot';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
-const MAP = 'Mapa do dia';
+const MAP = 'Mapa de hoje';
 
 const firstLoginServices = (options: Parameters<typeof createTestServices>[0] = {}) =>
   createTestServices({ ...options, avatarOnFirstLogin: true });

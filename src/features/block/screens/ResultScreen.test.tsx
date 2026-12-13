@@ -16,7 +16,7 @@ async function openResult(params: RootStackParams['Result']) {
   await renderWithServices(
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName="Result">
-        <Stack.Screen name="Map" component={MapStub} />
+        <Stack.Screen name="Tabs" component={MapStub} />
         <Stack.Screen name="Result" component={ResultScreen} initialParams={params} />
       </Stack.Navigator>
     </NavigationContainer>,

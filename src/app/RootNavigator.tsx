@@ -2,7 +2,6 @@ import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
-import { useCallback, type ComponentProps } from 'react';
 import { useStore } from 'zustand';
 
 import { texts } from '@/content/pt-BR';
@@ -11,21 +10,16 @@ import { RecoverPasswordScreen } from '@/features/auth/screens/RecoverPasswordSc
 import { SignUpScreen } from '@/features/auth/screens/SignUpScreen';
 import { WelcomeScreen } from '@/features/auth/screens/WelcomeScreen';
 import { BlockScreen } from '@/features/block/screens/BlockScreen';
-import { MapScreen } from '@/features/block/screens/MapScreen';
 import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { ChestReveal } from '@/features/map/components/ChestReveal';
-import { DayMap } from '@/features/map/components/DayMap';
-import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
 import { LevelUpCelebration } from '@/features/profile/components/LevelUpCelebration';
-import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
-import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { useMe } from '@/lib/useMe';
-import { ErrorBoundary, ScreenState } from '@/ui';
+import { ScreenState } from '@/ui';
 
 import { CreateAvatarRoute } from './CreateAvatarRoute';
 import { FaultsRoute } from './FaultsRoute';
@@ -33,7 +27,9 @@ import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
 import { NotificationsRoute, SettingsRoute } from './SettingsRoutes';
 import { FollowsRoute, PublicProfileRoute, SearchRoute } from './SocialRoutes';
 import { useStackScreenOptions } from './stackOptions';
+import { TabsNavigator } from './TabsNavigator';
 import { useGamificationFlag } from './useGamificationFlag';
+import { useScreenErrorLayout } from './useScreenErrorLayout';
 
 const Stack = createNativeStackNavigator<RootStackParams>();
 
@@ -51,20 +47,6 @@ export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block
       )}
       renderOpening={({ blockIndex, onDone }) => (
         <ChestReveal blockIndex={blockIndex} onDone={onDone} />
-      )}
-    />
-  );
-}
-
-/** O mapa do dia com toque para andar (F09): o progresso vem da feature block, o desenho da map. */
-export function MapRoute(props: NativeStackScreenProps<RootStackParams, 'Map'>) {
-  return (
-    <MapScreen
-      {...props}
-      // O DayMap passa o índice do baú tocado, mas só o baú seguinte ao último feito fica
-      // liberado: o openNext do MapScreen não precisa dele e o descarta de propósito.
-      renderMap={({ blocksCompleted, avatar, onOpenChest }) => (
-        <DayMap blocksCompleted={blocksCompleted} avatar={avatar} onOpenChest={onOpenChest} />
       )}
     />
   );
@@ -89,30 +71,6 @@ export function RecoverPasswordRoute({
 }: NativeStackScreenProps<RootStackParams, 'RecoverPassword'>) {
   return (
     <RecoverPasswordScreen onSubmit={() => undefined} onBack={() => navigation.popTo('Login')} />
-  );
-}
-
-// O tipo vem da própria prop do navegador (ScreenLayoutArgs do React Navigation), sem redeclarar.
-type ScreenLayout = NonNullable<ComponentProps<typeof Stack.Navigator>['screenLayout']>;
-
-/**
- * Um Error Boundary por rota (R13): vale para toda tela da pilha, inclusive as novas. O erro fica
- * preso na tela que quebrou e vai para o reporter com o nome da rota.
- */
-function useScreenErrorLayout() {
-  const { reporter } = useServices();
-  return useCallback<ScreenLayout>(
-    ({ route, children }) => (
-      <ErrorBoundary
-        name={route.name}
-        title={texts.screenError.title}
-        retryLabel={texts.screenError.retry}
-        onError={reporter.report}
-      >
-        {children}
-      </ErrorBoundary>
-    ),
-    [reporter],
   );
 }
 
@@ -164,7 +122,7 @@ export function RootNavigator() {
               <Stack.Screen name="CreateAvatar" component={CreateAvatarRoute} />
             ) : (
               <>
-                <Stack.Screen name="Map" component={MapRoute} />
+                <Stack.Screen name="Tabs" component={TabsNavigator} />
                 <Stack.Screen
                   name="Block"
                   component={BlockRoute}
@@ -180,9 +138,6 @@ export function RootNavigator() {
                   component={PlanScreen}
                   options={{ presentation: 'modal' }}
                 />
-                <Stack.Screen name="Profile" component={ProfileScreen} />
-                <Stack.Screen name="Ranking" component={RankingScreen} />
-                <Stack.Screen name="Missions" component={MissionsScreen} />
                 <Stack.Screen name="Search" component={SearchRoute} />
                 <Stack.Screen name="PublicProfile" component={PublicProfileRoute} />
                 <Stack.Screen name="Follows" component={FollowsRoute} />

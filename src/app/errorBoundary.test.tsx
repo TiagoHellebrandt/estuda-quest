@@ -35,7 +35,7 @@ async function openRanking(): Promise<TestServices> {
   const services = createTestServices();
   await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
   await render(<AppRoot services={services} />);
-  await fireEvent.press(await button(texts.map.openRankingA11y));
+  await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.ranking }));
   return services;
 }
 
@@ -60,15 +60,13 @@ describe('Error Boundary por rota (R13)', () => {
     expect(services.reporter.report).toHaveBeenCalledWith(...reported('ranking', 'Ranking'));
   });
 
-  it('as outras telas seguem funcionando: o mapa responde e as missões abrem', async () => {
+  it('as outras telas seguem funcionando: a barra de abas responde e as missões abrem', async () => {
     mockBroken.ranking = true;
     await openRanking();
     await screen.findByRole('alert');
 
-    // o mapa continua montado embaixo da tela que quebrou, e os atalhos dele respondem
-    await fireEvent.press(
-      screen.getByRole('button', { name: texts.map.openMissionsA11y, includeHiddenElements: true }),
-    );
+    // a barra de abas continua de pé com a tela quebrada, e as outras abas respondem
+    await fireEvent.press(screen.getByRole('tab', { name: texts.tabs.missions }));
     expect(await screen.findAllByLabelText(/^Progresso de /)).not.toHaveLength(0);
   });
 

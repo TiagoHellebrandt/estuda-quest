@@ -41,8 +41,8 @@ async function openProfile() {
   await type('Seu e-mail', DEMO_EMAIL);
   await type('Sua senha', DEMO_PASSWORD);
   await press('Entrar na conta');
-  await header('Mapa do dia');
-  await press(texts.map.openProfileA11y);
+  await header('Mapa de hoje');
+  await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.profile }));
   await header(texts.profile.title);
 }
 

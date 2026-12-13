@@ -35,12 +35,12 @@ describe('porta da gamificação (S23)', () => {
     getMock().flags = { gamification: false };
     await signIn(createTestServices());
     expect(await screen.findByRole('header', { name: UNAVAILABLE })).toBeOnTheScreen();
-    expect(screen.queryByRole('header', { name: 'Mapa do dia' })).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Mapa de hoje' })).toBeNull();
   });
 
   it('flag ligada abre o mapa', async () => {
     await signIn(createTestServices());
-    expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Mapa de hoje' })).toBeOnTheScreen();
     expect(screen.queryByRole('header', { name: UNAVAILABLE })).toBeNull();
   });
 
@@ -48,7 +48,7 @@ describe('porta da gamificação (S23)', () => {
     server.use(http.get(`${API_URL}/flags`, () => HttpResponse.error()));
     await signIn(createTestServices());
     expect(await screen.findByRole('header', { name: UNAVAILABLE })).toBeOnTheScreen();
-    expect(screen.queryByRole('header', { name: 'Mapa do dia' })).toBeNull();
+    expect(screen.queryByRole('header', { name: 'Mapa de hoje' })).toBeNull();
   });
 
   it('"Tentar de novo" busca a flag outra vez', async () => {
@@ -57,20 +57,20 @@ describe('porta da gamificação (S23)', () => {
     await screen.findByRole('header', { name: UNAVAILABLE });
     getMock().flags = { gamification: true };
     await fireEvent.press(screen.getByRole('button', { name: 'Buscar a gamificação de novo' }));
-    expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Mapa de hoje' })).toBeOnTheScreen();
   });
 
   it('vale o último valor salvo quando o servidor não responde', async () => {
     const secure = createMemorySecureStorage();
     const storage = createMemoryStorage();
     const first = await signIn(createTestServices({ secure, storage }));
-    await screen.findByRole('header', { name: 'Mapa do dia' });
+    await screen.findByRole('header', { name: 'Mapa de hoje' });
     await waitFor(async () => expect(await storage.getItem(QUERY_STORAGE_KEY)).toMatch('flags'));
     first.unmount();
 
     server.use(http.get(`${API_URL}/flags`, () => HttpResponse.error()));
     await render(<AppRoot services={createTestServices({ secure, storage })} />);
-    expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Mapa de hoje' })).toBeOnTheScreen();
     expect(screen.queryByRole('header', { name: UNAVAILABLE })).toBeNull();
   });
 });

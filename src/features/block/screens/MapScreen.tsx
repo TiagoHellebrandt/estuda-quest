@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { texts } from '@/content/pt-BR';
 import type { Avatar } from '@/domain/schemas';
 import type { RootStackParams } from '@/lib/navigation';
-import { Button, Screen, ScreenState, Text } from '@/ui';
+import { useGameSeals } from '@/store/useGameSeals';
+import { GameHeader, Screen, ScreenState } from '@/ui';
 
 import { ChestRow } from '../components/ChestRow';
 import { MapSkeleton } from '../components/MapSkeleton';
@@ -24,34 +25,28 @@ type Props = NativeStackScreenProps<RootStackParams, 'Map'> & {
 };
 
 /**
- * S06 Mapa do dia. O perfil, o ranking e as missões abrem por aqui até as abas.
+ * S06 Mapa do dia, a aba do meio.
  */
 export function MapScreen({ navigation, renderMap }: Props) {
   const map = useMap();
+  const seals = useGameSeals();
   return (
-    <Screen scroll>
-      {/* Com a sessão aberta, o título faz as vezes do logo: o toque longo abre o painel (S24). */}
-      <Text variant="title" onLongPress={() => navigation.navigate('Faults')}>
-        {texts.map.title}
-      </Text>
-      <Button
-        variant="secondary"
-        label={texts.map.openProfile}
-        accessibilityLabel={texts.map.openProfileA11y}
-        onPress={() => navigation.navigate('Profile')}
-      />
-      <Button
-        variant="secondary"
-        label={texts.map.openRanking}
-        accessibilityLabel={texts.map.openRankingA11y}
-        onPress={() => navigation.navigate('Ranking')}
-      />
-      <Button
-        variant="secondary"
-        label={texts.map.openMissions}
-        accessibilityLabel={texts.map.openMissionsA11y}
-        onPress={() => navigation.navigate('Missions')}
-      />
+    <Screen
+      scroll
+      header={
+        // Com a sessão aberta, o título faz as vezes do logo: o toque longo abre o painel (S24).
+        <GameHeader
+          title={texts.map.title}
+          titleStyle="label"
+          onTitleLongPress={() => navigation.navigate('Faults')}
+          bell={{
+            accessibilityLabel: texts.header.notifications,
+            onPress: () => navigation.navigate('Notifications'),
+          }}
+          {...seals}
+        />
+      }
+    >
       <ScreenState
         status={map.status}
         loadingLabel={texts.loading}

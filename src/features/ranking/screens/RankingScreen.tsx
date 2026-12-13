@@ -1,8 +1,9 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { texts } from '@/content/pt-BR';
+import { socialText } from '@/content/pt-BR.extras';
 import type { RootStackParams } from '@/lib/navigation';
-import { Button, Card, Screen, ScreenState, Text } from '@/ui';
+import { Card, GameHeader, Screen, ScreenState, Text } from '@/ui';
 
 import { RankingList } from '../components/RankingList';
 import { RankingRow } from '../components/RankingRow';
@@ -24,8 +25,18 @@ export function RankingScreen({ navigation }: Props) {
       : 'loading';
 
   return (
-    <Screen>
-      <Text variant="title">{texts.ranking.title}</Text>
+    <Screen
+      header={
+        <GameHeader
+          title={texts.ranking.title}
+          spacer
+          search={{
+            accessibilityLabel: socialText.searchTitle,
+            onPress: () => navigation.navigate('Search'),
+          }}
+        />
+      }
+    >
       <Text color="textSecondary">{texts.ranking.week}</Text>
       <ScreenState
         status={status}
@@ -63,12 +74,6 @@ export function RankingScreen({ navigation }: Props) {
           </Card>
         )
       ) : null}
-      <Button
-        variant="secondary"
-        label={texts.ranking.back}
-        accessibilityLabel={texts.ranking.backA11y}
-        onPress={() => navigation.goBack()}
-      />
     </Screen>
   );
 }

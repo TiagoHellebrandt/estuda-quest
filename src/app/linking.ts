@@ -12,7 +12,7 @@ export const SCHEME = 'estudaquest';
  */
 export const linking: LinkingOptions<RootStackParams> = {
   prefixes: [`${SCHEME}://`],
-  config: { screens: { Block: 'block', Profile: 'profile' } },
+  config: { screens: { Block: 'block', Tabs: { screens: { Profile: 'profile' } } } },
   getStateFromPath(path, options) {
     const state = getStateFromPath(path, options);
     if (!state) return state;

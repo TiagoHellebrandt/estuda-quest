@@ -1,0 +1,17 @@
+// Os ícones de traço dos protótipos (docs/prototype/source), no quadro 24 × 24.
+export const GAME_ICONS = {
+  missions: [
+    'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  ],
+  ranking: ['M5 20V10h4v10M10 20V4h4v16M15 20v-7h4v7'],
+  chest: ['M3 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v9H3z', 'M3 12h18M10.5 12v3h3v-3'],
+  achievements: [
+    'M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3',
+  ],
+  profile: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
+  bell: ['M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'],
+  back: ['M15 5l-7 7 7 7'],
+  search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3'],
+} as const;
+
+export type GameIconName = keyof typeof GAME_ICONS;

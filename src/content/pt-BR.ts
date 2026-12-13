@@ -27,14 +27,20 @@ export const texts = {
     signUpUnavailable:
       'Nesta versão de demonstração a conta não é criada. Entre com a conta de demonstração.',
   },
+  tabs: {
+    missions: 'Missões',
+    ranking: 'Ranking',
+    map: 'Mapa',
+    achievements: 'Conquistas',
+    profile: 'Perfil',
+  },
+  header: {
+    notifications: 'Notificações',
+    streakA11y: (days: number) => `Streak de ${days} ${days === 1 ? 'dia' : 'dias'}`,
+    backToProfile: 'Voltar para o perfil',
+  },
   map: {
-    title: 'Mapa do dia',
-    openProfile: 'Ver meu perfil',
-    openProfileA11y: 'Abrir o meu perfil com as conquistas',
-    openRanking: 'Ver ranking',
-    openRankingA11y: 'Abrir o ranking da semana',
-    openMissions: 'Missões do dia',
-    openMissionsA11y: 'Abrir as missões do dia',
+    title: 'Mapa de hoje',
     chest: (n: number) => `Baú ${n}`,
     opened: 'Aberto',
     tapToOpen: 'Toque para abrir',
@@ -58,14 +64,11 @@ export const texts = {
     refreshA11y: 'Atualizar o ranking',
     loadError: 'Não deu para abrir o ranking',
     retry: 'Tentar de novo',
-    back: 'Voltar',
-    backA11y: 'Voltar para o mapa',
   },
   missions: {
     title: 'Missões do dia',
     loadError: 'Não deu para abrir as missões',
     retry: 'Tentar de novo',
-    back: 'Voltar',
     backA11y: 'Voltar para o mapa',
     progress: (value: number, target: number) => `${value} de ${target}`,
     progressA11y: (title: string, value: number, target: number) =>
@@ -94,8 +97,6 @@ export const texts = {
     settingsA11y: 'Abrir as configurações',
     loadError: 'Não deu para abrir o seu perfil',
     retry: 'Tentar de novo',
-    back: 'Voltar',
-    backA11y: 'Voltar para o mapa',
     level: (level: number) => `Nível ${level}`,
     xp: (current: number, needed: number) => `${current} de ${needed} XP`,
     xpA11y: (level: number, current: number, needed: number) =>
@@ -117,6 +118,8 @@ export const texts = {
   },
   achievements: {
     title: 'Conquistas',
+    loadError: 'Não deu para abrir as conquistas',
+    retry: 'Tentar de novo',
     names: {
       FIRST_PERFECT_BLOCK: 'Primeiro bloco perfeito',
       STREAK_7: '7 dias de streak',

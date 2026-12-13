@@ -42,10 +42,8 @@ describe('Mapa do dia com toque para andar (S06, F09)', () => {
     expect(screen.getByTestId('map-board', { includeHiddenElements: true })).toBeOnTheScreen();
     // a lista de baús da versão P0 saiu
     expect(screen.queryByRole('button', { name: /^Abrir o baú/ })).toBeNull();
-    // os atalhos do mapa continuam
-    expect(
-      screen.getByRole('button', { name: 'Abrir o meu perfil com as conquistas' }),
-    ).toBeOnTheScreen();
+    // os outros destinos ficam na barra de abas
+    expect(screen.getByRole('tab', { name: 'Perfil' })).toBeOnTheScreen();
   });
 
   it('tocar no baú liberado leva o personagem até ele e abre o bloco do servidor', async () => {

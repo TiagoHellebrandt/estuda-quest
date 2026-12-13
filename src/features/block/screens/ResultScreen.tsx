@@ -27,7 +27,7 @@ export function ResultScreen({ route, navigation }: Props) {
       <Button
         label={texts.result.backToMap}
         accessibilityLabel={texts.result.backToMap}
-        onPress={() => navigation.popTo('Map')}
+        onPress={() => navigation.popTo('Tabs', { screen: 'Map' })}
       />
     </Screen>
   );

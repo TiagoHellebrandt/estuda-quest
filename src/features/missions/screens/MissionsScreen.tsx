@@ -3,8 +3,9 @@ import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
 import type { RootStackParams } from '@/lib/navigation';
+import { useGameSeals } from '@/store/useGameSeals';
 import { makeStyles } from '@/theme';
-import { Button, Icon, Screen, ScreenState, Text } from '@/ui';
+import { GameHeader, Icon, Screen, ScreenState, Text } from '@/ui';
 
 import { MissionCard } from '../components/MissionCard';
 import { MissionsSkeleton } from '../components/MissionsSkeleton';
@@ -18,10 +19,20 @@ export function MissionsScreen({ navigation }: Props) {
   const { items, isError, retry, claim, claimingId, failure } = useMissions();
   const status = items ? 'ready' : isError ? 'error' : 'loading';
   const t = texts.missions;
+  const seals = useGameSeals();
 
   return (
-    <Screen scroll>
-      <Text variant="title">{t.title}</Text>
+    <Screen
+      scroll
+      header={
+        <GameHeader
+          title={t.title}
+          titleStyle="label"
+          back={{ accessibilityLabel: t.backA11y, onPress: () => navigation.navigate('Map') }}
+          {...seals}
+        />
+      }
+    >
       <ScreenState
         status={status}
         loadingLabel={texts.loading}
@@ -47,12 +58,6 @@ export function MissionsScreen({ navigation }: Props) {
           </Text>
         </View>
       ) : null}
-      <Button
-        variant="secondary"
-        label={t.back}
-        accessibilityLabel={t.backA11y}
-        onPress={() => navigation.goBack()}
-      />
     </Screen>
   );
 }
