@@ -80,4 +80,14 @@ describe('Missões do dia (S12)', () => {
     // o /me é buscado de novo depois do resgate: espera terminar antes de fechar o teste
     await waitFor(() => expect(services.queryClient.isFetching()).toBe(0));
   });
+
+  it('missão padrão concluída mostra o progresso, mas não oferece resgate que o servidor recusaria', async () => {
+    getMock().faults.set('missionsInvalid', 'on');
+    demoUser().today = { day: DAY, answered: 40, correct: 30, fastCorrect: 15, blocksCompleted: 4 };
+    await open();
+    expect(
+      await screen.findByLabelText('Progresso de Responda 10 questões: 10 de 10'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: /Resgatar/ })).toBeNull();
+  });
 });
