@@ -1060,7 +1060,8 @@
       ],
       "notes": "724fdf8 (vermelho) -> cb0923d: toCelebrate no domínio, store celebrated persistido marcado antes de animar, S11 por cima das telas e selos no perfil; 4 testes da celebração (replayed, 500+retry, reabrir) e 2 dos selos verdes; verify --quick GREEN",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T01:39:05Z"
     },
     {
       "id": "F08-T04",
