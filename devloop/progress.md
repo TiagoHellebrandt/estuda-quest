@@ -1269,3 +1269,22 @@ REVIEW: FAIL
 - Arquivos: `src/features/map/logic/trailMap.ts` (+teste), `components/{DayMap,MapBoard,MissionsPeek,PixelSprite,trailScenery}`, `hooks/useWalker.ts` (`face`), `src/ui/Screen.tsx` (`overlayHeader`), `src/features/block/screens/MapScreen.tsx`, `src/app/MapRoute.tsx`, tokens (`cor.mapa.*`, `medida.mapa*`, 4 estilos, 2 sombras), `generate_preview.py` (par da trilha no xadrez).
 - Gates: verify --quick verde. `npm run screens -- map` ok.
 - Aprendizados: `cor.mapa.trilha` tem de ficar a 3:1 da grama (teste em tokens.test.ts), então é o contorno da trilha, não a areia; o `DAY_MAP` antigo ficou só com os testes dele. Para ver baús feitos no print, troque `blocksCompleted` do demo em `mock/core/db.ts` só localmente e desfaça. Texto aninhado em `<Text>` quebra `getByText` do pedaço: use irmãos numa linha.
+
+## 2026-12-13T22:52:49Z - F13-T06 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w2, red, work kept on devloop/app/F13-T06 for a fix-forward)
+```
+PASS  format            3s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+Revisão pronta: **REVIEW: FAIL**, por um ponto só, a fonte do topo.
+
+O código está bom. O teste veio antes, em commit próprio (`e110b98`, depois `d199c2f`). `pointsBreakdown` é função pura no domínio e tem teste. As telas usam só `@/ui` e tokens. "Confirmado pelo servidor" só aparece quando nenhuma resposta do bloco está na fila, e o teste confere isso. As conquistas novas saem da diferença com `celebratedBefore`. Labels e 48 dp passam no teste de a11y. A divisão da story (S11 foi para a F13-T06b) está registrada na fila e no AI_LOG.
+
+No lado a lado com `Resultado.png`:
+- **Fonte do topo (bloqueia):** "BAÚ 1 · QUÍMICA" sai em Inter negrito. No protótipo é Pixelify Sans, fina e pixelada (`class="pxf"`, 16px, `letter-spacing:.04em`). O critério da story só aceita diferença por contraste, 48 dp ou label. "A fonte não está no app" não entra nisso, e ela pode entrar pelo `@expo-google-fonts/pixelify-sans`, que roda no Expo Go.
+- **Selo "+50 XP" virou "Nível 1" (não bloqueia):** o contrato não dá XP por bloco, e o AI_LOG explica. Vai como nit: dá para manter o texto do protótipo, "Nível N: X de Y XP. Faltam Z…".
+- **Confete (não bloqueia):** no protótipo ele é animado (`@keyframes conf`), e o CLAUDE.md deixa animação como extra.
+- **Personagem e valores (não bloqueiam):** vêm dos dados reais (avatar do `/me`, pontos do bloco).
+
+{"blocking": [{"file": "src/features/block/screens/ResultScreen.tsx", "line": 43, "rule": "Fidelidade visual ao protótipo (critério da story: diferença só por contraste, 48 dp ou label)", "problem": "O topo 'BAÚ N · DISCIPLINA' usa Inter negrito (variante chestLabel). No protótipo é Pixelify Sans fina e pixelada (Resultado.dc.html linha 22, class pxf, 16px, letter-spacing .04em). Essa diferença aparece no lado a lado, e o motivo dado no AI_LOG ('a Pixelify Sans não está no app') não está entre as exceções da story.", "fix": "Adicionar a Pixelify Sans com npx expo install @expo-google-fonts/pixelify-sans expo-font (roda no Expo Go), criar um token de família ou tipografia com origem 'protótipo' em design-system/tokens.json e generate_preview.py, usar esse token na variante chestLabel e gerar de novo npm run screens -- result."}], "nits": [{"file": "src/features/block/screens/ResultScreen.tsx", "line": 170, "rule": "Fidelidade de texto ao protótipo", "fix": "O protótipo diz 'Nível 4: 460 de 500 XP. Faltam 40…'. Como o selo +XP não tem dado, manter 'Nível N:' no começo da frase, para o texto ficar igual ao do protótipo."}, {"file": "src/ui/Button.tsx", "line": 129, "rule": "Cor só por token", "fix": "Trocar o literal 'transparent' por um token de cor, se o theme tiver um."}, {"file": ".maestro/block-flow.yaml", "line": 32, "rule": "touches da story", "fix": "O arquivo e __tests__/maestro.test.ts ficaram fora do touches. Está anotado no AI_LOG; incluir os dois no touches da fila."}, {"file": "src/features/block/screens/ResultScreen.tsx", "line": 87, "rule": "UX", "fix": "'Voltar ao mapa' e 'Voltar à trilha' fazem a mesma navegação. Conferir se o protótipo pede destinos diferentes."}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.

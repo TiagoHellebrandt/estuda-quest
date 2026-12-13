@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T06",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "60ca516",
+  "at": "2026-12-13T22:52:49Z",
+  "wallSeconds": 1200,
+  "agent": {
+    "turns": 93,
+    "costUsd": 5.6695709999999995,
+    "durationMs": 1063986,
+    "inputTokens": 176,
+    "outputTokens": 60414,
+    "cacheReadTokens": 14045855,
+    "cacheWriteTokens": 206427,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: two areas, pixel-art fidelity to prototype (visual gate), reuses personagem and streak, depends on F13-T01/T02`)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1048,
+        "cpuSec": 37.6,
+        "seconds": 21,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3596,
+        "cpuSec": 792.5,
+        "seconds": 1062,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 390,
+        "cpuSec": 5.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 2045,
+        "cpuSec": 13.5,
+        "seconds": 90,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3596,
+    "cpuSec": 848.6,
+    "sampleSeconds": 1179,
+    "pressureAtStart": {
+      "memAvailMb": 6307,
+      "swapUsedMb": 1187,
+      "load1": 3.25,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2375,
+      "swapUsedMb": 5189,
+      "load1": 23.14
+    }
+  }
+}
