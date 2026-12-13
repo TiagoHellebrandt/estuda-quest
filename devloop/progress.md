@@ -360,3 +360,12 @@ BASE RED: gate(s) lint typecheck unit also fail on the integration base d0d71701
 - test/utils.tsx: `createTestServices({ clock })` para o relógio falso nas telas
 - Gates: verify --quick verde (typecheck, lint, unit, format)
 - Aprendizado: para testar timer de tela, injetar o clock em vez de `jest.useFakeTimers` depois de montar; o setInterval real de 250 ms lê o clock falso e o `findByText` espera o tique
+## F06-T04 (2026-12-13)
+
+- src/domain/blockRun.ts: `blockSummary(block, state)` devolve `{ correct, total, points }` (pontos otimistas somados)
+- Rota `Result: { correct, total, points }` em src/lib/navigation.ts e no RootNavigator (fullScreenModal)
+- ResultScreen (S10): cartão de jogo com "Bloco concluído", "3 de 5 acertos" e o selo de pontos (label "45 pontos no bloco"); "Voltar ao mapa" faz `popTo('Map')`
+- useBlockRun(block, onFinished): o `next` que termina o bloco chama onFinished uma vez com o resumo; o BlockScreen faz `StackActions.replace('Result', resumo)`, então voltar não reabre a questão
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: navegar ao fim de um fluxo pelo evento (callback no hook) evita `useEffect` com `eslint-disable` de dependências
+- Aprendizado: para rodar só alguns arquivos de teste aqui, `npx jest --ci --forceExit <arquivos>` (sem o --forceExit o Jest fica aberto)
