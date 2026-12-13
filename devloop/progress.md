@@ -1219,3 +1219,47 @@ REVIEW: FAIL
 - Feito: resolvidos os marcadores em `design-system/tokens.json`, `src/theme/tokens.ts` e `design-system/preview.html`. A integração (F13-T07) tinha criado `cor.pixel.sombra` (silhueta da roupa que não veio) no mesmo lugar onde a story pôs as cores do personagem; ficaram os dois lados. `preview.html` foi regerado com `generate_preview.py`, não editado à mão.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Aprendizado: em tokens.json, os dois lados do conflito são irmãos no mesmo objeto; juntar com `},` entre eles e conferir com `json.load`.
+
+## 2026-12-13T22:35:03Z - F13-T12 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work discarded)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 0s)
+PASS  lint              5s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit             19s  npx jest --ci  (queued 0s)
+PASS  format            3s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**Verdict: FAIL.** The code and tests for F13-T12a look right. One project rule is broken: the red and green test-first commits are not in this branch's history.
+
+**What checks out**
+- **Scope:** the branch does what F13-T12a asks. The sign-up screen (S03) and the recover-password screen (S04) follow the prototype. It adds the `signup` and `recover` recipes to `scripts/screens.recipes.mjs` and commits the side-by-side PNGs. The AI_LOG notes what still differs from the prototype and why.
+- **Business rules:**
+  - The new rules are pure functions with tests: `passwordRules`, `validateCreateAccount` and `maskEmail`.
+  - `validateCreateAccount` reuses `validateSignUp` without changing it or its existing tests.
+  - The nickname keeps the contract's 2 to 30 limit.
+- **Screen tests:** they check behaviour that a bug would break:
+  - each field's error, and nothing is sent when the form is invalid;
+  - the eye shows and hides the password;
+  - the terms checkbox and the terms sheet;
+  - the masked e-mail, and a confirmation message that never says whether the account exists;
+  - the 30 s resend wait, run with a fake clock.
+- **Accessibility:**
+  - The eye, the checkbox and the text links all reach 48 dp, through their size or `hitSlop`.
+  - Every control has a label, and the password rules state their status in words.
+  - The field border and the pending-rule circle use `border` (contrast 3.69) instead of the prototype's grey, which is too faint.
+- **Project rules:**
+  - Imports use `@/` and the screens use only components from `src/ui`.
+  - Every new token states its origin.
+  - The black outline on the lock and the envelope breaks the CLAUDE.md rule, but it is noted in the AI_LOG, like F13-T01 and F13-T11 did before.
+
+**Blocking**
+- **Test-first history was squashed.** The red commit `7dba439` and the green commit `932fcd7` exist only as unreachable objects; no branch or ref contains them. This branch replaces them with one commit, `b7f193a wip: F13-T12 - previous work`, that holds both the tests and the code. The AI_LOG still cites `7dba439 (vermelho) → commit seguinte (verde)`, and that pair will not be in the published history. CLAUDE.md requires the test commit before the rule commit, with real history and no squash.
+
+**Nits**
+- `RecoverPasswordScreen.tsx:127` sets `maxWidth: 300` by hand; it should be a token.
+- The nickname hint in `TextField` is not linked to the input for screen readers.
+- The terms error is not linked to the checkbox.
+- `errorText.ts` in `logic/` imports text from `content/`. That was already there before this change.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 424, "rule": "CLAUDE.md: Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash", "problem": "The red commit 7dba439 and the green commit 932fcd7 are not reachable from this branch or from any ref. The branch carries them as one squashed commit, b7f193a 'wip: F13-T12 - previous work', with tests and code together, on top of c94804f. The AI_LOG cites 7dba439 as the red evidence, but that commit will not be in the published history, so test-first cannot be shown.", "fix": "Rebuild the branch on the current integration branch with the real commits instead of the wip squash: cherry-pick 7dba439 (red) and 932fcd7 (green), solve the conflict again as 66622f7 did, then add the records commit. Or rewrite the red and green commits in order, and make the AI_LOG cite hashes that are in the branch."}], "nits": [{"file": "src/features/auth/screens/RecoverPasswordScreen.tsx", "line": 127, "rule": "medidas só pelos tokens", "fix": "Move maxWidth 300 to a token (e.g. size.narrowText, origin 'protótipo')."}, {"file": "src/ui/TextField.tsx", "line": 80, "rule": "acessibilidade", "fix": "Include the hint in the input's accessibilityHint (e.g. error ?? hint) so screen readers announce the nickname note."}, {"file": "src/features/auth/screens/SignUpScreen.tsx", "line": 154, "rule": "acessibilidade", "fix": "Link the terms error to the checkbox (accessibilityHint) as well as the live region."}, {"file": "src/features/auth/logic/errorText.ts", "line": 1, "rule": "camadas (ARCHITECTURE.md)", "fix": "Pre-existing: text mapping inside logic/ imports content; consider moving it next to the screens."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
