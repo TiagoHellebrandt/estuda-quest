@@ -1067,7 +1067,6 @@
       "id": "F08-T04",
       "title": "Ranking com useInfiniteQuery, minha linha fixa e vazio (S14)",
       "priority": 40,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R05"
@@ -1084,7 +1083,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: aluno repetido aparece uma vez"
       ],
-      "notes": ""
+      "notes": "useRanking (useInfiniteQuery + mergeRankingPages), RankingScreen com minha linha fixa e vazio; testes do hook e da tela verdes; verify --quick GREEN",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F08-T05",
