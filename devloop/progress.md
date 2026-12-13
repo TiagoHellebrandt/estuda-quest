@@ -975,3 +975,12 @@ REVIEW: PASS
 QA: SKIPPED (QA disabled)
 ```
 - Next attempt: continues from the green work; it resolves the conflict on the new base.
+
+## 2026-12-13 - F10-T04 - painel de falhas ligado ao app (srv2170663/w1)
+
+- `src/app/faultBoard.ts`: o `FaultSwitchboard` do PR #4 sobre `getMock().faults`, lido a cada chamada (o `resetMock` troca o mock)
+- `src/app/FaultsRoute.tsx` e a rota `Faults` (modal) no fim da pilha do `RootNavigator`, valendo para todo grupo; `Faults` em `src/lib/navigation.ts`
+- Toque longo (`onLongPress` do `Text`) no título "Estuda Quest" das boas-vindas e no "Mapa do dia" abre o painel; nenhum protótipo tem logo
+- Teste: `src/app/faultPanel.test.tsx` (`8805cdf` vermelho → `57cd623` verde), com o app real e as 7 chaves em on, off e auto
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: `fireEvent(await screen.findByRole('header', { name }), 'longPress')` dispara o `onLongPress` de um `Text` do `src/ui`
