@@ -1,35 +1,21 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-<<<<<<< HEAD
-import { screen } from '@testing-library/react-native';
-
-import type { RootStackParams } from '@/lib/navigation';
-import { tokens } from '@/theme';
-
-import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
-import { getMock, resetMock } from '../../../../mock/msw';
-import {
-  createTestServices,
-  expectSkeletonNotSpinner,
-  holdApiReads,
-  renderWithServices,
-} from '../../../../test/utils';
-import { ProfileScreen } from './ProfileScreen';
-
-const NOW = Date.parse('2026-12-12T15:00:00.000Z');
-const Stack = createNativeStackNavigator<RootStackParams>();
-
-async function open() {
-=======
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
+import { tokens } from '@/theme';
 import { Text } from '@/ui';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
 import { setDeviceOnline } from '../../../../mock/offline';
-import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+  type TestServices,
+} from '../../../../test/utils';
 import { ProfileScreen } from './ProfileScreen';
 
 // 12/12/2026 é sábado; 9, 10 e 11 são quarta, quinta e sexta.
@@ -47,31 +33,25 @@ function setUser(days: string[], questionsAnswered: number) {
 }
 
 async function open(): Promise<TestServices> {
->>>>>>> 3727a8d (wip: F08-T02 - previous work)
   const services = createTestServices();
   await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
   await renderWithServices(
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Profile" component={ProfileScreen} />
-<<<<<<< HEAD
-=======
         <Stack.Screen name="Block" component={BlockStub} />
->>>>>>> 3727a8d (wip: F08-T02 - previous work)
       </Stack.Navigator>
     </NavigationContainer>,
     services,
   );
-<<<<<<< HEAD
-=======
   return services;
->>>>>>> 3727a8d (wip: F08-T02 - previous work)
 }
 
 beforeEach(() => {
   resetMock({ seed: 2026, now: NOW, faults: 'off' });
-<<<<<<< HEAD
+  setDeviceOnline(true);
 });
+afterAll(() => setDeviceOnline(true));
 
 describe('Selos no perfil (S15)', () => {
   it('a conquista liberada vira selo; as outras aparecem bloqueadas', async () => {
@@ -130,10 +110,8 @@ describe('Carregando o perfil (R13)', () => {
       await screen.findByLabelText('Conquista bloqueada: Primeiro bloco perfeito'),
     ).toBeOnTheScreen();
     expect(screen.queryByTestId('profile-skeleton', { includeHiddenElements: true })).toBeNull();
-=======
-  setDeviceOnline(true);
+  });
 });
-afterAll(() => setDeviceOnline(true));
 
 describe('Streak no perfil (R03)', () => {
   it('mostra o streak que o servidor mandou e pede a resposta de hoje', async () => {
@@ -196,6 +174,5 @@ describe('Streak perdido (S16)', () => {
     expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
     expect(screen.getByText('Responda um bloco para começar o seu streak.')).toBeOnTheScreen();
     expect(screen.queryByText('Streak perdido')).toBeNull();
->>>>>>> 3727a8d (wip: F08-T02 - previous work)
   });
 });

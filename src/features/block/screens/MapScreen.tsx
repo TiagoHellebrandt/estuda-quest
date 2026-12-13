@@ -1,5 +1,4 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-<<<<<<< HEAD
 import type { ReactNode } from 'react';
 
 import { texts } from '@/content/pt-BR';
@@ -29,17 +28,6 @@ type Props = NativeStackScreenProps<RootStackParams, 'Map'> & {
  */
 export function MapScreen({ navigation, renderMap }: Props) {
   const map = useMap();
-=======
-
-import { texts } from '@/content/pt-BR';
-import type { RootStackParams } from '@/lib/navigation';
-import { Button, Screen, Text } from '@/ui';
-
-type Props = NativeStackScreenProps<RootStackParams, 'Map'>;
-
-/** S06 Mapa do dia. A lista de baús entra na F06-T05; o perfil abre por aqui até as abas. */
-export function MapScreen({ navigation }: Props) {
->>>>>>> 3727a8d (wip: F08-T02 - previous work)
   return (
     <Screen scroll>
       <Text variant="title">{texts.map.title}</Text>
@@ -49,7 +37,6 @@ export function MapScreen({ navigation }: Props) {
         accessibilityLabel={texts.map.openProfileA11y}
         onPress={() => navigation.navigate('Profile')}
       />
-<<<<<<< HEAD
       <Button
         variant="secondary"
         label={texts.map.openRanking}
@@ -78,8 +65,6 @@ export function MapScreen({ navigation }: Props) {
               <ChestRow key={chest.number} chest={chest} onOpen={map.openNext} />
             ))}
       </ScreenState>
-=======
->>>>>>> 3727a8d (wip: F08-T02 - previous work)
     </Screen>
   );
 }
