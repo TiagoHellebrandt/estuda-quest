@@ -14,6 +14,7 @@ import { useServices } from '@/lib/services';
 import { newUuid } from '@/lib/uuid';
 
 import { useCountdown } from './useCountdown';
+import { useLeftApp } from './useLeftApp';
 
 /**
  * Lógica da questão (S07): o toque decide certo ou errado na hora pelo gabarito do bloco, sem
@@ -25,11 +26,14 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
   const [state, setState] = useState<BlockRunState>(startBlockRun);
   const stateRef = useRef(state); // dois toques antes do novo render contam uma vez só
   const question = block.questions[state.index];
+  const questionKey = `${block.id}:${state.index}`;
   const countdown = useCountdown(
     question.timeLimitSec * 1000,
-    `${block.id}:${state.index}`,
+    questionKey,
     state.phase === 'question',
   );
+  // Anti-cola (F06-T06): sair do app na questão tira o bônus de rapidez e vai para o servidor.
+  const leftApp = useLeftApp(questionKey, state.phase === 'question');
 
   const update = (next: BlockRunState) => {
     stateRef.current = next;
@@ -38,7 +42,7 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
 
   // TODO(F08-T02): ligar o streak do /me aqui. Até lá o otimista fica sem o multiplicador e o
   // servidor corrige sem piscar.
-  const context = { streakActive: false, leftApp: false };
+  const context = { streakActive: false, leftApp };
 
   /** Grava a resposta decidida e a põe na fila; o mesmo estado (segundo toque) não faz nada. */
   const submit = (current: BlockRunState, next: BlockRunState) => {
@@ -53,7 +57,7 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
         alternativeId: given.alternativeId,
         elapsedMs: given.elapsedMs,
         answeredAtClient: new Date(clock.now()).toISOString(),
-        leftAppDuringQuestion: false,
+        leftAppDuringQuestion: context.leftApp,
       },
       given.points.total,
     );
@@ -90,6 +94,7 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
     phase: state.phase,
     given: state.phase === 'question' ? undefined : state.answers[state.index],
     remainingMs: countdown.remainingMs,
+    leftApp,
     answer,
     next,
   };

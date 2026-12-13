@@ -63,6 +63,11 @@ function BlockRun({ block }: { block: Block }) {
         totalMs={question.timeLimitSec * 1000}
         accessibilityLabel={texts.block.timeLeftA11y(Math.ceil(remainingMs / 1000))}
       />
+      {run.leftApp ? (
+        <Text variant="caption" color="textSecondary">
+          {texts.block.leftApp}
+        </Text>
+      ) : null}
       <Text variant="bodyStrong">{question.statement}</Text>
       {question.alternatives.map((alternative) => (
         <AlternativeButton

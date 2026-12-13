@@ -36,6 +36,7 @@ export const texts = {
     right: 'Você acertou!',
     wrong: 'Não foi dessa vez',
     timeUp: 'Tempo esgotado',
+    leftApp: 'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
     rightAnswer: (label: string) => `A resposta certa é a ${label}`,
     points: (total: number) => `+${total}`,
     next: 'Próxima questão',
