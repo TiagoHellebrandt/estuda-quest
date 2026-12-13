@@ -611,3 +611,10 @@ Diff lido. Falta só conferir o histórico de commits contra a regra do teste pr
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13 - F07-T04 - claimed (srv2170663/w1)
+- A tentativa anterior foi reprovada só pelo histórico (teste e código num `wip`). Nesta, `git cherry-pick 22c2198` (teste vermelho: 4 falhas pelo motivo certo, conferido) e depois `3cabf13` (verde): hashes novos `e5f020f` → `735c013`.
+- Nits da revisão em `b4d2ebf`: `isQueued` exportado de `awaitConfirmed.ts`; o `useHint` só mostra "Esperando…" se a resposta ainda está na fila; o teste do Parar troca a espera de 20 ms por `await act(async () => {})`.
+- Arquivos: `src/features/hint/{hooks/useHint.ts,hooks/awaitConfirmed.ts,components/HintPanel.tsx,components/HintPanel.test.tsx}`, `src/content/pt-BR.ts`, `AI_LOG.md`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: quando a revisão reprova só pelo histórico e os commits originais existem, cherry-pick na ordem e rodar o teste entre os dois.
