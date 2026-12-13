@@ -3,6 +3,7 @@ import {
   confirmPending,
   displayedTotal,
   isNewerTotals,
+  seedTotals,
   type TotalsState,
 } from './totals';
 
@@ -57,5 +58,24 @@ describe('confirmPending', () => {
     const once = confirmPending(addPending(start, 'a', 18), 'a', totals(118, 11));
     const replay = confirmPending(once, 'a', totals(118, 11));
     expect(shown(replay)).toBe(118);
+  });
+});
+
+describe('seedTotals (os selos do cabeçalho, F13-T01)', () => {
+  const zero = { totalPoints: 0, weekPoints: 0, questionsAnswered: 0 };
+  const server = { totalPoints: 1240, weekPoints: 60, questionsAnswered: 40 };
+
+  it('sem resposta pendente, os totais do GET /me entram', () => {
+    expect(seedTotals({ confirmed: zero, pending: {} }, server).confirmed).toEqual(server);
+  });
+
+  it('com resposta pendente, o servidor pode já contá-la: nada muda, para não somar duas vezes', () => {
+    const state = { confirmed: zero, pending: { a1: 10 } };
+    expect(seedTotals(state, server)).toBe(state);
+  });
+
+  it('um GET /me mais velho que o confirmado é ignorado', () => {
+    const state = { confirmed: { ...server, questionsAnswered: 41 }, pending: {} };
+    expect(seedTotals(state, server)).toBe(state);
   });
 });
