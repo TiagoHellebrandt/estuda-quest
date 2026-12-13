@@ -879,6 +879,6 @@ REVIEW: FAIL
 - Código: `blockToOpen` em `src/domain/chests.ts` (o useMap só aplica keep/useNext/refetch); `itemsBetween` em `src/domain/level.ts` e o aviso de nível lista todas as roupas ao pular níveis; a fila vazia, depois de enviar, invalida me, ranking e missões (DATA-API passo 6, `onDrained` em `src/app/services.ts`; fila já vazia não chama); ícone no erro do resgate de missão; `useMe(select?)` em `src/lib/useMe.ts` no lugar dos `useQuery({...meQuery(http), select})`; baú aberto com `checkmark-circle`; DayMap com alias `@/`; comentários (MapRoute, limites da auditoria de 48 dp).
 - Testes: `src/app/services.test.ts`, `test/utils.test.tsx` (`hasSpinner`, `holdApiReads(path)`), `test/a11y.test.tsx` (`accessibilityElementsHidden`), casos em chests, level, queueSender, MissionsScreen (409 e ícone), MapScreen (ramo refetch), LevelUpCelebration (pular níveis).
 - Registro: contagens da QC-01 corrigidas (20/10/8 e 5 de touches) e hashes do F08-T06 fix-forward no AI_LOG pelos commits do histórico integrado (`2941cdb` → `c9900be`).
-- Commits: `23197fb` (vermelho) → `b191df3` (verde) → registro e claim.
+- Commits: `21f6ad7` (vermelho) → `d88fc6f` (verde) → registro e claim.
 - Gates: verify --quick verde (typecheck, lint, unit 548 testes, format).
 - Aprendizado: `onDrained` existia no sender, mas os serviços não o passavam; confira se o gancho que o comentário promete está ligado. Antes de corrigir um hash que um nit sugere, confira com `git log HEAD` se ele está no histórico publicado (tentativas reaplicadas mudam o hash). O RNTL 14 não tem `UNSAFE_*`.
