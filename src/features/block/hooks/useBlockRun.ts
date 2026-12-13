@@ -1,6 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { answerQuestion, nextQuestion, startBlockRun, type BlockRunState } from '@/domain/blockRun';
+import {
+  answerQuestion,
+  nextQuestion,
+  startBlockRun,
+  timeUp,
+  type BlockRunState,
+} from '@/domain/blockRun';
 import type { Block } from '@/domain/schemas';
 import { useServices } from '@/lib/services';
 import { newUuid } from '@/lib/uuid';
@@ -9,7 +15,8 @@ import { useCountdown } from './useCountdown';
 
 /**
  * Lógica da questão (S07): o toque decide certo ou errado na hora pelo gabarito do bloco, sem
- * esperar a rede, e a resposta entra na fila com uuid v4 antes de qualquer envio.
+ * esperar a rede, e a resposta entra na fila com uuid v4 antes de qualquer envio. Se o timer zera
+ * antes do toque, a questão conta como errada e entra na fila do mesmo jeito.
  */
 export function useBlockRun(block: Block) {
   const { clock, queue, sender } = useServices();
@@ -27,16 +34,12 @@ export function useBlockRun(block: Block) {
     setState(next);
   };
 
-  const answer = (alternativeId: string) => {
-    const current = stateRef.current;
-    const next = answerQuestion(block, current, {
-      alternativeId,
-      elapsedMs: Math.round(countdown.elapsedMs()),
-      // TODO(F08-T02): ligar o streak do /me aqui. Até lá o otimista fica sem o multiplicador e
-      // o servidor corrige sem piscar.
-      streakActive: false,
-      leftApp: false,
-    });
+  // TODO(F08-T02): ligar o streak do /me aqui. Até lá o otimista fica sem o multiplicador e o
+  // servidor corrige sem piscar.
+  const context = { streakActive: false, leftApp: false };
+
+  /** Grava a resposta decidida e a põe na fila; o mesmo estado (segundo toque) não faz nada. */
+  const submit = (current: BlockRunState, next: BlockRunState) => {
     if (next === current) return;
     update(next);
     const given = next.answers[next.answers.length - 1];
@@ -54,6 +57,21 @@ export function useBlockRun(block: Block) {
     );
     void sender.flush();
   };
+
+  const answer = (alternativeId: string) => {
+    const current = stateRef.current;
+    const elapsedMs = Math.round(countdown.elapsedMs());
+    submit(current, answerQuestion(block, current, { ...context, alternativeId, elapsedMs }));
+  };
+
+  // Timer zerado sem toque: errada, gabarito na tela e dica liberada (F06-T03). Sem lista de
+  // dependências de propósito: submit muda a cada render, e o stateRef impede a resposta dobrada.
+  const timeIsUp = state.phase === 'question' && countdown.remainingMs <= 0;
+  useEffect(() => {
+    if (!timeIsUp) return;
+    const current = stateRef.current;
+    submit(current, timeUp(block, current, context));
+  });
 
   const next = () => update(nextQuestion(block, stateRef.current));
 

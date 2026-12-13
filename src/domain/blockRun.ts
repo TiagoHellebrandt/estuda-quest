@@ -7,6 +7,7 @@ export type BlockAnswer = {
   alternativeId: string;
   correct: boolean;
   elapsedMs: number; // já cortado no limite da questão
+  timedOut: boolean; // o timer zerou antes do toque
   points: Points; // otimista, pelo mesmo núcleo do mock
 };
 
@@ -24,6 +25,9 @@ export type AnswerInput = {
   streakActive: boolean;
   leftApp: boolean;
 };
+
+/** Alternativa enviada quando o timer zera sem toque: nenhuma, e o servidor conta como errada. */
+export const TIMED_OUT_ALTERNATIVE_ID = '';
 
 export const startBlockRun = (): BlockRunState => ({ index: 0, answers: [], phase: 'question' });
 
@@ -51,10 +55,29 @@ export function answerQuestion(
     alternativeId: input.alternativeId,
     correct,
     elapsedMs,
+    timedOut,
     points,
   };
   return { ...state, answers: [...state.answers, answer], phase: 'feedback' };
 }
+
+/** Timer zerado sem toque: conta como errada, com o tempo no limite. Depois do toque, nada muda. */
+export function timeUp(
+  block: Block,
+  state: BlockRunState,
+  input: Omit<AnswerInput, 'alternativeId' | 'elapsedMs'>,
+): BlockRunState {
+  const question = block.questions[state.index];
+  if (!question) return state;
+  return answerQuestion(block, state, {
+    ...input,
+    alternativeId: TIMED_OUT_ALTERNATIVE_ID,
+    elapsedMs: question.timeLimitSec * 1000,
+  });
+}
+
+/** A dica só se libera depois de errar ou de o tempo acabar (R10). */
+export const hintUnlocked = (answer: BlockAnswer): boolean => !answer.correct;
 
 /** Vai para a próxima questão; depois da última, o bloco termina. Sem resposta, não pula. */
 export function nextQuestion(block: Block, state: BlockRunState): BlockRunState {

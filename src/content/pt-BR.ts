@@ -35,6 +35,7 @@ export const texts = {
     wrongHint: 'Sua resposta, errada',
     right: 'Você acertou!',
     wrong: 'Não foi dessa vez',
+    timeUp: 'Tempo esgotado',
     rightAnswer: (label: string) => `A resposta certa é a ${label}`,
     points: (total: number) => `+${total}`,
     next: 'Próxima questão',

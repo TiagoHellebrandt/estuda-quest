@@ -30,6 +30,7 @@ export function AnswerFeedback({ question, given, onNext }: AnswerFeedbackProps)
             {given.correct ? texts.block.right : texts.block.wrong}
           </Text>
         </View>
+        {given.timedOut ? <Text>{texts.block.timeUp}</Text> : null}
         {!given.correct && right ? <Text>{texts.block.rightAnswer(right.label)}</Text> : null}
       </View>
       {given.points.total > 0 ? (
