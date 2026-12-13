@@ -17,7 +17,13 @@ import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
 export type TestServices = Services & { network: ManualNetwork };
 
 export function createTestServices(
-  options: { secure?: SecureStorage; storage?: KeyValueStorage; clock?: Clock } = {},
+  options: {
+    secure?: SecureStorage;
+    storage?: KeyValueStorage;
+    clock?: Clock;
+    /** Só o teste do Criar avatar liga; os outros entram direto no mapa. */
+    avatarOnFirstLogin?: boolean;
+  } = {},
 ): TestServices {
   const network = createManualNetwork(true);
   const services = createServices({
@@ -30,6 +36,7 @@ export function createTestServices(
     setTimer: () => () => undefined,
     queryRetry: 0,
     persistThrottleMs: 0,
+    avatarOnFirstLogin: options.avatarOnFirstLogin ?? false,
   });
   return { ...services, network };
 }

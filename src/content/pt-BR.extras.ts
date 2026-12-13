@@ -34,6 +34,8 @@ export const avatarText = {
   level: (level: number) => `Nível ${level}`,
   save: 'Salvar personagem',
   saveError: 'Não deu para salvar. Tente de novo.',
+  loadError: 'Não deu para abrir o seu personagem',
+  retry: 'Tentar de novo',
 };
 
 export const accountText = {

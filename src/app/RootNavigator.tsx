@@ -24,6 +24,7 @@ import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ErrorBoundary, ScreenState } from '@/ui';
 
+import { CreateAvatarRoute } from './CreateAvatarRoute';
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
 import { useStackScreenOptions } from './stackOptions';
 import { useGamificationFlag } from './useGamificationFlag';
@@ -84,8 +85,18 @@ function useScreenErrorLayout() {
  * A primeira tela do grupo é a que abre: depois de a sessão expirar, Entrar vem antes.
  */
 export function RootNavigator() {
-  const { session } = useServices();
+  const { session, avatarSetup, avatarOnFirstLogin } = useServices();
   const status = useStore(session, (s) => s.status);
+  // Só o login digitado traz o aluno; ao reabrir o app (restore), a sessão vem sem ele.
+  const loggedUserId = useStore(session, (s) => s.user?.id ?? null);
+  const firstLogin = useStore(
+    avatarSetup,
+    (s) =>
+      avatarOnFirstLogin &&
+      s.hydrated &&
+      loggedUserId !== null &&
+      !s.doneUserIds.includes(loggedUserId),
+  );
   const expired = useStore(session, (s) => s.signOutReason === 'expired');
   const flag = useGamificationFlag(status === 'signedIn');
   const screenOptions = useStackScreenOptions();
@@ -108,6 +119,7 @@ export function RootNavigator() {
       <Stack.Navigator screenOptions={screenOptions} screenLayout={screenLayout}>
         {status === 'signedIn' ? (
           flag === 'on' ? (
+<<<<<<< HEAD
             <>
               <Stack.Screen name="Map" component={MapRoute} />
               <Stack.Screen
@@ -129,6 +141,34 @@ export function RootNavigator() {
               <Stack.Screen name="Ranking" component={RankingScreen} />
               <Stack.Screen name="Missions" component={MissionsScreen} />
             </>
+=======
+            firstLogin ? (
+              // S05: no primeiro login, só o Criar avatar; salvo, o grupo troca e abre o mapa.
+              <Stack.Screen name="CreateAvatar" component={CreateAvatarRoute} />
+            ) : (
+              <>
+                <Stack.Screen name="Map" component={MapScreen} />
+                <Stack.Screen
+                  name="Block"
+                  component={BlockRoute}
+                  options={{ presentation: 'fullScreenModal' }}
+                />
+                <Stack.Screen
+                  name="Result"
+                  component={ResultScreen}
+                  options={{ presentation: 'fullScreenModal' }}
+                />
+                <Stack.Screen
+                  name="Plan"
+                  component={PlanScreen}
+                  options={{ presentation: 'modal' }}
+                />
+                <Stack.Screen name="Profile" component={ProfileScreen} />
+                <Stack.Screen name="Ranking" component={RankingScreen} />
+                <Stack.Screen name="Missions" component={MissionsScreen} />
+              </>
+            )
+>>>>>>> eec351e (wip: F09-T01 - previous work)
           ) : (
             // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).
             <Stack.Screen

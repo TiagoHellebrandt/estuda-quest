@@ -882,3 +882,10 @@ REVIEW: FAIL
 - Commits: `21f6ad7` (vermelho) → `d88fc6f` (verde) → registro e claim.
 - Gates: verify --quick verde (typecheck, lint, unit 548 testes, format).
 - Aprendizado: `onDrained` existia no sender, mas os serviços não o passavam; confira se o gancho que o comentário promete está ligado. Antes de corrigir um hash que um nit sugere, confira com `git log HEAD` se ele está no histórico publicado (tentativas reaplicadas mudam o hash). O RNTL 14 não tem `UNSAFE_*`.
+## F09-T01 (2026-12-13)
+
+- Liga o `CreateAvatarScreen` do PR #2 sem mexer nele: `src/app/CreateAvatarRoute.tsx` (GET /me dá o personagem e as roupas liberadas; salvar é `putAvatar` em `src/api/avatar.ts` e atualiza o cache do /me), `src/app/avatarCatalog.ts` (OUTFITS + OUTFIT_NAMES + lugar no corpo).
+- "Primeiro login": o contrato não tem campo; `src/store/avatarSetup.ts` guarda no aparelho os alunos que já salvaram. Só o login digitado põe o `user` na sessão (o restore não), então reabrir o app nunca abre o Criar avatar.
+- RootNavigator: com a flag ligada e o primeiro login, o grupo logado tem só `CreateAvatar`; salvo, o grupo troca e abre o Map.
+- Padrão: `createServices({ avatarOnFirstLogin })` (padrão true); `createTestServices` desliga por padrão. Teste de tela que monta `createServices` à mão e espera o mapa depois do login precisa de `avatarOnFirstLogin: false` (como o authFlow).
+- Testes: `src/app/createAvatar.test.tsx` (7). Quick gates verdes: typecheck, lint, unit (471), format.

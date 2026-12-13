@@ -12,6 +12,7 @@ import type { Reporter } from '@/lib/reporter';
 import type { SecureStorage } from '@/lib/secureStorage';
 import type { Services } from '@/lib/services';
 import type { KeyValueStorage } from '@/lib/storage';
+import { createAvatarSetupStore } from '@/store/avatarSetup';
 import { createCelebratedStore } from '@/store/celebrated';
 import { createQueueStore } from '@/store/queue';
 import { createQueueSender } from '@/store/queueSender';
@@ -32,6 +33,8 @@ export type ServiceDeps = {
   baseUrl?: string;
   queryRetry?: number;
   persistThrottleMs?: number;
+  /** Sem valor, o primeiro login abre o Criar avatar; os testes de outras telas desligam. */
+  avatarOnFirstLogin?: boolean;
 };
 
 /** Raiz de composição: monta os serviços reais ou os de teste, a partir das portas. */
@@ -84,6 +87,8 @@ export function createServices(deps: ServiceDeps): Services {
     queue,
     sender,
     celebrated,
+    avatarSetup: createAvatarSetupStore(deps.storage),
+    avatarOnFirstLogin: deps.avatarOnFirstLogin ?? true,
     network: deps.network,
     clock,
     reporter: deps.reporter,

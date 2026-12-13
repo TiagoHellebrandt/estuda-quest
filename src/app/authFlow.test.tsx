@@ -19,6 +19,7 @@ async function renderApp() {
     storage: createMemoryStorage(),
     network: createManualNetwork(),
     reporter: { report: jest.fn() },
+    avatarOnFirstLogin: false, // o Criar avatar do primeiro login tem o teste dele (createAvatar)
   });
   await render(<AppRoot services={services} />);
   return services;

@@ -4,6 +4,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import type { Auth } from '@/api/auth';
 import type { HintSource } from '@/api/hintStream';
 import type { HttpClient } from '@/api/httpClient';
+import type { AvatarSetupStore } from '@/store/avatarSetup';
 import type { CelebratedStore } from '@/store/celebrated';
 import type { QueueStore } from '@/store/queue';
 import type { QueueSender } from '@/store/queueSender';
@@ -25,6 +26,9 @@ export type Services = {
   queue: QueueStore;
   sender: QueueSender;
   celebrated: CelebratedStore;
+  avatarSetup: AvatarSetupStore;
+  /** Primeiro login de um aluno no aparelho abre o Criar avatar (S05). */
+  avatarOnFirstLogin: boolean;
   network: Network;
   clock: Clock;
   reporter: Reporter;
