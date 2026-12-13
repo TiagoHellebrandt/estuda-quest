@@ -203,19 +203,12 @@ export function createFetchLines(deps: {
 }
 
 /** O erro do contrato que o mock devolveu (code e message do corpo). */
-function mockResultError(result: { status: number; body?: unknown }): ApiError {
-  const body = result.body;
-  const field = (name: 'code' | 'message') =>
-    typeof body === 'object' && body !== null && name in body
-      ? (body as Record<typeof name, unknown>)[name]
-      : undefined;
-  const code = field('code');
-  const message = field('message');
-  return new ApiError(
-    result.status,
-    typeof code === 'string' ? code : `HTTP_${result.status}`,
-    typeof message === 'string' ? message : `HTTP ${result.status}`,
-  );
+function mockResultError({ status, body }: { status: number; body?: unknown }): ApiError {
+  const fields = typeof body === 'object' && body !== null ? body : {};
+  const code = 'code' in fields && typeof fields.code === 'string' ? fields.code : `HTTP_${status}`;
+  const message =
+    'message' in fields && typeof fields.message === 'string' ? fields.message : `HTTP ${status}`;
+  return new ApiError(status, code, message);
 }
 
 /**
