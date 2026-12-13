@@ -1372,7 +1372,6 @@
       "id": "F09-T01",
       "title": "Ligar o Criar avatar do PR #2 (S05): primeiro login abre a tela e salva por PUT /me/avatar",
       "priority": 51,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R15"
@@ -1385,8 +1384,12 @@
         "app-nav"
       ],
       "touches": [
+        "src/api",
         "src/app",
-        "src/api"
+        "src/content",
+        "src/lib",
+        "src/store",
+        "test"
       ],
       "blockedOn": [
         "PR2-merged"
@@ -1395,7 +1398,9 @@
         "Teste primeiro: a tela abre pela navegação real e fala com o mock",
         "Não recriar o que o Mac fez (src/features/avatar): só ligar"
       ],
-      "notes": ""
+      "notes": "af86e16 vermelho → 55ee9b3 verde; conflito com a integração resolvido (MapRoute + Criar avatar no primeiro login, useMe em @/lib); quick gates verdes (559 testes)",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F09-T02",
