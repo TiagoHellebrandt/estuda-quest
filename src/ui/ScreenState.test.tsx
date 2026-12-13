@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { tokens } from '../theme/tokens';
 import { ScreenState, type ScreenStateProps } from './ScreenState';
 import { Text } from './Text';
 
@@ -41,6 +42,18 @@ describe('ScreenState', () => {
     expect(screen.getByText('Não deu para carregar')).toBeOnTheScreen();
     await fireEvent.press(screen.getByRole('button', { name: 'Tentar de novo' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('erro como no protótipo Estados: ícone de aviso no quadrado vermelho claro, texto e botão azul', async () => {
+    await render(<ScreenState {...base} status="error" />);
+    expect(screen.getByTestId('error-icon', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('error-icon-box', { includeHiddenElements: true })).toHaveStyle({
+      backgroundColor: tokens.color.dangerSurface,
+    });
+    expect(screen.getByText('Tente de novo em instantes.')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toHaveStyle({
+      backgroundColor: tokens.color.primary,
+    });
   });
 
   it('vazio: mostra o estado vazio da tela', async () => {

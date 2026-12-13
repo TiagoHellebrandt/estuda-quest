@@ -87,7 +87,7 @@ describe('Configurações pelo perfil (S21)', () => {
     await openSettings();
     await press(settingsText.plan);
     expect(await header(texts.plan.title)).toBeOnTheScreen();
-    expect(await screen.findByText(texts.plan.current.freemium)).toBeOnTheScreen();
+    expect(await screen.findByLabelText(texts.plan.current.freemium)).toBeOnTheScreen();
   });
 
   it('"Sair da conta" avisa o mock, e o próximo aluno não vê os dados de quem saiu', async () => {
