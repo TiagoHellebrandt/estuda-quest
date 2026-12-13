@@ -13,6 +13,7 @@ import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
 import { useMe } from '@/features/hint/hooks/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
+import { DayMap } from '@/features/map/components/DayMap';
 import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
 import { LevelUpCelebration } from '@/features/profile/components/LevelUpCelebration';
@@ -36,6 +37,18 @@ export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block
       {...props}
       renderHint={(request) => (
         <HintPanel request={request} onOpenPlan={() => props.navigation.navigate('Plan')} />
+      )}
+    />
+  );
+}
+
+/** O mapa do dia com toque para andar (F09): o progresso vem da feature block, o desenho da map. */
+export function MapRoute(props: NativeStackScreenProps<RootStackParams, 'Map'>) {
+  return (
+    <MapScreen
+      {...props}
+      renderMap={({ blocksCompleted, avatar, onOpenChest }) => (
+        <DayMap blocksCompleted={blocksCompleted} avatar={avatar} onOpenChest={onOpenChest} />
       )}
     />
   );
@@ -70,7 +83,7 @@ export function RootNavigator() {
         {status === 'signedIn' ? (
           flag === 'on' ? (
             <>
-              <Stack.Screen name="Map" component={MapScreen} />
+              <Stack.Screen name="Map" component={MapRoute} />
               <Stack.Screen
                 name="Block"
                 component={BlockRoute}

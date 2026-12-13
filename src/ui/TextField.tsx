@@ -7,7 +7,7 @@ import { Text } from './Text';
 
 export type TextFieldProps = {
   label: string;
-  // Nome do campo para o leitor de tela; sem ele, vale o rótulo visível.
+  // Sem accessibilityLabel, o rótulo visível nomeia o campo para o leitor de tela.
   accessibilityLabel?: string;
   value: string;
   onChangeText: (text: string) => void;
@@ -15,18 +15,16 @@ export type TextFieldProps = {
   secure?: boolean;
   onFocus?: () => void;
   onBlur?: () => void;
-} & Pick<
-  TextInputProps,
-  | 'autoComplete'
-  | 'keyboardType'
-  | 'autoCapitalize'
-  | 'textContentType'
-  | 'returnKeyType'
-  | 'onSubmitEditing'
->;
+  autoCapitalize?: TextInputProps['autoCapitalize'];
+  keyboardType?: TextInputProps['keyboardType'];
+  autoComplete?: TextInputProps['autoComplete'];
+  textContentType?: TextInputProps['textContentType'];
+  returnKeyType?: TextInputProps['returnKeyType'];
+  onSubmitEditing?: () => void;
+};
 
 // Campo de texto do design system: rótulo visível, borda acessível e erro com ícone e texto,
-// que o leitor de tela ouve como dica do campo e anuncia quando aparece.
+// anunciado ao leitor de tela e ligado ao campo pela dica.
 export function TextField({
   label,
   accessibilityLabel,
@@ -38,7 +36,7 @@ export function TextField({
   const styles = useStyles();
   const theme = useTheme();
   return (
-    <View style={styles.box}>
+    <View style={styles.root}>
       <Text variant="bodyStrong">{label}</Text>
       <TextInput
         {...input}
@@ -75,18 +73,18 @@ export function TextField({
 }
 
 const useStyles = makeStyles((t) => ({
-  box: { gap: t.space[4] },
+  root: { gap: t.space[8] },
   input: {
     ...t.typography.body,
-    color: t.color.text,
     minHeight: t.touchTarget,
-    paddingHorizontal: t.space[12],
+    borderRadius: t.radius.button,
     borderWidth: t.size.cardBorder,
     borderColor: t.color.border,
-    borderRadius: t.radius.button,
     backgroundColor: t.color.surface,
+    color: t.color.text,
+    paddingHorizontal: t.space[16],
   },
-  inputError: { borderColor: t.color.danger, borderWidth: 2 },
+  inputError: { borderColor: t.color.danger },
   errorRow: { flexDirection: 'row', alignItems: 'center', gap: t.space[4] },
   errorText: { flex: 1 },
 }));

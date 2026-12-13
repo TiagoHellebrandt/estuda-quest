@@ -4,62 +4,6 @@ import { tokens } from '../theme/tokens';
 import { TextField } from './TextField';
 
 describe('TextField', () => {
-  it('o rótulo visível é também o nome do campo para o leitor de tela', async () => {
-    await render(<TextField label="E-mail" value="" onChangeText={jest.fn()} />);
-    expect(screen.getByText('E-mail')).toBeOnTheScreen();
-    expect(screen.getByLabelText('E-mail')).toBeOnTheScreen();
-  });
-
-  it('repassa o que o aluno digita', async () => {
-    const onChangeText = jest.fn();
-    await render(<TextField label="Nome" value="" onChangeText={onChangeText} />);
-    await fireEvent.changeText(screen.getByLabelText('Nome'), 'Ana');
-    expect(onChangeText).toHaveBeenCalledWith('Ana');
-  });
-
-  it('tem altura mínima de toque e contorno de controle', async () => {
-    await render(<TextField label="Nome" value="" onChangeText={jest.fn()} />);
-    expect(screen.getByLabelText('Nome')).toHaveStyle({
-      minHeight: tokens.touchTarget,
-      borderColor: tokens.color.border,
-      borderRadius: tokens.radius.button,
-    });
-  });
-
-  it('com erro, mostra a mensagem com ícone, em vermelho acessível, e liga ao campo', async () => {
-    await render(
-      <TextField label="E-mail" value="x" onChangeText={jest.fn()} error="E-mail inválido" />,
-    );
-    const field = screen.getByLabelText('E-mail');
-    expect(field).toHaveStyle({ borderColor: tokens.color.danger });
-    expect(field.props.accessibilityHint).toBe('E-mail inválido');
-    expect(screen.getByText('E-mail inválido')).toHaveStyle({ color: tokens.color.danger });
-    expect(screen.getByTestId('field-error-icon', { includeHiddenElements: true })).toBeTruthy();
-  });
-
-  it('campo de senha esconde o texto', async () => {
-    await render(<TextField label="Senha" value="12345678" onChangeText={jest.fn()} secure />);
-    expect(screen.getByLabelText('Senha').props.secureTextEntry).toBe(true);
-  });
-
-  it('avisa quando ganha e perde o foco', async () => {
-    const onFocus = jest.fn();
-    const onBlur = jest.fn();
-    await render(
-      <TextField
-        label="Senha"
-        value=""
-        onChangeText={jest.fn()}
-        onFocus={onFocus}
-        onBlur={onBlur}
-      />,
-    );
-    await fireEvent(screen.getByLabelText('Senha'), 'focus');
-    await fireEvent(screen.getByLabelText('Senha'), 'blur');
-    expect(onFocus).toHaveBeenCalledTimes(1);
-    expect(onBlur).toHaveBeenCalledTimes(1);
-  });
-
   it('mostra o rótulo e tem label para o leitor de tela', async () => {
     await render(
       <TextField
@@ -126,5 +70,63 @@ describe('TextField', () => {
       />,
     );
     expect(screen.getByLabelText('Seu e-mail')).toHaveStyle({ minHeight: tokens.touchTarget });
+  });
+});
+
+describe('TextField (rótulo como nome, foco e ícone de erro)', () => {
+  it('o rótulo visível é também o nome do campo para o leitor de tela', async () => {
+    await render(<TextField label="E-mail" value="" onChangeText={jest.fn()} />);
+    expect(screen.getByText('E-mail')).toBeOnTheScreen();
+    expect(screen.getByLabelText('E-mail')).toBeOnTheScreen();
+  });
+
+  it('repassa o que o aluno digita', async () => {
+    const onChangeText = jest.fn();
+    await render(<TextField label="Nome" value="" onChangeText={onChangeText} />);
+    await fireEvent.changeText(screen.getByLabelText('Nome'), 'Ana');
+    expect(onChangeText).toHaveBeenCalledWith('Ana');
+  });
+
+  it('tem altura mínima de toque e contorno de controle', async () => {
+    await render(<TextField label="Nome" value="" onChangeText={jest.fn()} />);
+    expect(screen.getByLabelText('Nome')).toHaveStyle({
+      minHeight: tokens.touchTarget,
+      borderColor: tokens.color.border,
+      borderRadius: tokens.radius.button,
+    });
+  });
+
+  it('com erro, mostra a mensagem com ícone, em vermelho acessível, e liga ao campo', async () => {
+    await render(
+      <TextField label="E-mail" value="x" onChangeText={jest.fn()} error="E-mail inválido" />,
+    );
+    const field = screen.getByLabelText('E-mail');
+    expect(field).toHaveStyle({ borderColor: tokens.color.danger });
+    expect(field.props.accessibilityHint).toBe('E-mail inválido');
+    expect(screen.getByText('E-mail inválido')).toHaveStyle({ color: tokens.color.danger });
+    expect(screen.getByTestId('field-error-icon', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('campo de senha esconde o texto', async () => {
+    await render(<TextField label="Senha" value="12345678" onChangeText={jest.fn()} secure />);
+    expect(screen.getByLabelText('Senha').props.secureTextEntry).toBe(true);
+  });
+
+  it('avisa quando ganha e perde o foco', async () => {
+    const onFocus = jest.fn();
+    const onBlur = jest.fn();
+    await render(
+      <TextField
+        label="Senha"
+        value=""
+        onChangeText={jest.fn()}
+        onFocus={onFocus}
+        onBlur={onBlur}
+      />,
+    );
+    await fireEvent(screen.getByLabelText('Senha'), 'focus');
+    await fireEvent(screen.getByLabelText('Senha'), 'blur');
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(onBlur).toHaveBeenCalledTimes(1);
   });
 });

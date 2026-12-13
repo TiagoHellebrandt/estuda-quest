@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
+import { mapText } from '@/content/pt-BR.extras';
 import type { RootStackParams } from '@/lib/navigation';
 import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
@@ -31,7 +32,7 @@ async function openSignedIn() {
   await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
   await openApp(services);
   expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
-  await button('Abrir o baú 1');
+  await button(mapText.chest(1, 'next'));
   return services;
 }
 
@@ -112,7 +113,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
 
   it('questão, resposta errada e dica', async () => {
     await openSignedIn();
-    await fireEvent.press(await button('Abrir o baú 1'));
+    await fireEvent.press(await button(mapText.chest(1, 'next')));
     const block = getMock().data.blocks.find((b) => b.index === 1)!;
     const q1 = block.questions[0];
     await screen.findByText(q1.statement);

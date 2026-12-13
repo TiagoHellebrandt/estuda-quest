@@ -1,4 +1,22 @@
+import { timeoutManager, type ManagedTimerId } from '@tanstack/react-query';
+
 import { server } from './mock/server';
+
+// O TanStack agenda a coleta de cada consulta sem tela para daqui a uma semana (gcTime). Esse
+// timer prendia o processo do Jest depois do último teste, e o CI parava nos 15 minutos.
+// Os timers do TanStack não seguram mais o processo (unref); o resto funciona igual.
+type NodeTimer = ManagedTimerId & { unref?: () => void };
+const unref = (id: ReturnType<typeof setTimeout>): NodeTimer => {
+  const timer = id as unknown as NodeTimer;
+  timer.unref?.();
+  return timer;
+};
+timeoutManager.setTimeoutProvider<NodeTimer>({
+  setTimeout: (callback, delay) => unref(setTimeout(callback, delay)),
+  clearTimeout: (id) => clearTimeout(id as unknown as ReturnType<typeof setTimeout>),
+  setInterval: (callback, delay) => unref(setInterval(callback, delay)),
+  clearInterval: (id) => clearInterval(id as unknown as ReturnType<typeof setInterval>),
+});
 
 // Módulos nativos sem implementação no Jest: os mocks oficiais de cada pacote.
 jest.mock('@react-native-community/netinfo', () =>
