@@ -241,6 +241,7 @@ export const texts = {
     pointsStreak: (multiplier: number) => `×${String(multiplier).replace('.', ',')} streak`,
     saving: 'Pontos na tela já. Salvando no servidor…',
     saved: 'Confirmado pelo servidor.',
+    rejected: 'O servidor não aceitou esta resposta. Os pontos dela não contam.',
     queued: 'Sem internet: a resposta ficou na fila. Os pontos valem quando o servidor confirmar.',
     leftApp: 'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
     next: 'Pegar o próximo pergaminho',

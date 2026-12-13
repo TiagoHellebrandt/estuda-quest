@@ -15,11 +15,15 @@ export type PointsInput = {
 
 const NO_POINTS: Points = { base: 0, speedBonus: 0, multiplier: 1, total: 0 };
 
+/** O bônus rápido: menos de 30 s e sem sair do app durante a questão. */
+export const earnsSpeedBonus = (elapsedMs: number, leftApp: boolean): boolean =>
+  elapsedMs < SPEED_LIMIT_MS && !leftApp;
+
 // O mesmo cálculo serve ao otimista do app e ao mock do servidor.
 export function calculatePoints(input: PointsInput): Points {
   const timedOut = input.elapsedMs >= input.timeLimitMs; // timer zerou: conta como errada
   if (!input.correct || timedOut) return NO_POINTS;
-  const speedBonus = input.elapsedMs < SPEED_LIMIT_MS && !input.leftApp ? SPEED_BONUS : 0;
+  const speedBonus = earnsSpeedBonus(input.elapsedMs, input.leftApp) ? SPEED_BONUS : 0;
   const multiplier = input.streakActive ? STREAK_MULTIPLIER : 1;
   return {
     base: BASE_POINTS,

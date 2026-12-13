@@ -54,3 +54,24 @@ export function nextToSend(state: QueueState, now: number): AnswerRequest | null
   if (!head) return null;
   return head.nextAttemptAt === null || head.nextAttemptAt <= now ? head.answer : null;
 }
+
+/** O que o servidor disse de cada envio: gravou (ou replayed) ou recusou (409 ou 422). */
+export type SendOutcome = 'confirmed' | 'dropped';
+
+/** Em que pé está a resposta, para o aviso abaixo do acerto. */
+export type Delivery = 'queued' | 'saving' | 'saved' | 'rejected';
+
+/**
+ * Vale o servidor: só diz confirmado quando ele confirmou. Recusada vira aviso próprio; sem notícia
+ * do servidor, segue como salvando.
+ */
+export function deliveryOf(input: {
+  inQueue: boolean;
+  online: boolean;
+  outcome?: SendOutcome;
+}): Delivery {
+  if (input.inQueue) return input.online ? 'saving' : 'queued';
+  if (input.outcome === 'confirmed') return 'saved';
+  if (input.outcome === 'dropped') return 'rejected';
+  return 'saving';
+}

@@ -21,6 +21,7 @@ const DELIVERY: Record<Delivery, string> = {
   queued: texts.block.queued,
   saving: texts.block.saving,
   saved: texts.block.saved,
+  rejected: texts.block.rejected,
 };
 
 /** As parcelas dos pontos otimistas, como nos selinhos do protótipo (+10 acerto, +5 rápido, ×1,2). */
@@ -62,7 +63,7 @@ export function AnswerFeedback({ question, given, delivery, hint }: AnswerFeedba
             </View>
           ))}
         </View>
-        <Text variant="miniSemi" color="success">
+        <Text variant="miniSemi" color={delivery === 'rejected' ? 'danger' : 'success'}>
           {DELIVERY[delivery]}
         </Text>
       </View>

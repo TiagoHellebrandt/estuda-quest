@@ -1,7 +1,7 @@
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { createStore } from 'zustand/vanilla';
 
-import { emptyQueue, queueReducer, type QueueState } from '@/domain/queue';
+import { emptyQueue, queueReducer, type QueueState, type SendOutcome } from '@/domain/queue';
 import type { AnswerRequest, Totals } from '@/domain/schemas';
 import { addPending, confirmPending, isNewerTotals, type TotalsState } from '@/domain/totals';
 import type { KeyValueStorage } from '@/lib/storage';
@@ -11,6 +11,8 @@ export const QUEUE_STORAGE_KEY = 'estudaquest.queue';
 export type QueueStoreState = {
   queue: QueueState;
   totals: TotalsState;
+  /** O resultado de cada envio desta sessão (não vai para o disco): o aviso do acerto lê daqui. */
+  outcomes: Readonly<Record<string, SendOutcome>>;
   /** A resposta entra na fila (e no disco) antes de qualquer envio, com os pontos otimistas. */
   enqueue: (answer: AnswerRequest, optimisticPoints: number) => void;
   /** Confirmada: sai da fila e o otimista vira o valor do servidor, numa só atualização. */
@@ -33,7 +35,9 @@ export const createQueueStore = (storage: KeyValueStorage) =>
       (set) => ({
         queue: emptyQueue,
         totals: { confirmed: ZERO, pending: {} },
-        reset: () => set({ queue: emptyQueue, totals: { confirmed: ZERO, pending: {} } }),
+        outcomes: {},
+        reset: () =>
+          set({ queue: emptyQueue, totals: { confirmed: ZERO, pending: {} }, outcomes: {} }),
         enqueue: (answer, points) =>
           set((s) => {
             if (s.queue.items.some((i) => i.answer.answerId === answer.answerId)) return s;
@@ -46,6 +50,7 @@ export const createQueueStore = (storage: KeyValueStorage) =>
           set((s) => ({
             queue: queueReducer(s.queue, { type: 'confirmed', answerId }),
             totals: confirmPending(s.totals, answerId, totals),
+            outcomes: { ...s.outcomes, [answerId]: 'confirmed' },
           })),
         drop: (answerId) =>
           set((s) => {
@@ -53,6 +58,7 @@ export const createQueueStore = (storage: KeyValueStorage) =>
             return {
               queue: queueReducer(s.queue, { type: 'dropped', answerId }),
               totals: { ...s.totals, pending },
+              outcomes: { ...s.outcomes, [answerId]: 'dropped' },
             };
           }),
         fail: (answerId, now) =>
