@@ -9,6 +9,7 @@ import { getMock, resetMock } from '../../../../mock/msw';
 import { setDeviceOnline } from '../../../../mock/offline';
 import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
 import { BlockScreen } from './BlockScreen';
+import { ResultScreen } from './ResultScreen';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -20,6 +21,7 @@ async function openBlock(services: TestServices) {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Block" component={BlockScreen} initialParams={{ afterBlockId: null }} />
+        <Stack.Screen name="Result" component={ResultScreen} />
       </Stack.Navigator>
     </NavigationContainer>,
     services,
@@ -122,5 +124,22 @@ describe('Questão (S07)', () => {
 
     await fireEvent.press(option(right.label, right.text)); // depois de zerar, o toque não conta
     expect(services.queue.getState().queue.items).toHaveLength(1);
+  });
+
+  it('depois da quinta questão abre o resultado com os acertos e os pontos do bloco', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    setDeviceOnline(false);
+    await act(async () => services.network.set(false));
+
+    for (const q of block.questions) {
+      const right = q.alternatives.find((a) => a.id === q.correctAlternativeId)!;
+      await fireEvent.press(option(right.label, right.text));
+      await fireEvent.press(screen.getByRole('button', { name: 'Próxima questão' }));
+    }
+
+    expect(await screen.findByText('5 de 5 acertos')).toBeOnTheScreen();
+    expect(screen.getByLabelText('75 pontos no bloco')).toBeOnTheScreen();
+    expect(services.queue.getState().queue.items).toHaveLength(5);
   });
 });

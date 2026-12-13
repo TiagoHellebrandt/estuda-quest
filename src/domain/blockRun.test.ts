@@ -1,5 +1,6 @@
 import {
   answerQuestion,
+  blockSummary,
   hintUnlocked,
   nextQuestion,
   startBlockRun,
@@ -94,5 +95,20 @@ describe('blockRun', () => {
     expect(timeUp(block, once, { streakActive: false, leftApp: false })).toBe(once);
     expect(once.answers[0].timedOut).toBe(false);
     expect(hintUnlocked(once.answers[0])).toBe(false);
+  });
+
+  it('o resumo do bloco soma os acertos e os pontos otimistas das respostas', () => {
+    let state = startBlockRun();
+    const picks = ['q1-B', 'q2-A', 'q3-B', 'q4-B', 'q5-C']; // 3 certas
+    picks.forEach((alternativeId) => {
+      state = answerQuestion(block, state, { alternativeId, ...fast });
+      state = nextQuestion(block, state);
+    });
+    expect(state.phase).toBe('finished');
+    expect(blockSummary(block, state)).toEqual({ correct: 3, total: 5, points: 45 });
+  });
+
+  it('resumo antes de responder: zero de cinco, zero ponto', () => {
+    expect(blockSummary(block, startBlockRun())).toEqual({ correct: 0, total: 5, points: 0 });
   });
 });
