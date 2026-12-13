@@ -12,15 +12,12 @@ export type ScreenProps = {
   background?: 'background' | 'question' | 'celebration';
   header?: ReactNode;
   banner?: ReactNode;
-<<<<<<< HEAD
   /** 'game': margem de 12 e espaço de 12 entre os blocos, como nas abas do protótipo. */
   density?: 'app' | 'game';
-=======
   /** Cor da área segura de cima, quando o cabeçalho tem fundo próprio (ex.: o marinho do Plano). */
   topInsetColor?: ColorToken;
   /** Recuos do conteúdo quando o protótipo da tela pede outros. */
   contentStyle?: StyleProp<ViewStyle>;
->>>>>>> d331c71 (wip: F13-T11 - previous work)
   testID?: string;
 };
 
@@ -32,12 +29,9 @@ export function Screen({
   background = 'background',
   header,
   banner,
-<<<<<<< HEAD
   density = 'app',
-=======
   topInsetColor,
   contentStyle,
->>>>>>> d331c71 (wip: F13-T11 - previous work)
   testID,
 }: ScreenProps) {
   const styles = useStyles();
@@ -64,11 +58,11 @@ export function Screen({
         <ScrollView
           testID="screen-content"
           style={styles.fill}
-<<<<<<< HEAD
-          contentContainerStyle={[styles.scrollContent, density === 'game' && styles.game]}
-=======
-          contentContainerStyle={[styles.scrollContent, contentStyle]}
->>>>>>> d331c71 (wip: F13-T11 - previous work)
+          contentContainerStyle={[
+            styles.scrollContent,
+            density === 'game' && styles.game,
+            contentStyle,
+          ]}
           keyboardShouldPersistTaps="handled"
         >
           {children}

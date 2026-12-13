@@ -33,11 +33,8 @@ export const palette = {
   'suave.verde': '#EAFFF2',
   'suave.vermelho': '#FFEAEA',
   'suave.roxo': '#ECE0FF',
-<<<<<<< HEAD
   'suave.lavanda': '#EFE4FF',
-=======
   'suave.gelo': '#B9D7EA',
->>>>>>> d331c71 (wip: F13-T11 - previous work)
   'neutro.branco': '#FFFFFF',
   'neutro.brancoTrilho': '#FFFFFF',
   'neutro.cinza50': '#F6F6FA',
@@ -215,7 +212,6 @@ const typography = {
   counter: textStyle(15, 900, 1.21, true),
   tab: textStyle(11, 600, 1.21),
   tabActive: textStyle(11, 700, 1.21),
-<<<<<<< HEAD
   summaryTitle: textStyle(20, 900, 1.21),
   ringCount: textStyle(20, 900, 1.21, true),
   cardTitle: textStyle(16, 900, 1.21),
@@ -228,9 +224,8 @@ const typography = {
   fineSemi: textStyle(13, 600, 1.21),
   fineBold: textStyle(13, 700, 1.21),
   fineBlack: textStyle(13, 900, 1.21),
-=======
   bigNumber: textStyle(56, 900, 1, true),
-  cardTitle: textStyle(20, 900, 1.21),
+  planTitle: textStyle(20, 900, 1.21),
   price: textStyle(22, 900, 1.21),
   priceNote: textStyle(15, 700, 1.21),
   label: textStyle(14, 700, 1.21),
@@ -240,7 +235,6 @@ const typography = {
   tag: textStyle(11, 900, 1.21),
   bodyLong: textStyle(14, 400, 1.5),
   footnote: textStyle(12, 400, 1.45),
->>>>>>> d331c71 (wip: F13-T11 - previous work)
 } as const;
 
 export const tokens = {
@@ -259,11 +253,8 @@ export const tokens = {
     shortcut: 16,
     gameCard: 20,
     pill: 100,
-<<<<<<< HEAD
     tile: 12,
-=======
     tag: 6,
->>>>>>> d331c71 (wip: F13-T11 - previous work)
   },
   size: {
     screenMargin: 20,
@@ -294,7 +285,6 @@ export const tokens = {
     tabGap: 3,
     tabCenterGap: 2,
     tabCenterRise: 22,
-<<<<<<< HEAD
     ring: 72,
     ringRadius: 29,
     ringStroke: 9,
@@ -310,7 +300,6 @@ export const tokens = {
     panelPaddingV: 14,
     listGap: 10,
     claimOutline: 3,
-=======
     bulb: 48,
     planBand: 300,
     planGap: 14,
@@ -318,7 +307,6 @@ export const tokens = {
     tagPaddingV: 3,
     tagPaddingH: 7,
     planButton: 52,
->>>>>>> d331c71 (wip: F13-T11 - previous work)
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

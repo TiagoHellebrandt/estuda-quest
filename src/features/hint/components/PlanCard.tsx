@@ -42,7 +42,7 @@ export function PlanCard({ kind, current, name, price, highlight, items }: PlanC
           {texts.plan.yourPlan}
         </Text>
       </View>
-      <Text variant="cardTitle" accessibilityRole="header">
+      <Text variant="planTitle" accessibilityRole="header">
         {name}
       </Text>
       <Text variant={premium ? 'priceNote' : 'price'}>{price}</Text>

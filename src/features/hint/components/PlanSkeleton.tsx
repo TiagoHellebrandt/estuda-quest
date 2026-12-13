@@ -10,7 +10,7 @@ import { Skeleton } from '@/ui';
 export function PlanSkeleton() {
   const t = useTheme();
   const styles = useStyles();
-  const card = t.typography.cardTitle.lineHeight + t.typography.small.lineHeight * 4;
+  const card = t.typography.planTitle.lineHeight + t.typography.small.lineHeight * 4;
   return (
     <>
       <Skeleton testID="plan-skeleton" width="60%" height={t.typography.bigNumber.lineHeight} />
