@@ -1,0 +1,82 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { fireEvent, screen } from '@testing-library/react-native';
+
+import type { RootStackParams } from '@/lib/navigation';
+
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
+import { missionsFor } from '../../../../mock/core/routes/missions';
+import { getMock, resetMock } from '../../../../mock/msw';
+import {
+  createTestServices,
+  renderWithServices,
+  type TestServices,
+} from '../../../../test/utils';
+import { MissionsScreen } from './MissionsScreen';
+
+const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+const DAY = '2026-12-12';
+const Stack = createNativeStackNavigator<RootStackParams>();
+
+async function open(): Promise<TestServices> {
+  const services = createTestServices();
+  await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+  await renderWithServices(
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Missions" component={MissionsScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>,
+    services,
+  );
+  return services;
+}
+
+const demoUser = () => getMock().db.findUserByEmail(DEMO_EMAIL)!;
+
+beforeEach(() => {
+  resetMock({ seed: 2026, now: NOW, faults: 'off' });
+});
+
+describe('Missões do dia (S12)', () => {
+  it('missão inválida mostra as padrão sem erro para o aluno', async () => {
+    getMock().faults.set('missionsInvalid', 'on');
+    const services = await open();
+    expect(await screen.findByText('Responda 10 questões')).toBeOnTheScreen();
+    expect(screen.getByText('Acerte 5 questões')).toBeOnTheScreen();
+    expect(screen.getByText('Complete 1 bloco')).toBeOnTheScreen();
+    expect(screen.queryByText(/Tentar de novo/)).toBeNull();
+    expect(screen.queryByText(/Não deu/)).toBeNull();
+    // o aluno não vê erro, mas o aviso vai para o reportError
+    expect(services.reporter.report).toHaveBeenCalled();
+  });
+
+  it('missões válidas do servidor aparecem com o progresso do dia', async () => {
+    const missions = missionsFor(DAY);
+    await open();
+    for (const mission of missions) {
+      expect(await screen.findByText(mission.title)).toBeOnTheScreen();
+      expect(
+        screen.getByLabelText(`Progresso de ${mission.title}: 0 de ${mission.target}`),
+      ).toBeOnTheScreen();
+    }
+    expect(screen.queryByRole('button', { name: /Resgatar/ })).toBeNull();
+  });
+
+  it('missão concluída resgata o XP conferido pelo servidor e não resgata duas vezes', async () => {
+    const user = demoUser();
+    user.today = { day: DAY, answered: 40, correct: 30, fastCorrect: 15, blocksCompleted: 4 };
+    const [first] = missionsFor(DAY);
+    await open();
+    const claim = await screen.findByRole('button', {
+      name: `Resgatar ${first.rewardXp} XP de ${first.title}`,
+    });
+    fireEvent.press(claim);
+    expect(await screen.findByText(`+${first.rewardXp} XP`)).toBeOnTheScreen();
+    expect(user.xp).toBe(first.rewardXp);
+    expect(
+      screen.queryByRole('button', { name: `Resgatar ${first.rewardXp} XP de ${first.title}` }),
+    ).toBeNull();
+    expect(screen.getByLabelText(`${first.title}: resgatada`)).toBeOnTheScreen();
+  });
+});
