@@ -889,3 +889,9 @@ REVIEW: FAIL
 - RootNavigator: com a flag ligada e o primeiro login, o grupo logado tem só `CreateAvatar`; salvo, o grupo troca e abre o Map.
 - Padrão: `createServices({ avatarOnFirstLogin })` (padrão true); `createTestServices` desliga por padrão. Teste de tela que monta `createServices` à mão e espera o mapa depois do login precisa de `avatarOnFirstLogin: false` (como o authFlow).
 - Testes: `src/app/createAvatar.test.tsx` (7). Quick gates verdes: typecheck, lint, unit (471), format.
+
+## 2026-12-13 - F09-T01 (merge conflict)
+- Resolvidas as marcas do `wip` 05c9f62 em `RootNavigator.tsx` (grupo com sessão: `firstLogin` abre só o `CreateAvatar`; senão o grupo da integração, com `MapRoute` no lugar de `MapScreen`) e `AI_LOG.md` (mantidas as linhas F09-T02, F08-T02 e F10-T01; a da F09-T01 ganhou a coluna "Nada" que faltava e a nota da retomada).
+- Fora do conflito, o `useMe` mudou de `@/features/hint/hooks/useMe` para `@/lib/useMe` na integração: corrigido o import em `src/app/CreateAvatarRoute.tsx`.
+- Gates rápidos: typecheck, lint, unit (559/559) e format verdes.
+- Aprendizado: depois de resolver marcas, rodar o typecheck antes de tudo; imports movidos na integração não aparecem como conflito.
