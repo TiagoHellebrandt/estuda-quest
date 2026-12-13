@@ -886,7 +886,6 @@
       "id": "F07-T01",
       "title": "hintStream com expo/fetch, Parar, tempo limite de 5 e 20 s, JSON quebrado e plano B pelo hintLines",
       "priority": 33,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R08",
@@ -904,7 +903,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: cada falha termina na dica padrão"
       ],
-      "notes": ""
+      "notes": "hintStream: 13 testes (5 s, 20 s, JSON quebrado, schema, sem end, rede, 429, Parar, plano B) verdes; histórico real por cherry-pick 1b0e401 → a327f10 → a223d5d → 1e2e4c6 → 48f6aad; verify --quick verde",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F07-T02",
