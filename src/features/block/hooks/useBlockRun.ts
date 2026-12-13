@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 
 import {
   answerQuestion,
+  blockSummary,
   nextQuestion,
   startBlockRun,
   timeUp,
   type BlockRunState,
+  type BlockSummary,
 } from '@/domain/blockRun';
 import type { Block } from '@/domain/schemas';
 import { useServices } from '@/lib/services';
@@ -18,7 +20,7 @@ import { useCountdown } from './useCountdown';
  * esperar a rede, e a resposta entra na fila com uuid v4 antes de qualquer envio. Se o timer zera
  * antes do toque, a questão conta como errada e entra na fila do mesmo jeito.
  */
-export function useBlockRun(block: Block) {
+export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) => void) {
   const { clock, queue, sender } = useServices();
   const [state, setState] = useState<BlockRunState>(startBlockRun);
   const stateRef = useRef(state); // dois toques antes do novo render contam uma vez só
@@ -73,7 +75,14 @@ export function useBlockRun(block: Block) {
     submit(current, timeUp(block, current, context));
   });
 
-  const next = () => update(nextQuestion(block, stateRef.current));
+  /** Vai para a próxima; depois da quinta, avisa uma vez só com o resumo do bloco (S10). */
+  const next = () => {
+    const current = stateRef.current;
+    const after = nextQuestion(block, current);
+    if (after === current) return;
+    update(after);
+    if (after.phase === 'finished') onFinished?.(blockSummary(block, after));
+  };
 
   return {
     question,

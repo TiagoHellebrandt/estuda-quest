@@ -43,6 +43,13 @@ export const texts = {
     loadError: 'Não deu para abrir o bloco',
     retry: 'Tentar de novo',
   },
+  result: {
+    title: 'Bloco concluído',
+    correct: (correct: number, total: number) => `${correct} de ${total} acertos`,
+    points: (points: number) => `+${points}`,
+    pointsA11y: (points: number) => `${points} pontos no bloco`,
+    backToMap: 'Voltar ao mapa',
+  },
   offline: {
     message: 'Sem internet',
     detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',

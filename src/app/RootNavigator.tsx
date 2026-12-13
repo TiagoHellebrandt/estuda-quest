@@ -6,6 +6,7 @@ import { LoginScreen } from '@/features/auth/screens/LoginScreen';
 import { WelcomeScreen } from '@/features/auth/screens/WelcomeScreen';
 import { BlockScreen } from '@/features/block/screens/BlockScreen';
 import { MapScreen } from '@/features/block/screens/MapScreen';
+import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
 import { ScreenState } from '@/ui';
@@ -40,6 +41,11 @@ export function RootNavigator() {
           <Stack.Screen
             name="Block"
             component={BlockScreen}
+            options={{ presentation: 'fullScreenModal' }}
+          />
+          <Stack.Screen
+            name="Result"
+            component={ResultScreen}
             options={{ presentation: 'fullScreenModal' }}
           />
         </>

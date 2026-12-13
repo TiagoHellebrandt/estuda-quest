@@ -1,3 +1,4 @@
+import { StackActions, useNavigation, type NavigationProp } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { texts } from '@/content/pt-BR';
@@ -45,7 +46,11 @@ function alternativeState(
 }
 
 function BlockRun({ block }: { block: Block }) {
-  const run = useBlockRun(block);
+  const navigation = useNavigation<NavigationProp<RootStackParams>>();
+  // Depois da quinta questão, o resultado toma o lugar do bloco (voltar não reabre a questão).
+  const run = useBlockRun(block, (summary) =>
+    navigation.dispatch(StackActions.replace('Result', summary)),
+  );
   if (run.phase === 'finished') return <Text variant="title">{texts.block.finished}</Text>;
   const { question, given, remainingMs } = run;
   return (

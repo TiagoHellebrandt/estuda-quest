@@ -86,3 +86,12 @@ export function nextQuestion(block: Block, state: BlockRunState): BlockRunState 
   if (next >= block.questions.length) return { ...state, phase: 'finished' };
   return { ...state, index: next, phase: 'question' };
 }
+
+/** Resumo para a tela de resultado (S10): acertos e pontos otimistas do bloco. */
+export type BlockSummary = { correct: number; total: number; points: number };
+
+export const blockSummary = (block: Block, state: BlockRunState): BlockSummary => ({
+  correct: state.answers.filter((a) => a.correct).length,
+  total: block.questions.length,
+  points: state.answers.reduce((sum, a) => sum + a.points.total, 0),
+});
