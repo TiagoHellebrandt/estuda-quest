@@ -38,3 +38,4 @@
 - [038 F10-T06 — FAILED: red (work discarded)](038-F10-T06.md)
 - [039 F09-T03 — PASSED](039-F09-T03.md)
 - [040 F10-T06 — FAILED: red (work discarded)](040-F10-T06.md)
+- [041 F11-T01 — PASSED](041-F11-T01.md)

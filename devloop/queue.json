@@ -1494,7 +1494,8 @@
       ],
       "notes": "Ligado: SignUp e RecoverPassword no grupo sem sessão, com botões no Entrar; accountScreens.test.tsx (3) pelo AppRoot, vermelho antes; verify --quick verde. Sem rota de cadastro no contrato: enviar volta ao Entrar com aviso.",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:23:15Z"
     },
     {
       "id": "F11-T02",
