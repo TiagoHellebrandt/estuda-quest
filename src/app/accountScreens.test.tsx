@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { texts } from '@/content/pt-BR';
-import { accountText } from '@/content/pt-BR.extras';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { resetMock } from '../../mock/msw';
@@ -38,12 +37,12 @@ beforeEach(() => {
 });
 
 describe('Criar conta pela entrada', () => {
-  it('abre pelo Entrar e volta por "Já tenho conta"; o login no mock segue funcionando', async () => {
+  it('abre pelo Entrar e volta por "Já tem conta? Entrar"; o login no mock segue funcionando', async () => {
     await openLogin();
     await press('Criar conta');
-    expect(await header(accountText.signUpTitle)).toBeOnTheScreen();
+    expect(await header('Criar conta')).toBeOnTheScreen();
     expectEveryActionAccessible();
-    await press(accountText.haveAccount);
+    await press('Já tem conta? Entrar');
     expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
     expect(screen.queryByText(UNAVAILABLE)).toBeNull();
     await logIn();
@@ -52,12 +51,13 @@ describe('Criar conta pela entrada', () => {
   it('enviar dados certos volta ao Entrar avisando que a conta não foi criada', async () => {
     await openLogin();
     await press('Criar conta');
-    await header(accountText.signUpTitle);
-    await type(accountText.displayName, 'Ana');
-    await type(accountText.email, 'ana@exemplo.com');
-    await type(accountText.password, '12345678');
-    await type(accountText.confirm, '12345678');
-    await press(accountText.signUp);
+    await header('Criar conta');
+    await type('Nome', 'Ana');
+    await type('Apelido no ranking', 'ana.s');
+    await type('E-mail', 'ana@exemplo.com');
+    await type('Senha', 'quimica2026');
+    fireEvent.press(screen.getByRole('checkbox'));
+    await press('Criar conta');
     expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
     expect(screen.getByText(UNAVAILABLE)).toBeOnTheScreen();
     await logIn();
@@ -65,15 +65,16 @@ describe('Criar conta pela entrada', () => {
 });
 
 describe('Recuperar senha pela entrada', () => {
-  it('abre pelo Entrar, confirma o envio e volta', async () => {
+  it('abre pelo Entrar, confirma o envio e volta pela seta', async () => {
     await openLogin();
     await press('Esqueci minha senha');
-    expect(await header(accountText.recoverTitle)).toBeOnTheScreen();
+    expect(await header('Recuperar senha')).toBeOnTheScreen();
     expectEveryActionAccessible();
-    await type(accountText.email, 'ana@exemplo.com');
-    await press(accountText.sendLink);
-    expect(screen.getByRole('alert')).toHaveAccessibleName(accountText.linkSent);
-    await press(accountText.back);
+    await type('E-mail', 'ana@exemplo.com');
+    await press('Enviar link');
+    expect(await header('Confira seu e-mail')).toBeOnTheScreen();
+    expectEveryActionAccessible();
+    fireEvent.press((await screen.findAllByRole('button', { name: 'Voltar para entrar' }))[0]!);
     expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
     await logIn();
   });

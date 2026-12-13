@@ -194,6 +194,9 @@ describe('tokens', () => {
       tag: 'raio.etiqueta',
       sheet: 'raio.folha',
       rankRow: 'raio.linhaRanking',
+      formCard: 'raio.cartaoForm',
+      gameIcon: 'raio.iconeJogo',
+      checkbox: 'raio.caixaMarcar',
     } as const;
     for (const [key, path] of Object.entries(radius)) {
       expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
@@ -428,6 +431,17 @@ describe('tokens', () => {
       avatarChipBorder: 'medida.avatarBotaoBorda',
       avatarFooter: 'medida.avatarRodape',
       avatarLockPaddingV: 'medida.avatarAvisoVertical',
+      fieldHeight: 'medida.campoAltura',
+      fieldPadding: 'medida.campoRecuo',
+      fieldBorder: 'medida.bordaCampo',
+      formGap: 'medida.formGap',
+      formCardPaddingV: 'medida.cartaoFormVertical',
+      stepHeight: 'medida.etapaAltura',
+      stepGap: 'medida.etapaGap',
+      checkbox: 'medida.caixaMarcar',
+      ruleIcon: 'medida.regraIcone',
+      rulesTop: 'medida.regrasTopo',
+      gameIcon: 'medida.iconeJogo',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -519,6 +533,11 @@ describe('tokens', () => {
       rowNameStrong: 'nomeLinhaForte',
       podiumFirst: 'podio1',
       podiumSecond: 'podio2',
+      fieldNote: 'notaCampo',
+      fieldNoteStrong: 'notaCampoForte',
+      fieldNoteBold: 'notaCampoNegrito',
+      lead: 'chamada',
+      leadStrong: 'chamadaForte',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

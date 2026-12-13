@@ -49,6 +49,18 @@ export const RECIPES = {
     prototype: 'Entrar',
     steps: [{ tap: 'Já tenho conta' }, { wait: 'Entrar na conta' }],
   },
+  signup: {
+    prototype: 'CriarConta',
+    steps: [{ tap: 'Ir para a tela de entrar' }, { tap: 'Criar conta' }, { wait: 'Nome' }],
+  },
+  recover: {
+    prototype: 'RecuperarSenha',
+    steps: [
+      { tap: 'Ir para a tela de entrar' },
+      { tap: 'Esqueci minha senha' },
+      { wait: 'Voltar para entrar' },
+    ],
+  },
   avatar: {
     prototype: 'Avatar',
     // o aluno de demonstração tem pele e cabelo sorteados; escolhe o estado do Avatar.dc.html

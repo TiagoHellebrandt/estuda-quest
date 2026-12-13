@@ -1,4 +1,13 @@
-import { hasErrors, validateRecover, validateSignUp, type SignUpValues } from './accountForms';
+import {
+  hasErrors,
+  maskEmail,
+  passwordRules,
+  validateCreateAccount,
+  validateRecover,
+  validateSignUp,
+  type CreateAccountValues,
+  type SignUpValues,
+} from './accountForms';
 
 const ok: SignUpValues = {
   displayName: 'Ana',
@@ -52,5 +61,65 @@ describe('validateRecover', () => {
     expect(validateRecover({ email: '' })).toEqual({ email: 'required' });
     expect(validateRecover({ email: 'ana@' })).toEqual({ email: 'invalidEmail' });
     expect(validateRecover({ email: 'ana@exemplo.com' })).toEqual({});
+  });
+});
+
+describe('passwordRules (as duas regras que a tela mostra embaixo da senha)', () => {
+  it('confere 8 caracteres e um número, cada um sozinho', () => {
+    expect(passwordRules('')).toEqual({ length: false, number: false });
+    expect(passwordRules('abcdefgh')).toEqual({ length: true, number: false });
+    expect(passwordRules('abc1')).toEqual({ length: false, number: true });
+    expect(passwordRules('quimica2026')).toEqual({ length: true, number: true });
+  });
+});
+
+describe('validateCreateAccount (Criar conta do protótipo: nome, apelido, e-mail, senha e termos)', () => {
+  const good: CreateAccountValues = {
+    name: 'Tiago',
+    nickname: 'tiago.h',
+    email: 'tiago@email.com',
+    password: 'quimica2026',
+    acceptedTerms: true,
+  };
+
+  it('dados certos: nenhum erro', () => {
+    expect(validateCreateAccount(good)).toEqual({});
+  });
+
+  it('tudo vazio e termos sem marcar: um erro por campo e um pelos termos', () => {
+    expect(
+      validateCreateAccount({
+        name: ' ',
+        nickname: '',
+        email: '',
+        password: '',
+        acceptedTerms: false,
+      }),
+    ).toEqual({
+      name: 'required',
+      nickname: 'required',
+      email: 'required',
+      password: 'required',
+      terms: 'notAccepted',
+    });
+  });
+
+  it('o apelido segue o schema User (2 a 30) e o e-mail segue a mesma regra do cadastro', () => {
+    expect(validateCreateAccount({ ...good, nickname: 'a' }).nickname).toBe('tooShort');
+    expect(validateCreateAccount({ ...good, nickname: 'a'.repeat(31) }).nickname).toBe('tooLong');
+    expect(validateCreateAccount({ ...good, email: 'tiago@' }).email).toBe('invalidEmail');
+  });
+
+  it('senha sem número não passa, mesmo com 8 caracteres', () => {
+    expect(validateCreateAccount({ ...good, password: 'abcdefgh' }).password).toBe('weak');
+    expect(validateCreateAccount({ ...good, password: 'abc1' }).password).toBe('tooShort');
+  });
+});
+
+describe('maskEmail (a confirmação do Recuperar senha)', () => {
+  it('mostra a primeira letra e o domínio', () => {
+    expect(maskEmail('tiago@email.com')).toBe('t***@email.com');
+    expect(maskEmail('  ana@exemplo.com ')).toBe('a***@exemplo.com');
+    expect(maskEmail('')).toBe('');
   });
 });
