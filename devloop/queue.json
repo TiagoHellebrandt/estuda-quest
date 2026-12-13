@@ -1119,7 +1119,6 @@
       "id": "F08-T06",
       "title": "Nível e roupas no perfil e subiu de nível (S13, S15)",
       "priority": 42,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R15"
@@ -1132,12 +1131,17 @@
         "level"
       ],
       "touches": [
-        "src/features/profile"
+        "src/features/profile",
+        "src/domain/level.ts",
+        "src/content/pt-BR.ts",
+        "src/app/RootNavigator.tsx"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: roupa bloqueada aparece em sombra"
       ],
-      "notes": ""
+      "claimed": true,
+      "notes": "5694385 (vermelho) → 4a8746b (verde) → 2941cdb (vermelho, contraste) → c9900be (verde); verify --quick GREEN (typecheck, lint, unit, format); roupa bloqueada com contraste 5,27 no texto e 3,23 no contorno",
+      "passes": false
     },
     {
       "id": "F10-T01",
