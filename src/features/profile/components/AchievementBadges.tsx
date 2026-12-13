@@ -1,6 +1,6 @@
+import { texts } from '@/content/pt-BR';
 import { ACHIEVEMENT_RULES } from '@/domain/achievements';
 import type { AchievementCode } from '@/domain/schemas';
-import { texts } from '@/content/pt-BR';
 import { makeStyles } from '@/theme';
 import { Badge, Card, Text } from '@/ui';
 

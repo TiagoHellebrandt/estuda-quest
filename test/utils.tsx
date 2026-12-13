@@ -43,16 +43,17 @@ export function renderWithServices(ui: ReactElement, services: Services = create
 }
 
 /**
- * Segura toda leitura (GET) da API: a tela fica em "carregando" até chamar a função devolvida.
+ * Segura as leituras (GET) da API: a tela fica em "carregando" até chamar a função devolvida.
+ * Sem caminho, segura todas; com um (ex.: '/me'), só ele, e as outras leituras seguem.
  * Ao soltar, o handler não responde e a requisição segue para o mock de sempre.
  */
-export function holdApiReads(): () => void {
+export function holdApiReads(path = '/*'): () => void {
   let release: () => void = () => undefined;
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
   server.use(
-    http.get(`${API_URL}/*`, async () => {
+    http.get(`${API_URL}${path}`, async () => {
       await gate;
       return undefined;
     }),
@@ -60,10 +61,22 @@ export function holdApiReads(): () => void {
   return () => release();
 }
 
+type JsonNode = { type: string; children: (JsonNode | string)[] | null };
+
+/** Há um ActivityIndicator em algum lugar da tela (busca pelo tipo do nó, não pelo texto). */
+export function hasSpinner(): boolean {
+  const visit = (node: JsonNode | string): boolean =>
+    typeof node !== 'string' &&
+    (node.type === 'ActivityIndicator' || (node.children ?? []).some(visit));
+  const tree = screen.toJSON() as JsonNode | JsonNode[] | null;
+  if (tree === null) return false;
+  return (Array.isArray(tree) ? tree : [tree]).some(visit);
+}
+
 /** Carregando mostra o skeleton da tela (com o rótulo "Carregando", ocupado), nunca um spinner. */
 export function expectSkeletonNotSpinner(testID: string) {
   // o skeleton fica fora da árvore de acessibilidade: a busca inclui os ocultos
   expect(screen.getAllByTestId(testID, { includeHiddenElements: true }).length).toBeGreaterThan(0);
   expect(screen.getByLabelText(texts.loading)).toBeBusy();
-  expect(JSON.stringify(screen.toJSON())).not.toContain('"type":"ActivityIndicator"');
+  expect(hasSpinner()).toBe(false);
 }

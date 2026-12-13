@@ -42,7 +42,13 @@ function describeNode(node: HostNode): string {
   return `${node.type}${typeof label === 'string' ? ` "${label}"` : ''} (testID: ${String(node.props.testID ?? '-')})`;
 }
 
-/** Problemas de uma ação: sem label ou menor que 48 dp na altura (e na largura, quando ela é fixa). */
+/**
+ * Problemas de uma ação: sem label ou menor que 48 dp na altura (e na largura, quando ela é fixa).
+ * Limites: a medida vem do estilo, não do layout. A altura é lida só de minHeight ou height, então
+ * o padrão do projeto é minHeight explícito (um alvo que chega a 48 dp só pelo padding ou pelo
+ * conteúdo é apontado como erro). A largura só é conferida quando é fixa: um botão encolhido por
+ * flex numa linha passa sem aviso.
+ */
 function problemsOf(node: HostNode): string[] {
   const problems: string[] = [];
   const label = node.props.accessibilityLabel;
@@ -64,10 +70,12 @@ function problemsOf(node: HostNode): string[] {
 }
 
 function walk(node: HostNode, found: HostNode[]) {
-  // fora da árvore de acessibilidade de propósito (ex.: o fundo da folha, que tem botão "Fechar")
+  // fora da árvore de acessibilidade de propósito (ex.: o fundo da folha, que tem botão "Fechar"):
+  // no Android, importantForAccessibility; no iOS, accessibilityElementsHidden
   if (
-    node.props.accessible === false &&
-    node.props.importantForAccessibility === 'no-hide-descendants'
+    (node.props.accessible === false &&
+      node.props.importantForAccessibility === 'no-hide-descendants') ||
+    node.props.accessibilityElementsHidden === true
   ) {
     return;
   }
@@ -77,18 +85,21 @@ function walk(node: HostNode, found: HostNode[]) {
   }
 }
 
-/** Lista toda ação na tela que não tem label ou não tem 48 dp. Vazio = tudo certo. */
-export function inaccessibleActions(): string[] {
+/** As ações da tela agora, fora as escondidas do leitor de tela. */
+function actionsOnScreen(): HostNode[] {
   const actions: HostNode[] = [];
   walk(screen.container as unknown as HostNode, actions);
-  return actions.flatMap(problemsOf);
+  return actions;
+}
+
+/** Lista toda ação na tela que não tem label ou não tem 48 dp. Vazio = tudo certo. */
+export function inaccessibleActions(): string[] {
+  return actionsOnScreen().flatMap(problemsOf);
 }
 
 /** Quantas ações há na tela agora (para o teste provar que a auditoria viu alguma coisa). */
 export function countActions(): number {
-  const actions: HostNode[] = [];
-  walk(screen.container as unknown as HostNode, actions);
-  return actions.length;
+  return actionsOnScreen().length;
 }
 
 /** Toda ação da tela tem label e 48 dp; e havia ação para conferir. */

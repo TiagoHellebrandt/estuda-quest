@@ -1,24 +1,25 @@
-import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 
-import { meQuery } from '@/api/me';
-import { useServices } from '@/lib/services';
+import { useMe } from '@/lib/useMe';
+
+/** A subida de nível confirmada: do nível que o aluno via até o novo (pode pular mais de um). */
+export type LevelUp = { from: number; to: number };
 
 /**
  * O nível novo que o servidor confirmou nesta sessão, para o aviso S13. O nível com que o app
  * abre não anima: só a subida depois dele.
  */
 export function useLevelUp() {
-  const { http } = useServices();
-  const { data: level } = useQuery({ ...meQuery(http), select: (me) => me.progress.level });
+  const { data: level } = useMe((me) => me.progress.level);
   const seen = useRef<number | null>(null);
-  const [showing, setShowing] = useState<number | null>(null);
+  const [showing, setShowing] = useState<LevelUp | null>(null);
 
   useEffect(() => {
     if (level === undefined) return;
-    if (seen.current !== null && level > seen.current) setShowing(level);
+    const from = seen.current;
+    if (from !== null && level > from) setShowing({ from, to: level });
     seen.current = level;
   }, [level]);
 
-  return { level: showing, dismiss: () => setShowing(null) };
+  return { levelUp: showing, dismiss: () => setShowing(null) };
 }

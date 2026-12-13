@@ -6,7 +6,7 @@ import { Button, Card, Screen, ScreenState, Text } from '@/ui';
 
 import { HintCounter } from '../components/HintCounter';
 import { PlanSkeleton } from '../components/PlanSkeleton';
-import { useMe } from '../hooks/useMe';
+import { useMe } from '@/lib/useMe';
 
 /** S17 Plano e dicas da IA. Só mostra: não há pagamento nem assinatura no app. */
 export function PlanScreen() {

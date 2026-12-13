@@ -12,7 +12,7 @@ import { BlockScreen } from '@/features/block/screens/BlockScreen';
 import { MapScreen } from '@/features/block/screens/MapScreen';
 import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
-import { useMe } from '@/features/hint/hooks/useMe';
+import { useMe } from '@/lib/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { DayMap } from '@/features/map/components/DayMap';
 import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
@@ -48,6 +48,8 @@ export function MapRoute(props: NativeStackScreenProps<RootStackParams, 'Map'>) 
   return (
     <MapScreen
       {...props}
+      // O DayMap passa o índice do baú tocado, mas só o baú seguinte ao último feito fica
+      // liberado: o openNext do MapScreen não precisa dele e o descarta de propósito.
       renderMap={({ blocksCompleted, avatar, onOpenChest }) => (
         <DayMap blocksCompleted={blocksCompleted} avatar={avatar} onOpenChest={onOpenChest} />
       )}

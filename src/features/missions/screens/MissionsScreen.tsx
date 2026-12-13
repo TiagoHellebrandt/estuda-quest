@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { texts } from '@/content/pt-BR';
 import type { RootStackParams } from '@/lib/navigation';
 import { makeStyles } from '@/theme';
-import { Button, Screen, ScreenState, Text } from '@/ui';
+import { Button, Icon, Screen, ScreenState, Text } from '@/ui';
 
 import { MissionCard } from '../components/MissionCard';
 import { MissionsSkeleton } from '../components/MissionsSkeleton';
@@ -40,9 +40,12 @@ export function MissionsScreen({ navigation }: Props) {
         </View>
       </ScreenState>
       {failure ? (
-        <Text color="danger" accessibilityLiveRegion="polite">
-          {t.claimFailure[failure]}
-        </Text>
+        <View style={styles.failure}>
+          <Icon name="alert-circle" color="danger" testID="claim-failure-icon" />
+          <Text color="danger" accessibilityLiveRegion="polite" style={styles.failureText}>
+            {t.claimFailure[failure]}
+          </Text>
+        </View>
       ) : null}
       <Button
         variant="secondary"
@@ -56,4 +59,6 @@ export function MissionsScreen({ navigation }: Props) {
 
 const useStyles = makeStyles((t) => ({
   list: { gap: t.space[16] },
+  failure: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
+  failureText: { flex: 1 },
 }));

@@ -7,7 +7,7 @@ import { makeStyles } from '@/theme';
 import { Button, Text } from '@/ui';
 
 import { useHint } from '../hooks/useHint';
-import { useMe } from '../hooks/useMe';
+import { useMe } from '@/lib/useMe';
 import { HintCounter } from './HintCounter';
 
 export type HintPanelProps = { request: HintRequest; onOpenPlan: () => void };

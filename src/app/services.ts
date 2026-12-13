@@ -2,6 +2,9 @@ import { createAuth } from '@/api/auth';
 import { API_URL } from '@/api/config';
 import { createHintSource, createMockLines, type LinesOpener } from '@/api/hintStream';
 import { createHttpClient, type FetchFn } from '@/api/httpClient';
+import { ME_KEY } from '@/api/me';
+import { MISSIONS_KEY } from '@/features/missions/hooks/useMissions';
+import { RANKING_KEY } from '@/features/ranking/hooks/useRanking';
 import { systemClock, systemTimer, type Clock, type SetTimer } from '@/lib/clock';
 import type { Network } from '@/lib/network';
 import { createQueryClient, createQueryPersistOptions } from '@/lib/queryPersistence';
@@ -49,6 +52,8 @@ export function createServices(deps: ServiceDeps): Services {
     refreshSession: auth.refreshSession,
   });
   auth.attach(http);
+  const queryClient = createQueryClient({ retry: deps.queryRetry });
+  const queryPersist = createQueryPersistOptions(queryClient, deps.storage, deps.persistThrottleMs);
   const queue = createQueueStore(deps.storage);
   const celebrated = createCelebratedStore(deps.storage);
   const sender = createQueueSender({
@@ -60,13 +65,18 @@ export function createServices(deps: ServiceDeps): Services {
     // Conquista que o servidor mandou: marca antes de animar, para a repetida não animar de novo.
     onAnswer: (response) =>
       celebrated.getState().receive(response.newAchievements.map((a) => a.code)),
+    // Fila vazia: me, ranking e missões de uma vez, não a cada resposta (DATA-API, passo 6).
+    // O /me novo traz o nível, e o aviso de subir de nível (S13) aparece também no bloco.
+    onDrained: () => {
+      for (const queryKey of [ME_KEY, RANKING_KEY, MISSIONS_KEY]) {
+        void queryClient.invalidateQueries({ queryKey });
+      }
+    },
   });
   const hints = createHintSource({
     open: deps.hintLines ?? createMockLines({ getAccessToken }),
     reporter: deps.reporter,
   });
-  const queryClient = createQueryClient({ retry: deps.queryRetry });
-  const queryPersist = createQueryPersistOptions(queryClient, deps.storage, deps.persistThrottleMs);
   return {
     http,
     auth,

@@ -3,14 +3,16 @@ import { useState } from 'react';
 import { z } from 'zod';
 
 import { ApiError } from '@/api/httpClient';
-import { ME_KEY, meQuery } from '@/api/me';
+import { ME_KEY } from '@/api/me';
 import { DEFAULT_MISSIONS } from '@/content/pt-BR';
 import { missionProgress, pickMissions } from '@/domain/missions';
 import { ClaimResponse, type MeResponse, type Mission } from '@/domain/schemas';
 import { toSpDay } from '@/domain/time';
 import { useServices } from '@/lib/services';
+import { useMe } from '@/lib/useMe';
 
-export const missionsKey = (day: string) => ['missions', 'today', day] as const;
+export const MISSIONS_KEY = ['missions'] as const;
+export const missionsKey = (day: string) => [...MISSIONS_KEY, 'today', day] as const;
 
 export type MissionView = {
   mission: Mission;
@@ -33,7 +35,7 @@ export type ClaimFailure = 'notDone' | 'other';
 export function useMissions() {
   const { http, reporter } = useServices();
   const queryClient = useQueryClient();
-  const me = useQuery(meQuery(http));
+  const me = useMe();
   // O dia vem do horário do servidor; o relógio do aparelho não conta.
   const day = me.data ? toSpDay(me.data.serverTime) : null;
 

@@ -13,7 +13,7 @@ export type QueueSenderDeps = {
   reporter: Reporter;
   setTimer: SetTimer;
   onAnswer?: (response: AnswerResponse) => void; // conquistas e streak que o servidor mandou
-  onDrained?: () => void; // fila vazia: o app atualiza me, ranking e missões de uma vez
+  onDrained?: () => void; // a fila esvaziou depois de enviar: o app atualiza me, ranking e missões
 };
 
 /**
@@ -23,6 +23,7 @@ export type QueueSenderDeps = {
 export function createQueueSender(deps: QueueSenderDeps) {
   let running: Promise<void> | null = null;
   let cancelTimer: (() => void) | null = null;
+  let sentSinceDrained = false; // fila que já estava vazia não muda nada no servidor
 
   function scheduleRetry() {
     const head = deps.queue.getState().queue.items[0];
@@ -41,7 +42,10 @@ export function createQueueSender(deps: QueueSenderDeps) {
       const answer = nextToSend(state.queue, deps.clock.now());
       if (!answer) {
         if (state.queue.items.length > 0) scheduleRetry();
-        else deps.onDrained?.();
+        else if (sentSinceDrained) {
+          sentSinceDrained = false;
+          deps.onDrained?.();
+        }
         return;
       }
       try {
@@ -52,6 +56,7 @@ export function createQueueSender(deps: QueueSenderDeps) {
           schema: AnswerResponse,
         });
         state.confirm(answer.answerId, response.totals);
+        sentSinceDrained = true;
         deps.onAnswer?.(response);
       } catch (error) {
         if (error instanceof ApiError && error.code === 'SESSION_EXPIRED') return; // fila fica salva
@@ -59,6 +64,7 @@ export function createQueueSender(deps: QueueSenderDeps) {
           // 422 ou 409: tentar de novo não resolve; sai da fila e vira relatório
           deps.reporter.report(error, { where: 'queue', answerId: answer.answerId });
           state.drop(answer.answerId);
+          sentSinceDrained = true;
           continue;
         }
         // sem rede ou 500: fica no lugar e tenta depois (1 s, 2 s, 4 s... até 30 s)

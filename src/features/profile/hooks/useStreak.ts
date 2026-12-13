@@ -1,8 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-
-import { meQuery } from '@/api/me';
 import { streakView } from '@/domain/streakView';
-import { useServices } from '@/lib/services';
+import { useMe } from '@/lib/useMe';
 import { useOnline } from '@/lib/useOnline';
 
 /**
@@ -10,14 +7,10 @@ import { useOnline } from '@/lib/useOnline';
  * Offline, fica o último valor que o servidor mandou (o cache do TanStack).
  */
 export function useStreak() {
-  const { http } = useServices();
   const online = useOnline();
-  const query = useQuery({
-    ...meQuery(http),
-    select: (me) => ({
-      current: me.progress.streak.current,
-      view: streakView(me.progress.streak, me.progress.questionsAnswered),
-    }),
-  });
+  const query = useMe((me) => ({
+    current: me.progress.streak.current,
+    view: streakView(me.progress.streak, me.progress.questionsAnswered),
+  }));
   return { query, online };
 }

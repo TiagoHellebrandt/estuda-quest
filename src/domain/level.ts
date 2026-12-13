@@ -19,6 +19,14 @@ export const unlockedItems = (level: number, catalog: readonly CatalogItem[]): s
 export const itemForLevel = (level: number, catalog: readonly CatalogItem[]): string | null =>
   catalog.find((item) => item.level === level)?.id ?? null;
 
+/** As roupas liberadas depois do nível visto, até o novo (o aluno pode pular mais de um nível). */
+export const itemsBetween = (
+  fromLevel: number,
+  toLevel: number,
+  catalog: readonly CatalogItem[],
+): string[] =>
+  catalog.filter((item) => item.level > fromLevel && item.level <= toLevel).map((item) => item.id);
+
 export type LevelProgress = { level: number; current: number; needed: number };
 
 /** Nível, XP já feito dentro dele e quanto ele pede para subir: a barra do perfil. */

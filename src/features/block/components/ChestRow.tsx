@@ -8,7 +8,7 @@ type Props = { chest: Chest; onOpen: () => void };
 export function ChestRow({ chest, onOpen }: Props) {
   const content = (
     <>
-      <Icon name={chest.opened ? 'lock-open-outline' : 'cube'} color="text" />
+      <Icon name={chest.opened ? 'checkmark-circle' : 'cube'} color="text" />
       <Text variant="bodyStrong">{texts.map.chest(chest.number)}</Text>
       <Text variant="caption" color="textSecondary">
         {chest.opened ? texts.map.opened : texts.map.tapToOpen}

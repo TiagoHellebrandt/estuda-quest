@@ -1,7 +1,7 @@
 import Animated, { ZoomIn } from 'react-native-reanimated';
 
 import { OUTFIT_NAMES, texts } from '@/content/pt-BR';
-import { itemForLevel, OUTFITS } from '@/domain/level';
+import { itemsBetween, OUTFITS } from '@/domain/level';
 import { makeStyles, useTheme } from '@/theme';
 import { Button, Card, Icon, Sheet, Text, useReduceMotion } from '@/ui';
 
@@ -10,17 +10,19 @@ import { useLevelUp } from '../hooks/useLevelUp';
 const LAST_OUTFIT_LEVEL = Math.max(...OUTFITS.map((item) => item.level));
 
 /**
- * S13 Subiu de nível, por cima de qualquer tela: o nível novo, a roupa que ele libera e o aviso
- * de coleção completa na última. Com "reduzir movimento", aparece sem o zoom.
+ * S13 Subiu de nível, por cima de qualquer tela: o nível novo, as roupas que a subida libera
+ * (todas, quando pula mais de um nível) e o aviso de coleção completa na última. Com "reduzir
+ * movimento", aparece sem o zoom.
  */
 export function LevelUpCelebration() {
-  const { level, dismiss } = useLevelUp();
+  const { levelUp, dismiss } = useLevelUp();
   const styles = useStyles();
   const theme = useTheme();
   const reduceMotion = useReduceMotion();
-  if (level === null) return null;
+  if (levelUp === null) return null;
   const t = texts.levelUp;
-  const item = itemForLevel(level, OUTFITS);
+  const level = levelUp.to;
+  const items = itemsBetween(levelUp.from, level, OUTFITS);
   return (
     <Sheet visible title={t.title} closeLabel={t.close} onClose={dismiss}>
       <Animated.View
@@ -32,13 +34,15 @@ export function LevelUpCelebration() {
           <Text variant="subtitle" color="onCelebration">
             {t.level(level)}
           </Text>
-          {item ? (
-            <Text color="onCelebration">{t.newOutfit(OUTFIT_NAMES[item] ?? item)}</Text>
-          ) : null}
+          {items.map((item) => (
+            <Text key={item} color="onCelebration">
+              {t.newOutfit(OUTFIT_NAMES[item] ?? item)}
+            </Text>
+          ))}
         </Card>
       </Animated.View>
-      {item && level === LAST_OUTFIT_LEVEL ? <Text>{t.collectionComplete}</Text> : null}
-      {item ? null : <Text>{t.allOutfits}</Text>}
+      {items.length > 0 && level >= LAST_OUTFIT_LEVEL ? <Text>{t.collectionComplete}</Text> : null}
+      {items.length > 0 ? null : <Text>{t.allOutfits}</Text>}
       <Button label={t.continue} accessibilityLabel={t.continueA11y} onPress={dismiss} />
     </Sheet>
   );

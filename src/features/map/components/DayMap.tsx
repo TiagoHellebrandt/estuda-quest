@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { mapText } from '../../../content/pt-BR.extras';
-import { makeStyles } from '../../../theme/makeStyles';
-import { Button } from '../../../ui/Button';
-import { Text } from '../../../ui/Text';
-import { Toast } from '../../../ui/Toast';
+import { mapText } from '@/content/pt-BR.extras';
+import { makeStyles } from '@/theme/makeStyles';
+import { Button } from '@/ui/Button';
+import { Text } from '@/ui/Text';
+import { Toast } from '@/ui/Toast';
+
 import { MapBoard, type AvatarLook } from './MapBoard';
 import { useWalker } from '../hooks/useWalker';
 import { chapter } from '../logic/board';
