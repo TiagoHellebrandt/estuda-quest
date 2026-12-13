@@ -1616,13 +1616,14 @@
         "mock/native.ts"
       ],
       "priority": 0,
-      "notes": "No Expo Go 54 (Hermes) o app quebra ao iniciar: \"ReferenceError: Property 'BroadcastChannel' doesn't exist\". O msw (raiz e msw/native) carrega msw/lib/core/ws.js, que faz new BroadcastChannel(...) ao carregar, e o @mswjs/interceptors estende MessageEvent (e usa Event, EventTarget, CloseEvent) ao carregar; o Hermes não tem nenhum deles. O src/api/hintStream.ts importa mock/msw, então o msw carrega junto com o App, antes do mock/native: o polyfill tem de ser a primeira importação do index.ts. Conferido pela sessão num contexto JS só com o que o Hermes tem e a parte nativa simulada: com stubs mínimos dos cinco (só onde faltam), todos os módulos carregam e o POST /auth/login do mock responde 200 pelo fetch do RN.",
+      "notes": "No Expo Go 54 (Hermes) o app quebra ao iniciar: \"ReferenceError: Property 'BroadcastChannel' doesn't exist\". O msw (raiz e msw/native) carrega msw/lib/core/ws.js, que faz new BroadcastChannel(...) ao carregar, e o @mswjs/interceptors estende MessageEvent (e usa Event, EventTarget, CloseEvent) ao carregar; o Hermes não tem nenhum deles. O src/api/hintStream.ts importa mock/msw, então o msw carrega junto com o App, antes do mock/native: o polyfill tem de ser a primeira importação do index.ts. Conferido pela sessão num contexto JS só com o que o Hermes tem e a parte nativa simulada: com stubs mínimos dos cinco (só onde faltam), todos os módulos carregam e o POST /auth/login do mock responde 200 pelo fetch do RN. | Evidência: fa06e82 (vermelho, só o teste, 4 testes falham) → b3a8a51 (verde); verify --quick GREEN (typecheck, lint, unit, format).",
       "acceptanceCriteria": [
         "Teste primeiro (commit vermelho antes): mock/polyfills.test.ts apaga BroadcastChannel, Event, EventTarget, MessageEvent e CloseEvent do globalThis, carrega mock/polyfills e depois msw/native e mock/msw em jest.isolateModules, sem erro; e confere que um global que já existe não é trocado.",
         "mock/polyfills.ts define, só se faltarem, BroadcastChannel (postMessage e close sem efeito), Event, EventTarget (addEventListener, removeEventListener, dispatchEvent), MessageEvent (data, origin) e CloseEvent (code, reason, wasClean), com tipos sem any.",
         "index.ts importa './mock/polyfills' antes de qualquer outra importação, com um comentário dizendo por quê; mock/native.ts segue com os polyfills de URL e TextEncoder.",
         "Done when: lint, typecheck, prettier e testes verdes; npx expo export --platform android termina sem erro."
       ],
+      "claimed": true,
       "passes": false
     },
     {
