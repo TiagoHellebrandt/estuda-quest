@@ -7,7 +7,11 @@ import { useTheme } from '../theme/useTheme';
 import type { IconName } from './icons';
 import { Text } from './Text';
 
+<<<<<<< HEAD
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'game' | 'claim';
+=======
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'game' | 'celebration';
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
 
 export type ButtonProps = {
   label: string;
@@ -26,7 +30,11 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   secondary: 'text',
   ghost: 'link',
   game: 'text',
+<<<<<<< HEAD
   claim: 'text',
+=======
+  celebration: 'onCelebration',
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
 };
 
 export function Button({
@@ -94,6 +102,7 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.pill,
     boxShadow: t.shadow.game,
   },
+<<<<<<< HEAD
   claim: {
     backgroundColor: t.color.ranking,
     borderColor: t.color.gameOutline,
@@ -101,6 +110,10 @@ const useStyles = makeStyles((t) => ({
     boxShadow: t.shadow.game,
   },
   tall: { minHeight: t.size.tallButton },
+=======
+  // roxo do protótipo Plano (Quero o Premium): branco a 4,92
+  celebration: { backgroundColor: t.color.celebration, minHeight: t.size.planButton },
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 }));

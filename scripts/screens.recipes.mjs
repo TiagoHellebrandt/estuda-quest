@@ -80,4 +80,14 @@ export const RECIPES = {
     prototype: 'PerfilNovo',
     steps: [...toMap, { tap: 'Perfil' }, { wait: 'Abrir as configurações' }],
   },
+  plan: {
+    prototype: 'Plano',
+    steps: [
+      ...toMap,
+      { tap: 'Perfil' },
+      { tap: 'Abrir as configurações' },
+      { tap: 'Plano e dicas da IA' },
+      { wait: 'Seu plano: Freemium' },
+    ],
+  },
 };

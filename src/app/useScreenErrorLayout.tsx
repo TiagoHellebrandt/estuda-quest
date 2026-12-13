@@ -15,6 +15,7 @@ export function useScreenErrorLayout() {
       <ErrorBoundary
         name={route.name}
         title={texts.screenError.title}
+        message={texts.screenError.message}
         retryLabel={texts.screenError.retry}
         onError={reporter.report}
       >

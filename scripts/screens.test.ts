@@ -17,6 +17,7 @@ const INITIAL = [
   ['missions', 'Missoes'],
   ['ranking', 'RankingNovo'],
   ['profile', 'PerfilNovo'],
+  ['plan', 'Plano'],
 ] as const;
 
 describe('receitas do npm run screens', () => {

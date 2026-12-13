@@ -222,15 +222,37 @@ export const texts = {
     plan: 'Ver o Plano',
   },
   plan: {
-    current: { freemium: 'Seu plano: Freemium', premium: 'Seu plano: Premium' },
-    title: 'Plano e dicas da IA',
-    freemium:
-      'Freemium: 3 dicas de IA por dia. A conta recomeça à meia-noite (horário de Brasília).',
-    premium: 'Premium: dicas de IA sem limite.',
-    unlimited: 'Você tem dicas sem limite.',
-    close: 'Fechar',
+    // Protótipo Plano (docs/prototype/source/Plano.dc.html)
+    title: 'Plano',
     closeA11y: 'Fechar a tela do Plano',
-    loadError: 'Não deu para abrir o seu plano',
+    close: 'Fechar',
+    today: 'Dicas da IA hoje',
+    unlimitedSymbol: '∞',
+    left: (limit: number) => `de ${limit} dicas sobrando`,
+    leftA11y: (left: number, limit: number) => `${left} de ${limit} dicas sobrando hoje`,
+    unlimited: 'dicas, sem limite',
+    unlimitedA11y: 'Dicas sem limite hoje',
+    resets: 'Voltam à meia-noite, horário de Brasília.',
+    resetsUnlimited: 'Peça quantas dicas quiser.',
+    yourPlan: 'SEU PLANO',
+    current: { freemium: 'Seu plano: Freemium', premium: 'Seu plano: Premium' },
+    freemium: {
+      name: 'Freemium',
+      price: 'Grátis',
+      items: ['3 dicas por dia', 'Mapa, streak e ranking', 'Todas as conquistas'],
+    },
+    premium: {
+      name: 'Premium',
+      price: 'Preço a definir',
+      highlight: 'Dicas sem limite',
+      items: ['Tudo do Freemium'],
+    },
+    same: 'Questões, pontos e streak são iguais nos dois planos. O Premium só tira o limite das dicas.',
+    wantPremium: 'Quero o Premium',
+    notForSale: 'O Premium ainda não está à venda. Nada foi cobrado.',
+    note: 'O plano vem do servidor, e nada é cobrado aqui.',
+    loadError: 'Algo deu errado nesta tela',
+    loadErrorMessage: 'O plano não abriu. O resto do app continua funcionando.',
     retry: 'Tentar de novo',
   },
   result: {
@@ -242,6 +264,7 @@ export const texts = {
   },
   screenError: {
     title: 'Algo deu errado nesta tela',
+    message: 'Esta tela não abriu. O resto do app continua funcionando.',
     retry: 'Tentar de novo',
   },
   gamificationUnavailable: {
@@ -251,8 +274,7 @@ export const texts = {
     retryA11y: 'Buscar a gamificação de novo',
   },
   offline: {
-    message: 'Sem internet',
-    detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',
+    message: 'Sem internet. Suas respostas ficam guardadas aqui.',
   },
   points: {
     a11y: (formatted: string) => `${formatted} pontos`,

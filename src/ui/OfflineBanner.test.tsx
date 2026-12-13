@@ -8,9 +8,19 @@ describe('OfflineBanner', () => {
     await render(<OfflineBanner visible message="Sem internet" />);
     const banner = screen.getByRole('alert');
     expect(banner).toHaveAccessibleName('Sem internet');
-    expect(banner).toHaveStyle({ backgroundColor: tokens.color.warning });
-    expect(screen.getByText('Sem internet')).toHaveStyle({ color: tokens.color.onWarning });
+    expect(banner).toHaveStyle({ backgroundColor: tokens.color.offline });
+    expect(screen.getByText('Sem internet')).toHaveStyle({ color: tokens.color.onOffline });
     expect(screen.getByTestId('offline-icon', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('como no protótipo Offline: faixa marinho de cantos arredondados, com o wi-fi cortado', async () => {
+    await render(<OfflineBanner visible message="Sem internet" />);
+    expect(screen.getByRole('alert')).toHaveStyle({
+      borderRadius: tokens.radius.alternative,
+      minHeight: tokens.touchTarget,
+    });
+    expect(tokens.color.offline.toLowerCase()).toBe('#022940');
+    expect(tokens.color.onOffline.toLowerCase()).toBe('#ffffff');
   });
 
   it('anuncia a mudança sem interromper o aluno', async () => {

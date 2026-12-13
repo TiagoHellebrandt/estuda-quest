@@ -11,8 +11,8 @@ import { createTestServices, type TestServices } from '../../test/utils';
 import { AppRoot } from './AppRoot';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
-const BANNER =
-  'Sem internet. Suas respostas ficam salvas e o streak atualiza quando a internet voltar.';
+// Protótipo Offline: a faixa diz só isto.
+const BANNER = 'Sem internet. Suas respostas ficam guardadas aqui.';
 
 async function signIn(services: TestServices) {
   const view = await render(<AppRoot services={services} />);

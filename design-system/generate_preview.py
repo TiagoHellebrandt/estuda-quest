@@ -77,6 +77,8 @@ PARES = [
     ("Streak", "semantico.texto.principal", "semantico.quest.streak"),
     ("Ranking", "semantico.texto.principal", "semantico.quest.ranking"),
     ("Dica de IA", "semantico.texto.principal", "semantico.quest.dicaIa"),
+    ("Texto no marinho (Plano, Sem internet)", "semantico.texto.sobreEscuro", "semantico.fundo.escuro"),
+    ("Apoio no marinho (Plano)", "semantico.texto.sobreEscuroApoio", "semantico.fundo.escuro"),
     ("Aba inativa (texto)", "semantico.texto.secundario", "semantico.fundo.cartao"),
     ("Aba ativa (texto)", "semantico.texto.link", "semantico.fundo.cartao"),
     ("Missões da IA na tela", "semantico.texto.destaqueRoxo", "semantico.fundo.tela"),
@@ -95,6 +97,8 @@ PARES_UI = [
     ("Aba inativa na barra", "semantico.icone.inativo", "semantico.fundo.cartao"),
     ("Contorno de jogo na tela", "semantico.borda.jogo", "semantico.fundo.tela"),
     ("Trilha do mapa sobre a grama", "cor.mapa.trilha", "cor.mapa.grama"),
+    ("Lâmpada de dica gasta", "semantico.quest.dicaGastaTraco", "semantico.quest.dicaGasta"),
+    ("Lâmpada de dica que sobra", "semantico.texto.principal", "semantico.quest.pontos"),
 ]
 
 

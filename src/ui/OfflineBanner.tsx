@@ -1,8 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
 import { makeStyles } from '../theme/makeStyles';
-import { useTheme } from '../theme/useTheme';
+import { GameIcon } from './GameIcon';
 import { Text } from './Text';
 
 export type OfflineBannerProps = {
@@ -11,10 +10,10 @@ export type OfflineBannerProps = {
   detail?: string;
 };
 
-// Faixa "Sem internet". O texto vem da tela (pt-BR.ts); aqui só a forma.
+// Faixa "Sem internet" do protótipo Offline: marinho, cantos de 14, wi-fi cortado e texto branco.
+// O texto vem da tela (pt-BR.ts); aqui só a forma.
 export function OfflineBanner({ visible, message, detail }: OfflineBannerProps) {
   const styles = useStyles();
-  const theme = useTheme();
   if (!visible) return null;
   return (
     <View
@@ -24,19 +23,19 @@ export function OfflineBanner({ visible, message, detail }: OfflineBannerProps) 
       accessibilityLiveRegion="polite"
       style={styles.bar}
     >
-      <Ionicons
+      <GameIcon
         testID="offline-icon"
-        name="cloud-offline"
-        size={20}
-        color={theme.color.onWarning}
-        accessible={false}
+        name="wifiOff"
+        size={22}
+        strokeWidth={2.2}
+        color="onOffline"
       />
       <View style={styles.texts}>
-        <Text variant="bodyStrong" color="onWarning">
+        <Text variant="label" color="onOffline">
           {message}
         </Text>
         {detail ? (
-          <Text variant="caption" color="onWarning">
+          <Text variant="caption" color="onOffline">
             {detail}
           </Text>
         ) : null}
@@ -49,11 +48,12 @@ const useStyles = makeStyles((t) => ({
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: t.space[8],
+    gap: t.size.headerGap,
     minHeight: t.touchTarget,
-    paddingHorizontal: t.size.screenMargin,
+    borderRadius: t.radius.alternative,
+    paddingHorizontal: t.size.headerMargin,
     paddingVertical: t.space[8],
-    backgroundColor: t.color.warning,
+    backgroundColor: t.color.offline,
   },
   texts: { flex: 1 },
 }));

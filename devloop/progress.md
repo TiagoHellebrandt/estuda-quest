@@ -1179,3 +1179,17 @@ visual check: the capture command failed (above): the screens of F13-T11 could n
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F13-T11 (2026-12-13) — Plano, carregando, erro e sem internet
+
+- Vermelho `27ce72b`: PlanScreen.test reescrito pelo protótipo Plano; ScreenState (erro com ícone), OfflineBanner
+  (marinho), offline.test (texto da faixa), screens.test (receita plan); hint/a11y/settings passam a achar o plano
+  pela label "Seu plano: Freemium" do selo SEU PLANO.
+- Verde `03d8e77`: `HintBulbs`, `PlanCard`, `PlanSkeleton` em src/features/hint/components; `ErrorPanel` novo em
+  src/ui (usado por ScreenState e ErrorBoundary); `GameHeader tone="dark"`; `Screen topInsetColor` e `contentStyle`;
+  `Button variant="celebration"`; ícones bulb, warning e wifiOff em gameIcons; tokens novos (cor, texto, medida) em
+  design-system/tokens.json + tokens.ts + tokens.test.ts + pares no generate_preview.py.
+- Gates: quick verde (typecheck, lint, unit, format). Print: `npm run screens -- plan` com
+  `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` no Mac.
+- Aprendizados: no Yoga e no web, um filho `position: absolute` com `left: 0` ignora o padding do pai: serve para
+  faixas de fundo que vão de borda a borda dentro do ScrollView. O alerta do ErrorPanel tem só o título, para o
+  nome acessível continuar igual ao título (testes do ErrorBoundary). No HTML dos protótipos, peso 800 sai 900.

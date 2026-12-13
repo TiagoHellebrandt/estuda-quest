@@ -27,11 +27,17 @@ export const palette = {
   'jogo.rosa': '#F267D4',
   'jogo.contorno': '#000000',
   'jogo.azul': '#0EA5E9',
+  'jogo.lampadaGasta': '#33566B',
+  'jogo.lampadaGastaTraco': '#86A8BC',
   'suave.azul': '#E1F0FF',
   'suave.verde': '#EAFFF2',
   'suave.vermelho': '#FFEAEA',
   'suave.roxo': '#ECE0FF',
+<<<<<<< HEAD
   'suave.lavanda': '#EFE4FF',
+=======
+  'suave.gelo': '#B9D7EA',
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
   'neutro.branco': '#FFFFFF',
   'neutro.brancoTrilho': '#FFFFFF',
   'neutro.cinza50': '#F6F6FA',
@@ -69,12 +75,15 @@ const color = {
   header: palette['app.azul'],
   celebration: palette['jogo.roxo'],
   question: palette['neutro.branco'],
+  dark: palette['marca.marinho'], // topo do Plano
   // texto
   text: palette['marca.marinho'],
   textSecondary: palette['app.ardosia'],
   link: palette['acessivel.azul'],
   onPrimary: palette['marca.marinho'], // 5,23 sobre o azul; o branco do app atual dá 2,88
   onCelebration: palette['neutro.branco'], // 4,92 sobre o roxo
+  onDark: palette['neutro.branco'], // 15,07 sobre o marinho
+  onDarkSecondary: palette['suave.gelo'], // 10,02 sobre o marinho
   // ação
   primary: palette['app.azul'],
   accent: palette['jogo.amarelo'],
@@ -87,12 +96,17 @@ const color = {
   // derivado: o design system não tem aviso; usa o laranja do streak, com texto marinho (5,55)
   warning: palette['jogo.laranja'],
   onWarning: palette['marca.marinho'],
+  // faixa Sem internet do protótipo Offline: marinho com texto branco
+  offline: palette['marca.marinho'],
+  onOffline: palette['neutro.branco'],
   // camada de jogo: só em pontos, streak, missões, conquistas e ranking
   points: palette['jogo.amarelo'],
   streak: palette['jogo.laranja'],
   achievement: palette['jogo.roxo'],
   ranking: palette['jogo.lima'],
   hint: palette['suave.roxo'],
+  hintUsed: palette['jogo.lampadaGasta'],
+  hintUsedStroke: palette['jogo.lampadaGastaTraco'], // 3,11 sobre a lâmpada gasta
   gameOutline: palette['jogo.contorno'],
   // bordas e ícones
   border: palette['acessivel.borda'], // 3,69 sobre branco
@@ -201,6 +215,7 @@ const typography = {
   counter: textStyle(15, 900, 1.21, true),
   tab: textStyle(11, 600, 1.21),
   tabActive: textStyle(11, 700, 1.21),
+<<<<<<< HEAD
   summaryTitle: textStyle(20, 900, 1.21),
   ringCount: textStyle(20, 900, 1.21, true),
   cardTitle: textStyle(16, 900, 1.21),
@@ -213,6 +228,19 @@ const typography = {
   fineSemi: textStyle(13, 600, 1.21),
   fineBold: textStyle(13, 700, 1.21),
   fineBlack: textStyle(13, 900, 1.21),
+=======
+  bigNumber: textStyle(56, 900, 1, true),
+  cardTitle: textStyle(20, 900, 1.21),
+  price: textStyle(22, 900, 1.21),
+  priceNote: textStyle(15, 700, 1.21),
+  label: textStyle(14, 700, 1.21),
+  bodyMedium: textStyle(16, 600, 1.21),
+  small: textStyle(13, 400, 1.6),
+  smallStrong: textStyle(13, 700, 1.6),
+  tag: textStyle(11, 900, 1.21),
+  bodyLong: textStyle(14, 400, 1.5),
+  footnote: textStyle(12, 400, 1.45),
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
 } as const;
 
 export const tokens = {
@@ -231,7 +259,11 @@ export const tokens = {
     shortcut: 16,
     gameCard: 20,
     pill: 100,
+<<<<<<< HEAD
     tile: 12,
+=======
+    tag: 6,
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
   },
   size: {
     screenMargin: 20,
@@ -262,6 +294,7 @@ export const tokens = {
     tabGap: 3,
     tabCenterGap: 2,
     tabCenterRise: 22,
+<<<<<<< HEAD
     ring: 72,
     ringRadius: 29,
     ringStroke: 9,
@@ -277,6 +310,15 @@ export const tokens = {
     panelPaddingV: 14,
     listGap: 10,
     claimOutline: 3,
+=======
+    bulb: 48,
+    planBand: 300,
+    planGap: 14,
+    planCardPaddingV: 14,
+    tagPaddingV: 3,
+    tagPaddingH: 7,
+    planButton: 52,
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { makeStyles } from '../theme/makeStyles';
+import type { ColorToken } from '../theme/tokens';
 import { useTheme } from '../theme/useTheme';
 
 export type ScreenProps = {
@@ -11,8 +12,15 @@ export type ScreenProps = {
   background?: 'background' | 'question' | 'celebration';
   header?: ReactNode;
   banner?: ReactNode;
+<<<<<<< HEAD
   /** 'game': margem de 12 e espaço de 12 entre os blocos, como nas abas do protótipo. */
   density?: 'app' | 'game';
+=======
+  /** Cor da área segura de cima, quando o cabeçalho tem fundo próprio (ex.: o marinho do Plano). */
+  topInsetColor?: ColorToken;
+  /** Recuos do conteúdo quando o protótipo da tela pede outros. */
+  contentStyle?: StyleProp<ViewStyle>;
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
   testID?: string;
 };
 
@@ -24,7 +32,12 @@ export function Screen({
   background = 'background',
   header,
   banner,
+<<<<<<< HEAD
   density = 'app',
+=======
+  topInsetColor,
+  contentStyle,
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
   testID,
 }: ScreenProps) {
   const styles = useStyles();
@@ -34,7 +47,7 @@ export function Screen({
     styles.root,
     {
       backgroundColor: theme.color[background],
-      paddingTop: insets.top,
+      paddingTop: topInsetColor ? 0 : insets.top,
       paddingBottom: insets.bottom,
       paddingLeft: insets.left,
       paddingRight: insets.right,
@@ -42,19 +55,26 @@ export function Screen({
   ];
   return (
     <View testID={testID} style={frame}>
+      {topInsetColor ? (
+        <View style={{ height: insets.top, backgroundColor: theme.color[topInsetColor] }} />
+      ) : null}
       {banner}
       {header}
       {scroll ? (
         <ScrollView
           testID="screen-content"
           style={styles.fill}
+<<<<<<< HEAD
           contentContainerStyle={[styles.scrollContent, density === 'game' && styles.game]}
+=======
+          contentContainerStyle={[styles.scrollContent, contentStyle]}
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
           keyboardShouldPersistTaps="handled"
         >
           {children}
         </ScrollView>
       ) : (
-        <View testID="screen-content" style={[styles.fill, styles.content]}>
+        <View testID="screen-content" style={[styles.fill, styles.content, contentStyle]}>
           {children}
         </View>
       )}

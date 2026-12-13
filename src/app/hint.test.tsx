@@ -114,6 +114,6 @@ describe('Limite do Freemium (R08, S17)', () => {
     expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Ver o Plano' }));
-    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
+    expect(await screen.findByLabelText('Seu plano: Freemium')).toBeOnTheScreen();
   }, 30_000);
 });

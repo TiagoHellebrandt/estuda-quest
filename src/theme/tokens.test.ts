@@ -84,6 +84,13 @@ describe('tokens', () => {
       achievement: 'semantico.quest.conquista',
       ranking: 'semantico.quest.ranking',
       hint: 'semantico.quest.dicaIa',
+      hintUsed: 'semantico.quest.dicaGasta',
+      hintUsedStroke: 'semantico.quest.dicaGastaTraco',
+      dark: 'semantico.fundo.escuro',
+      offline: 'semantico.fundo.escuro',
+      onDark: 'semantico.texto.sobreEscuro',
+      onOffline: 'semantico.texto.sobreEscuro',
+      onDarkSecondary: 'semantico.texto.sobreEscuroApoio',
       border: 'semantico.borda.controle',
       gameOutline: 'semantico.borda.jogo',
       inactive: 'semantico.icone.inativo',
@@ -160,7 +167,11 @@ describe('tokens', () => {
       shortcut: 'raio.atalho',
       gameCard: 'raio.cartaoJogo',
       pill: 'raio.pilula',
+<<<<<<< HEAD
       tile: 'raio.icone',
+=======
+      tag: 'raio.etiqueta',
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
     } as const;
     for (const [key, path] of Object.entries(radius)) {
       expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
@@ -194,6 +205,7 @@ describe('tokens', () => {
       tabGap: 'medida.abaGap',
       tabCenterGap: 'medida.abaCentralGap',
       tabCenterRise: 'medida.abaCentralSobe',
+<<<<<<< HEAD
       ring: 'medida.anel',
       ringRadius: 'medida.anelRaio',
       ringStroke: 'medida.anelTraco',
@@ -209,6 +221,15 @@ describe('tokens', () => {
       panelPaddingV: 'medida.cartaoRecuo',
       listGap: 'medida.listaGap',
       claimOutline: 'medida.contornoResgate',
+=======
+      bulb: 'medida.lampada',
+      planBand: 'medida.faixaPlano',
+      planGap: 'medida.planoGap',
+      planCardPaddingV: 'medida.cartaoPlanoVertical',
+      tagPaddingV: 'medida.etiquetaVertical',
+      tagPaddingH: 'medida.etiquetaHorizontal',
+      planButton: 'medida.botaoPlano',
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -231,6 +252,7 @@ describe('tokens', () => {
       counter: 'contador',
       tab: 'aba',
       tabActive: 'abaAtiva',
+<<<<<<< HEAD
       summaryTitle: 'resumoTitulo',
       ringCount: 'anelContagem',
       cardTitle: 'cartaoTitulo',
@@ -243,6 +265,19 @@ describe('tokens', () => {
       fineSemi: 'miudoSemi',
       fineBold: 'miudoForte',
       fineBlack: 'miudoNegrito',
+=======
+      bigNumber: 'numeroGrande',
+      cardTitle: 'tituloCartao',
+      price: 'preco',
+      priceNote: 'precoApoio',
+      label: 'rotulo',
+      bodyMedium: 'corpoMedio',
+      small: 'pequeno',
+      smallStrong: 'pequenoForte',
+      tag: 'etiqueta',
+      bodyLong: 'apoioLongo',
+      footnote: 'nota',
+>>>>>>> d331c71 (wip: F13-T11 - previous work)
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

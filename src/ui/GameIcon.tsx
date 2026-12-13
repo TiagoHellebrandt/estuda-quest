@@ -9,13 +9,27 @@ export type GameIconProps = {
   size?: number;
   color?: ColorToken;
   strokeWidth?: number;
+  testID?: string;
 };
 
 // Decorativo: quem carrega o label é o botão ou a aba em volta.
-export function GameIcon({ name, size = 24, color = 'text', strokeWidth = 2 }: GameIconProps) {
+export function GameIcon({
+  name,
+  size = 24,
+  color = 'text',
+  strokeWidth = 2,
+  testID,
+}: GameIconProps) {
   const theme = useTheme();
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" accessible={false}>
+    <Svg
+      testID={testID}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      accessible={false}
+    >
       {GAME_ICONS[name].map((d) => (
         <Path
           key={d}

@@ -2,12 +2,12 @@ import { Component, Fragment, type ErrorInfo, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { tokens } from '../theme/tokens';
-import { Button } from './Button';
-import { Text } from './Text';
+import { ErrorPanel } from './ErrorPanel';
 
 export type ErrorBoundaryProps = {
   name: string;
   title: string;
+  message?: string;
   retryLabel: string;
   // Liga ao reporter.report do app (pronto para o Sentry); src/ui não importa src/lib.
   onError: (error: unknown, context: { screen: string; componentStack: string }) => void;
@@ -42,17 +42,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
     }
     return (
       <View style={box}>
-        <View accessible accessibilityRole="alert" accessibilityLabel={this.props.title}>
-          <Text variant="subtitle" style={center}>
-            {this.props.title}
-          </Text>
-        </View>
-        <Button
-          variant="secondary"
-          icon="refresh"
-          label={this.props.retryLabel}
-          accessibilityLabel={this.props.retryLabel}
-          onPress={this.retry}
+        <ErrorPanel
+          title={this.props.title}
+          message={this.props.message}
+          retryLabel={this.props.retryLabel}
+          onRetry={this.retry}
         />
       </View>
     );
@@ -62,10 +56,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 // Classe não usa hook: os estilos saem direto dos tokens, sem makeStyles.
 const box = {
   flex: 1,
-  alignItems: 'center',
   justifyContent: 'center',
-  gap: tokens.space[16],
-  padding: tokens.space[24],
+  padding: tokens.size.screenMargin,
   backgroundColor: tokens.color.background,
 } as const;
-const center = { textAlign: 'center' } as const;

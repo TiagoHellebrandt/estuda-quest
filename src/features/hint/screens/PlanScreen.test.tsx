@@ -1,8 +1,9 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, within } from '@testing-library/react-native';
 
 import type { RootStackParams } from '@/lib/navigation';
+import { tokens } from '@/theme/tokens';
 
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_PREMIUM_EMAIL } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
@@ -33,24 +34,90 @@ beforeEach(() => {
   resetMock({ seed: 2026, now: Date.parse('2026-12-12T15:00:00.000Z'), faults: 'off' });
 });
 
-describe('Plano e dicas da IA (S17)', () => {
-  it('mostra o plano Freemium, o contador de hoje e o que o Premium muda', async () => {
-    getMock().db.findUserByEmail(DEMO_EMAIL)!.hintsUsed.set('2026-12-12', 2);
+// Protótipo: docs/prototype/source/Plano.dc.html
+describe('Plano e dicas da IA (S17), como no protótipo Plano', () => {
+  it('cabeçalho "Plano" com a seta de voltar', async () => {
     await open(DEMO_EMAIL);
-    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
-    expect(screen.getByText('2 de 3 dicas hoje')).toBeOnTheScreen();
-    expect(screen.getByText('Premium: dicas de IA sem limite.')).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Plano' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Fechar a tela do Plano' })).toBeOnTheScreen();
   });
 
-  it('no Premium, diz que não há limite e não mostra contador', async () => {
-    await open(DEMO_PREMIUM_EMAIL);
-    expect(await screen.findByText('Seu plano: Premium')).toBeOnTheScreen();
-    expect(screen.getByText('Você tem dicas sem limite.')).toBeOnTheScreen();
-    expect(screen.queryByText(/dicas hoje/)).toBeNull();
+  it('no Freemium, mostra quantas dicas sobram hoje, as três lâmpadas e quando voltam', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.hintsUsed.set('2026-12-12', 1);
+    await open(DEMO_EMAIL);
+    expect(await screen.findByText('Dicas da IA hoje')).toBeOnTheScreen();
+    expect(screen.getByText('2')).toBeOnTheScreen();
+    expect(screen.getByText('de 3 dicas sobrando')).toBeOnTheScreen();
+    expect(screen.getByLabelText('2 de 3 dicas sobrando hoje')).toBeOnTheScreen();
+    const bulbs = screen.getAllByTestId(/^hint-bulb-/, { includeHiddenElements: true });
+    expect(bulbs.map((b) => b.props.testID)).toEqual([
+      'hint-bulb-used',
+      'hint-bulb-left',
+      'hint-bulb-left',
+    ]);
+    expect(screen.getByText('Voltam à meia-noite, horário de Brasília.')).toBeOnTheScreen();
   });
 
-  it('se o GET /me falhar, oferece tentar de novo', async () => {
+  it('os dois cartões de plano, com o selo SEU PLANO no Freemium', async () => {
+    await open(DEMO_EMAIL);
+    const free = await screen.findByLabelText('Seu plano: Freemium');
+    expect(within(free).getByText('SEU PLANO')).toBeOnTheScreen();
+    for (const text of [
+      'Freemium',
+      'Grátis',
+      '3 dicas por dia',
+      'Mapa, streak e ranking',
+      'Todas as conquistas',
+      'Premium',
+      'Preço a definir',
+      'Dicas sem limite',
+      'Tudo do Freemium',
+    ]) {
+      expect(screen.getByText(text)).toBeOnTheScreen();
+    }
+    expect(screen.queryByLabelText('Seu plano: Premium')).toBeNull();
+  });
+
+  it('o cartão Premium é amarelo, com contorno preto e sombra dura', async () => {
+    await open(DEMO_EMAIL);
+    const premium = await screen.findByTestId('plan-card-premium');
+    expect(premium).toHaveStyle({
+      backgroundColor: tokens.color.points,
+      borderColor: tokens.color.gameOutline,
+      borderWidth: tokens.size.gameBorder,
+    });
+    expect(screen.getByTestId('plan-card-freemium')).toHaveStyle({
+      borderColor: tokens.color.primary,
+    });
+  });
+
+  it('diz que só as dicas mudam e oferece "Quero o Premium", sem cobrar nada', async () => {
+    await open(DEMO_EMAIL);
+    expect(
+      await screen.findByText(
+        'Questões, pontos e streak são iguais nos dois planos. O Premium só tira o limite das dicas.',
+      ),
+    ).toBeOnTheScreen();
+    const cta = screen.getByRole('button', { name: 'Quero o Premium' });
+    expect(cta).toHaveStyle({ backgroundColor: tokens.color.achievement });
+    expect(screen.getByText('O plano vem do servidor, e nada é cobrado aqui.')).toBeOnTheScreen();
+    await fireEvent.press(cta);
+    expect(
+      screen.getByText('O Premium ainda não está à venda. Nada foi cobrado.'),
+    ).toBeOnTheScreen();
+  });
+
+  it('no Premium: infinito, "dicas, sem limite" e o selo no cartão Premium', async () => {
+    await open(DEMO_PREMIUM_EMAIL);
+    expect(await screen.findByText('∞')).toBeOnTheScreen();
+    expect(screen.getByText('dicas, sem limite')).toBeOnTheScreen();
+    expect(screen.getByText('Peça quantas dicas quiser.')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Seu plano: Premium')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Seu plano: Freemium')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Quero o Premium' })).toBeNull();
+  });
+
+  it('se o GET /me falhar, mostra o erro com ícone e oferece tentar de novo', async () => {
     const services = createTestServices();
     await renderWithServices(
       <NavigationContainer>
@@ -60,19 +127,26 @@ describe('Plano e dicas da IA (S17)', () => {
       </NavigationContainer>,
       services, // sem login: o /me responde 401
     );
-    const retry = await screen.findByRole('button', { name: 'Tentar de novo' });
+    expect(
+      await screen.findByText('O plano não abriu. O resto do app continua funcionando.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByTestId('error-icon', { includeHiddenElements: true })).toBeTruthy();
+    const retry = screen.getByRole('button', { name: 'Tentar de novo' });
     await fireEvent.press(retry);
-    expect(screen.queryByText(/Seu plano/)).toBeNull();
+    expect(screen.queryByText('SEU PLANO')).toBeNull();
   });
 });
 
 describe('Carregando o plano (R13)', () => {
-  it('mostra o skeleton dos cartões, não spinner, e depois o plano', async () => {
+  it('mostra o skeleton com a forma da tela, não spinner, e depois o plano', async () => {
     const release = holdApiReads();
     await open(DEMO_EMAIL);
     expectSkeletonNotSpinner('plan-skeleton');
+    expect(
+      screen.getAllByTestId('plan-skeleton', { includeHiddenElements: true }).length,
+    ).toBeGreaterThanOrEqual(4);
     release();
-    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
+    expect(await screen.findByLabelText('Seu plano: Freemium')).toBeOnTheScreen();
     expect(screen.queryByTestId('plan-skeleton', { includeHiddenElements: true })).toBeNull();
   });
 });

@@ -161,7 +161,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
 
   it('plano e dicas da IA', async () => {
     await openAlone('Plan');
-    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
+    expect(await screen.findByLabelText('Seu plano: Freemium')).toBeOnTheScreen();
     expectEveryActionAccessible();
   });
 

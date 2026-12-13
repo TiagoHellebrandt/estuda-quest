@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { makeStyles } from '../theme/makeStyles';
 import { Button } from './Button';
 import { EmptyState, type EmptyStateProps } from './EmptyState';
+import { ErrorPanel } from './ErrorPanel';
 import { Skeleton } from './Skeleton';
 import { Text } from './Text';
 
@@ -46,7 +47,7 @@ export function ScreenState({
     );
   }
   if (status === 'error' && error) {
-    return <Message role="alert" {...error} />;
+    return <ErrorPanel {...error} />;
   }
   if (status === 'empty' && empty) {
     return <EmptyState {...empty} />;
@@ -72,21 +73,14 @@ function Message({
   message,
   retryLabel,
   onRetry,
-  role,
 }: {
   title: string;
   message?: string;
-  role?: 'alert';
 } & Partial<Retry>) {
   const styles = useStyles();
   return (
     <View style={styles.message}>
-      <View
-        accessible
-        accessibilityRole={role}
-        accessibilityLiveRegion="polite"
-        style={styles.texts}
-      >
+      <View accessible accessibilityLiveRegion="polite" style={styles.texts}>
         <Text variant="subtitle" style={styles.center}>
           {title}
         </Text>

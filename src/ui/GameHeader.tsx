@@ -14,6 +14,8 @@ export type GameHeaderProps = {
   title: string;
   /** 'screen': título grande (Ranking, Conquistas); 'label': o pequeno do Mapa e das Missões. */
   titleStyle?: 'screen' | 'label';
+  /** 'dark': fundo marinho e título branco, como no topo do Plano. */
+  tone?: 'light' | 'dark';
   onTitleLongPress?: () => void;
   back?: HeaderButton;
   /** Guarda o lugar da seta, para o título alinhar como no Ranking. */
@@ -29,6 +31,7 @@ export type GameHeaderProps = {
 export function GameHeader({
   title,
   titleStyle = 'screen',
+  tone = 'light',
   onTitleLongPress,
   back,
   spacer = false,
@@ -39,12 +42,19 @@ export function GameHeader({
 }: GameHeaderProps) {
   const styles = useStyles();
   return (
-    <View style={[styles.bar, titleStyle === 'label' ? styles.tight : styles.loose]}>
+    <View
+      style={[
+        styles.bar,
+        titleStyle === 'label' ? styles.tight : styles.loose,
+        tone === 'dark' && styles.dark,
+      ]}
+    >
       {back ? <SquareButton icon="back" {...back} /> : null}
       {spacer && !back ? <View style={styles.spacer} /> : null}
       <Text
         variant={titleStyle === 'label' ? 'headerLabel' : 'headerTitle'}
         accessibilityRole="header"
+        color={tone === 'dark' ? 'onDark' : 'text'}
         onLongPress={onTitleLongPress}
         style={styles.title}
       >
@@ -110,6 +120,7 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     paddingHorizontal: t.size.headerMargin,
   },
+  dark: { backgroundColor: t.color.dark },
   tight: { gap: t.space[8] },
   loose: { gap: t.size.headerGap },
   title: { flex: 1, minWidth: 0 },
