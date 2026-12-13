@@ -1525,12 +1525,13 @@
       "dependsOn": [],
       "areas": [],
       "priority": 0,
-      "notes": "",
+      "notes": "38 nits com status em nits.jsonl (19 done, 9 wontfix, 10 ask); vermelho 3ca7762 -> verde f2144ba; verify --quick verde (typecheck, lint, unit, format).",
       "acceptance": [
         "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
         "Behavior changes come with tests; nothing the specs do not ask for."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
