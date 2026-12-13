@@ -84,4 +84,15 @@ describe('Questão (S07)', () => {
     expect(screen.getByText(`A resposta certa é a ${right2.label}`)).toBeOnTheScreen();
     expect(services.queue.getState().queue.items).toHaveLength(2);
   });
+
+  it('o certo ou errado vem com ícone, além do texto', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    await fireEvent.press(option(right.label, right.text));
+    expect(
+      screen.getByTestId('answer-feedback-icon-success', { includeHiddenElements: true }),
+    ).toBeTruthy();
+  });
 });
