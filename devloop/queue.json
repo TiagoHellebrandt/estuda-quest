@@ -851,7 +851,8 @@
       ],
       "notes": "4d98ae9 (vermelho: 3 testes falham sem o código) -> 33a2cbe (verde); conflito com as missões resolvido; verify --quick GREEN",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T03:22:15Z"
     },
     {
       "id": "F06-T06",
