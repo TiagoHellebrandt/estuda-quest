@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F08-T05",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: lint typecheck unit",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "3dbab77",
+  "at": "2026-12-13T01:57:27Z",
+  "wallSeconds": 187,
+  "agent": {
+    "turns": 15,
+    "costUsd": 0.8511596000000001,
+    "durationMs": 105624,
+    "inputTokens": 30,
+    "outputTokens": 6363,
+    "cacheReadTokens": 963898,
+    "cacheWriteTokens": 66375,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one area (missions), one dependency (F08-T01), but a daily-mission fallback path plus XP award needs Zod, server-authoritative rules and tests first.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 990,
+        "cpuSec": 33.1,
+        "seconds": 16,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2382,
+        "cpuSec": 80.2,
+        "seconds": 104,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 17,
+        "cpuSec": 0.1,
+        "seconds": 6,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 247,
+        "cpuSec": 1.5,
+        "seconds": 37,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2382,
+    "cpuSec": 114.9,
+    "sampleSeconds": 163,
+    "pressureAtStart": {
+      "memAvailMb": 4997,
+      "swapUsedMb": 687,
+      "load1": 17.03,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 3112,
+      "swapUsedMb": 687,
+      "load1": 17.96
+    }
+  }
+}
