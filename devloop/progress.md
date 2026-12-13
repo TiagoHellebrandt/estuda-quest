@@ -169,16 +169,16 @@ agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 
 ## 2026-12-13T00:04:48Z - F06-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, base red, work kept on devloop/app/F06-T02 for a fix-forward)
 ```
-FAIL  typecheck         0s  npx tsc --noEmit  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-typecheck.log)  (queued 0s)
+FAIL  typecheck         0s  npx tsc --noEmit  (log: ./.devloop/logs/gate-typecheck.log)  (queued 0s)
 bash: line 1: npx: command not found
-FAIL  lint              0s  npx eslint . --max-warnings 0  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-lint.log)  (queued 0s)
+FAIL  lint              0s  npx eslint . --max-warnings 0  (log: ./.devloop/logs/gate-lint.log)  (queued 0s)
 bash: line 1: npx: command not found
-FAIL  unit              0s  npx jest --ci  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-unit.log)  (queued 0s)
+FAIL  unit              0s  npx jest --ci  (log: ./.devloop/logs/gate-unit.log)  (queued 0s)
 bash: line 1: npx: command not found
-FAIL  format            0s  npx prettier --check .  (log: /home/tiago/devloop-app-w1/.devloop/logs/gate-format.log)  (queued 0s)
+FAIL  format            0s  npx prettier --check .  (log: ./.devloop/logs/gate-format.log)  (queued 0s)
 bash: line 1: npx: command not found
-Evidence (story): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-story
-Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-base
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-story
+Evidence (base): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T000426Z-F06-T02-w1-base
 BASE RED: gate(s) format lint typecheck unit also fail on the integration base 679d86a3 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
@@ -212,22 +212,22 @@ REVIEW: FAIL
 
 ## 2026-12-13T00:11:17Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, base red, work kept on devloop/app/F07-T01 for a fix-forward)
 ```
-FAIL  typecheck         3s  npx tsc --noEmit  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-typecheck.log)  (queued 0s)
+FAIL  typecheck         3s  npx tsc --noEmit  (log: ./.devloop/logs/gate-typecheck.log)  (queued 0s)
 src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
 src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
 src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
 src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
-FAIL  lint              4s  npx eslint . --max-warnings 0  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-lint.log)  (queued 0s)
+FAIL  lint              4s  npx eslint . --max-warnings 0  (log: ./.devloop/logs/gate-lint.log)  (queued 0s)
 
-/home/tiago/devloop-app-w2/src/domain/blockRun.test.ts
+./src/domain/blockRun.test.ts
   1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
 
-/home/tiago/devloop-app-w2/src/features/block/screens/BlockScreen.test.tsx
+./src/features/block/screens/BlockScreen.test.tsx
   11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
 
 ✖ 2 problems (2 errors, 0 warnings)
 
-FAIL  unit              9s  npx jest --ci  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-unit.log)  (queued 0s)
+FAIL  unit              9s  npx jest --ci  (log: ./.devloop/logs/gate-unit.log)  (queued 0s)
     See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
 
     > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
@@ -269,8 +269,8 @@ Snapshots:   0 total
 Time:        8.097 s, estimated 25 s
 Ran all test suites.
 PASS  format            1s  npx prettier --check .  (queued 0s)
-Evidence (story): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T001011Z-F07-T01-w2-story
-Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T001054Z-F07-T01-w2-base
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001011Z-F07-T01-w2-story
+Evidence (base): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001054Z-F07-T01-w2-base
 BASE RED: gate(s) lint typecheck unit also fail on the integration base fa180678 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
@@ -290,22 +290,22 @@ BASE RED: gate(s) lint typecheck unit also fail on the integration base fa180678
 
 ## 2026-12-13T00:15:01Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, base red, work kept on devloop/app/F07-T01 for a fix-forward)
 ```
-FAIL  typecheck         3s  npx tsc --noEmit  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-typecheck.log)  (queued 0s)
+FAIL  typecheck         3s  npx tsc --noEmit  (log: ./.devloop/logs/gate-typecheck.log)  (queued 0s)
 src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
 src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
 src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
 src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
-FAIL  lint              4s  npx eslint . --max-warnings 0  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-lint.log)  (queued 0s)
+FAIL  lint              4s  npx eslint . --max-warnings 0  (log: ./.devloop/logs/gate-lint.log)  (queued 0s)
 
-/home/tiago/devloop-app-w2/src/domain/blockRun.test.ts
+./src/domain/blockRun.test.ts
   1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
 
-/home/tiago/devloop-app-w2/src/features/block/screens/BlockScreen.test.tsx
+./src/features/block/screens/BlockScreen.test.tsx
   11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
 
 ✖ 2 problems (2 errors, 0 warnings)
 
-FAIL  unit              7s  npx jest --ci  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-unit.log)  (queued 0s)
+FAIL  unit              7s  npx jest --ci  (log: ./.devloop/logs/gate-unit.log)  (queued 0s)
     See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
 
     > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
@@ -347,8 +347,8 @@ Snapshots:   0 total
 Time:        6.279 s, estimated 7 s
 Ran all test suites.
 PASS  format            3s  npx prettier --check .  (queued 0s)
-Evidence (story): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T001405Z-F07-T01-w2-story
-Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T001441Z-F07-T01-w2-base
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001405Z-F07-T01-w2-story
+Evidence (base): full gate logs and artifacts in .git/devloop/app/loop/failures/20261213T001441Z-F07-T01-w2-base
 BASE RED: gate(s) lint typecheck unit also fail on the integration base d0d71701 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
