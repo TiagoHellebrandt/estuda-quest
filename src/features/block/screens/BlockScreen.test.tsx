@@ -9,7 +9,13 @@ import type { RootStackParams } from '@/lib/navigation';
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
 import { setDeviceOnline } from '../../../../mock/offline';
-import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+  type TestServices,
+} from '../../../../test/utils';
 import { BlockScreen } from './BlockScreen';
 import { ResultScreen } from './ResultScreen';
 
@@ -201,5 +207,30 @@ describe('Anti-cola (S09)', () => {
     const stored = [...getMock().db.answers.values()].find((a) => a.request.questionId === q1.id);
     expect(stored?.request).toMatchObject({ leftAppDuringQuestion: true });
     expect(stored?.response.points).toMatchObject({ speedBonus: 0, total: 10 });
+  });
+});
+
+describe('Carregando o bloco (R13)', () => {
+  it('mostra o skeleton da questão, não spinner, e depois a questão', async () => {
+    const release = holdApiReads();
+    const services = createTestServices();
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await renderWithServices(
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen
+            name="Block"
+            component={BlockScreen}
+            initialParams={{ afterBlockId: null }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>,
+      services,
+    );
+    expectSkeletonNotSpinner('block-skeleton');
+    release();
+    const block = getMock().data.blocks.find((b) => b.index === 1)!;
+    expect(await screen.findByText(block.questions[0].statement)).toBeOnTheScreen();
+    expect(screen.queryByTestId('block-skeleton')).toBeNull();
   });
 });

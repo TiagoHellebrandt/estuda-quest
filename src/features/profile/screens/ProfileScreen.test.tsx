@@ -7,7 +7,12 @@ import { tokens } from '@/theme';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
-import { createTestServices, renderWithServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+} from '../../../../test/utils';
 import { ProfileScreen } from './ProfileScreen';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
@@ -74,5 +79,18 @@ describe('Nível e roupas no perfil (S15)', () => {
     });
     expect(screen.queryByText('Moletom da turma')).toBeNull();
     expect(screen.getAllByLabelText(/Roupa bloqueada/)).toHaveLength(5);
+  });
+});
+
+describe('Carregando o perfil (R13)', () => {
+  it('mostra o skeleton dos selos, não spinner, e depois os selos', async () => {
+    const release = holdApiReads();
+    await open();
+    expectSkeletonNotSpinner('profile-skeleton');
+    release();
+    expect(
+      await screen.findByLabelText('Conquista bloqueada: Primeiro bloco perfeito'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByTestId('profile-skeleton')).toBeNull();
   });
 });

@@ -7,7 +7,13 @@ import type { RootStackParams } from '@/lib/navigation';
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { missionsFor } from '../../../../mock/core/routes/missions';
 import { getMock, resetMock } from '../../../../mock/msw';
-import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+  type TestServices,
+} from '../../../../test/utils';
 import { MissionsScreen } from './MissionsScreen';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
@@ -89,5 +95,17 @@ describe('Missões do dia (S12)', () => {
       await screen.findByLabelText('Progresso de Responda 10 questões: 10 de 10'),
     ).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: /Resgatar/ })).toBeNull();
+  });
+});
+
+describe('Carregando as missões (R13)', () => {
+  it('mostra o skeleton das missões, não spinner, e depois as missões', async () => {
+    const [first] = missionsFor(DAY);
+    const release = holdApiReads();
+    await open();
+    expectSkeletonNotSpinner('missions-skeleton');
+    release();
+    expect(await screen.findByText(first.title)).toBeOnTheScreen();
+    expect(screen.queryByTestId('missions-skeleton')).toBeNull();
   });
 });

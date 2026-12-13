@@ -7,7 +7,12 @@ import type { RootStackParams } from '@/lib/navigation';
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
 import { setDeviceOnline } from '../../../../mock/offline';
-import { createTestServices, renderWithServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+} from '../../../../test/utils';
 import { BlockScreen } from './BlockScreen';
 import { MapScreen } from './MapScreen';
 
@@ -85,5 +90,16 @@ describe('Mapa do dia (S06)', () => {
     setDeviceOnline(true);
     await fireEvent.press(screen.getByRole('button', { name: 'Tentar de novo' }));
     expect(await screen.findByText('Baú 1')).toBeOnTheScreen();
+  });
+});
+
+describe('Carregando o mapa (R13)', () => {
+  it('mostra o skeleton dos baús, não spinner, e depois os baús', async () => {
+    const release = holdApiReads();
+    await openMap();
+    expectSkeletonNotSpinner('map-skeleton');
+    release();
+    expect(await screen.findByText('Baú 1')).toBeOnTheScreen();
+    expect(screen.queryByTestId('map-skeleton')).toBeNull();
   });
 });

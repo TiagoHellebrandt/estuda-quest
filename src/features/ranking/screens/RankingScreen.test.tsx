@@ -6,7 +6,12 @@ import type { RootStackParams } from '@/lib/navigation';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
-import { createTestServices, renderWithServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+} from '../../../../test/utils';
 import { RankingScreen } from './RankingScreen';
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
@@ -62,5 +67,17 @@ describe('Ranking semanal (S14)', () => {
   it('ninguém pontuou: mostra o vazio', async () => {
     await open();
     expect(await screen.findByText('Ninguém pontuou nesta semana ainda')).toBeOnTheScreen();
+  });
+});
+
+describe('Carregando o ranking (R13)', () => {
+  it('mostra o skeleton das linhas, não spinner, e depois a lista', async () => {
+    getMock().db.users()[5].weekPoints = 120;
+    const release = holdApiReads();
+    await open();
+    expectSkeletonNotSpinner('ranking-skeleton');
+    release();
+    expect(await screen.findByLabelText('1º lugar, Aluno 6, 120 pontos')).toBeOnTheScreen();
+    expect(screen.queryByTestId('ranking-skeleton')).toBeNull();
   });
 });

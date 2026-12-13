@@ -6,7 +6,12 @@ import type { RootStackParams } from '@/lib/navigation';
 
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_PREMIUM_EMAIL } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
-import { createTestServices, renderWithServices } from '../../../../test/utils';
+import {
+  createTestServices,
+  expectSkeletonNotSpinner,
+  holdApiReads,
+  renderWithServices,
+} from '../../../../test/utils';
 import { PlanScreen } from './PlanScreen';
 
 const Stack = createNativeStackNavigator<RootStackParams>();
@@ -58,5 +63,16 @@ describe('Plano e dicas da IA (S17)', () => {
     const retry = await screen.findByRole('button', { name: 'Tentar de novo' });
     await fireEvent.press(retry);
     expect(screen.queryByText(/Seu plano/)).toBeNull();
+  });
+});
+
+describe('Carregando o plano (R13)', () => {
+  it('mostra o skeleton dos cartões, não spinner, e depois o plano', async () => {
+    const release = holdApiReads();
+    await open(DEMO_EMAIL);
+    expectSkeletonNotSpinner('plan-skeleton');
+    release();
+    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
+    expect(screen.queryByTestId('plan-skeleton')).toBeNull();
   });
 });
