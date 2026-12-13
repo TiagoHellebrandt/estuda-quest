@@ -400,3 +400,12 @@ I'm blocking this review, but only because of the git history. The code itself i
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## F10-T05 (2026-12-13)
+
+- .maestro/block-flow.yaml: abre limpo, entra com a conta de demonstração, abre `estudaquest://block`, responde 5 questões (alternativa A), vê "x de 5 acertos" e volta ao Mapa. `npm run e2e` roda `maestro test .maestro`
+- src/app/linking.ts: `linking` do NavigationContainer (prefixo `estudaquest://`, `block` → Block com `afterBlockId: null`); app.json com `scheme`, `android.package` e `ios.bundleIdentifier` = com.estudaquest.app
+- __tests__/maestro.test.ts: confere o fluxo contra o app (appId, link → rota Block, cada seletor lido como regex contra os textos de pt-BR.ts, conta do mock)
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Limite: o Maestro não rodou nesta máquina (sem Maestro, Java nem emulador). Falta rodar `npx expo run:android` + `npm run e2e` num aparelho
+- Aprendizado: quando a F06-T05 puser o baú no Mapa, o fluxo pode trocar o `openLink` pelo toque no baú; o teste do Maestro barra texto que não existe em pt-BR.ts
+- Aprendizado: o Maestro procura o texto também no accessibilityLabel; usar os labels de pt-BR.ts (ex.: "Entrar na conta") evita ambiguidade entre títulos e botões com o mesmo texto
