@@ -3,6 +3,7 @@ import type { ReactElement, ReactNode } from 'react';
 
 import { Providers } from '../src/app/Providers';
 import { createServices, type Services } from '../src/app/services';
+import type { Clock } from '../src/lib/clock';
 import { createManualNetwork, type ManualNetwork } from '../src/lib/network';
 import { createMemorySecureStorage, type SecureStorage } from '../src/lib/secureStorage';
 import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
@@ -12,7 +13,7 @@ import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
 export type TestServices = Services & { network: ManualNetwork };
 
 export function createTestServices(
-  options: { secure?: SecureStorage; storage?: KeyValueStorage } = {},
+  options: { secure?: SecureStorage; storage?: KeyValueStorage; clock?: Clock } = {},
 ): TestServices {
   const network = createManualNetwork(true);
   const services = createServices({
@@ -20,6 +21,7 @@ export function createTestServices(
     secure: options.secure ?? createMemorySecureStorage(),
     storage: options.storage ?? createMemoryStorage(),
     network,
+    clock: options.clock,
     reporter: { report: jest.fn() },
     setTimer: () => () => undefined,
     queryRetry: 0,

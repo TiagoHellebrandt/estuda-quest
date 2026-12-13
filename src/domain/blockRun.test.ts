@@ -1,4 +1,11 @@
-import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+import {
+  answerQuestion,
+  hintUnlocked,
+  nextQuestion,
+  startBlockRun,
+  TIMED_OUT_ALTERNATIVE_ID,
+  timeUp,
+} from './blockRun';
 import type { Block } from './schemas';
 
 const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
@@ -66,5 +73,26 @@ describe('blockRun', () => {
   it('próxima sem ter respondido não pula a questão', () => {
     const state = startBlockRun();
     expect(nextQuestion(block, state)).toBe(state);
+  });
+
+  it('timer zerado: conta como errada, sem pontos, com o tempo no limite e a dica liberada', () => {
+    const state = timeUp(block, startBlockRun(), { streakActive: true, leftApp: false });
+    expect(state.phase).toBe('feedback');
+    expect(state.answers[0]).toMatchObject({
+      questionId: block.questions[0].id,
+      alternativeId: TIMED_OUT_ALTERNATIVE_ID,
+      correct: false,
+      timedOut: true,
+      elapsedMs: 45_000,
+    });
+    expect(state.answers[0].points.total).toBe(0);
+    expect(hintUnlocked(state.answers[0])).toBe(true);
+  });
+
+  it('timer zerado depois do toque não muda a resposta dada', () => {
+    const once = answerQuestion(block, startBlockRun(), { alternativeId: 'q1-B', ...fast });
+    expect(timeUp(block, once, { streakActive: false, leftApp: false })).toBe(once);
+    expect(once.answers[0].timedOut).toBe(false);
+    expect(hintUnlocked(once.answers[0])).toBe(false);
   });
 });

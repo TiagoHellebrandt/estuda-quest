@@ -95,4 +95,32 @@ describe('Questão (S07)', () => {
       screen.getByTestId('answer-feedback-icon-success', { includeHiddenElements: true }),
     ).toBeTruthy();
   });
+
+  it('com o relógio falso, o timer zera e a questão conta como errada, com o gabarito', async () => {
+    let now = NOW;
+    const services = createTestServices({ clock: { now: () => now } });
+    const block = await openBlock(services);
+    setDeviceOnline(false);
+    await act(async () => services.network.set(false));
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+
+    now += q1.timeLimitSec * 1000; // o relógio passa do limite; o próximo tique do timer zera
+
+    expect(await screen.findByText('Tempo esgotado')).toBeOnTheScreen();
+    expect(screen.getByText('Não foi dessa vez')).toBeOnTheScreen();
+    expect(screen.getByText(`A resposta certa é a ${right.label}`)).toBeOnTheScreen();
+    expect(screen.getByRole('timer', { name: 'Tempo restante: 0 segundos' })).toBeOnTheScreen();
+    const items = services.queue.getState().queue.items;
+    expect(items).toHaveLength(1);
+    expect(items[0].answer).toMatchObject({
+      questionId: q1.id,
+      alternativeId: '',
+      elapsedMs: q1.timeLimitSec * 1000,
+    });
+    expect(items[0].answer.answerId).toMatch(UUID_V4);
+
+    await fireEvent.press(option(right.label, right.text)); // depois de zerar, o toque não conta
+    expect(services.queue.getState().queue.items).toHaveLength(1);
+  });
 });
