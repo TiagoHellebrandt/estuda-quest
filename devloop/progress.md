@@ -621,7 +621,7 @@ REVIEW: FAIL
 
 ## QC-01 (2026-12-13)
 
-- Os 38 nits abertos receberam status em `devloop/nits.jsonl` (última linha por id; campo `resolution` ou `question`): 19 done, 9 wontfix, 10 ask.
+- Os 38 nits abertos receberam status em `devloop/nits.jsonl` (última linha por id; campo `resolution` ou `question`): 20 done, 10 wontfix, 8 ask.
 - Código: `key={block.id}` no BlockRun; aviso do anti-cola com `accessibilityLiveRegion="polite"`; `awaitConfirmed` virou `awaitOutOfQueue` (saída `outOfQueue`, que inclui resposta descartada pela fila); o plano B da dica usa o code e a message do 401 do mock; comentários (timedOut, hintUnlocked x canRequestHint, só background no anti-cola, SCHEME, um pedido de dica por questão).
 - Testes novos: `useCountdown.test.tsx`; casos em useLeftApp, BlockScreen (troca de bloco, live region), hintStream (tempo de 5 s recomeça, plano B sem sessão), hint (tempo acaba e a dica aparece), HintPanel (resposta descartada, Premium sem setTimeout, `texts.hint.fallback`).
 - Commits: `3ca7762` (vermelho) → `f2144ba` (verde) → `dd73e6b` (status e AI_LOG) → refactor do erro do plano B.
@@ -873,3 +873,12 @@ REVIEW: FAIL
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Limite conhecido: o aviso só tem "Tentar de novo". Nas rotas `fullScreenModal` (`Block`, `Result`) o iOS não tem gesto de voltar, então um erro que se repete ali só sai reabrindo o app. Um "Voltar ao mapa" no aviso pede mudança no `ErrorBoundary`: decisão do autor. Os avisos de conquista e nível, fora do navegador, não são rotas e não têm boundary.
 - Aprendizado: o `BackHandler` do Jest não tem `mockPressBack`; a tela de baixo segue montada e se alcança com `includeHiddenElements: true`.
+## QC-02 (2026-12-13, srv2170663/w2)
+
+- Os 39 nits abertos receberam status em `devloop/nits.jsonl` (por `QC-02`): 21 done, 10 wontfix, 8 ask.
+- Código: `blockToOpen` em `src/domain/chests.ts` (o useMap só aplica keep/useNext/refetch); `itemsBetween` em `src/domain/level.ts` e o aviso de nível lista todas as roupas ao pular níveis; a fila vazia, depois de enviar, invalida me, ranking e missões (DATA-API passo 6, `onDrained` em `src/app/services.ts`; fila já vazia não chama); ícone no erro do resgate de missão; `useMe(select?)` em `src/lib/useMe.ts` no lugar dos `useQuery({...meQuery(http), select})`; baú aberto com `checkmark-circle`; DayMap com alias `@/`; comentários (MapRoute, limites da auditoria de 48 dp).
+- Testes: `src/app/services.test.ts`, `test/utils.test.tsx` (`hasSpinner`, `holdApiReads(path)`), `test/a11y.test.tsx` (`accessibilityElementsHidden`), casos em chests, level, queueSender, MissionsScreen (409 e ícone), MapScreen (ramo refetch), LevelUpCelebration (pular níveis).
+- Registro: contagens da QC-01 corrigidas (20/10/8 e 5 de touches) e hashes do F08-T06 fix-forward no AI_LOG pelos commits do histórico integrado (`2941cdb` → `c9900be`).
+- Commits: `23197fb` (vermelho) → `b191df3` (verde) → registro e claim.
+- Gates: verify --quick verde (typecheck, lint, unit 548 testes, format).
+- Aprendizado: `onDrained` existia no sender, mas os serviços não o passavam; confira se o gancho que o comentário promete está ligado. Antes de corrigir um hash que um nit sugere, confira com `git log HEAD` se ele está no histórico publicado (tentativas reaplicadas mudam o hash). O RNTL 14 não tem `UNSAFE_*`.
