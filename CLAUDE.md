@@ -13,6 +13,9 @@ Cada etapa espera a aprovação do autor:
 3. Spec em `docs/SDD.md`, com dados e API em `docs/DATA-API.md` (aprovada em 12/12): funcional, técnica, arquitetura, telas, critérios de aceite testáveis, tarefas pequenas
 4. Implementação pelo devloop (ciclo de agentes guiado por spec, com teste primeiro)
 
+Toda tarefa do app passa pela fila (`devloop/queue.json`) e pelo loop do devloop, em qualquer máquina. Nenhuma sessão
+implementa tarefa à mão fora do loop; na sessão, só ajuste de fila, spec, aprovação e configuração do loop.
+
 Nada de código do app antes de aprovadas as etapas 1 a 3. As tarefas já saem no formato do devloop: `covers`,
 `dependsOn`, `touches`, `areas`, testes primeiro, `done when`.
 

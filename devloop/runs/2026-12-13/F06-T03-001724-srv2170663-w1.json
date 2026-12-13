@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F06-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "fdc8644",
+  "at": "2026-12-13T00:17:25Z",
+  "wallSeconds": 266,
+  "agent": {
+    "turns": 23,
+    "costUsd": 1.1962764000000004,
+    "durationMs": 169388,
+    "inputTokens": 46,
+    "outputTokens": 13089,
+    "cacheReadTokens": 1635082,
+    "cacheWriteTokens": 75912,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one area with a timer-expiry flow, server-side correction, and a hint gated on error; it depends on F06-T02 and has no acceptance criteria yet, which is the mai)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 876,
+        "cpuSec": 10.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1698,
+        "cpuSec": 31.0,
+        "seconds": 172,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 484,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1238,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 239,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 192,
+        "cpuSec": 1.0,
+        "seconds": 41,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1698,
+    "cpuSec": 50.0,
+    "sampleSeconds": 238,
+    "pressureAtStart": {
+      "memAvailMb": 11060,
+      "swapUsedMb": 0,
+      "load1": 3.28,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 10.35,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9396,
+      "swapUsedMb": 0,
+      "load1": 3.33,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 29.65
+    }
+  }
+}

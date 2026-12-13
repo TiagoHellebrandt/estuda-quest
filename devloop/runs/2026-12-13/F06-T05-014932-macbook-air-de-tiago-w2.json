@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F06-T05",
+  "outcome": "machine-red",
+  "why": "red, macbook-air-de-tiago environment",
+  "failedGates": [
+    "unit"
+  ],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "9ae96b000422009a",
+  "integrationHead": "b9574b7",
+  "at": "2026-12-13T01:49:34Z",
+  "wallSeconds": 5198,
+  "agent": {
+    "turns": 5,
+    "costUsd": 1.199652,
+    "durationMs": 162541,
+    "inputTokens": 8,
+    "outputTokens": 2362,
+    "cacheReadTokens": 564684,
+    "cacheWriteTokens": 4563,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 104,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 89,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "FAIL",
+      "seconds": 302,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 34,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: lista com dados de uma \u00e1rea s\u00f3, depende de F06-T01 j\u00e1 feito; `acceptance` vem nulo, ent\u00e3o o agente precisa inferir crit\u00e9rios da spec.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 847,
+        "cpuSec": 67.2,
+        "seconds": 91,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1366,
+        "cpuSec": 771.4,
+        "seconds": 3195,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 235,
+        "cpuSec": 4.2,
+        "seconds": 17,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 1563,
+        "cpuSec": 326.4,
+        "seconds": 1282,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 319,
+        "cpuSec": 7.8,
+        "seconds": 18,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1495,
+        "cpuSec": 321.6,
+        "seconds": 493,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 160,
+        "cpuSec": 2.1,
+        "seconds": 43,
+        "peakDockerMb": 0
+      }
+    },
+    "peakRssMb": 1563,
+    "cpuSec": 1500.7,
+    "sampleSeconds": 5139,
+    "pressureAtStart": {
+      "memAvailMb": 5570,
+      "swapUsedMb": 1803,
+      "load1": 5.18,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": false,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2539,
+      "swapUsedMb": 2455,
+      "load1": 34.67
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F06-T05",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: lint typecheck unit",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "6e4a1f7",
+  "at": "2026-12-13T01:55:32Z",
+  "wallSeconds": 207,
+  "agent": {
+    "turns": 12,
+    "costUsd": 0.4806996999999999,
+    "durationMs": 107158,
+    "inputTokens": 20,
+    "outputTokens": 8647,
+    "cacheReadTokens": 705337,
+    "cacheWriteTokens": 80914,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: lista com dados de uma \u00e1rea s\u00f3, depende de F06-T01 j\u00e1 feito; `acceptance` vem nulo, ent\u00e3o o agente precisa inferir crit\u00e9rios da spec.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 877,
+        "cpuSec": 27.5,
+        "seconds": 15,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2605,
+        "cpuSec": 98.1,
+        "seconds": 110,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 367,
+        "cpuSec": 3.4,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 248,
+        "cpuSec": 1.7,
+        "seconds": 58,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2605,
+    "cpuSec": 130.7,
+    "sampleSeconds": 188,
+    "pressureAtStart": {
+      "memAvailMb": 5488,
+      "swapUsedMb": 687,
+      "load1": 18.05,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2621,
+      "swapUsedMb": 687,
+      "load1": 18.52
+    }
+  }
+}

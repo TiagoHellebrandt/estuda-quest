@@ -1,0 +1,240 @@
+import type { Mission } from '@/domain/schemas';
+
+// Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
+
+export const texts = {
+  appName: 'Estuda Quest',
+  loading: 'Carregando',
+  welcome: {
+    subtitle: 'Responda questões, ganhe pontos e suba no ranking.',
+    start: 'Entrar',
+    startA11y: 'Ir para a tela de entrar',
+  },
+  login: {
+    title: 'Entrar',
+    email: 'E-mail',
+    emailA11y: 'Seu e-mail',
+    password: 'Senha',
+    passwordA11y: 'Sua senha',
+    submit: 'Entrar',
+    submitA11y: 'Entrar na conta',
+    sending: 'Entrando…',
+    expired: 'Sua sessão expirou. Entre de novo.',
+    invalidEmail: 'Digite um e-mail válido',
+    shortPassword: 'A senha tem pelo menos 8 caracteres',
+  },
+  map: {
+    title: 'Mapa do dia',
+    openProfile: 'Ver meu perfil',
+    openProfileA11y: 'Abrir o meu perfil com as conquistas',
+    openRanking: 'Ver ranking',
+    openRankingA11y: 'Abrir o ranking da semana',
+    openMissions: 'Missões do dia',
+    openMissionsA11y: 'Abrir as missões do dia',
+    chest: (n: number) => `Baú ${n}`,
+    opened: 'Aberto',
+    tapToOpen: 'Toque para abrir',
+    openA11y: (n: number) => `Abrir o baú ${n}`,
+    loadError: 'Não deu para abrir o mapa',
+    retry: 'Tentar de novo',
+  },
+  ranking: {
+    title: 'Ranking da semana',
+    week: 'Fecha domingo às 23h59, horário de Brasília',
+    position: (position: number) => `${position}º`,
+    rowA11y: (position: number, name: string, points: string) =>
+      `${position}º lugar, ${name}, ${points} pontos`,
+    you: 'Você',
+    mineA11y: (position: number, points: string) =>
+      `Sua posição: ${position}º lugar, ${points} pontos`,
+    noPoints: 'Você ainda não pontuou nesta semana',
+    emptyTitle: 'Ninguém pontuou nesta semana ainda',
+    emptyMessage: 'Responda um bloco e apareça no topo.',
+    listA11y: 'Lista do ranking da semana',
+    refreshA11y: 'Atualizar o ranking',
+    loadError: 'Não deu para abrir o ranking',
+    retry: 'Tentar de novo',
+    back: 'Voltar',
+    backA11y: 'Voltar para o mapa',
+  },
+  missions: {
+    title: 'Missões do dia',
+    loadError: 'Não deu para abrir as missões',
+    retry: 'Tentar de novo',
+    back: 'Voltar',
+    backA11y: 'Voltar para o mapa',
+    progress: (value: number, target: number) => `${value} de ${target}`,
+    progressA11y: (title: string, value: number, target: number) =>
+      `Progresso de ${title}: ${value} de ${target}`,
+    reward: (xp: number) => `${xp} XP`,
+    claim: (xp: number) => `Resgatar ${xp} XP`,
+    claimA11y: (xp: number, title: string) => `Resgatar ${xp} XP de ${title}`,
+    done: 'Concluída',
+    doneA11y: (title: string) => `${title}: concluída`,
+    claimed: 'Resgatada',
+    claimedA11y: (title: string) => `${title}: resgatada`,
+    gained: (xp: number) => `+${xp} XP`,
+    claimFailure: {
+      notDone:
+        'O servidor ainda não conta esta missão como concluída. Tente de novo daqui a pouco.',
+      other: 'Não deu para resgatar agora. Tente de novo.',
+    },
+  },
+  profile: {
+    title: 'Meu perfil',
+    loadError: 'Não deu para abrir o seu perfil',
+    retry: 'Tentar de novo',
+    back: 'Voltar',
+    backA11y: 'Voltar para o mapa',
+    level: (level: number) => `Nível ${level}`,
+    xp: (current: number, needed: number) => `${current} de ${needed} XP`,
+    xpA11y: (level: number, current: number, needed: number) =>
+      `XP do nível ${level}: ${current} de ${needed}`,
+    outfitsTitle: 'Roupas',
+    outfitUnlockedA11y: (name: string) => `Roupa liberada: ${name}`,
+    outfitLocked: (level: number) => `Nível ${level}`,
+    outfitLockedA11y: (level: number) => `Roupa bloqueada, libera no nível ${level}`,
+  },
+  levelUp: {
+    title: 'Subiu de nível!',
+    level: (level: number) => `Nível ${level}`,
+    newOutfit: (name: string) => `Roupa nova: ${name}`,
+    collectionComplete: 'Coleção completa!',
+    allOutfits: 'Você já tem todas as roupas.',
+    close: 'Fechar o aviso de nível',
+    continue: 'Continuar',
+    continueA11y: 'Continuar jogando',
+  },
+  achievements: {
+    title: 'Conquistas',
+    names: {
+      FIRST_PERFECT_BLOCK: 'Primeiro bloco perfeito',
+      STREAK_7: '7 dias de streak',
+      QUESTIONS_100: '100 questões',
+    },
+    descriptions: {
+      FIRST_PERFECT_BLOCK: 'Você acertou as 5 questões de um bloco.',
+      STREAK_7: 'Você respondeu 7 dias seguidos.',
+      QUESTIONS_100: 'Você já respondeu 100 questões.',
+    },
+    unlockedA11y: (name: string) => `Conquista liberada: ${name}`,
+    lockedA11y: (name: string) => `Conquista bloqueada: ${name}`,
+    celebrationTitle: 'Conquista desbloqueada!',
+    badgeHint: 'O selo já está no seu perfil.',
+    close: 'Fechar a conquista',
+    continue: 'Continuar',
+    continueA11y: 'Continuar jogando',
+  },
+  block: {
+    progress: (n: number, total: number) => `Questão ${n} de ${total}`,
+    timeLeftA11y: (seconds: number) => `Tempo restante: ${seconds} segundos`,
+    alternative: (label: string, text: string) => `${label}) ${text}`,
+    alternativeA11y: (label: string, text: string) => `Alternativa ${label}: ${text}`,
+    rightHint: 'Resposta certa',
+    wrongHint: 'Sua resposta, errada',
+    right: 'Você acertou!',
+    wrong: 'Não foi dessa vez',
+    timeUp: 'Tempo esgotado',
+    leftApp: 'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
+    rightAnswer: (label: string) => `A resposta certa é a ${label}`,
+    points: (total: number) => `+${total}`,
+    next: 'Próxima questão',
+    finished: 'Bloco concluído',
+    loadError: 'Não deu para abrir o bloco',
+    retry: 'Tentar de novo',
+  },
+  hint: {
+    ask: 'Ver dica',
+    askA11y: 'Ver uma dica para esta questão',
+    title: 'Dica da IA',
+    writing: 'Escrevendo…',
+    waiting: 'Esperando a sua resposta chegar…',
+    stop: 'Parar',
+    stopA11y: 'Parar a dica',
+    stopped: 'Você parou a dica.',
+    fallbackTitle: 'Dica',
+    // dica padrão: entra quando a da IA falha, atrasa ou chega quebrada; não depende da questão
+    fallback:
+      'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.',
+    counter: (used: number, limit: number) => `${used} de ${limit} dicas hoje`,
+    limit: 'Você já usou as dicas de hoje.',
+    plan: 'Ver o Plano',
+  },
+  plan: {
+    current: { freemium: 'Seu plano: Freemium', premium: 'Seu plano: Premium' },
+    title: 'Plano e dicas da IA',
+    freemium:
+      'Freemium: 3 dicas de IA por dia. A conta recomeça à meia-noite (horário de Brasília).',
+    premium: 'Premium: dicas de IA sem limite.',
+    unlimited: 'Você tem dicas sem limite.',
+    close: 'Fechar',
+    closeA11y: 'Fechar a tela do Plano',
+    loadError: 'Não deu para abrir o seu plano',
+    retry: 'Tentar de novo',
+  },
+  result: {
+    title: 'Bloco concluído',
+    correct: (correct: number, total: number) => `${correct} de ${total} acertos`,
+    points: (points: number) => `+${points}`,
+    pointsA11y: (points: number) => `${points} pontos no bloco`,
+    backToMap: 'Voltar ao mapa',
+  },
+  gamificationUnavailable: {
+    title: 'Gamificação indisponível',
+    message: 'Pontos, streak, missões e ranking estão desligados agora. Volte daqui a pouco.',
+    retry: 'Tentar de novo',
+    retryA11y: 'Buscar a gamificação de novo',
+  },
+  offline: {
+    message: 'Sem internet',
+    detail: 'Suas respostas ficam salvas e o streak atualiza quando a internet voltar.',
+  },
+  points: {
+    a11y: (formatted: string) => `${formatted} pontos`,
+  },
+  errors: {
+    INVALID_CREDENTIALS: 'E-mail ou senha incorretos',
+    NETWORK_ERROR: 'Sem internet. Confira a conexão e tente de novo.',
+    default: 'Algo deu errado. Tente de novo.',
+  },
+} as const;
+
+/** Texto para o aluno a partir do code do erro da API. */
+export const errorText = (code: string | undefined): string =>
+  (code && (texts.errors as Record<string, string>)[code]) || texts.errors.default;
+
+/** Missões do dia quando as da IA vêm fora do schema, com meta impossível ou de outro dia. */
+export const DEFAULT_MISSIONS: readonly Mission[] = [
+  {
+    id: 'default-answer',
+    kind: 'ANSWER_QUESTIONS',
+    title: 'Responda 10 questões',
+    target: 10,
+    rewardXp: 50,
+  },
+  {
+    id: 'default-correct',
+    kind: 'CORRECT_ANSWERS',
+    title: 'Acerte 5 questões',
+    target: 5,
+    rewardXp: 50,
+  },
+  {
+    id: 'default-block',
+    kind: 'COMPLETE_BLOCKS',
+    title: 'Complete 1 bloco',
+    target: 1,
+    rewardXp: 40,
+  },
+];
+
+/** Nome de cada roupa do catálogo (src/domain/level.ts), uma por nível do 2 ao 8. */
+export const OUTFIT_NAMES: Readonly<Record<string, string>> = {
+  'outfit-1': 'Boné de estudante',
+  'outfit-2': 'Óculos redondos',
+  'outfit-3': 'Moletom da turma',
+  'outfit-4': 'Mochila de aventura',
+  'outfit-5': 'Capa de herói',
+  'outfit-6': 'Jaleco de laboratório',
+  'outfit-7': 'Coroa de campeão',
+};

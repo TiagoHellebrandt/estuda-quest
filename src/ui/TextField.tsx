@@ -7,6 +7,8 @@ import { Text } from './Text';
 
 export type TextFieldProps = {
   label: string;
+  // Nome do campo para o leitor de tela; sem ele, vale o rótulo visível.
+  accessibilityLabel?: string;
   value: string;
   onChangeText: (text: string) => void;
   error?: string;
@@ -23,9 +25,16 @@ export type TextFieldProps = {
   | 'onSubmitEditing'
 >;
 
-// Campo de texto com rótulo visível. O erro aparece com ícone e texto, e o leitor de tela
-// ouve a mensagem como dica do campo.
-export function TextField({ label, error, secure = false, ...input }: TextFieldProps) {
+// Campo de texto do design system: rótulo visível, borda acessível e erro com ícone e texto,
+// que o leitor de tela ouve como dica do campo e anuncia quando aparece.
+export function TextField({
+  label,
+  accessibilityLabel,
+  error,
+  secure = false,
+  autoCapitalize = 'none',
+  ...input
+}: TextFieldProps) {
   const styles = useStyles();
   const theme = useTheme();
   return (
@@ -33,9 +42,11 @@ export function TextField({ label, error, secure = false, ...input }: TextFieldP
       <Text variant="bodyStrong">{label}</Text>
       <TextInput
         {...input}
-        accessibilityLabel={label}
+        accessibilityLabel={accessibilityLabel ?? label}
         accessibilityHint={error}
         secureTextEntry={secure}
+        autoCapitalize={autoCapitalize}
+        autoCorrect={false}
         placeholderTextColor={theme.color.textSecondary}
         maxFontSizeMultiplier={2}
         style={[styles.input, error ? styles.inputError : null]}
@@ -49,7 +60,12 @@ export function TextField({ label, error, secure = false, ...input }: TextFieldP
             color={theme.color.danger}
             accessible={false}
           />
-          <Text variant="caption" color="danger" style={styles.errorText}>
+          <Text
+            variant="caption"
+            color="danger"
+            accessibilityLiveRegion="polite"
+            style={styles.errorText}
+          >
             {error}
           </Text>
         </View>

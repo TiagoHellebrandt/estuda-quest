@@ -13,10 +13,15 @@ everything you know comes from the files.
 ## Do
 
 1. Confirm the current behavior the story changes (run it, run its tests).
-2. Write the failing tests first, then the code. Only what the story needs.
+2. Write the failing tests first and commit them alone, before any code: `test: [<story id>] - <o que o teste prova>
+   (vermelho)`, in Portuguese. Run them and see them fail for the right reason. If the story's failing test is already
+   committed on the base (a story started by hand), do not write it again: go to the code. Then the code, only what
+   the story needs. The integration keeps every commit (`merge.squash: false`): the history must show the test before
+   the code, with real times, and is never squashed or rewritten.
 3. Run the quick gates: `"$DEVLOOP_VERIFY" --quick`, plus the tests of what you changed. All green.
 4. Review your own diff the way the independent reviewer will (`devloop/review.md`) and fix what it would block.
-5. Commit everything: `feat: [<story id>] - <title>`.
+5. Add the task's row to `AI_LOG.md` (main prompt, what the AI got wrong or made up, what was refused: only what
+   really happened). Commit the code: `feat: [<story id>] - <o que mudou>`, in Portuguese, one commit per real step.
 6. Set `"claimed": true` on the story in `devloop/queue.json` (never `passes`: the harness sets it after every gate,
    the review and the QA pass), with a one-line `notes` entry holding the evidence. Commit.
 7. Append to `devloop/progress.md`: what you did, files, gate results, learnings for the next attempts.

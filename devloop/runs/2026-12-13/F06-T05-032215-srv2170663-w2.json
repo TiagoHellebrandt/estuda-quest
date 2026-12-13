@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F06-T05",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "ec07863",
+  "at": "2026-12-13T03:22:15Z",
+  "wallSeconds": 166,
+  "agent": {
+    "turns": 16,
+    "costUsd": 0.7492614000000001,
+    "durationMs": 77493,
+    "inputTokens": 32,
+    "outputTokens": 5246,
+    "cacheReadTokens": 966627,
+    "cacheWriteTokens": 56361,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 10,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: a prior attempt at F06-T05 went red (commit e4bee85), and the story has no acceptance criteria.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 962,
+        "cpuSec": 15.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2862,
+        "cpuSec": 43.0,
+        "seconds": 75,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 280,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 575,
+        "cpuSec": 4.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2159,
+        "cpuSec": 19.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 195,
+        "cpuSec": 1.0,
+        "seconds": 31,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2862,
+    "cpuSec": 82.0,
+    "sampleSeconds": 143,
+    "pressureAtStart": {
+      "memAvailMb": 9299,
+      "swapUsedMb": 0,
+      "load1": 1.25,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 9.88,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8667,
+      "swapUsedMb": 0,
+      "load1": 2.76,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 20.64
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F08-T01",
+  "outcome": "conflict",
+  "why": "src/app/RootNavigator.tsx src/lib/navigation.ts ",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "3596b4e",
+  "at": "2026-12-13T00:49:29Z",
+  "wallSeconds": 204,
+  "agent": {
+    "turns": 23,
+    "costUsd": 1.0664032,
+    "durationMs": 113247,
+    "inputTokens": 46,
+    "outputTokens": 8710,
+    "cacheReadTokens": 1575736,
+    "cacheWriteTokens": 72109,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: the story already failed one attempt (red on the macbook-air environment), and it cuts across two areas (the flag gate and app navigation) with a dependency on )"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 869,
+        "cpuSec": 7.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2472,
+        "cpuSec": 30.0,
+        "seconds": 116,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 321,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 628,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1400,
+        "cpuSec": 7.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 297,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 191,
+        "cpuSec": 1.0,
+        "seconds": 46,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2472,
+    "cpuSec": 51.0,
+    "sampleSeconds": 187,
+    "pressureAtStart": {
+      "memAvailMb": 9644,
+      "swapUsedMb": 0,
+      "load1": 1.58,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 7.87,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9049,
+      "swapUsedMb": 0,
+      "load1": 3.0,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 22.73
+    }
+  }
+}

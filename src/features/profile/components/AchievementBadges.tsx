@@ -1,0 +1,39 @@
+import { ACHIEVEMENT_RULES } from '@/domain/achievements';
+import type { AchievementCode } from '@/domain/schemas';
+import { texts } from '@/content/pt-BR';
+import { makeStyles } from '@/theme';
+import { Badge, Card, Text } from '@/ui';
+
+export type AchievementBadgesProps = { unlocked: ReadonlySet<AchievementCode> };
+
+/** Os três selos do perfil (S15): a conquista liberada aparece cheia; as outras, com cadeado. */
+export function AchievementBadges({ unlocked }: AchievementBadgesProps) {
+  const styles = useStyles();
+  return (
+    <Card style={styles.card}>
+      <Text variant="subtitle">{texts.achievements.title}</Text>
+      {ACHIEVEMENT_RULES.map(({ code }) => {
+        const name = texts.achievements.names[code];
+        const isUnlocked = unlocked.has(code);
+        return (
+          <Badge
+            key={code}
+            tone="achievement"
+            icon="trophy"
+            label={name}
+            locked={!isUnlocked}
+            accessibilityLabel={
+              isUnlocked
+                ? texts.achievements.unlockedA11y(name)
+                : texts.achievements.lockedA11y(name)
+            }
+          />
+        );
+      })}
+    </Card>
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  card: { gap: t.space[12] },
+}));

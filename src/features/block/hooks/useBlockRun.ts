@@ -1,0 +1,106 @@
+import { useEffect, useRef, useState } from 'react';
+
+import {
+  answerQuestion,
+  blockSummary,
+  nextQuestion,
+  startBlockRun,
+  timeUp,
+  type BlockRunState,
+  type BlockSummary,
+} from '@/domain/blockRun';
+import type { Block } from '@/domain/schemas';
+import { useServices } from '@/lib/services';
+import { newUuid } from '@/lib/uuid';
+
+import { useCountdown } from './useCountdown';
+import { useLeftApp } from './useLeftApp';
+
+/**
+ * Lógica da questão (S07): o toque decide certo ou errado na hora pelo gabarito do bloco, sem
+ * esperar a rede, e a resposta entra na fila com uuid v4 antes de qualquer envio. Se o timer zera
+ * antes do toque, a questão conta como errada e entra na fila do mesmo jeito.
+ */
+export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) => void) {
+  const { clock, queue, sender } = useServices();
+  const [state, setState] = useState<BlockRunState>(startBlockRun);
+  const stateRef = useRef(state); // dois toques antes do novo render contam uma vez só
+  // answerId de cada questão respondida: a dica (S08) é pedida sobre essa resposta.
+  const [answerIds, setAnswerIds] = useState<Partial<Record<string, string>>>({});
+  const question = block.questions[state.index];
+  const questionKey = `${block.id}:${state.index}`;
+  const countdown = useCountdown(
+    question.timeLimitSec * 1000,
+    questionKey,
+    state.phase === 'question',
+  );
+  // Anti-cola (F06-T06): sair do app na questão tira o bônus de rapidez e vai para o servidor.
+  const leftApp = useLeftApp(questionKey, state.phase === 'question');
+
+  const update = (next: BlockRunState) => {
+    stateRef.current = next;
+    setState(next);
+  };
+
+  // TODO(F08-T02): ligar o streak do /me aqui. Até lá o otimista fica sem o multiplicador e o
+  // servidor corrige sem piscar.
+  const context = { streakActive: false, leftApp };
+
+  /** Grava a resposta decidida e a põe na fila; o mesmo estado (segundo toque) não faz nada. */
+  const submit = (current: BlockRunState, next: BlockRunState) => {
+    if (next === current) return;
+    update(next);
+    const given = next.answers[next.answers.length - 1];
+    const answerId = newUuid();
+    setAnswerIds((ids) => ({ ...ids, [given.questionId]: answerId }));
+    queue.getState().enqueue(
+      {
+        answerId,
+        blockId: block.id,
+        questionId: given.questionId,
+        alternativeId: given.alternativeId,
+        elapsedMs: given.elapsedMs,
+        answeredAtClient: new Date(clock.now()).toISOString(),
+        leftAppDuringQuestion: context.leftApp,
+      },
+      given.points.total,
+    );
+    void sender.flush();
+  };
+
+  const answer = (alternativeId: string) => {
+    const current = stateRef.current;
+    const elapsedMs = Math.round(countdown.elapsedMs());
+    submit(current, answerQuestion(block, current, { ...context, alternativeId, elapsedMs }));
+  };
+
+  // Timer zerado sem toque: errada, gabarito na tela e dica liberada (F06-T03). Sem lista de
+  // dependências de propósito: submit muda a cada render, e o stateRef impede a resposta dobrada.
+  const timeIsUp = state.phase === 'question' && countdown.remainingMs <= 0;
+  useEffect(() => {
+    if (!timeIsUp) return;
+    const current = stateRef.current;
+    submit(current, timeUp(block, current, context));
+  });
+
+  /** Vai para a próxima; depois da quinta, avisa uma vez só com o resumo do bloco (S10). */
+  const next = () => {
+    const current = stateRef.current;
+    const after = nextQuestion(block, current);
+    if (after === current) return;
+    update(after);
+    if (after.phase === 'finished') onFinished?.(blockSummary(block, after));
+  };
+
+  return {
+    question,
+    index: state.index,
+    phase: state.phase,
+    given: state.phase === 'question' ? undefined : state.answers[state.index],
+    answerId: answerIds[question.id],
+    remainingMs: countdown.remainingMs,
+    leftApp,
+    answer,
+    next,
+  };
+}

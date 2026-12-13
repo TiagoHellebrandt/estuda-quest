@@ -1,0 +1,127 @@
+{
+  "feature": "app",
+  "story": "F08-T01",
+  "outcome": "machine-red",
+  "why": "red, macbook-air-de-tiago environment",
+  "failedGates": [
+    "lint",
+    "typecheck",
+    "unit"
+  ],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "9ae96b000422009a",
+  "integrationHead": "1861eb1",
+  "at": "2026-12-13T00:39:22Z",
+  "wallSeconds": 1993,
+  "agent": {
+    "turns": 38,
+    "costUsd": 1.8859553999999996,
+    "durationMs": 951014,
+    "inputTokens": 74,
+    "outputTokens": 20409,
+    "cacheReadTokens": 3281797,
+    "cacheWriteTokens": 102640,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "FAIL",
+      "seconds": 13,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "FAIL",
+      "seconds": 21,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "FAIL",
+      "seconds": 78,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one feature flag and nav gate, dependsOn F05-T04; mostly config and a guard, but it touches gating in two areas and must pass flag-off/flag-on tests.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 633,
+        "cpuSec": 50.2,
+        "seconds": 28,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1274,
+        "cpuSec": 688.4,
+        "seconds": 953,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 1832,
+        "cpuSec": 181.4,
+        "seconds": 565,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 646,
+        "cpuSec": 44.4,
+        "seconds": 37,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 594,
+        "cpuSec": 56.0,
+        "seconds": 55,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 1942,
+        "cpuSec": 345.0,
+        "seconds": 247,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 87,
+        "cpuSec": 1.0,
+        "seconds": 17,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1942,
+    "cpuSec": 1366.4,
+    "sampleSeconds": 1902,
+    "pressureAtStart": {
+      "memAvailMb": 5242,
+      "swapUsedMb": 1494,
+      "load1": 2.51,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": false,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2539,
+      "swapUsedMb": 2447,
+      "load1": 30.87
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F06-T06",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "43d91d4",
+  "at": "2026-12-13T00:32:35Z",
+  "wallSeconds": 216,
+  "agent": {
+    "turns": 22,
+    "costUsd": 1.1189976000000001,
+    "durationMs": 128244,
+    "inputTokens": 42,
+    "outputTokens": 10283,
+    "cacheReadTokens": 1504688,
+    "cacheWriteTokens": 76529,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one area with a clear dependency (F06-T02), but acceptance is null and the anti-cola rule's exact behavior has to be inferred from R15.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 961,
+        "cpuSec": 13.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1614,
+        "cpuSec": 20.0,
+        "seconds": 131,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 552,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1166,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 241,
+        "cpuSec": 0.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 189,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      },
+      "qa": {
+        "peakRssMb": 20,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1614,
+    "cpuSec": 43.0,
+    "sampleSeconds": 187,
+    "pressureAtStart": {
+      "memAvailMb": 10895,
+      "swapUsedMb": 0,
+      "load1": 3.31,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 8.21,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 9561,
+      "swapUsedMb": 0,
+      "load1": 4.14,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 30.58
+    }
+  }
+}

@@ -6,6 +6,18 @@ import { createDb, type Db } from './db';
 import { createFaults, FAULT_KEYS, type FaultKey, type Faults } from './faults';
 import { createRng, type Rng } from './rng';
 
+/** Espera cancelável; os testes trocam por uma que não espera. */
+export type Sleep = (ms: number, signal: AbortSignal) => Promise<void>;
+
+export const realSleep: Sleep = (ms, signal) =>
+  new Promise((resolve, reject) => {
+    const timer = setTimeout(resolve, ms);
+    signal.addEventListener('abort', () => {
+      clearTimeout(timer);
+      reject(new Error('aborted'));
+    });
+  });
+
 export type MockOptions = { seed?: number; now?: number; faults?: 'auto' | 'off' };
 
 export type MockCore = {
@@ -15,6 +27,7 @@ export type MockCore = {
   db: Db;
   data: MockData;
   flags: Flags;
+  sleep: Sleep;
   fired: Set<FaultKey>; // falhas de "uma vez por sessão" que já aconteceram
 };
 
@@ -29,6 +42,7 @@ export function createMockCore(options: MockOptions = {}): MockCore {
     db: createDb(rng),
     data: createData(),
     flags: { gamification: true },
+    sleep: realSleep,
     fired: new Set(),
   };
 }

@@ -32,7 +32,7 @@ export type MockUser = {
   blockProgress: Map<string, { answered: Set<string>; correct: number }>;
 };
 
-export type StoredAnswer = { request: AnswerRequest; response: AnswerResponse };
+export type StoredAnswer = { userId: string; request: AnswerRequest; response: AnswerResponse };
 
 export type Db = {
   users: () => MockUser[];

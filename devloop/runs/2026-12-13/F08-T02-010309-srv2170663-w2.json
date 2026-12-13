@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F08-T02",
+  "outcome": "conflict",
+  "why": "AI_LOG.md ",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "c1430bc",
+  "at": "2026-12-13T01:03:09Z",
+  "wallSeconds": 391,
+  "agent": {
+    "turns": 43,
+    "costUsd": 2.1732844,
+    "durationMs": 305370,
+    "inputTokens": 84,
+    "outputTokens": 22973,
+    "cacheReadTokens": 4108802,
+    "cacheWriteTokens": 111466,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 10,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 1,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: streak \"perdido\" depende do dia em America/Sao_Paulo contra a data UTC do servidor, sem rel\u00f3gio do aparelho, com regras sutis de perda e todos os gates exigidos)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 892,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2571,
+        "cpuSec": 138.0,
+        "seconds": 308,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 597,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 737,
+        "cpuSec": 6.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1415,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 171,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 188,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2571,
+    "cpuSec": 163.0,
+    "sampleSeconds": 364,
+    "pressureAtStart": {
+      "memAvailMb": 11143,
+      "swapUsedMb": 0,
+      "load1": 2.75,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 9.45,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8470,
+      "swapUsedMb": 0,
+      "load1": 3.54,
+      "psiMemSome10": 0.14,
+      "psiCpuSome10": 42.62
+    }
+  }
+}

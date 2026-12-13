@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "F07-T04",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "18e1af7",
+  "at": "2026-12-13T00:56:55Z",
+  "wallSeconds": 149,
+  "agent": {
+    "turns": 8,
+    "costUsd": 0.5657268,
+    "durationMs": 56328,
+    "inputTokens": 16,
+    "outputTokens": 3734,
+    "cacheReadTokens": 426554,
+    "cacheWriteTokens": 50709,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 1,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: offline fallback e espera da confirma\u00e7\u00e3o do servidor se cruzam, e o `acceptance` est\u00e1 vazio.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 967,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 1889,
+        "cpuSec": 15.0,
+        "seconds": 61,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 702,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1918,
+        "cpuSec": 13.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 44,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 191,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1918,
+    "cpuSec": 43.0,
+    "sampleSeconds": 117,
+    "pressureAtStart": {
+      "memAvailMb": 10455,
+      "swapUsedMb": 0,
+      "load1": 1.96,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 13.0,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8874,
+      "swapUsedMb": 0,
+      "load1": 3.68,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.23
+    }
+  }
+}

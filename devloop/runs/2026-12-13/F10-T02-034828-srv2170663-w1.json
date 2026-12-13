@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F10-T02",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "7741be6",
+  "at": "2026-12-13T03:48:28Z",
+  "wallSeconds": 179,
+  "agent": {
+    "turns": 22,
+    "costUsd": 1.0241666000000003,
+    "durationMs": 99675,
+    "inputTokens": 44,
+    "outputTokens": 7140,
+    "cacheReadTokens": 1552953,
+    "cacheWriteTokens": 71325,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 10,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one reusable skeleton component wired into a few loading screens; acceptance is null, so the spec needs filling before the agent starts)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 899,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2622,
+        "cpuSec": 36.0,
+        "seconds": 101,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 69,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 597,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2398,
+        "cpuSec": 20.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 201,
+        "cpuSec": 1.0,
+        "seconds": 26,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2622,
+    "cpuSec": 70.0,
+    "sampleSeconds": 157,
+    "pressureAtStart": {
+      "memAvailMb": 11233,
+      "swapUsedMb": 0,
+      "load1": 0.9,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.22,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8999,
+      "swapUsedMb": 0,
+      "load1": 2.36,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 12.05
+    }
+  }
+}

@@ -1,0 +1,165 @@
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+
+import type { RootStackParams } from '@/lib/navigation';
+import { ResultScreen } from '@/features/block/screens/ResultScreen';
+import { PlanScreen } from '@/features/hint/screens/PlanScreen';
+
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
+import { getMock, resetMock } from '../../mock/msw';
+import { setDeviceOnline } from '../../mock/offline';
+import { expectEveryActionAccessible, inaccessibleActions } from '../../test/a11y';
+import { createTestServices, renderWithServices, type TestServices } from '../../test/utils';
+import { AppRoot } from './AppRoot';
+
+// R13: toda ação tem label e área de toque de 48 dp, em cada tela do app.
+
+const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+const Stack = createNativeStackNavigator<RootStackParams>();
+
+const button = (name: string) => screen.findByRole('button', { name });
+
+async function openApp(services: TestServices = createTestServices()) {
+  await render(<AppRoot services={services} />);
+  return services;
+}
+
+async function openSignedIn() {
+  const services = createTestServices();
+  await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+  await openApp(services);
+  expect(await screen.findByRole('header', { name: 'Mapa do dia' })).toBeOnTheScreen();
+  await button('Abrir o baú 1');
+  return services;
+}
+
+beforeEach(() => {
+  resetMock({ seed: 2026, now: NOW, faults: 'off' });
+  setDeviceOnline(true);
+});
+
+// medidas de propósito fora da regra, só para provar a auditoria
+const probe = StyleSheet.create({
+  tall: { minHeight: 48 },
+  small: { height: 40, width: 40 },
+  smallMin: { minHeight: 40, minWidth: 40 },
+});
+
+describe('A auditoria pega o toque fora da regra', () => {
+  it('sem label ou menor que 48 dp vira problema; com hitSlop que completa, passa', async () => {
+    await render(
+      <View>
+        <Pressable testID="sem-label" onPress={() => undefined} style={probe.tall} />
+        <Pressable
+          testID="pequeno"
+          accessibilityLabel="Pequeno"
+          onPress={() => undefined}
+          style={probe.small}
+        />
+        <Pressable
+          testID="com-folga"
+          accessibilityLabel="Com folga"
+          onPress={() => undefined}
+          hitSlop={4}
+          style={probe.smallMin}
+        />
+        <TextInput testID="campo" onChangeText={() => undefined} style={probe.tall} />
+      </View>,
+    );
+    const problems = inaccessibleActions();
+    expect(problems).toEqual([
+      expect.stringMatching(/sem-label.*sem accessibilityLabel/),
+      expect.stringMatching(/pequeno.*altura de toque 40/),
+      expect.stringMatching(/pequeno.*largura de toque 40/),
+      expect.stringMatching(/campo.*sem accessibilityLabel/),
+    ]);
+  });
+});
+
+describe('Toda ação tem label e 48 dp (R13)', () => {
+  it('Boas-vindas e Entrar, inclusive com erro de login', async () => {
+    await openApp();
+    await fireEvent.press(await button('Ir para a tela de entrar'));
+    expect(await screen.findByRole('header', { name: 'Entrar' })).toBeOnTheScreen();
+    expectEveryActionAccessible();
+    await fireEvent.changeText(screen.getByLabelText('Seu e-mail'), 'sem-arroba');
+    await fireEvent.changeText(screen.getByLabelText('Sua senha'), 'curta');
+    await fireEvent.press(screen.getByRole('button', { name: 'Entrar na conta' }));
+    expect(await screen.findByText('Digite um e-mail válido')).toBeOnTheScreen();
+    expectEveryActionAccessible();
+  });
+
+  it('mapa, perfil, ranking e missões', async () => {
+    await openSignedIn();
+    expectEveryActionAccessible();
+
+    await fireEvent.press(await button('Abrir o meu perfil com as conquistas'));
+    expect(await screen.findByRole('header', { name: 'Meu perfil' })).toBeOnTheScreen();
+    expectEveryActionAccessible();
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Voltar para o mapa' })[0]);
+
+    await fireEvent.press(await button('Abrir o ranking da semana'));
+    await screen.findByLabelText('Lista do ranking da semana');
+    expectEveryActionAccessible();
+    await fireEvent.press(screen.getAllByRole('button', { name: 'Voltar para o mapa' })[0]);
+
+    await fireEvent.press(await button('Abrir as missões do dia'));
+    await screen.findAllByLabelText(/^Progresso de /);
+    expectEveryActionAccessible();
+  });
+
+  it('questão, resposta errada e dica', async () => {
+    await openSignedIn();
+    await fireEvent.press(await button('Abrir o baú 1'));
+    const block = getMock().data.blocks.find((b) => b.index === 1)!;
+    const q1 = block.questions[0];
+    await screen.findByText(q1.statement);
+    expectEveryActionAccessible();
+
+    const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
+    await fireEvent.press(await button(`Alternativa ${wrong.label}: ${wrong.text}`));
+    expect(await button('Ver uma dica para esta questão')).toBeOnTheScreen();
+    expectEveryActionAccessible();
+  });
+
+  async function openAlone(route: 'Result' | 'Plan') {
+    const services = createTestServices();
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await renderWithServices(
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }} initialRouteName={route}>
+          <Stack.Screen name="Plan" component={PlanScreen} />
+          <Stack.Screen
+            name="Result"
+            component={ResultScreen}
+            initialParams={{ correct: 3, total: 5, points: 45 }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>,
+      services,
+    );
+  }
+
+  it('resultado do bloco', async () => {
+    await openAlone('Result');
+    expect(await screen.findByText('Bloco concluído')).toBeOnTheScreen();
+    expectEveryActionAccessible();
+  });
+
+  it('plano e dicas da IA', async () => {
+    await openAlone('Plan');
+    expect(await screen.findByText('Seu plano: Freemium')).toBeOnTheScreen();
+    expectEveryActionAccessible();
+  });
+
+  it('gamificação desligada', async () => {
+    getMock().flags = { gamification: false };
+    const services = createTestServices();
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await openApp(services);
+    expect(await button('Buscar a gamificação de novo')).toBeOnTheScreen();
+    expectEveryActionAccessible();
+  });
+});
