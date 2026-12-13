@@ -523,3 +523,13 @@ Evidence (base): full gate logs and artifacts in /Users/tiagohellebrandt/workspa
 MACHINE RED: gate(s) lint typecheck unit fail on macbook-air-de-tiago on the integration base b386a822, which another machine passed: this machine's environment (memory, a tool), not the code. Do not change the project for it. This does not count toward parking; macbook-air-de-tiago now leaves these gates to a verifying peer (clear: rm /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/machine-leave).
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F07-T02 (2026-12-13)
+
+- src/features/hint: `useHint(request)` (idle, streaming, done, fallback, stopped; um pedido por questão; desmontar aborta) e `HintPanel` (botão "Ver dica", "Dica da IA" com "Escrevendo…" e Parar, dica padrão de pt-BR.ts)
+- `Services.hints: HintSource`; `createServices` usa `createMockLines` (plano B) e aceita `hintLines` para trocar
+- Bloco: `useBlockRun` devolve o `answerId` da questão respondida; `BlockScreen` recebe `renderHint` e só chama com `hintUnlocked(given)`; `AnswerFeedback` tem o encaixe `hint`
+- src/app/RootNavigator: `BlockRoute` junta bloco e dica (as features não se importam)
+- Testes: src/features/hint/components/HintPanel.test.tsx (fonte falsa) e src/app/hint.test.tsx (integração com o mock)
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: duas features que precisam se juntar na mesma tela se encontram no src/app, por um encaixe (render prop); o teste da junção fica em src/app
+- Para a F07-T03/T04: o `useHint` é o lugar do contador, do 429 e da espera da fila; hoje pedir a dica antes de a resposta chegar ao servidor dá 409 e cai na dica padrão
