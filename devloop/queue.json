@@ -1756,7 +1756,7 @@
         "src/theme/"
       ],
       "priority": 3,
-      "notes": "O app desenha o personagem como um círculo com cabeça e corpo; o protótipo usa um sprite em pixel art (SVG com crispEdges, classes k-o, k-h, k-s etc. em docs/prototype/source/Main.dc.html e Avatar.dc.html) com pele, cabelo (estilo e cor), roupa (cor), parte de baixo e as roupas de nível.",
+      "notes": "Feito: personagem 16 × 22 do protótipo (PixelCharacter e Avatar), 4 direções, 4 quadros de passo, parado com reduzir movimento (testes vermelhos e9ecd8c e 978ca9a, código 1fe78a7 e 41261ee); verify --quick GREEN; npm run screens avatar ok, o personagem bate, o resto da tela é da F13-T09. Conflito de tokens com a integração resolvido (pixel.sombra mantido), verify --quick GREEN.",
       "acceptanceCriteria": [
         "Componente de personagem em pixel art (react-native-svg, instalado com npx expo install) que reproduz o sprite do protótipo pixel a pixel, nas 4 direções e com o quadro de passo, a partir dos mesmos dados do avatar de hoje (pele, cabelo, cor do cabelo, roupa, roupas de nível).",
         "Usado em toda tela em que o protótipo mostra o personagem: Criar avatar, mapa, resultado, ranking e perfil (as tarefas de cada tela encaixam o componente).",
@@ -1767,13 +1767,14 @@
         "Print: npm run screens -- avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "avatar",
           "prototype": "docs/prototype/screens/Avatar.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T03",
