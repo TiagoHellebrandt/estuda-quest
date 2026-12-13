@@ -574,3 +574,10 @@ REVIEW: FAIL
 - Arquivos: src/api/{hintStream,me}.ts, src/features/hint, src/app/RootNavigator.tsx, src/lib/navigation.ts, src/content/pt-BR.ts
 - Commits: a183028 (vermelho), 9b0108a (verde). Gates: verify --quick verde
 - Para a F07-T04: offline sem `me` em cache o botão aparece sem contador (o `me` não vai para o disco)
+
+## F08-T01 (2026-12-13, conflito de merge)
+
+- O harness juntou de novo a tentativa num `wip` com conflitos (AI_LOG, RootNavigator, navigation). Em vez de resolver dentro do `wip` (a revisão 016 barrou isso), o branch voltou para 3596b4e e os commits originais vieram por cherry-pick, na ordem: cd9780d (vermelho, 4 testes falham), 3590b12 (verde), a8a0785 (AI_LOG), 85619a1 (ordem dos imports)
+- Resolução: a rota `Plan` da F07-T03 fica dentro da flag ligada, junto de Map, Block e Result; `RootStackParams` tem `Plan` e `GamificationUnavailable`
+- Gates: verify --quick verde (typecheck, lint, 336 testes, format)
+- Para próximas tentativas: se vier outro `wip` com conflito, repetir o cherry-pick dos originais de origin/devloop/app/F08-T01
