@@ -638,3 +638,25 @@ REVIEW: FAIL
   - `replayed: true` não pode ser ignorado inteiro: no 500 depois de gravar, a repetida é a primeira resposta que chega. O que evita animar de novo é a lista `celebrated`.
   - A F08-T02 (paralela) também cria `Profile`, `ProfileScreen`, `texts.profile` e o botão no mapa. Aqui as linhas de rota, navegação, mapa e `texts.map/profile` são as mesmas dela (só muda o label de a11y do botão e o comentário da rota); na fusão, o perfil junta o `StreakCard` dela e os `AchievementBadges` daqui.
   - Nesta máquina, `npx jest <arquivo>` pode travar esperando o watchman: use `npx jest --no-watchman`. Um teste de tela sozinho também não sai do processo (timer do `gcTime` de 7 dias do TanStack); no `jest --ci` completo o worker é encerrado à força e o gate passa.
+
+## 2026-12-13T01:45:56Z - F08-T02 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, merge conflict, green work kept on devloop/app/F08-T02)
+```
+conflict: merge conflict 3 times
+**F08-T02 passes review: nothing blocks it.**
+
+- **Acceptance criterion ("mostra só o valor do servidor") is met.** `useStreak` reads only `GET /me` and doesn't use the queue or the device clock. The offline test queues an answer and checks the screen still shows "1 dia de streak", not "2 dias".
+- **Test-first history is correct.** The failing test is `27ca2e7`, two test fixes follow (`e91b9a2`, `6daf091`), and the code comes in `849be14`. Nothing is squashed.
+- **The rule is in a pure function.** `src/domain/streakView.ts` holds it and has its own unit tests. Every learner-facing text is in `pt-BR.ts`, every button has an accessibility label, and the black-outline game card is used only for the streak, which the design rules allow.
+- **The ×1.2 multiplier is wired up.** The optimistic score now uses `activeForMultiplier` from the server's `/me`, which removes the `TODO(F08-T02)` in `useBlockRun`. It has a test (15 becomes 18).
+
+Nits (none blocking):
+1. **Scope:** the story's `touches` lists only `src/features/profile`, but the change also edits `src/domain`, `src/features/block`, `src/app`, `src/lib` and `src/content`. The edits make sense (the TODO was tagged for this story), but `touches` should be updated so parallel-work conflict detection stays accurate.
+2. **`streakView` too broad:** it shows "Streak perdido" whenever the streak is 0 and the learner has answered at least once. That includes someone who only answered on a Sunday (which never counts) or whose streak broke months ago. Prototype 38 isn't in the repo, so this rule should be confirmed with the author or recorded as a decision.
+3. **No Error Boundary:** `ProfileScreen` has none. No screen has one yet, so this isn't a regression from this story, but the rule is still unmet.
+4. **Temporary entry point:** the "Ver meu perfil" button on the Map is a stand-in until the tabs exist. It should get a TODO pointing to the story that removes it.
+
+{"blocking": [], "nits": [{"file": "devloop/queue.json", "line": 1031, "rule": "touches da tarefa", "fix": "Incluir src/domain/streakView.ts, src/features/block/hooks/useBlockRun.ts, src/features/block/screens/MapScreen.tsx, src/app, src/lib/navigation.ts e src/content/pt-BR.ts no touches da F08-T02"}, {"file": "src/domain/streakView.ts", "line": 12, "rule": "regra de produto sem protótipo", "fix": "Confirmar com o autor (ou registrar no ADR) que streak 0 com questionsAnswered>0 é sempre 'perdido', inclusive para quem só respondeu num domingo ou perdeu o streak há muito tempo"}, {"file": "src/features/profile/screens/ProfileScreen.tsx", "line": 13, "rule": "Error Boundary por tela", "fix": "Envolver a tela num Error Boundary quando o padrão existir (nenhuma tela tem ainda)"}, {"file": "src/features/block/screens/MapScreen.tsx", "line": 14, "rule": "entrada provisória", "fix": "Deixar um TODO com o id da tarefa das abas que tira o botão Ver meu perfil do Mapa"}]}
+REVIEW: PASS
+QA: SKIPPED (QA disabled)
+```
+- Next attempt: continues from the green work; it resolves the conflict on the new base.
