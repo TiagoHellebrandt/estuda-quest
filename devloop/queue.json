@@ -1326,7 +1326,7 @@
       "id": "F12-T02",
       "title": "ADR final em uma página, com os limites conhecidos, e AI_LOG",
       "priority": 49,
-      "passes": false,
+      "claimed": true,
       "spec": "docs/SDD.md",
       "covers": [
         "R14"
@@ -1344,7 +1344,8 @@
       "acceptanceCriteria": [
         "Não se aplica (documento); até uma página"
       ],
-      "notes": ""
+      "notes": "ADR reescrito (606 palavras), com a seção Limites conhecidos conferida no código, e linha no AI_LOG; documento, sem teste; verify --quick verde",
+      "passes": false
     },
     {
       "id": "F12-T03",
