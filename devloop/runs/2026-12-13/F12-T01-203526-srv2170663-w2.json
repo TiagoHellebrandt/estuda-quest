@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F12-T01",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "3434c32",
+  "at": "2026-12-13T20:35:26Z",
+  "wallSeconds": 191,
+  "agent": {
+    "turns": 20,
+    "costUsd": 0.5591644,
+    "durationMs": 101118,
+    "inputTokens": 30,
+    "outputTokens": 9685,
+    "cacheReadTokens": 1129304,
+    "cacheWriteTokens": 87331,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 16,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 3
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: docs-only story in one area, no app code, and the gates that matter (lint, links, the R14 coverage check) are mechanical.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 934,
+        "cpuSec": 11.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2922,
+        "cpuSec": 43.0,
+        "seconds": 100,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 466,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 657,
+        "cpuSec": 4.0,
+        "seconds": 6,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 2770,
+        "cpuSec": 26.0,
+        "seconds": 20,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 44,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 195,
+        "cpuSec": 1.0,
+        "seconds": 21,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2922,
+    "cpuSec": 86.0,
+    "sampleSeconds": 168,
+    "pressureAtStart": {
+      "memAvailMb": 8547,
+      "swapUsedMb": 0,
+      "load1": 1.69,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 6.73,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 7168,
+      "swapUsedMb": 0,
+      "load1": 4.17,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 45.95
+    }
+  }
+}

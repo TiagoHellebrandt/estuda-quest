@@ -1319,7 +1319,8 @@
       ],
       "claimed": true,
       "notes": "README com Como trabalhei, plano do SonarQube (descrito como plano, não ligado) e como rodar; documento, sem teste; verify --quick verde",
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T20:35:26Z"
     },
     {
       "id": "F12-T02",
