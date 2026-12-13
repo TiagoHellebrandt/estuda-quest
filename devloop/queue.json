@@ -1804,7 +1804,7 @@
         "src/theme/"
       ],
       "priority": 4,
-      "notes": "Hoje o mapa é uma grade de blocos chapados (verde, bege, azul), baús com cadeado cinza e o personagem num círculo, com a lista de baús embaixo. O protótipo: chão em xadrez de dois verdes, caminho de areia com borda, árvores, lago e flores em pixel art; baú atual com o selo amarelo 'AGORA' e brilho; baú feito com o selo verde '5/5' e o visto; baú trancado cinza com o selo 'BAÚ N'; cartão 'Missões de hoje · 1 de 3' com barra, que abre; aviso 'Toque no baú que brilha para ir até ele'; o mapa rola e acompanha o personagem. O seletor de ritmo e a nota técnica de Mapa.dc.html são do protótipo, não do app: o app usa o ritmo Normal.",
+      "notes": "Hoje o mapa é uma grade de blocos chapados (verde, bege, azul), baús com cadeado cinza e o personagem num círculo, com a lista de baús embaixo. O protótipo: chão em xadrez de dois verdes, caminho de areia com borda, árvores, lago e flores em pixel art; baú atual com o selo amarelo 'AGORA' e brilho; baú feito com o selo verde '5/5' e o visto; baú trancado cinza com o selo 'BAÚ N'; cartão 'Missões de hoje · 1 de 3' com barra, que abre; aviso 'Toque no baú que brilha para ir até ele'; o mapa rola e acompanha o personagem. O seletor de ritmo e a nota técnica de Mapa.dc.html são do protótipo, não do app: o app usa o ritmo Normal. | Claim: verify --quick verde (typecheck, lint, 282+ testes, prettier); npm run screens -- map gerou map.png e map-compare.png; diferenças no AI_LOG (contorno da trilha a 3:1, conta zerada no print).",
       "acceptanceCriteria": [
         "Mapa em pixel art igual ao protótipo, com os blocos e o blocksCompleted reais (lógica de caminho e de baús de hoje mantida).",
         "Tocar no baú atual faz o personagem andar pelo caminho, em 4 direções, com o passo, e abrir o baú ao chegar; com 'reduzir movimento', vai direto.",
@@ -1815,13 +1815,14 @@
         "Print: npm run screens -- map gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para map; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "map",
           "prototype": "docs/prototype/screens/Trilha.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T04",
