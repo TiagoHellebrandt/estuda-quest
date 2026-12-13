@@ -1481,3 +1481,9 @@ agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
 agent: FAIL — the story was not committed and claimed (2 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13T23:28:40Z - F13-T04b - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
