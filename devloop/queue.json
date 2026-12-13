@@ -1227,7 +1227,8 @@
       ],
       "notes": "Auditoria test/a11y.ts (label + 48 dp) verde em 10 telas e prova que pega toque fora da regra; RootNavigator com animation 'none' sob reduzir movimento (stackOptions.test vermelho bf07780/715a1c4 -> verde 3b0df4e); verify --quick GREEN",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T04:08:11Z"
     },
     {
       "id": "F10-T04",

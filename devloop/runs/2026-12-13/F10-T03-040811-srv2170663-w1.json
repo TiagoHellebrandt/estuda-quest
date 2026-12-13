@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F10-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "d8e8044",
+  "at": "2026-12-13T04:08:11Z",
+  "wallSeconds": 1176,
+  "agent": {
+    "turns": 23,
+    "costUsd": 2.4642948000000007,
+    "durationMs": 320685,
+    "inputTokens": 48,
+    "outputTokens": 11425,
+    "cacheReadTokens": 2675670,
+    "cacheWriteTokens": 21667,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 11,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: cross-cutting a11y pass over every screen and feature (labels, 48 dp targets, reduced motion), with animation and visual gates to satisfy)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 878,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2967,
+        "cpuSec": 73.0,
+        "seconds": 1072,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 469,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 663,
+        "cpuSec": 5.0,
+        "seconds": 6,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 2368,
+        "cpuSec": 22.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 40,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 203,
+        "cpuSec": 1.0,
+        "seconds": 45,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2967,
+    "cpuSec": 112.0,
+    "sampleSeconds": 1148,
+    "pressureAtStart": {
+      "memAvailMb": 11238,
+      "swapUsedMb": 0,
+      "load1": 0.83,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.07,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8616,
+      "swapUsedMb": 0,
+      "load1": 1.82,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 13.01
+    }
+  }
+}

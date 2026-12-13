@@ -29,3 +29,4 @@
 - [029 F08-T06 — FAILED: red (work discarded)](029-F08-T06.md)
 - [030 F08-T06 — PASSED](030-F08-T06.md)
 - [031 F10-T02 — PASSED](031-F10-T02.md)
+- [032 F10-T03 — PASSED](032-F10-T03.md)
