@@ -1,0 +1,119 @@
+{
+  "feature": "app",
+  "story": "QC-03",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "5beaafd",
+  "at": "2026-12-13T20:57:59Z",
+  "wallSeconds": 148,
+  "agent": {
+    "turns": 6,
+    "costUsd": 0.4660394,
+    "durationMs": 53722,
+    "inputTokens": 12,
+    "outputTokens": 2736,
+    "cacheReadTokens": 283077,
+    "cacheWriteTokens": 44332,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 18,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: open-ended batch of 28 unrelated nits with no listed areas, and behavior changes need test-first coverage across all gates.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 921,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3559,
+        "cpuSec": 39.0,
+        "seconds": 56,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 363,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 609,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 3634,
+        "cpuSec": 42.0,
+        "seconds": 20,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 200,
+        "cpuSec": 1.0,
+        "seconds": 41,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3634,
+    "cpuSec": 96.0,
+    "sampleSeconds": 132,
+    "pressureAtStart": {
+      "memAvailMb": 10235,
+      "swapUsedMb": 0,
+      "load1": 0.81,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.11,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6692,
+      "swapUsedMb": 0,
+      "load1": 3.81,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.36
+    }
+  }
+}

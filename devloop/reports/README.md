@@ -48,3 +48,4 @@
 - [048 F10-T06 — FAILED: merge conflict (green work kept on devloop/app/F10-T06)](048-F10-T06.md)
 - [049 F10-T06 — PASSED](049-F10-T06.md)
 - [050 F11-T03 — PASSED](050-F11-T03.md)
+- [051 QC-03 — FAILED: red (work discarded)](051-QC-03.md)

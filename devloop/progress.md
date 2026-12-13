@@ -1076,3 +1076,37 @@ QA: SKIPPED (QA disabled)
 - Sair da conta (`src/app/logout.ts`): envia a fila antes; com resposta pendente não sai e avisa; saindo, zera fila, totais e cache.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format). Teste `3630a80` vermelho antes do código `76f4e2f`.
 - Aprendizado: botão novo que chega a um caminho nunca usado (aqui, `auth.logout`) pede conferir o que sobra no aparelho. A lista de conquistas já animadas é por aparelho e não é zerada ao sair.
+
+## 2026-12-13T20:57:59Z - QC-03 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         3s  npx tsc --noEmit  (queued 0s)
+PASS  lint              6s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit             18s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**Revisão da QC-03: FAIL.** O código está correto, mas o histórico do branch quebra a regra de teste primeiro.
+
+**O que bloqueia: o teste e o código estão num commit só.** Neste branch, a QC-03 virou um único `wip: QC-03 - previous work` (`5e1e0d7`). Ele junta o teste novo (`catalog.test.ts` e o caso novo em `polyfills.test.ts`) e o código (`catalog.ts`, `polyfills.ts`, `msw.ts`). Os commits `98513a8` (vermelho) e `c275bac` (verde) existem só em `origin/devloop/app/QC-03`, sobre uma base mais antiga, e não descendem do HEAD. Mesmo assim, o AI_LOG, o `progress.md` e a resolução da N0084 em `nits.jsonl` citam esses dois hashes como se estivessem aqui. É exatamente o defeito que esta story corrige na N0085, e as tentativas da F10-T06 foram descartadas na revisão pelo mesmo motivo.
+
+**Correção:** o mesmo caminho da F10-T06:
+1. Desfazer o `5e1e0d7` com `git revert`, mantendo o commit de conflito do ADR.
+2. Trazer `98513a8` e depois `c275bac` com `git cherry-pick`, nessa ordem.
+3. Conferir que os testes falham antes do código.
+4. Pôr no AI_LOG e no `progress.md` os hashes que ficarem neste branch.
+
+**O resto está certo:**
+- O mapa de lugares das roupas foi para `src/features/avatar/logic/catalog.ts` como função pura. Roupa sem lugar agora fica fora, e há teste disso.
+- O polyfill desfaz o parar no fim do `dispatchEvent`, como no DOM, e há teste disso.
+- O `:id` das rotas sociais do mock vem dos parâmetros do MSW.
+- O `screenLayout` ficou num `useCallback` com o tipo da própria prop do navegador.
+- Os imports pelo alias batem com o que o `@/ui` e o `@/theme` exportam.
+- Os 28 nits receberam status, e cada `wontfix` tem um motivo razoável.
+
+**Nits:**
+- No `ChestReveal`, o `useReduceMotion` agora vem do barrel `@/ui`, e o `chestReveal.test.tsx` intercepta o módulo `@/ui/useReduceMotion`. Hoje funciona pela forma como o barrel repassa o export. Interceptar `@/ui` deixaria o teste menos frágil.
+- No `test/utils.tsx`, o comentário sobre o `avatarOnFirstLogin` cita o arquivo de teste pelo nome e pode ficar desatualizado.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 419, "rule": "Teste primeiro: o commit do teste vem antes do commit da regra; histórico real; AI_LOG só o que de fato aconteceu", "problem": "Neste branch, a QC-03 é um único commit wip (5e1e0d7) com teste e código juntos (catalog.test.ts + catalog.ts, polyfills.test.ts + polyfills.ts). Os commits 98513a8 (vermelho) e c275bac (verde) citados no AI_LOG, no progress.md e na resolução da N0084 em nits.jsonl existem só em origin/devloop/app/QC-03, sobre outra base, e não descendem do HEAD. É o mesmo defeito que a story corrige na N0085.", "fix": "git revert 5e1e0d7 (manter o commit do conflito do ADR), cherry-pick 98513a8 e depois c275bac, conferir os testes vermelhos antes do código e atualizar no AI_LOG, no progress.md e na N0084 os hashes que ficarem neste branch."}], "nits": [{"file": "src/app/chestReveal.test.tsx", "line": 50, "rule": "teste frágil", "fix": "O ChestReveal agora importa useReduceMotion do barrel @/ui; interceptar @/ui em vez de @/ui/useReduceMotion para o teste não depender de o barrel repassar um getter."}, {"file": "test/utils.tsx", "line": 42, "rule": "comentário que envelhece", "fix": "Evitar citar o nome do arquivo createAvatar.test.tsx no comentário, ou dizer só que o fluxo do Criar avatar tem teste próprio."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
