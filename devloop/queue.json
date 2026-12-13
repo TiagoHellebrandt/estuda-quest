@@ -1985,7 +1985,7 @@
         "src/theme/"
       ],
       "priority": 8,
-      "notes": "Hoje: três cartões brancos com barra cinza e 'Voltar'. O protótipo: cartão roxo de resumo com anel '1/3' e 'Renovam à meia-noite de Brasília · faltam ...', cartão de nível e XP, 'Feitas para você a partir das suas últimas respostas', cada missão com ícone colorido, selo '+50 XP', barra e 'Resgatar + 50 XP' (lima) quando completa, e 'Como funciona'.",
+      "notes": "Feito: resumo, nível, missões, como funciona e Ir para o mapa como em Missoes (vermelho 9a4182d, código 5ecf55e); verify --quick GREEN, npm run screens -- missions ok, expo export android ok; diferenças anotadas no AI_LOG.",
       "acceptanceCriteria": [
         "Cada parte do protótipo com os dados reais (missões padrão silenciosas e resgate de XP como hoje).",
         "Referência: docs/prototype/screens/Missoes.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
@@ -1994,13 +1994,14 @@
         "Print: npm run screens -- missions gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para missions; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
+      "claimed": true,
       "prototypes": [
         {
           "name": "missions",
           "prototype": "docs/prototype/screens/Missoes.png"
         }
-      ]
+      ],
+      "passes": false
     },
     {
       "id": "F13-T08",
