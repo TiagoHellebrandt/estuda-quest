@@ -1110,3 +1110,10 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13 - QC-03 - refeita sobre a base nova, teste antes do código (srv2170663/w1)
+
+- A revisão anterior barrou o `wip` com teste e código juntos. Agora: `git cherry-pick` do teste `98513a8` → `110de11` (vermelho conferido: `Cannot find module './catalog'` e o evento parado que não chegava de novo, 1 de 5 em `polyfills.test.ts`) e depois do código `c275bac` → `d3ee264`. Conflito só no ADR: as duas intenções mantidas (substitutos do mock passam no `expo export`; Configurações e Notificações da F11-T03; primeiro login; logo).
+- `devloop/nits.jsonl`: os 28 status (19 done, 7 wontfix, 2 ask) com os hashes deste branch (`634a0a5`). Nits da revisão: comentário do `avatarOnFirstLogin` sem nome de arquivo; espiar o barrel `@/ui` no `chestReveal.test.tsx` não dá (`Cannot redefine property: useReduceMotion`, o re-export do Babel não é configurável), então ficou no módulo `@/ui/useReduceMotion`.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: `jest.spyOn` num barrel não funciona; espie o módulo de origem, que o barrel lê ao vivo.
