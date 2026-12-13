@@ -8,7 +8,11 @@ import type { IconName } from './icons';
 import { Text } from './Text';
 
 export type ButtonVariant =
+<<<<<<< HEAD
   'primary' | 'primaryGame' | 'secondary' | 'ghost' | 'game' | 'claim' | 'celebration';
+=======
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'game' | 'claim' | 'celebration';
+>>>>>>> ccb81d8 (wip: F13-T04 - previous work)
 
 export type ButtonProps = {
   label: string;
@@ -26,6 +30,7 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   primary: 'onPrimary',
   primaryGame: 'onPrimary',
   secondary: 'text',
+  outline: 'text',
   ghost: 'link',
   game: 'text',
   claim: 'text',
@@ -95,6 +100,13 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: t.color.surface,
     borderColor: t.color.border,
     borderWidth: t.size.cardBorder,
+  },
+  // contorno marinho de 2 (Voltar ao mapa, na folha de sair do baú)
+  outline: {
+    backgroundColor: 'transparent',
+    borderColor: t.color.text,
+    borderWidth: t.size.alternativeBorder,
+    minHeight: t.touchTarget,
   },
   ghost: { backgroundColor: 'transparent' },
   game: {

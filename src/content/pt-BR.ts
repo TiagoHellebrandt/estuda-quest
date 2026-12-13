@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import type { AchievementCode, Mission } from '@/domain/schemas';
+=======
+import type { Mission, Subject } from '@/domain/schemas';
+>>>>>>> ccb81d8 (wip: F13-T04 - previous work)
 
 // Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
 
@@ -208,19 +212,50 @@ export const texts = {
     restartA11y: 'Responder um bloco para começar um novo streak',
   },
   block: {
-    progress: (n: number, total: number) => `Questão ${n} de ${total}`,
-    timeLeftA11y: (seconds: number) => `Tempo restante: ${seconds} segundos`,
-    alternative: (label: string, text: string) => `${label}) ${text}`,
+    // Protótipo PerguntaAberta e estados (docs/prototype/source/Pergunta*.dc.html)
+    chest: (index: number) => `Baú ${index}`,
+    chestLoading: 'Baú',
+    backA11y: 'Voltar para o mapa',
+    progress: (n: number, total: number) => `PERGAMINHO ${n} DE ${total}`,
+    subjects: {
+      quimica: 'Química',
+      fisica: 'Física',
+      matematica: 'Matemática',
+      biologia: 'Biologia',
+      portugues: 'Português',
+    } satisfies Record<Subject, string>,
+    timeLeftA11y: (seconds: number) => `Faltam ${seconds} segundos`,
+    bonusOn: 'Bônus rápido ativo',
+    bonusOff: 'Sem bônus rápido',
+    bonusLost: 'Sem bônus nesta questão',
     alternativeA11y: (label: string, text: string) => `Alternativa ${label}: ${text}`,
-    rightHint: 'Resposta certa',
-    wrongHint: 'Sua resposta, errada',
-    right: 'Você acertou!',
-    wrong: 'Não foi dessa vez',
-    timeUp: 'Tempo esgotado',
+    chosenA11y: ', escolhida',
+    rightA11y: ', resposta certa',
+    wrongA11y: ', sua resposta, errada',
+    chosenTag: 'SUA ESCOLHA',
+    rightTag: 'CERTA',
+    wrongTag: 'SUA RESPOSTA',
+    pickNone: 'Escolha uma alternativa. A dica da IA aparece se você errar.',
+    confirm: 'Confirmar resposta',
+    right: (points: number) => `Acertou! +${points} pontos`,
+    wrong: (label: string) => `Não foi dessa vez. A certa é a ${label}.`,
+    timeUp: (label: string) => `O tempo acabou. A certa é a ${label}.`,
+    pointsBase: (points: number) => `+${points} acerto`,
+    pointsSpeed: (points: number) => `+${points} rápido`,
+    pointsStreak: (multiplier: number) => `×${String(multiplier).replace('.', ',')} streak`,
+    saving: 'Pontos na tela já. Salvando no servidor…',
+    saved: 'Confirmado pelo servidor.',
+    queued: 'Sem internet: a resposta ficou na fila. Os pontos valem quando o servidor confirmar.',
     leftApp: 'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
-    rightAnswer: (label: string) => `A resposta certa é a ${label}`,
-    points: (total: number) => `+${total}`,
-    next: 'Próxima questão',
+    next: 'Pegar o próximo pergaminho',
+    toResult: 'Ver resultado do bloco',
+    leaveTitle: 'Sair do baú agora?',
+    leaveNone: (index: number) =>
+      `Você ainda não respondeu nenhum pergaminho. O baú ${index} fica esperando no mapa.`,
+    leaveSome: (answered: number, total: number) =>
+      `Você respondeu ${answered} de ${total}. Suas respostas ficam salvas.`,
+    stay: 'Continuar respondendo',
+    leave: 'Voltar ao mapa',
     finished: 'Bloco concluído',
     loadError: 'Não deu para abrir o bloco',
     retry: 'Tentar de novo',

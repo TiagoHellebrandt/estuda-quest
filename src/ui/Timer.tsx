@@ -1,5 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 
 import { makeStyles } from '../theme/makeStyles';
 import { useTheme } from '../theme/useTheme';
@@ -8,65 +8,73 @@ import { Text } from './Text';
 export type TimerProps = {
   remainingMs: number;
   totalMs: number;
+  /** O bônus de rapidez ainda vale: o anel fica roxo, como no protótipo. */
+  bonus: boolean;
   accessibilityLabel: string;
 };
 
 const URGENT_MS = 10_000;
 
-// Só desenha o tempo que recebe; a contagem é do hook da feature (useCountdown).
-export function Timer({ remainingMs, totalMs, accessibilityLabel }: TimerProps) {
+/** m:ss, como o cronômetro do pergaminho (0:45, 1:30). */
+function clock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+// O cronômetro redondo do pergaminho (PerguntaAberta). Só desenha o tempo que recebe; a contagem é
+// do hook da feature (useCountdown). O tempo também vai em texto, no meio e no label.
+export function Timer({ remainingMs, totalMs, bonus, accessibilityLabel }: TimerProps) {
   const styles = useStyles();
   const theme = useTheme();
+  const { timer, timerRadius, timerStroke } = theme.size;
   const remaining = Math.max(0, remainingMs);
   const seconds = Math.ceil(remaining / 1000);
-  const percent = totalMs > 0 ? Math.round((Math.min(remaining, totalMs) / totalMs) * 100) : 0;
-  const urgent = remaining <= URGENT_MS;
+  const fraction = totalMs > 0 ? Math.min(remaining, totalMs) / totalMs : 0;
+  const length = 2 * Math.PI * timerRadius;
+  const center = timer / 2;
+  const stroke =
+    remaining <= URGENT_MS
+      ? theme.color.warning
+      : bonus
+        ? theme.color.celebration
+        : theme.color.textSecondary;
+  const circle = { cx: center, cy: center, r: timerRadius, strokeWidth: timerStroke, fill: 'none' };
   return (
     <View
       accessible
       accessibilityRole="timer"
       accessibilityLabel={accessibilityLabel}
-      style={styles.row}
+      style={styles.box}
     >
-      <Ionicons
-        testID={urgent ? 'timer-urgent' : undefined}
-        name={urgent ? 'alarm' : 'time-outline'}
-        size={20}
-        color={theme.color.text}
-        accessible={false}
-      />
-      <View style={styles.track}>
-        <View
-          testID="timer-fill"
-          style={[
-            styles.fill,
-            {
-              width: `${percent}%`,
-              backgroundColor: urgent ? theme.color.warning : theme.color.primary,
-            },
-          ]}
+      <Svg width={timer} height={timer} accessible={false}>
+        <Circle {...circle} stroke={theme.color.background} />
+        <Circle
+          {...circle}
+          testID="timer-arc"
+          stroke={stroke}
+          strokeDasharray={`${length} ${length}`}
+          strokeDashoffset={length * (1 - fraction)}
+          transform={`rotate(-90 ${center} ${center})`}
         />
+      </Svg>
+      <View style={styles.center}>
+        <Text variant="fineBlack" style={styles.digits}>
+          {clock(seconds)}
+        </Text>
       </View>
-      <Text variant="bodyStrong" style={styles.seconds}>
-        {`${seconds} s`}
-      </Text>
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  row: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
-  track: {
-    flex: 1,
-    height: t.space[8],
-    borderRadius: t.radius.pill,
-    backgroundColor: t.color.skeleton,
-    overflow: 'hidden',
+  box: { width: t.size.timer, height: t.size.timer },
+  center: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  fill: { height: '100%', borderRadius: t.radius.pill },
-  seconds: {
-    minWidth: t.space[32] + t.space[16],
-    textAlign: 'right',
-    fontVariant: ['tabular-nums'],
-  },
+  digits: { fontVariant: ['tabular-nums'] },
 }));

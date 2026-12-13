@@ -9,7 +9,9 @@ import { useTheme } from '../theme/useTheme';
 export type ScreenProps = {
   children: ReactNode;
   scroll?: boolean;
-  background?: 'background' | 'question' | 'celebration';
+  background?: 'background' | 'question' | 'celebration' | 'field';
+  /** Desenho atrás de tudo, até do cabeçalho (ex.: o chão atrás do pergaminho). */
+  backdrop?: ReactNode;
   header?: ReactNode;
   banner?: ReactNode;
   /** 'game': margem de 12 e espaço de 12 entre os blocos, como nas abas do protótipo. */
@@ -30,6 +32,7 @@ export function Screen({
   scroll = false,
   background = 'background',
   header,
+  backdrop,
   banner,
   density = 'app',
   topInsetColor,
@@ -52,6 +55,7 @@ export function Screen({
   ];
   return (
     <View testID={testID} style={frame}>
+      {backdrop}
       {topInsetColor ? (
         <View style={{ height: insets.top, backgroundColor: theme.color[topInsetColor] }} />
       ) : null}

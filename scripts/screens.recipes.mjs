@@ -21,8 +21,11 @@ const toMap = [login, { tap: 'Salvar personagem' }, { wait: 'Baú 1' }];
 /** Do Mapa à primeira questão do primeiro baú. */
 const toQuestion = [...toMap, { tap: 'Baú 1' }, { wait: 'Alternativa A' }];
 
+/** Responde como no pergaminho (F13-T04): o toque escolhe e o Confirmar responde. */
+const confirm = { tap: 'Confirmar resposta' };
+
 /** Na primeira questão do mock (química, mistura homogênea), a A está errada. */
-const wrongFirst = { tap: 'Alternativa A: Água com areia' };
+const wrongFirst = [{ tap: 'Alternativa A: Água com areia' }, confirm];
 
 /** @type {Record<string, { prototype: string, steps: Record<string, unknown>[] }>} */
 export const RECIPES = {
@@ -48,11 +51,16 @@ export const RECIPES = {
   },
   wrong: {
     prototype: 'PerguntaErrou',
-    steps: [...toQuestion, wrongFirst, { wait: 'Próxima questão' }],
+    steps: [...toQuestion, ...wrongFirst, { wait: 'Pegar o próximo pergaminho' }],
   },
   hint: {
     prototype: 'PerguntaDica',
-    steps: [...toQuestion, wrongFirst, { tap: 'Ver uma dica para esta questão' }, { pause: 3000 }],
+    steps: [
+      ...toQuestion,
+      ...wrongFirst,
+      { tap: 'Ver uma dica para esta questão' },
+      { pause: 3000 },
+    ],
   },
   result: {
     prototype: 'Resultado',
@@ -60,11 +68,13 @@ export const RECIPES = {
       ...toQuestion,
       ...[1, 2, 3, 4].flatMap(() => [
         { tap: 'Alternativa A' },
-        { tap: 'Próxima questão' },
+        confirm,
+        { tap: 'Pegar o próximo pergaminho' },
         { wait: 'Alternativa A' },
       ]),
       { tap: 'Alternativa A' },
-      { tap: 'Próxima questão' },
+      confirm,
+      { tap: 'Ver resultado do bloco' },
       { wait: 'Voltar ao mapa' },
     ],
   },

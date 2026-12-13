@@ -1,7 +1,7 @@
 import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { AppState, type AppStateStatus } from 'react-native';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
+import { AppState, Text, type AppStateStatus } from 'react-native';
 
 import { TIMED_OUT_ALTERNATIVE_ID } from '@/domain/blockRun';
 import type { RootStackParams } from '@/lib/navigation';
@@ -40,8 +40,24 @@ async function openBlock(services: TestServices) {
   return block;
 }
 
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** A alternativa pela label do protótipo; depois de responder, a label ganha o estado no fim. */
 const option = (label: string, text: string) =>
-  screen.getByRole('button', { name: `Alternativa ${label}: ${text}` });
+  screen.getByRole('button', { name: new RegExp(`^Alternativa ${label}: ${escapeRegExp(text)}`) });
+
+const CONFIRM = 'Confirmar resposta';
+const NEXT = 'Pegar o próximo pergaminho';
+
+/** Como no protótipo: o toque escolhe e o Confirmar responde. */
+async function answer(alternative: { label: string; text: string }) {
+  await fireEvent.press(option(alternative.label, alternative.text));
+  await fireEvent.press(screen.getByRole('button', { name: CONFIRM }));
+}
+
+/** O cronômetro redondo mostra m:ss, como no protótipo (0:45, 1:00, 1:30). */
+const clockLabel = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
 beforeEach(() => {
   resetMock({ seed: 2026, now: NOW, faults: 'off' });
@@ -50,13 +66,13 @@ beforeEach(() => {
 afterAll(() => setDeviceOnline(true));
 
 describe('Questão (S07)', () => {
-  it('mostra a questão 1 de 5 com o timer pela dificuldade', async () => {
+  it('mostra o pergaminho 1 de 5 com o timer pela dificuldade', async () => {
     const services = createTestServices();
     const block = await openBlock(services);
     const q = block.questions[0];
-    expect(screen.getByText('Questão 1 de 5')).toBeOnTheScreen();
+    expect(screen.getByText('PERGAMINHO 1 DE 5')).toBeOnTheScreen();
     expect(
-      screen.getByRole('timer', { name: `Tempo restante: ${q.timeLimitSec} segundos` }),
+      screen.getByRole('timer', { name: `Faltam ${q.timeLimitSec} segundos` }),
     ).toBeOnTheScreen();
     q.alternatives.forEach((a) => expect(option(a.label, a.text)).toBeOnTheScreen());
   });
@@ -69,12 +85,17 @@ describe('Questão (S07)', () => {
 
     const q1 = block.questions[0];
     const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
-    await fireEvent.press(option(right.label, right.text));
-    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
-    expect(screen.getByLabelText('15 pontos')).toBeOnTheScreen();
+    await answer(right);
+    expect(screen.getByText('Acertou! +15 pontos')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Sem internet: a resposta ficou na fila. Os pontos valem quando o servidor confirmar.',
+      ),
+    ).toBeOnTheScreen();
 
     const wrongOther = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
     await fireEvent.press(option(wrongOther.label, wrongOther.text)); // segundo toque não conta
+    expect(screen.queryByRole('button', { name: CONFIRM })).toBeNull();
     const items = services.queue.getState().queue.items;
     expect(items).toHaveLength(1);
     expect(items[0].answer).toMatchObject({
@@ -84,15 +105,14 @@ describe('Questão (S07)', () => {
     });
     expect(items[0].answer.answerId).toMatch(UUID_V4);
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Próxima questão' }));
+    await fireEvent.press(screen.getByRole('button', { name: NEXT }));
     const q2 = block.questions[1];
     expect(screen.getByText(q2.statement)).toBeOnTheScreen();
-    expect(screen.getByText('Questão 2 de 5')).toBeOnTheScreen();
+    expect(screen.getByText('PERGAMINHO 2 DE 5')).toBeOnTheScreen();
     const right2 = q2.alternatives.find((a) => a.id === q2.correctAlternativeId)!;
     const wrong2 = q2.alternatives.find((a) => a.id !== q2.correctAlternativeId)!;
-    await fireEvent.press(option(wrong2.label, wrong2.text));
-    expect(screen.getByText('Não foi dessa vez')).toBeOnTheScreen();
-    expect(screen.getByText(`A resposta certa é a ${right2.label}`)).toBeOnTheScreen();
+    await answer(wrong2);
+    expect(screen.getByText(`Não foi dessa vez. A certa é a ${right2.label}.`)).toBeOnTheScreen();
     expect(services.queue.getState().queue.items).toHaveLength(2);
   });
 
@@ -101,7 +121,7 @@ describe('Questão (S07)', () => {
     const block = await openBlock(services);
     const q1 = block.questions[0];
     const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
-    await fireEvent.press(option(right.label, right.text));
+    await answer(right);
     expect(
       screen.getByTestId('answer-feedback-icon-success', { includeHiddenElements: true }),
     ).toBeTruthy();
@@ -118,10 +138,12 @@ describe('Questão (S07)', () => {
 
     now += q1.timeLimitSec * 1000; // o relógio passa do limite; o próximo tique do timer zera
 
-    expect(await screen.findByText('Tempo esgotado')).toBeOnTheScreen();
-    expect(screen.getByText('Não foi dessa vez')).toBeOnTheScreen();
-    expect(screen.getByText(`A resposta certa é a ${right.label}`)).toBeOnTheScreen();
-    expect(screen.getByRole('timer', { name: 'Tempo restante: 0 segundos' })).toBeOnTheScreen();
+    expect(
+      await screen.findByText(`O tempo acabou. A certa é a ${right.label}.`),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('timer', { name: 'Faltam 0 segundos' })).toBeOnTheScreen();
+    expect(screen.getByText('0:00')).toBeOnTheScreen();
+    expect(screen.queryByText('SUA RESPOSTA')).toBeNull(); // sem toque, nenhuma marcada como sua
     const items = services.queue.getState().queue.items;
     expect(items).toHaveLength(1);
     expect(items[0].answer).toMatchObject({
@@ -141,15 +163,170 @@ describe('Questão (S07)', () => {
     setDeviceOnline(false);
     await act(async () => services.network.set(false));
 
-    for (const q of block.questions) {
+    for (const [i, q] of block.questions.entries()) {
       const right = q.alternatives.find((a) => a.id === q.correctAlternativeId)!;
-      await fireEvent.press(option(right.label, right.text));
-      await fireEvent.press(screen.getByRole('button', { name: 'Próxima questão' }));
+      await answer(right);
+      const last = i === block.questions.length - 1;
+      // na última, o rodapé leva ao resultado, como em PerguntaUltima
+      await fireEvent.press(
+        screen.getByRole('button', { name: last ? 'Ver resultado do bloco' : NEXT }),
+      );
     }
 
     expect(await screen.findByText('5 de 5 acertos')).toBeOnTheScreen();
     expect(screen.getByLabelText('75 pontos no bloco')).toBeOnTheScreen();
     expect(services.queue.getState().queue.items).toHaveLength(5);
+  });
+});
+
+describe('Pergaminho como no protótipo (S07, F13-T04)', () => {
+  it('aberta: Baú 1 com a seta, pergaminho 1 de 5, disciplina, cronômetro cheio e letras', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q = block.questions[0];
+    expect(screen.getByRole('header', { name: 'Baú 1' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Voltar para o mapa' })).toBeOnTheScreen();
+    expect(screen.getByText('Química')).toBeOnTheScreen();
+    expect(screen.getByText(clockLabel(q.timeLimitSec))).toBeOnTheScreen();
+    expect(screen.getByText('Bônus rápido ativo')).toBeOnTheScreen();
+    // os traços das 5 questões: a atual e as 4 que faltam
+    expect(screen.getByTestId('pip-current', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getAllByTestId('pip-next', { includeHiddenElements: true })).toHaveLength(4);
+    q.alternatives.forEach((a) => {
+      const button = option(a.label, a.text);
+      expect(within(button).getByText(a.label)).toBeOnTheScreen(); // a letra no quadrado
+      expect(within(button).getByText(a.text)).toBeOnTheScreen();
+    });
+    expect(
+      screen.getByText('Escolha uma alternativa. A dica da IA aparece se você errar.'),
+    ).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: CONFIRM })).toBeNull();
+  });
+
+  it('escolhida: o toque marca SUA ESCOLHA e só o Confirmar responde', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    setDeviceOnline(false); // a resposta fica na fila, onde dá para conferir
+    await act(async () => services.network.set(false));
+    const [first, second] = block.questions[0].alternatives;
+
+    await fireEvent.press(option(first.label, first.text));
+    expect(
+      screen.getByRole('button', { name: `Alternativa ${first.label}: ${first.text}, escolhida` }),
+    ).toBeSelected();
+    expect(screen.getByText('SUA ESCOLHA')).toBeOnTheScreen();
+    expect(services.queue.getState().queue.items).toHaveLength(0); // escolher não responde
+
+    await fireEvent.press(option(second.label, second.text)); // muda de ideia
+    expect(screen.getAllByText('SUA ESCOLHA')).toHaveLength(1);
+    expect(option(first.label, first.text)).not.toBeSelected();
+
+    await fireEvent.press(screen.getByRole('button', { name: CONFIRM }));
+    const items = services.queue.getState().queue.items;
+    expect(items).toHaveLength(1);
+    expect(items[0].answer.alternativeId).toBe(second.id);
+  });
+
+  it('acertou rápido: CERTA na alternativa, as parcelas dos pontos e o servidor confirma', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+
+    await answer(right);
+    expect(screen.getByText('Acertou! +15 pontos')).toBeOnTheScreen();
+    expect(screen.getByText('+10 acerto')).toBeOnTheScreen();
+    expect(screen.getByText('+5 rápido')).toBeOnTheScreen();
+    expect(screen.queryByText('×1,2 streak')).toBeNull(); // sem streak ativo no começo
+    expect(screen.getByText('CERTA')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', {
+        name: `Alternativa ${right.label}: ${right.text}, resposta certa`,
+      }),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: NEXT })).toBeOnTheScreen();
+    await act(async () => services.sender.flush());
+    expect(await screen.findByText('Confirmado pelo servidor.')).toBeOnTheScreen();
+  });
+
+  it('errou: a certa marcada, SUA RESPOSTA na escolhida, com ícone e texto', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
+
+    await answer(wrong);
+    expect(screen.getByText(`Não foi dessa vez. A certa é a ${right.label}.`)).toBeOnTheScreen();
+    expect(
+      screen.getByTestId('answer-feedback-icon-danger', { includeHiddenElements: true }),
+    ).toBeTruthy();
+    expect(screen.getByText('CERTA')).toBeOnTheScreen();
+    expect(screen.getByText('SUA RESPOSTA')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', {
+        name: `Alternativa ${wrong.label}: ${wrong.text}, sua resposta, errada`,
+      }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByText('Bônus rápido ativo')).toBeNull(); // respondida, sem rótulo de bônus
+  });
+
+  it('depois de 30 s o rótulo muda para "Sem bônus rápido"', async () => {
+    let now = NOW;
+    const services = createTestServices({ clock: { now: () => now } });
+    await openBlock(services);
+    now += 30_000;
+    expect(await screen.findByText('Sem bônus rápido')).toBeOnTheScreen();
+  });
+});
+
+describe('Folha de sair do baú (S07, F13-T04)', () => {
+  function MapStub() {
+    return <Text>Mapa de teste</Text>;
+  }
+
+  async function openFromMap(services: TestServices) {
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await renderWithServices(
+      <NavigationContainer ref={navigationRef}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Tabs" component={MapStub} />
+          <Stack.Screen name="Block" component={BlockScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>,
+      services,
+    );
+    await act(async () => navigationRef.navigate('Block', { afterBlockId: null }));
+    const block = getMock().data.blocks.find((b) => b.index === 1)!;
+    await screen.findByText(block.questions[0].statement);
+    return block;
+  }
+
+  it('a seta pergunta antes de sair; Continuar respondendo fecha e Voltar ao mapa sai', async () => {
+    const services = createTestServices();
+    const block = await openFromMap(services);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar para o mapa' }));
+    expect(screen.getByText('Sair do baú agora?')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Você ainda não respondeu nenhum pergaminho. O baú 1 fica esperando no mapa.',
+      ),
+    ).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Continuar respondendo' }));
+    expect(screen.queryByText('Sair do baú agora?')).toBeNull();
+    expect(screen.getByText(block.questions[0].statement)).toBeOnTheScreen();
+
+    const q1 = block.questions[0];
+    await answer(q1.alternatives[0]);
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar para o mapa' }));
+    expect(
+      screen.getByText('Você respondeu 1 de 5. Suas respostas ficam salvas.'),
+    ).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar ao mapa' }));
+    expect(await screen.findByText('Mapa de teste')).toBeOnTheScreen();
   });
 });
 
@@ -159,8 +336,8 @@ describe('Troca de bloco na mesma tela', () => {
     const block = await openBlock(services);
     const q1 = block.questions[0];
     const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
-    await fireEvent.press(option(right.label, right.text));
-    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
+    await answer(right);
+    expect(screen.getByText('Acertou! +15 pontos')).toBeOnTheScreen();
     const next = getMock().data.blocks.find((b) => b.index === 2)!;
     // o próximo bloco já foi pré-carregado: a troca não passa pelo carregando
     await waitFor(() =>
@@ -170,9 +347,9 @@ describe('Troca de bloco na mesma tela', () => {
     await act(async () => navigationRef.setParams({ afterBlockId: block.id }));
 
     expect(await screen.findByText(next.questions[0].statement)).toBeOnTheScreen();
-    expect(screen.getByText('Questão 1 de 5')).toBeOnTheScreen();
-    expect(screen.queryByText('Você acertou!')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Próxima questão' })).toBeNull();
+    expect(screen.getByText('PERGAMINHO 1 DE 5')).toBeOnTheScreen();
+    expect(screen.queryByText('Acertou! +15 pontos')).toBeNull();
+    expect(screen.queryByRole('button', { name: NEXT })).toBeNull();
   });
 });
 
@@ -198,9 +375,11 @@ describe('Anti-cola (S09)', () => {
     expect(notice).toBeOnTheScreen();
     expect(notice).toHaveProp('accessibilityLiveRegion', 'polite'); // o leitor de tela anuncia
 
-    await fireEvent.press(option(right.label, right.text));
-    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
-    expect(screen.getByLabelText('10 pontos')).toBeOnTheScreen(); // sem os 5 de rapidez
+    expect(screen.getByText('Sem bônus nesta questão')).toBeOnTheScreen();
+
+    await answer(right);
+    expect(screen.getByText('Acertou! +10 pontos')).toBeOnTheScreen(); // sem os 5 de rapidez
+    expect(screen.queryByText('+5 rápido')).toBeNull();
 
     await act(async () => services.sender.flush());
     expect(services.queue.getState().queue.items).toHaveLength(0); // online, já foi enviada

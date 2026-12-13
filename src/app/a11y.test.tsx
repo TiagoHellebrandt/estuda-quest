@@ -131,6 +131,8 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
 
     const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
     await fireEvent.press(await button(`Alternativa ${wrong.label}: ${wrong.text}`));
+    expectEveryActionAccessible(); // escolhida, com o Confirmar (F13-T04)
+    await fireEvent.press(await button('Confirmar resposta'));
     expect(await button('Ver uma dica para esta questão')).toBeOnTheScreen();
     expectEveryActionAccessible();
   });

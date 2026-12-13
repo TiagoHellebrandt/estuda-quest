@@ -98,10 +98,17 @@ describe('tokens', () => {
       step: 'semantico.fundo.passo',
       locked: 'semantico.fundo.bloqueado',
       reading: 'semantico.quest.missaoLeitura',
+<<<<<<< HEAD
       xp: 'semantico.quest.xp',
       lockedTag: 'semantico.fundo.etiquetaBloqueada',
       onLockedTag: 'semantico.texto.etiquetaBloqueada',
       ownedBorder: 'semantico.borda.roupaLiberada',
+=======
+      parchment: 'semantico.fundo.pergaminho',
+      field: 'semantico.fundo.campo',
+      onAnswer: 'semantico.texto.sobreResposta',
+      pipPending: 'semantico.icone.tracoPendente',
+>>>>>>> ccb81d8 (wip: F13-T04 - previous work)
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -133,6 +140,8 @@ describe('tokens', () => {
     expect(tokens.map.path.toLowerCase()).toBe(hex('cor.mapa.trilha'));
     expect(tokens.map.tree.toLowerCase()).toBe(hex('cor.mapa.arvore'));
     expect(tokens.map.water.toLowerCase()).toBe(hex('cor.mapa.agua'));
+    expect(tokens.map.field.toLowerCase()).toBe(hex('cor.mapa.campo'));
+    expect(tokens.map.fieldCheck.toLowerCase()).toBe(hex('cor.mapa.campoXadrez'));
   });
 
   it('a trilha se destaca da grama com contraste de pelo menos 3, porque mostra por onde andar', () => {
@@ -228,6 +237,7 @@ describe('tokens', () => {
       tagPaddingV: 'medida.etiquetaVertical',
       tagPaddingH: 'medida.etiquetaHorizontal',
       planButton: 'medida.botaoPlano',
+<<<<<<< HEAD
       profileFrameWidth: 'medida.perfilMolduraLargura',
       profileFrameHeight: 'medida.perfilMolduraAltura',
       profileCharacter: 'medida.perfilPersonagem',
@@ -242,6 +252,17 @@ describe('tokens', () => {
       outfitBorder: 'medida.bordaRoupa',
       dropPixel: 'medida.pixelGota',
       starPixel: 'medida.pixelEstrela',
+=======
+      timer: 'medida.cronometro',
+      timerRadius: 'medida.cronometroRaio',
+      timerStroke: 'medida.cronometroTraco',
+      pipWidth: 'medida.tracoLargura',
+      pipHeight: 'medida.tracoAltura',
+      parchmentRoll: 'medida.faixaPergaminho',
+      alternativeMin: 'medida.alternativaMinima',
+      alternativeBorder: 'medida.bordaAlternativa',
+      chosenBorder: 'medida.bordaEscolhida',
+>>>>>>> ccb81d8 (wip: F13-T04 - previous work)
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -287,6 +308,7 @@ describe('tokens', () => {
       tag: 'etiqueta',
       bodyLong: 'apoioLongo',
       footnote: 'notaRodape',
+<<<<<<< HEAD
       mapTag: 'seloMapa',
       mapCardTitle: 'tituloCartaoMapa',
       mapCardCount: 'contagemCartaoMapa',
@@ -300,6 +322,13 @@ describe('tokens', () => {
       outfitName: 'roupaNome',
       achievementNote: 'notaConquista',
       wardrobeNote: 'apoioRoupa',
+=======
+      statement: 'enunciado',
+      miniSemi: 'miniSemi',
+      miniBold: 'miniForte',
+      miniBlack: 'miniNegrito',
+      sheetText: 'apoioFolha',
+>>>>>>> ccb81d8 (wip: F13-T04 - previous work)
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useStore } from 'zustand';
 
 import {
   answerQuestion,
@@ -9,13 +10,21 @@ import {
   type BlockRunState,
   type BlockSummary,
 } from '@/domain/blockRun';
+import { SPEED_LIMIT_MS } from '@/domain/points';
 import type { Block } from '@/domain/schemas';
 import { useServices } from '@/lib/services';
 import { useMe } from '@/lib/useMe';
+import { useOnline } from '@/lib/useOnline';
 import { newUuid } from '@/lib/uuid';
 
 import { useCountdown } from './useCountdown';
 import { useLeftApp } from './useLeftApp';
+
+/** Em que pé está a resposta dada: na fila sem rede, enviando ou confirmada pelo servidor. */
+export type Delivery = 'queued' | 'saving' | 'saved';
+
+/** O bônus de rapidez da questão: valendo, passou dos 30 s ou perdido por sair do app. */
+export type Bonus = 'on' | 'off' | 'lost';
 
 /**
  * Lógica da questão (S07): o toque decide certo ou errado na hora pelo gabarito do bloco, sem
@@ -93,12 +102,25 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
     if (after.phase === 'finished') onFinished?.(blockSummary(block, after));
   };
 
+  const answerId = answerIds[question.id];
+  // A resposta segue na fila até o servidor confirmar: o aviso do acerto diz em que pé ela está.
+  const inQueue = useStore(queue, (s) =>
+    answerId ? s.queue.items.some((item) => item.answer.answerId === answerId) : false,
+  );
+  const online = useOnline();
+  const delivery: Delivery = !inQueue ? 'saved' : online ? 'saving' : 'queued';
+  // O rótulo do bônus segue a regra dos pontos: menos de 30 s e sem sair do app.
+  const elapsedMs = question.timeLimitSec * 1000 - countdown.remainingMs;
+  const bonus: Bonus = leftApp ? 'lost' : elapsedMs < SPEED_LIMIT_MS ? 'on' : 'off';
+
   return {
     question,
     index: state.index,
     phase: state.phase,
     given: state.phase === 'question' ? undefined : state.answers[state.index],
-    answerId: answerIds[question.id],
+    answerId,
+    delivery,
+    bonus,
     remainingMs: countdown.remainingMs,
     leftApp,
     answer,

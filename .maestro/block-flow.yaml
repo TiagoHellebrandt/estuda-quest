@@ -20,14 +20,20 @@ name: Fluxo do bloco
     visible: 'Mapa de hoje'
     timeout: 15000
 - openLink: 'estudaquest://block'
+# No pergaminho (F13-T04), o toque escolhe e o Confirmar responde; na quinta, o rodapé leva ao
+# resultado em vez do próximo pergaminho.
 - repeat:
     times: 5
     commands:
       - extendedWaitUntil:
-          visible: 'Questão \d de 5'
+          visible: 'PERGAMINHO \d DE 5'
           timeout: 15000
       - tapOn: 'Alternativa A: .*'
-      - tapOn: 'Próxima questão'
+      - tapOn: 'Confirmar resposta'
+      - tapOn:
+          text: 'Pegar o próximo pergaminho'
+          optional: true
+- tapOn: 'Ver resultado do bloco'
 - extendedWaitUntil:
     visible: '\d de 5 acertos'
     timeout: 15000

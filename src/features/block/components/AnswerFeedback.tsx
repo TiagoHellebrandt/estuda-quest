@@ -5,53 +5,102 @@ import { texts } from '@/content/pt-BR';
 import type { BlockAnswer } from '@/domain/blockRun';
 import type { Question } from '@/domain/schemas';
 import { makeStyles } from '@/theme';
-import { Badge, Button, Card, Icon, Text } from '@/ui';
+import { GameIcon, Text } from '@/ui';
+
+import type { Delivery } from '../hooks/useBlockRun';
 
 export type AnswerFeedbackProps = {
   question: Question;
   given: BlockAnswer;
+  delivery: Delivery;
   /** A dica (S08), quando liberada; vem montada de fora. */
   hint?: ReactNode;
-  onNext: () => void;
 };
 
-/** Certo ou errado na hora, com ícone e texto, o gabarito quando errou e os pontos otimistas. */
-export function AnswerFeedback({ question, given, hint, onNext }: AnswerFeedbackProps) {
+const DELIVERY: Record<Delivery, string> = {
+  queued: texts.block.queued,
+  saving: texts.block.saving,
+  saved: texts.block.saved,
+};
+
+/** As parcelas dos pontos otimistas, como nos selinhos do protótipo (+10 acerto, +5 rápido, ×1,2). */
+function breakdown({ points }: BlockAnswer): string[] {
+  return [
+    points.base > 0 ? texts.block.pointsBase(points.base) : null,
+    points.speedBonus > 0 ? texts.block.pointsSpeed(points.speedBonus) : null,
+    points.multiplier > 1 ? texts.block.pointsStreak(points.multiplier) : null,
+  ].filter((part): part is string => part !== null);
+}
+
+/**
+ * O quadro de baixo do pergaminho depois de responder (PerguntaAcertou e PerguntaErrou): certo ou
+ * errado com ícone e texto, a letra certa quando errou e os pontos otimistas com o aviso do envio.
+ */
+export function AnswerFeedback({ question, given, delivery, hint }: AnswerFeedbackProps) {
   const styles = useStyles();
-  const tone = given.correct ? 'success' : 'danger';
   const right = question.alternatives.find((a) => a.id === question.correctAlternativeId);
-  return (
-    <Card style={styles.card}>
-      <View accessible accessibilityLiveRegion="polite" style={styles.texts}>
-        <View style={styles.row}>
-          <Icon
-            name={given.correct ? 'checkmark-circle' : 'close-circle'}
-            color={tone}
-            testID={`answer-feedback-icon-${tone}`}
+  const rightLabel = right?.label ?? '';
+  if (given.correct) {
+    return (
+      <View accessibilityLiveRegion="polite" style={[styles.panel, styles.right]}>
+        <View style={styles.title}>
+          <GameIcon
+            name="check"
+            size={22}
+            color="success"
+            strokeWidth={3}
+            testID="answer-feedback-icon-success"
           />
-          <Text variant="subtitle" color={tone}>
-            {given.correct ? texts.block.right : texts.block.wrong}
+          <Text variant="cardTitle" color="success">
+            {texts.block.right(given.points.total)}
           </Text>
         </View>
-        {given.timedOut ? <Text>{texts.block.timeUp}</Text> : null}
-        {!given.correct && right ? <Text>{texts.block.rightAnswer(right.label)}</Text> : null}
+        <View style={styles.parts}>
+          {breakdown(given).map((part) => (
+            <View key={part} style={styles.part}>
+              <Text variant="badge">{part}</Text>
+            </View>
+          ))}
+        </View>
+        <Text variant="miniSemi" color="success">
+          {DELIVERY[delivery]}
+        </Text>
       </View>
-      {given.points.total > 0 ? (
-        <Badge
-          tone="points"
-          icon="star"
-          label={texts.block.points(given.points.total)}
-          accessibilityLabel={texts.points.a11y(String(given.points.total))}
+    );
+  }
+  return (
+    <View style={[styles.panel, styles.wrong]}>
+      <View accessibilityLiveRegion="polite" style={styles.title}>
+        <GameIcon
+          name="cross"
+          size={22}
+          color="danger"
+          strokeWidth={3}
+          testID="answer-feedback-icon-danger"
         />
-      ) : null}
+        <Text variant="cardTitle" color="danger" style={styles.grow}>
+          {given.timedOut ? texts.block.timeUp(rightLabel) : texts.block.wrong(rightLabel)}
+        </Text>
+      </View>
       {hint}
-      <Button label={texts.block.next} accessibilityLabel={texts.block.next} onPress={onNext} />
-    </Card>
+    </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  card: { gap: t.space[12] },
-  texts: { gap: t.space[8] },
-  row: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
+  panel: { borderRadius: t.radius.alternative, padding: t.space[12], gap: t.size.listGap },
+  right: { backgroundColor: t.color.successSurface },
+  wrong: { backgroundColor: t.color.dangerSurface },
+  title: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
+  grow: { flex: 1 },
+  parts: { flexDirection: 'row', flexWrap: 'wrap', gap: t.size.pointsGap },
+  part: {
+    backgroundColor: t.color.surface,
+    borderRadius: t.radius.chip,
+    borderWidth: t.size.gameBorder,
+    borderColor: t.color.gameOutline,
+    boxShadow: t.shadow.game,
+    paddingVertical: t.size.tagPaddingV,
+    paddingHorizontal: t.space[8],
+  },
 }));

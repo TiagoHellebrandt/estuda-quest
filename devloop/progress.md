@@ -1439,3 +1439,21 @@ Nenhuma dessas quatro bloqueia.
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F13-T04 (2026-12-13) — pergaminho da questão e folha de sair (parte a)
+
+- Dividida: esta parte faz o cartão do pergaminho e a folha "Sair do baú agora?"; a abertura do baú e do pergaminho
+  (`Carta`, `CartaContinuar`) virou a F13-T04b na fila (depende desta).
+- Commits: `f7e0db3` (divisão), `7a45e8c` (vermelho), `5112bfa` (verde).
+- Arquivos: `src/features/block/{screens/BlockScreen.tsx,components/ParchmentCard.tsx,components/AlternativeButton.tsx,components/AnswerFeedback.tsx,hooks/useBlockRun.ts}`,
+  `src/ui/{Timer,ConfirmSheet,FieldBackdrop,Screen,Button,gameIcons}`, tokens novos em `design-system/tokens.json` e
+  `src/theme/tokens.ts` (origem: PerguntaAberta), `src/content/pt-BR.ts` (bloco), `scripts/screens.recipes.mjs`,
+  `.maestro/block-flow.yaml` e `__tests__/maestro.test.ts`.
+- Gates: `verify --quick` verde (typecheck, lint, 687 testes, prettier). Prints `question` e `wrong` gerados.
+- Aprendizados:
+  - O fluxo agora é escolher e confirmar: em teste, use um helper `answer()` que toca a alternativa e "Confirmar
+    resposta". Depois de responder, a label da alternativa ganha o estado no fim (", resposta certa"), então busque
+    por regex com o começo.
+  - Conferir a fila só funciona sem rede: online, o `sender.flush()` esvazia na hora.
+  - `react-native-svg` guarda a cor processada: compare com `{ type: 0, payload: processColor(hex) }`.
+  - O `jest` inteiro em paralelo com outros workers pode estourar tempo; por pasta passa. O gate do verify passou.
+  - Os prints do protótipo de S07 trazem a folha e a faixa sem internet abertas (o render mostra todo `sc-if`): vale o HTML.

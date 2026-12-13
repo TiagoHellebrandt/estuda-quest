@@ -86,7 +86,9 @@ describe('E2E do fluxo do bloco no Maestro', () => {
       repeat: { times: number };
     };
     expect(repeat.repeat.times).toBe(5);
-    expect(valuesOf('tapOn')).toEqual(expect.arrayContaining([texts.block.next]));
+    expect(valuesOf('tapOn').map(selectorText)).toEqual(
+      expect.arrayContaining([texts.block.confirm, texts.block.next, texts.block.toResult]),
+    );
     expect(valuesOf('assertVisible').map(selectorText)).toEqual(
       expect.arrayContaining([texts.result.title]),
     );
