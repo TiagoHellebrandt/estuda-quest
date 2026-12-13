@@ -1020,3 +1020,9 @@ REVIEW: FAIL
 - Feito: no `README.md`, "Como trabalhei" reescrito, "Plano de qualidade com SonarQube" e "Como rodar" (comando, conta de demonstração do mock e painel de falhas); linha no `AI_LOG.md`.
 - Tarefa de documento: sem teste vermelho ("Não se aplica" no SDD). Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Para a F12-T02: o `npm run screens` citado no CLAUDE.md ainda não existe (F13-T00 pendente); não citar como pronto.
+
+## 2026-12-13 - F12-T02 - ADR final com limites conhecidos e AI_LOG (srv2170663/w2)
+
+- Feito: `ADR.md` condensado (mesma numeração 1 a 7 e "Extras", que o README cita), com "Limites conhecidos"; linha no `AI_LOG.md`.
+- Tarefa de documento: sem teste vermelho ("Não se aplica" no SDD). Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Para a sessão: os limites "Aparelho" (F10-T06) e "Visual e extras" (F13, F11-T02/T03) valem para este branch em 13/12. Antes da entrega, rever essas duas linhas do `ADR.md` conforme o que tiver entrado.
