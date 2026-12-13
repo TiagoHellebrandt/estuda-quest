@@ -912,7 +912,6 @@
       "id": "F07-T02",
       "title": "Dica só depois de errar, com botão Parar (S08)",
       "priority": 34,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R08"
@@ -931,7 +930,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: antes de responder, o botão não existe"
       ],
-      "notes": ""
+      "notes": "HintPanel/useHint (6 testes: sem botão antes de responder e ao acertar; ao errar a dica do mock chega; streaming com Parar; Parar limpa o parcial; falha vira dica padrão) 2f17cf1 → 8c38b66; verify --quick verde. Mexeu também em src/app, src/lib/services.tsx, src/content e src/features/block (encaixe renderHint)",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F07-T03",
