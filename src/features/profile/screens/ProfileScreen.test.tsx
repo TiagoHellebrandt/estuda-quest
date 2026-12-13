@@ -72,8 +72,7 @@ describe('Cabeçalho do perfil como em PerfilNovo.dc.html (S15)', () => {
     await open();
     expect(await screen.findByRole('header', { name: 'Você' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Seu personagem')).toBeOnTheScreen();
-    expect(screen.getByText('Nível 1')).toBeOnTheScreen();
-    expect(screen.getByText('· 1.318 pontos na semana')).toBeOnTheScreen();
+    expect(screen.getByText('Nível 1 · 1.318 pontos na semana')).toBeOnTheScreen();
     expect(screen.getByText('0/200 XP')).toBeOnTheScreen();
     expect(screen.getByLabelText('Experiência até o nível 2: 0 de 200')).toBeOnTheScreen();
     expect(
@@ -90,7 +89,7 @@ describe('Cabeçalho do perfil como em PerfilNovo.dc.html (S15)', () => {
   it('o XP do nível vem do servidor: 650 de XP é o nível 3 com 150 de 400', async () => {
     getMock().db.findUserByEmail(DEMO_EMAIL)!.xp = 650;
     await open();
-    expect(await screen.findByText('Nível 3')).toBeOnTheScreen();
+    expect(await screen.findByText('Nível 3 · 0 pontos na semana')).toBeOnTheScreen();
     expect(screen.getByText('150/400 XP')).toBeOnTheScreen();
     expect(screen.getByLabelText('Experiência até o nível 4: 150 de 400')).toBeOnTheScreen();
   });

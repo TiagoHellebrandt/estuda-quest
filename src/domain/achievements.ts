@@ -7,14 +7,33 @@ export type AchievementStats = {
 };
 
 // Conquista nova é um item a mais nesta lista (ARCHITECTURE.md, seção 3, "O").
-export const ACHIEVEMENT_RULES: readonly {
+type AchievementRule = {
   code: AchievementCode;
+  /** O número que a conquista conta e a marca que a libera. */
+  count: (s: AchievementStats) => number;
+  target: number;
+};
+
+export const ACHIEVEMENT_RULES: readonly (AchievementRule & {
   earned: (s: AchievementStats) => boolean;
-}[] = [
-  { code: 'FIRST_PERFECT_BLOCK', earned: (s) => s.perfectBlocks >= 1 },
-  { code: 'STREAK_7', earned: (s) => s.streakCurrent >= 7 },
-  { code: 'QUESTIONS_100', earned: (s) => s.questionsAnswered >= 100 },
-];
+})[] = (
+  [
+    { code: 'FIRST_PERFECT_BLOCK', count: (s) => s.perfectBlocks, target: 1 },
+    { code: 'STREAK_7', count: (s) => s.streakCurrent, target: 7 },
+    { code: 'QUESTIONS_100', count: (s) => s.questionsAnswered, target: 100 },
+  ] satisfies AchievementRule[]
+).map((rule) => ({ ...rule, earned: (s: AchievementStats) => rule.count(s) >= rule.target }));
+
+export type AchievementProgress = { current: number; target: number };
+
+/** Quanto já foi até a marca da conquista (a barra do perfil); passou da marca, para nela. */
+export function achievementProgress(
+  code: AchievementCode,
+  stats: AchievementStats,
+): AchievementProgress {
+  const rule = ACHIEVEMENT_RULES.find((item) => item.code === code)!;
+  return { current: Math.min(rule.target, Math.max(0, rule.count(stats))), target: rule.target };
+}
 
 /** Devolve só as conquistas novas; as já liberadas nunca repetem. */
 export const newAchievements = (

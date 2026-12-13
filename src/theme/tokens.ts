@@ -37,9 +37,12 @@ export const palette = {
   'suave.gelo': '#B9D7EA',
   'neutro.branco': '#FFFFFF',
   'neutro.brancoTrilho': '#FFFFFF',
+  'neutro.brancoBarra': '#FFFFFF',
   'neutro.cinza50': '#F6F6FA',
   'neutro.cinza100': '#F4F4F4',
+  'neutro.cinza200': '#E3E6EA',
   'neutro.cinza300': '#D6DADD',
+  'neutro.cinza700': '#3D4B57',
   'acessivel.azul': '#005C99',
   'acessivel.verde': '#00800F',
   'acessivel.vermelho': '#C9281C',
@@ -85,6 +88,8 @@ export const palette = {
   'pixel.couro': '#8A5A2B',
   'pixel.lente': '#5EC8FF',
   'pixel.calcaSombra': '#2D4C64',
+  'pixel.gotaClara': '#B9BFC7',
+  'pixel.gotaEscura': '#8A8F99',
 } as const;
 
 const color = {
@@ -138,6 +143,12 @@ const color = {
   locked: palette['neutro.cinza50'],
   reading: palette['jogo.menta'],
   ringTrack: 'rgba(255, 255, 255, 0.25)', // neutro.brancoTrilho
+  // Perfil (protótipos PerfilNovo e Perfil)
+  xp: palette['jogo.lima'],
+  xpTrack: 'rgba(255, 255, 255, 0.55)', // neutro.brancoBarra
+  lockedTag: palette['neutro.cinza200'],
+  onLockedTag: palette['neutro.cinza700'], // 8,1 sobre a etiqueta
+  ownedBorder: palette['suave.gelo'], // só decorativo: a roupa liberada tem nome e etiqueta
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -247,6 +258,9 @@ const pixel = {
   shadow: palette['pixel.sombra'],
   flame: palette['jogo.laranja'],
   core: palette['jogo.amarelo'],
+  // a gota do streak apagado (PerfilNovo.dc.html)
+  dropLight: palette['pixel.gotaClara'],
+  dropDark: palette['pixel.gotaEscura'],
 } as const;
 
 export type FontWeight = 400 | 600 | 700 | 900;
@@ -316,6 +330,15 @@ const typography = {
   mapCardTitle: textStyle(15, 700, 1.21),
   mapCardCount: textStyle(15, 600, 1.21),
   mapCardItem: textStyle(14, 600, 1.21),
+  profileLevel: textStyle(15, 900, 1.21),
+  profileWeek: textStyle(15, 600, 1.21),
+  profileXp: textStyle(12, 900, 1.21),
+  streakZero: textStyle(22, 900, 1.21, true),
+  streakLabel: { ...textStyle(12, 900, 1.21), letterSpacing: 0.6 },
+  rowTitle: textStyle(15, 700, 1.21),
+  outfitName: textStyle(12, 700, 1.2),
+  achievementNote: textStyle(12, 600, 1.21),
+  wardrobeNote: textStyle(13, 400, 1.45),
 } as const;
 
 export const tokens = {
@@ -405,6 +428,20 @@ export const tokens = {
     mapCheckBadge: 26,
     mapCoachPaddingV: 8,
     mapCoachPaddingH: 12,
+    profileFrameWidth: 96,
+    profileFrameHeight: 112,
+    profileCharacter: 80,
+    profileHeaderTop: 18,
+    profileGap: 14,
+    xpBar: 10,
+    xpBorder: 2,
+    streakTile: 56,
+    achievementTile: 46,
+    achievementBar: 8,
+    outfitArt: 56,
+    outfitBorder: 2,
+    dropPixel: 4,
+    starPixel: 3,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

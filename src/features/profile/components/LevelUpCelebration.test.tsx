@@ -62,7 +62,7 @@ describe('Subiu de nível (S13)', () => {
   it('no nível 8, a última roupa fecha a coleção', async () => {
     const services = await open();
     await reachLevel(services, 8);
-    expect(await screen.findByText('Roupa nova: Coroa de campeão')).toBeOnTheScreen();
+    expect(await screen.findByText('Roupa nova: Coroa de papel')).toBeOnTheScreen();
     expect(screen.getByText('Coleção completa!')).toBeOnTheScreen();
   });
 

@@ -16,8 +16,10 @@ const ROWS = [
   '..oooo..',
 ] as const;
 
-export function Flame() {
+/** pixel: o tamanho do pixel em dp (2,5 no cabeçalho; 4 no perfil). */
+export function Flame({ pixel: pixelSize }: { pixel?: number } = {}) {
   const { pixel, size } = useTheme();
+  const unit = pixelSize ?? size.flamePixel;
   const colors: Record<string, string> = {
     o: pixel.outline,
     F: pixel.flame,
@@ -25,12 +27,7 @@ export function Flame() {
     W: pixel.light,
   };
   return (
-    <Svg
-      width={8 * size.flamePixel}
-      height={ROWS.length * size.flamePixel}
-      viewBox="0 0 8 10"
-      accessible={false}
-    >
+    <Svg width={8 * unit} height={ROWS.length * unit} viewBox="0 0 8 10" accessible={false}>
       {ROWS.flatMap((row, y) =>
         [...row].map((char, x) =>
           colors[char] ? (

@@ -1,4 +1,4 @@
-import type { Mission } from '@/domain/schemas';
+import type { AchievementCode, Mission } from '@/domain/schemas';
 
 // Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
 
@@ -125,23 +125,41 @@ export const texts = {
     },
   },
   profile: {
-    title: 'Meu perfil',
-    search: 'Pesquisar alunos',
-    searchA11y: 'Abrir a pesquisa de alunos',
-    follows: 'Seguidores e seguindo',
-    followsA11y: 'Abrir os meus seguidores e quem eu sigo',
-    settings: 'Configurações',
     settingsA11y: 'Abrir as configurações',
     loadError: 'Não deu para abrir o seu perfil',
     retry: 'Tentar de novo',
+    characterA11y: 'Seu personagem',
     level: (level: number) => `Nível ${level}`,
-    xp: (current: number, needed: number) => `${current} de ${needed} XP`,
-    xpA11y: (level: number, current: number, needed: number) =>
-      `XP do nível ${level}: ${current} de ${needed}`,
-    outfitsTitle: 'Roupas',
-    outfitUnlockedA11y: (name: string) => `Roupa liberada: ${name}`,
-    outfitLocked: (level: number) => `Nível ${level}`,
-    outfitLockedA11y: (level: number) => `Roupa bloqueada, libera no nível ${level}`,
+    weekPoints: (points: number, formatted: string) =>
+      `· ${formatted} ${points === 1 ? 'ponto' : 'pontos'} na semana`,
+    xp: (current: number, needed: number) => `${current}/${needed} XP`,
+    xpA11y: (next: number, current: number, needed: number) =>
+      `Experiência até o nível ${next}: ${current} de ${needed}`,
+    followers: (n: number) => (n === 1 ? ' seguidor' : ' seguidores'),
+    following: ' seguindo',
+    followSeparator: ' · ',
+    followersA11y: (n: number) => (n === 1 ? 'Ver o seu seguidor' : `Ver os seus ${n} seguidores`),
+    followingA11y: (n: number) =>
+      n === 1 ? 'Ver o aluno que você segue' : `Ver os ${n} alunos que você segue`,
+    firstChest: 'Abrir o primeiro baú',
+    count: (n: number, total: number) => `· ${n} de ${total}`,
+    achievementsTitle: 'Conquistas',
+    achievementTodo: {
+      FIRST_PERFECT_BLOCK: 'Falta acertar as 5 questões de um baú.',
+      STREAK_7: 'Falta responder 7 dias seguidos.',
+      QUESTIONS_100: 'Faltam 100 questões.',
+    },
+    achievementCount: (code: AchievementCode, current: number, target: number) =>
+      code === 'STREAK_7' ? `${current} de ${target} dias` : `${current} de ${target}`,
+    unlockedToday: 'Liberado hoje',
+    unlockedOn: (day: string, month: string) => `Liberado em ${day}/${month}`,
+    wardrobeTitle: 'Guarda-roupa',
+    wardrobeEmpty:
+      'As sombras são as roupas que você ganha subindo de nível. A primeira chega no nível 2.',
+    wardrobeSome: 'Cada nível novo libera uma roupa. As sombras são as que ainda faltam.',
+    outfitTag: (level: number) => `Nível ${level}`,
+    outfitOwnedA11y: (name: string, level: number) => `${name}, liberada no nível ${level}`,
+    outfitHiddenA11y: (level: number) => `Roupa escondida, libera no nível ${level}`,
   },
   levelUp: {
     title: 'Subiu de nível!',
@@ -177,9 +195,12 @@ export const texts = {
   },
   streak: {
     days: (n: number) => (n === 1 ? '1 dia de streak' : `${n} dias de streak`),
+    short: (n: number) => (n === 1 ? '1 dia' : `${n} dias`),
+    label: (multiplier: boolean) =>
+      multiplier ? 'SEQUÊNCIA DIÁRIA (STREAK) · VALE ×1,2 NOS PONTOS' : 'SEQUÊNCIA DIÁRIA (STREAK)',
     counted: 'Hoje já contou.',
     pending: 'Responda hoje para manter o streak.',
-    none: 'Responda um bloco para começar o seu streak.',
+    none: 'Responda um baú hoje para acender o fogo.',
     offline: 'Atualiza quando a internet voltar.',
     lostTitle: 'Streak perdido',
     lostMessage: 'Sua sequência voltou para zero. Responda um bloco hoje para começar de novo.',
@@ -317,11 +338,11 @@ export const DEFAULT_MISSIONS: readonly Mission[] = [
 
 /** Nome de cada roupa do catálogo (src/domain/level.ts), uma por nível do 2 ao 8. */
 export const OUTFIT_NAMES: Readonly<Record<string, string>> = {
-  'outfit-1': 'Boné de estudante',
-  'outfit-2': 'Óculos redondos',
-  'outfit-3': 'Moletom da turma',
-  'outfit-4': 'Mochila de aventura',
-  'outfit-5': 'Capa de herói',
-  'outfit-6': 'Jaleco de laboratório',
-  'outfit-7': 'Coroa de campeão',
+  'outfit-1': 'Boné azul',
+  'outfit-2': 'Bolsa de explorador',
+  'outfit-3': 'Óculos de proteção',
+  'outfit-4': 'Tênis laranja',
+  'outfit-5': 'Cachecol listrado',
+  'outfit-6': 'Jaleco de química',
+  'outfit-7': 'Coroa de papel',
 };

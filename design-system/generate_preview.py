@@ -84,6 +84,9 @@ PARES = [
     ("Missões da IA na tela", "semantico.texto.destaqueRoxo", "semantico.fundo.tela"),
     ("Número do passo", "semantico.texto.destaqueRoxo", "semantico.fundo.passo"),
     ("Ícone da missão", "semantico.texto.principal", "semantico.quest.missaoLeitura"),
+    ("Texto no cabeçalho azul do perfil", "semantico.texto.principal", "semantico.fundo.cabecalho"),
+    ("Etiqueta da roupa escondida", "semantico.texto.etiquetaBloqueada", "semantico.fundo.etiquetaBloqueada"),
+    ("Etiqueta da roupa liberada", "semantico.texto.principal", "semantico.quest.xp"),
     # Texto grande (28/900): mínimo 3, também pelo WCAG 1.4.3.
     ("Destaque no roxo (grande)", "cor.jogo.amarelo", "semantico.fundo.festa", 3.0),
 ]
@@ -100,6 +103,9 @@ PARES_UI = [
     ("Trilha do mapa sobre o xadrez da grama", "cor.mapa.trilha", "cor.mapa.gramaXadrez"),
     ("Lâmpada de dica gasta", "semantico.quest.dicaGastaTraco", "semantico.quest.dicaGasta"),
     ("Lâmpada de dica que sobra", "semantico.texto.principal", "semantico.quest.pontos"),
+    ("Contorno da barra de XP no azul do perfil", "semantico.texto.principal", "semantico.fundo.cabecalho"),
+    ("Contorno da roupa escondida", "semantico.borda.controle", "cor.neutro.cinza50"),
+    ("Cadeado da conquista", "semantico.texto.secundario", "semantico.fundo.tela"),
 ]
 
 

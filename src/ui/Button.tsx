@@ -7,7 +7,8 @@ import { useTheme } from '../theme/useTheme';
 import type { IconName } from './icons';
 import { Text } from './Text';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'game' | 'claim' | 'celebration';
+export type ButtonVariant =
+  'primary' | 'primaryGame' | 'secondary' | 'ghost' | 'game' | 'claim' | 'celebration';
 
 export type ButtonProps = {
   label: string;
@@ -23,6 +24,7 @@ export type ButtonProps = {
 
 const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   primary: 'onPrimary',
+  primaryGame: 'onPrimary',
   secondary: 'text',
   ghost: 'link',
   game: 'text',
@@ -82,6 +84,13 @@ const useStyles = makeStyles((t) => ({
   },
   content: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
   primary: { backgroundColor: t.color.primary },
+  // "Abrir o primeiro baú" (PerfilNovo.dc.html): o azul com contorno e sombra dura do jogo
+  primaryGame: {
+    backgroundColor: t.color.primary,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+  },
   secondary: {
     backgroundColor: t.color.surface,
     borderColor: t.color.border,

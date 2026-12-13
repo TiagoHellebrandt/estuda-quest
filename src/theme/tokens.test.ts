@@ -98,6 +98,10 @@ describe('tokens', () => {
       step: 'semantico.fundo.passo',
       locked: 'semantico.fundo.bloqueado',
       reading: 'semantico.quest.missaoLeitura',
+      xp: 'semantico.quest.xp',
+      lockedTag: 'semantico.fundo.etiquetaBloqueada',
+      onLockedTag: 'semantico.texto.etiquetaBloqueada',
+      ownedBorder: 'semantico.borda.roupaLiberada',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -224,6 +228,20 @@ describe('tokens', () => {
       tagPaddingV: 'medida.etiquetaVertical',
       tagPaddingH: 'medida.etiquetaHorizontal',
       planButton: 'medida.botaoPlano',
+      profileFrameWidth: 'medida.perfilMolduraLargura',
+      profileFrameHeight: 'medida.perfilMolduraAltura',
+      profileCharacter: 'medida.perfilPersonagem',
+      profileHeaderTop: 'medida.perfilTopo',
+      profileGap: 'medida.perfilGap',
+      xpBar: 'medida.barraXp',
+      xpBorder: 'medida.bordaXp',
+      streakTile: 'medida.streakIcone',
+      achievementTile: 'medida.conquistaIcone',
+      achievementBar: 'medida.barraConquista',
+      outfitArt: 'medida.roupaArte',
+      outfitBorder: 'medida.bordaRoupa',
+      dropPixel: 'medida.pixelGota',
+      starPixel: 'medida.pixelEstrela',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -273,6 +291,15 @@ describe('tokens', () => {
       mapCardTitle: 'tituloCartaoMapa',
       mapCardCount: 'contagemCartaoMapa',
       mapCardItem: 'missaoCartaoMapa',
+      profileLevel: 'perfilNivel',
+      profileWeek: 'perfilSemana',
+      profileXp: 'perfilXp',
+      streakZero: 'streakZerado',
+      streakLabel: 'rotuloStreak',
+      rowTitle: 'linhaPerfil',
+      outfitName: 'roupaNome',
+      achievementNote: 'notaConquista',
+      wardrobeNote: 'apoioRoupa',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

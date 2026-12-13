@@ -2,11 +2,17 @@
 // roupa é um recorte do personagem. `body` é a silhueta do corpo por trás ('x'); `item` é a roupa,
 // com as letras da paleta do personagem (characterColors). '.' é transparente.
 
-export type OutfitSprite = { readonly body: readonly string[]; readonly item: readonly string[] };
+export type OutfitSprite = {
+  /** Largura do desenho em dp no protótipo; o pixel é a largura dividida pelas colunas. */
+  readonly width: number;
+  readonly body: readonly string[];
+  readonly item: readonly string[];
+};
 
 /** Pelo nível que libera a roupa (2 a 8). */
 export const OUTFIT_SPRITES: Readonly<Record<number, OutfitSprite>> = {
   2: {
+    width: 64,
     body: [
       '....xxxxxxxx....',
       '...xxxxxxxxxx...',
@@ -25,6 +31,7 @@ export const OUTFIT_SPRITES: Readonly<Record<number, OutfitSprite>> = {
     ],
   },
   3: {
+    width: 55,
     body: [
       'xxxxxxxxxx.',
       'xxxxxxxxx..',
@@ -47,6 +54,7 @@ export const OUTFIT_SPRITES: Readonly<Record<number, OutfitSprite>> = {
     ],
   },
   4: {
+    width: 64,
     body: [
       '.xxxxxxxxxxxxxx.',
       '.xxxxxxxxxxxxxx.',
@@ -65,18 +73,12 @@ export const OUTFIT_SPRITES: Readonly<Record<number, OutfitSprite>> = {
     ],
   },
   5: {
-    body: [
-      '.xxxxxxxxxx.',
-      '.xxxxxxxxxx.',
-      '.xxxxxxxxxx.',
-    ],
-    item: [
-      '............',
-      '.oFWFooFWFo.',
-      '.oWWWooWWWo.',
-    ],
+    width: 60,
+    body: ['.xxxxxxxxxx.', '.xxxxxxxxxx.', '.xxxxxxxxxx.'],
+    item: ['............', '.oFWFooFWFo.', '.oWWWooWWWo.'],
   },
   6: {
+    width: 60,
     body: [
       'xxxxxxxxxxxx',
       '.xxxxxxxxxx.',
@@ -97,6 +99,7 @@ export const OUTFIT_SPRITES: Readonly<Record<number, OutfitSprite>> = {
     ],
   },
   7: {
+    width: 60,
     body: [
       'xxxxxxxxxxxx',
       '.xxxxxxxxxx.',
@@ -117,6 +120,7 @@ export const OUTFIT_SPRITES: Readonly<Record<number, OutfitSprite>> = {
     ],
   },
   8: {
+    width: 60,
     body: [
       '............',
       '............',
