@@ -106,4 +106,20 @@ describe('mock/polyfills', () => {
     target.dispatchEvent(new Event('ping'));
     expect(heard).toEqual(['primeiro']);
   });
+
+  it('depois do despacho, o mesmo evento parado chega de novo aos ouvintes (como no DOM)', () => {
+    removeAll();
+    loadPolyfills();
+
+    const event = new Event('ping');
+    const first = new EventTarget();
+    first.addEventListener('ping', (e: Event) => e.stopImmediatePropagation());
+    first.dispatchEvent(event);
+
+    const second = new EventTarget();
+    const heard: string[] = [];
+    second.addEventListener('ping', () => heard.push('ouviu'));
+    second.dispatchEvent(event);
+    expect(heard).toEqual(['ouviu']);
+  });
 });
