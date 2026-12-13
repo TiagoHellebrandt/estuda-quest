@@ -1507,7 +1507,6 @@
       "id": "F11-T02",
       "title": "Ligar pesquisa, perfil de outro aluno e seguidores do PR #3 (S18 a S20) às rotas sociais",
       "priority": 55,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R16"
@@ -1530,7 +1529,9 @@
         "Teste primeiro: a tela abre pela navegação real e fala com o mock",
         "Não recriar o que o Mac fez (src/features/social): só ligar"
       ],
-      "notes": ""
+      "notes": "Ligado: rotas Search, PublicProfile e Follows pelo Perfil; socialScreens.test.tsx (5) pelo AppRoot, vermelho antes (afb5c96); verify --quick verde. Conferir: 3 rotas de lista e followers/followingCount acrescentados ao mock e ao DATA-API (SDD não mudou); listas só com os 50 primeiros.",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F11-T03",
