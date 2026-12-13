@@ -13,6 +13,7 @@ import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
 import { useMe } from '@/features/hint/hooks/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
+import { MissionsScreen } from '@/features/missions/screens/MissionsScreen';
 import { AchievementCelebration } from '@/features/profile/components/AchievementCelebration';
 import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
@@ -84,6 +85,7 @@ export function RootNavigator() {
               />
               <Stack.Screen name="Profile" component={ProfileScreen} />
               <Stack.Screen name="Ranking" component={RankingScreen} />
+              <Stack.Screen name="Missions" component={MissionsScreen} />
             </>
           ) : (
             // Porta da feature flag: desligada, o módulo inteiro some (R07, S23).

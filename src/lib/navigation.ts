@@ -11,6 +11,8 @@ export type RootStackParams = {
   Profile: undefined;
   /** Ranking da semana (S14). */
   Ranking: undefined;
+  /** Missões do dia (S12) com o resgate de XP. */
+  Missions: undefined;
   /** Plano e dicas da IA (S17). */
   Plan: undefined;
   /** Porta da feature flag desligada (S23). */

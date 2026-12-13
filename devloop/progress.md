@@ -721,3 +721,10 @@ Evidence (base): full gate logs and artifacts in /Users/tiagohellebrandt/workspa
 MACHINE RED: gate(s) unit fail on macbook-air-de-tiago on the integration base be930708, which another machine passed: this machine's environment (memory, a tool), not the code. Do not change the project for it. This does not count toward parking; macbook-air-de-tiago now leaves these gates to a verifying peer (clear: rm /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/machine-leave).
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## F08-T05 — conflito de integração resolvido (12/12/2026, worker 2, macbook-air-de-tiago)
+
+- O harness deixou a tentativa num `wip` com marcas de conflito contra a F08-T04 (ranking). Como nas F07-T01, F07-T04 e F08-T01, o branch voltou para a base `6e4a1f7` e os commits originais vieram por `git cherry-pick`, na ordem: `1aaa4eb` (vermelho), `398ca81` (ajuste do teste), `d7e1665` (vermelho), `587ee37` (verde, onde o conflito foi resolvido). Nenhum commit `wip`.
+- Conflito: `RootNavigator` (rotas Ranking e Missions), `navigation.ts` (os dois tipos), `pt-BR.ts` (`map.openRanking*` e `map.openMissions*`, blocos `ranking` e `missions`), `MapScreen` (dois botões; comentário cita perfil, ranking e missões). AI_LOG: linha da F08-T05 depois da F08-T04, com os hashes deste branch.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: o mapa junta botões de várias tarefas até as abas; em conflito, manter um `<Button>` por destino.

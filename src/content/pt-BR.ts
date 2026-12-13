@@ -29,6 +29,8 @@ export const texts = {
     openProfileA11y: 'Abrir o meu perfil com as conquistas',
     openRanking: 'Ver ranking',
     openRankingA11y: 'Abrir o ranking da semana',
+    openMissions: 'Missões do dia',
+    openMissionsA11y: 'Abrir as missões do dia',
   },
   ranking: {
     title: 'Ranking da semana',
@@ -48,6 +50,29 @@ export const texts = {
     retry: 'Tentar de novo',
     back: 'Voltar',
     backA11y: 'Voltar para o mapa',
+  },
+  missions: {
+    title: 'Missões do dia',
+    loadError: 'Não deu para abrir as missões',
+    retry: 'Tentar de novo',
+    back: 'Voltar',
+    backA11y: 'Voltar para o mapa',
+    progress: (value: number, target: number) => `${value} de ${target}`,
+    progressA11y: (title: string, value: number, target: number) =>
+      `Progresso de ${title}: ${value} de ${target}`,
+    reward: (xp: number) => `${xp} XP`,
+    claim: (xp: number) => `Resgatar ${xp} XP`,
+    claimA11y: (xp: number, title: string) => `Resgatar ${xp} XP de ${title}`,
+    done: 'Concluída',
+    doneA11y: (title: string) => `${title}: concluída`,
+    claimed: 'Resgatada',
+    claimedA11y: (title: string) => `${title}: resgatada`,
+    gained: (xp: number) => `+${xp} XP`,
+    claimFailure: {
+      notDone:
+        'O servidor ainda não conta esta missão como concluída. Tente de novo daqui a pouco.',
+      other: 'Não deu para resgatar agora. Tente de novo.',
+    },
   },
   profile: {
     title: 'Meu perfil',
