@@ -1538,7 +1538,6 @@
       "id": "F11-T03",
       "title": "Ligar Configurações e Notificações do PR #3 (S21, S22) ao perfil",
       "priority": 56,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R16"
@@ -1560,7 +1559,9 @@
         "Teste primeiro: a tela abre pela navegação real e fala com o mock",
         "Não recriar o que o Mac fez (src/features/settings): só ligar"
       ],
-      "notes": ""
+      "notes": "Vermelho 3630a80 → verde 76f4e2f; src/app/settingsScreens.test.tsx 6/6 pela navegação real; verify --quick GREEN. Não visto num aparelho.",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "QC-01",
