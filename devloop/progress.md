@@ -1038,3 +1038,28 @@ REVIEW: FAIL
 - Feito: `git revert` do `wip` (5085dca) e `git cherry-pick` dos três commits originais, na ordem (teste `afb5c96`, depois código e registro). Conflito só no `AI_LOG.md`: ficaram todas as linhas. Os 5 testes da tela falharam antes do código. No `ADR.md`, saiu "pesquisa, seguidores" dos limites.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format); testes do social 19/19.
 - Aprendizado: se o harness juntar teste e código num `wip`, desfazer com `git revert` e trazer os commits originais (estão no `git reflog`); o revisor reprova o histórico sem o teste antes.
+
+## 2026-12-13T20:44:28Z - F10-T06 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, merge conflict, green work kept on devloop/app/F10-T06)
+```
+conflict: merge conflict 3 times
+I couldn't run the tests, lint or typecheck here: the sandbox needed approval for those commands. The verdict comes from reading the diff, the story in `devloop/queue.json` and the commit history.
+
+**What I checked against the story:**
+
+- **Test first:** commit `759a4c6` has only `mock/polyfills.test.ts`, and the code comes in `964fb6d`. The `wip` commit `5a3df78` is undone by `29637b7` (a `git revert`), so the history isn't rewritten and test and code stay in separate commits.
+- **The test:** it deletes the five globals, then loads `mock/polyfills`, `msw/native` and `mock/msw` inside `jest.isolateModules`. It also checks that an existing global isn't replaced, and that `EventTarget` handles `once`, `removeEventListener` and `stopImmediatePropagation`. Afterwards it restores the original globals.
+- **`mock/polyfills.ts`:**
+  - Each of the five is defined only when the global is missing.
+  - The types have no `any`.
+  - `BroadcastChannel` has `postMessage` and `close` that do nothing.
+  - `MessageEvent` has `data` and `origin`.
+  - `CloseEvent` has `code`, `reason` and `wasClean`.
+- **`index.ts`:** `import './mock/polyfills'` is the first line, with a comment saying why. `mock/native.ts` is untouched and still loads the URL and TextEncoder polyfills.
+- **Records:** the `AI_LOG.md`, `devloop/progress.md` and `devloop/queue.json` entries match the commits, and the merged `AI_LOG.md` has no leftover conflict markers.
+- **Scope and layers:** only files listed in `touches` changed, plus the records. The polyfills are mock runtime code under `mock/`, not `src/`, so the layer and theme rules don't apply.
+
+{"blocking": [], "nits": [{"file": "mock/polyfills.test.ts", "line": 47, "rule": "teste cobre o critério", "fix": "O teste 'não troca um global que já existe' planta substitutos em só 4 dos 5 nomes (deixa BroadcastChannel de fora). Plantar também um BroadcastChannel numa segunda chamada, para cobrir os cinco."}, {"file": "mock/polyfills.ts", "line": 74, "rule": "fidelidade ao DOM", "fix": "dispatchEvent não usa o once do mesmo jeito que o DOM se o mesmo ouvinte for registrado de novo durante o dispatch; não afeta o msw no mock, só registrar como limitação no comentário."}, {"file": "devloop/progress.md", "line": 1030, "rule": "histórico", "fix": "O wip e o revert ficam no histórico publicado; está certo não reescrever, mas o harness deveria parar de gerar o wip com conflito (o próprio aprendizado anotado)."}]}
+REVIEW: PASS
+QA: SKIPPED (QA disabled)
+```
+- Next attempt: continues from the green work; it resolves the conflict on the new base.
