@@ -660,3 +660,12 @@ REVIEW: PASS
 QA: SKIPPED (QA disabled)
 ```
 - Next attempt: continues from the green work; it resolves the conflict on the new base.
+## F08-T04 (2026-12-13)
+
+- Feito: `src/features/ranking/hooks/useRanking.ts` (`useInfiniteQuery`, chave `['ranking']`, 20 por página, `select` junta as páginas com `mergeRankingPages` e pega o `me` da resposta mais nova; `refresh` corta o cache para a página 1 e busca de novo). `RankingRow` (linha com posição, avatar, nome e pontos; a minha em cartão de jogo tom `ranking`), `RankingList` (FlatList com `onEndReached` e `RefreshControl`) e `RankingScreen` (S14: lista, minha linha fixa ou "Você ainda não pontuou nesta semana", vazio "Ninguém pontuou nesta semana ainda"). Rota `Ranking` no RootNavigator (dentro da flag ligada), botão "Ver ranking" no mapa, textos em `texts.ranking`.
+- Commits: `a339b50` (teste vermelho) → `8bd27aa` (código) → AI_LOG.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizados:
+  - O teste do aluno repetido vai no hook (`renderHook` + `fetchNextPage`), não na tela: a FlatList no Jest só renderiza as primeiras linhas, e a repetida fica na fronteira das páginas (posição 20/21).
+  - Com `rankingShift` ligado, a página 2 traz o último da página 1 de novo: a lista junta tem 2 × perPage − 1 linhas. Contar as linhas prova que a falha aconteceu.
+  - A F08-T02/T03 e esta mexem nas mesmas linhas de `navigation.ts`, `RootNavigator` e `MapScreen` (um botão por tela até as abas): na fusão, manter todos os botões e rotas.
