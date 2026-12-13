@@ -2001,7 +2001,8 @@
           "prototype": "docs/prototype/screens/Missoes.png"
         }
       ],
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T22:14:17Z"
     },
     {
       "id": "F13-T08",
