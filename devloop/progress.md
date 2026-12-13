@@ -352,3 +352,11 @@ Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/d
 BASE RED: gate(s) lint typecheck unit also fail on the integration base d0d71701 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F06-T03 (2026-12-13)
+
+- src/domain/blockRun.ts: `timeUp` (responde com TIMED_OUT_ALTERNATIVE_ID = '' e elapsedMs no limite, então errada e 0 pontos), `timedOut` em BlockAnswer e `hintUnlocked` (dica liberada quando não acertou), para a F07-T02 usar
+- useBlockRun: `submit` comum ao toque e ao timer zerado; efeito sem lista de dependências chama `timeUp` quando o countdown chega a 0 na fase de questão; o stateRef impede a resposta dobrada
+- AnswerFeedback mostra "Tempo esgotado" (texto em pt-BR.ts) além do errado e do gabarito; o BlockScreen não mudou
+- test/utils.tsx: `createTestServices({ clock })` para o relógio falso nas telas
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: para testar timer de tela, injetar o clock em vez de `jest.useFakeTimers` depois de montar; o setInterval real de 250 ms lê o clock falso e o `findByText` espera o tique
