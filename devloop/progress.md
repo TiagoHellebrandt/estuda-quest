@@ -1015,3 +1015,8 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-13 - F12-T01 - README com "Como trabalhei" e plano do SonarQube (srv2170663/w2)
+
+- Feito: no `README.md`, "Como trabalhei" reescrito, "Plano de qualidade com SonarQube" e "Como rodar" (comando, conta de demonstração do mock e painel de falhas); linha no `AI_LOG.md`.
+- Tarefa de documento: sem teste vermelho ("Não se aplica" no SDD). Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Para a F12-T02: o `npm run screens` citado no CLAUDE.md ainda não existe (F13-T00 pendente); não citar como pronto.
