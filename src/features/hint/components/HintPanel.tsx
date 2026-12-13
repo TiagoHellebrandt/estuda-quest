@@ -3,11 +3,11 @@ import { View } from 'react-native';
 import { texts } from '@/content/pt-BR';
 import { canRequestHint } from '@/domain/hints';
 import type { HintRequest } from '@/domain/schemas';
+import { useMe } from '@/lib/useMe';
 import { makeStyles } from '@/theme';
 import { Button, Text } from '@/ui';
 
 import { useHint } from '../hooks/useHint';
-import { useMe } from '@/lib/useMe';
 import { HintCounter } from './HintCounter';
 
 export type HintPanelProps = { request: HintRequest; onOpenPlan: () => void };

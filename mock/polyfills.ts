@@ -61,7 +61,8 @@ class PolyfillEventTarget {
     this.listeners.set(type, list);
   }
 
-  removeEventListener(type: string, listener: Listener | null): void {
+  // Sem fase de captura no substituto: as opções são aceitas como no DOM e não mudam nada.
+  removeEventListener(type: string, listener: Listener | null, _options?: ListenerOptions): void {
     const list = this.listeners.get(type);
     if (!list || !listener) return;
     this.listeners.set(
@@ -80,6 +81,9 @@ class PolyfillEventTarget {
       else listener.handleEvent(event);
     }
     event.currentTarget = null;
+    // Como no DOM, o fim do despacho desfaz o parar: o mesmo evento pode ser despachado de novo.
+    stoppedEvents.delete(event);
+    event.cancelBubble = false;
     return !event.defaultPrevented;
   }
 }

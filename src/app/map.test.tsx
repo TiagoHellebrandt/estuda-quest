@@ -5,7 +5,7 @@ import { mapText } from '@/content/pt-BR.extras';
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { getMock, resetMock } from '../../mock/msw';
 import { setDeviceOnline } from '../../mock/offline';
-import { createTestServices } from '../../test/utils';
+import { CHEST_REVEAL_WAIT, createTestServices } from '../../test/utils';
 import { AppRoot } from './AppRoot';
 
 // F09-T02: o mapa top-down do PR #2 no lugar da lista de baús, com o blocksCompleted do servidor.
@@ -52,6 +52,6 @@ describe('Mapa do dia com toque para andar (S06, F09)', () => {
     await openSignedIn();
     await fireEvent.press(await chest(1, 'next'));
     // o personagem anda, o baú abre e o pergaminho sobe antes da questão (F09-T03)
-    expect(await screen.findByText(statement(1), {}, { timeout: 4000 })).toBeOnTheScreen();
+    expect(await screen.findByText(statement(1), {}, CHEST_REVEAL_WAIT)).toBeOnTheScreen();
   });
 });

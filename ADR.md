@@ -51,9 +51,13 @@ envelope, porque o conteúdo é revisado no lote.
 - **Fuso:** São Paulo fixo em UTC−3; se o horário de verão voltar, muda uma função.
 - **Erros:** o reporter só escreve no console em desenvolvimento. O Sentry nativo pediria build próprio. No iOS, um erro
   que se repete no bloco ou no resultado só sai reabrindo o app.
-- **Aparelho:** o E2E com Maestro nunca rodou; abrir no Expo Go depende de polyfills (F10-T06), a conferir no celular.
+- **Aparelho:** o E2E com Maestro nunca rodou. Os substitutos que o mock pede no Expo Go passam no `npx expo export`,
+  mas ainda falta abrir no celular.
 - **Visual e extras (13/12):** as telas ainda não são fiéis ao protótipo (F13). Configurações só guardam a escolha (sem
   push nem som) e Notificações abre vazia: o contrato não tem rota de avisos.
+- **Primeiro login:** o contrato não diz se é o primeiro acesso; o aparelho guarda quem já criou o personagem. O Criar
+  avatar só abre depois do login digitado, nunca ao reabrir o app com a sessão salva.
+- **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.
 
 ## Extras, fora da entrega obrigatória
 

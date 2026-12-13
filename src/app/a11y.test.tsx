@@ -12,7 +12,12 @@ import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { getMock, resetMock } from '../../mock/msw';
 import { setDeviceOnline } from '../../mock/offline';
 import { expectEveryActionAccessible, inaccessibleActions } from '../../test/a11y';
-import { createTestServices, renderWithServices, type TestServices } from '../../test/utils';
+import {
+  CHEST_REVEAL_WAIT,
+  createTestServices,
+  renderWithServices,
+  type TestServices,
+} from '../../test/utils';
 import { AppRoot } from './AppRoot';
 
 // R13: toda ação tem label e área de toque de 48 dp, em cada tela do app.
@@ -117,7 +122,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     const block = getMock().data.blocks.find((b) => b.index === 1)!;
     const q1 = block.questions[0];
     // o baú abre e o pergaminho sobe antes da questão (F09-T03)
-    await screen.findByText(q1.statement, {}, { timeout: 4000 });
+    await screen.findByText(q1.statement, {}, CHEST_REVEAL_WAIT);
     expectEveryActionAccessible();
 
     const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;

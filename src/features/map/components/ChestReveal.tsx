@@ -3,10 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import Animated, { FadeInUp, ZoomIn } from 'react-native-reanimated';
 
-import { mapText } from '../../../content/pt-BR.extras';
-import { makeStyles } from '../../../theme/makeStyles';
-import { useTheme } from '../../../theme/useTheme';
-import { useReduceMotion } from '../../../ui/useReduceMotion';
+import { mapText } from '@/content/pt-BR.extras';
+import { makeStyles, useTheme } from '@/theme';
+import { useReduceMotion } from '@/ui';
 
 export type ChestRevealProps = {
   blockIndex: number;

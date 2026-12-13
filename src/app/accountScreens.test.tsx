@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { texts } from '@/content/pt-BR';
 import { accountText } from '@/content/pt-BR.extras';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
@@ -11,8 +12,7 @@ import { AppRoot } from './AppRoot';
 // R16: Criar conta (S03) e Recuperar senha (S04) são só tela; a entrada liga as duas.
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
-const UNAVAILABLE =
-  'Nesta versão de demonstração a conta não é criada. Entre com a conta de demonstração.';
+const UNAVAILABLE = texts.login.signUpUnavailable;
 
 const button = (name: string) => screen.findByRole('button', { name });
 const header = (name: string) => screen.findByRole('header', { name });

@@ -14,6 +14,9 @@ import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
 
 // Utilitários de teste de tela: serviços com portas em memória e o mock do MSW como servidor.
 
+/** Espera da abertura do baú (ChestReveal) até a questão aparecer, igual em todo teste de tela. */
+export const CHEST_REVEAL_WAIT = { timeout: 4000 } as const;
+
 export type TestServices = Services & { network: ManualNetwork };
 
 export function createTestServices(
@@ -36,6 +39,8 @@ export function createTestServices(
     setTimer: () => () => undefined,
     queryRetry: 0,
     persistThrottleMs: 0,
+    // Desligado por padrão: só src/app/createAvatar.test.tsx passa pelo Criar avatar; os outros
+    // testes do app vão do login direto ao mapa.
     avatarOnFirstLogin: options.avatarOnFirstLogin ?? false,
   });
   return { ...services, network };

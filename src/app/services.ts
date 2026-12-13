@@ -71,6 +71,8 @@ export function createServices(deps: ServiceDeps): Services {
       celebrated.getState().receive(response.newAchievements.map((a) => a.code)),
     // Fila vazia: me, ranking e missões de uma vez, não a cada resposta (DATA-API, passo 6).
     // O /me novo traz o nível, e o aviso de subir de nível (S13) aparece também no bloco.
+    // MISSIONS_KEY é só o prefixo ['missions'], de propósito: invalida as missões de qualquer dia
+    // em cache (a chave leva o dia), não só as de hoje.
     onDrained: () => {
       for (const queryKey of [ME_KEY, RANKING_KEY, MISSIONS_KEY]) {
         void queryClient.invalidateQueries({ queryKey });

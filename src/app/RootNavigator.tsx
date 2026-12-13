@@ -2,7 +2,7 @@ import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
 } from '@react-navigation/native-stack';
-import type { ReactElement } from 'react';
+import { useCallback, type ComponentProps } from 'react';
 import { useStore } from 'zustand';
 
 import { texts } from '@/content/pt-BR';
@@ -14,7 +14,6 @@ import { BlockScreen } from '@/features/block/screens/BlockScreen';
 import { MapScreen } from '@/features/block/screens/MapScreen';
 import { ResultScreen } from '@/features/block/screens/ResultScreen';
 import { HintPanel } from '@/features/hint/components/HintPanel';
-import { useMe } from '@/lib/useMe';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { ChestReveal } from '@/features/map/components/ChestReveal';
 import { DayMap } from '@/features/map/components/DayMap';
@@ -25,6 +24,7 @@ import { ProfileScreen } from '@/features/profile/screens/ProfileScreen';
 import { RankingScreen } from '@/features/ranking/screens/RankingScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
+import { useMe } from '@/lib/useMe';
 import { ErrorBoundary, ScreenState } from '@/ui';
 
 import { CreateAvatarRoute } from './CreateAvatarRoute';
@@ -92,7 +92,8 @@ export function RecoverPasswordRoute({
   );
 }
 
-type ScreenLayoutArgs = { route: { name: string }; children: ReactElement };
+// O tipo vem da própria prop do navegador (ScreenLayoutArgs do React Navigation), sem redeclarar.
+type ScreenLayout = NonNullable<ComponentProps<typeof Stack.Navigator>['screenLayout']>;
 
 /**
  * Um Error Boundary por rota (R13): vale para toda tela da pilha, inclusive as novas. O erro fica
@@ -100,8 +101,8 @@ type ScreenLayoutArgs = { route: { name: string }; children: ReactElement };
  */
 function useScreenErrorLayout() {
   const { reporter } = useServices();
-  return function screenLayout({ route, children }: ScreenLayoutArgs) {
-    return (
+  return useCallback<ScreenLayout>(
+    ({ route, children }) => (
       <ErrorBoundary
         name={route.name}
         title={texts.screenError.title}
@@ -110,8 +111,9 @@ function useScreenErrorLayout() {
       >
         {children}
       </ErrorBoundary>
-    );
-  };
+    ),
+    [reporter],
+  );
 }
 
 /**

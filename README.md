@@ -22,7 +22,7 @@ npm ci
 npx expo start
 ```
 
-A API é simulada dentro do app. Conta de demonstração: `aluno@estudaquest.test` (ou `premium@estudaquest.test`), senha
+A API é simulada dentro do app, e a conta de demonstração só existe nesse mock: `aluno@estudaquest.test` (ou `premium@estudaquest.test`), senha
 `estuda123`. O painel de falhas abre com um toque longo no título "Estuda Quest" (boas-vindas) ou "Mapa do dia".
 `npm test` roda os testes.
 
@@ -93,7 +93,7 @@ Ainda não está ligado: é o próximo passo depois da entrega. Hoje o CI roda l
   alternativa é o SonarQube Community em Docker na VPS, que exige manter o servidor.
 - **O que medir:** bugs, vulnerabilidades, code smells, código duplicado e cobertura, em `src/` e `mock/`, com os
   arquivos `*.test.*` marcados como teste.
-- **Como:** o CI roda `npx jest --ci --coverage`, gera `coverage/lcov.info` e o scanner envia o relatório
+- **Como:** o CI passaria a rodar `npx jest --ci --coverage`, que gera `coverage/lcov.info` e o scanner envia o relatório
   (`sonar.javascript.lcov.reportPaths`). O token fica nos segredos do GitHub Actions, nunca no repositório.
 - **Regra de entrada, só para código novo:** nenhum bug ou vulnerabilidade, cobertura de pelo menos 80% e no máximo 3%
   de duplicação. Se não passar, o merge não entra.

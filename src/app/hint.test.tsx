@@ -7,7 +7,12 @@ import type { RootStackParams } from '@/lib/navigation';
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { getMock, resetMock } from '../../mock/msw';
 import { setDeviceOnline } from '../../mock/offline';
-import { createTestServices, renderWithServices, type TestServices } from '../../test/utils';
+import {
+  CHEST_REVEAL_WAIT,
+  createTestServices,
+  renderWithServices,
+  type TestServices,
+} from '../../test/utils';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
 import { BlockRoute } from './RootNavigator';
 
@@ -15,7 +20,6 @@ const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 const Stack = createNativeStackNavigator<RootStackParams>();
 const HINT_BUTTON = 'Ver uma dica para esta questão';
 // O baú abre (300 ms) e o pergaminho sobe (600 ms) antes da primeira questão (F09-T03).
-const CHEST_REVEAL_WAIT = { timeout: 4000 };
 
 /** Abre o bloco como o app abre: a rota Block com a dica encaixada pelo src/app. */
 async function openBlock(services: TestServices) {

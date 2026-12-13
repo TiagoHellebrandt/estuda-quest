@@ -39,24 +39,35 @@ async function readJson(request: StrictRequest<DefaultBodyType>): Promise<unknow
   }
 }
 
+type Params = Readonly<Record<string, string | readonly string[] | undefined>>;
+
 type Authed = (
   user: MockUser,
   request: StrictRequest<DefaultBodyType>,
   url: URL,
+  params: Params,
 ) => MockResult | Response | Promise<MockResult | Response>;
+
+/** O :id da rota, pelos parâmetros do MSW (vale com qualquer prefixo no API_URL). */
+const idParam = (params: Params): string => {
+  const id = params.id;
+  return typeof id === 'string' ? id : '';
+};
+
+type ResolverInfo = { request: StrictRequest<DefaultBodyType>; params: Params };
 
 /** Rota que exige token. Depois de responder, marca o último contato do aluno. */
 const withUser =
   (handler: Authed) =>
-  async ({ request }: { request: StrictRequest<DefaultBodyType> }) => {
+  async ({ request, params }: ResolverInfo) => {
     const user = authenticate(core, request.headers.get('authorization'));
     if (!('id' in user)) return respond(user);
-    const result = await handler(user, request, new URL(request.url));
+    const result = await handler(user, request, new URL(request.url), params);
     user.lastContactAt = core.clock.iso();
     return result instanceof Response ? result : respond(result);
   };
 
-type Resolver = (info: { request: StrictRequest<DefaultBodyType> }) => Response | Promise<Response>;
+type Resolver = (info: ResolverInfo) => Response | Promise<Response>;
 
 /** Toda rota passa por aqui: sem rede no aparelho ou "Simular sem internet", falha como rede caída. */
 const route = (method: 'get' | 'post' | 'put' | 'delete', path: string, resolver: Resolver) =>
@@ -141,25 +152,25 @@ export const handlers = [
     route(
       'get',
       `/users/:id/${list}`,
-      withUser((user, _r, url) =>
-        followList(core, user, url.pathname.split('/')[2], list, url.searchParams),
+      withUser((user, _r, url, params) =>
+        followList(core, user, idParam(params), list, url.searchParams),
       ),
     ),
   ]),
   route(
     'get',
     `/users/:id`,
-    withUser((user, _r, url) => profile(core, user, url.pathname.split('/')[2])),
+    withUser((user, _r, _url, params) => profile(core, user, idParam(params))),
   ),
   route(
     'put',
     `/users/:id/follow`,
-    withUser((user, _r, url) => setFollow(core, user, url.pathname.split('/')[2], true)),
+    withUser((user, _r, _url, params) => setFollow(core, user, idParam(params), true)),
   ),
   route(
     'delete',
     `/users/:id/follow`,
-    withUser((user, _r, url) => setFollow(core, user, url.pathname.split('/')[2], false)),
+    withUser((user, _r, _url, params) => setFollow(core, user, idParam(params), false)),
   ),
 ];
 
