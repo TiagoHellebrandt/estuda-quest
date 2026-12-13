@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T06",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "753e295",
+  "at": "2026-12-13T23:06:49Z",
+  "wallSeconds": 723,
+  "agent": {
+    "turns": 35,
+    "costUsd": 1.7335479999999999,
+    "durationMs": 607605,
+    "inputTokens": 70,
+    "outputTokens": 16004,
+    "cacheReadTokens": 3122100,
+    "cacheWriteTokens": 98596,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: two areas, pixel-art fidelity to prototype (visual gate), reuses personagem and streak, depends on F13-T01/T02`)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1055,
+        "cpuSec": 59.0,
+        "seconds": 32,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3303,
+        "cpuSec": 873.9,
+        "seconds": 607,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 384,
+        "cpuSec": 4.8,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 1995,
+        "cpuSec": 11.6,
+        "seconds": 64,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3303,
+    "cpuSec": 949.3,
+    "sampleSeconds": 708,
+    "pressureAtStart": {
+      "memAvailMb": 5980,
+      "swapUsedMb": 1404,
+      "load1": 7.05,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2457,
+      "swapUsedMb": 3088,
+      "load1": 29.05
+    }
+  }
+}

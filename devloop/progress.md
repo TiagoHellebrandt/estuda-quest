@@ -1328,3 +1328,36 @@ Não bloqueio por nenhuma delas.
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-13T23:06:49Z - F13-T06 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w2, red, work discarded)
+```
+PASS  format            4s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**REVIEW: FAIL.** The screen now matches the prototype. The fail is for git history only.
+
+**Visual check (`result-compare.png`)**
+- **Font fixed:** the top line "BAÚ 1 · QUÍMICA" now uses the prototype's pixel font (Pixelify Sans, weight 500). That was the last review's only blocking point.
+- **Matches the prototype:** layout, order, texts, colours, black outlines, hard shadows, corners, the pixel star and the 5/5 stamp.
+- **Explained differences, not blocking:**
+  - The character and the numbers come from real data.
+  - The "+50 XP" badge shows "Nível 1", because the API gives no XP per block.
+  - There is no confetti, because animation is an extra.
+  - The row reads "sem streak" when there is no streak.
+  - The AI_LOG notes each one.
+
+**Code**
+- **Red test first:** the font test went in red (`44ea62f`) before the green commit (`c705f13`).
+- **Token:** the new font token states its origin.
+- **Fonts:** `appFonts` loads the new font, and the existing check still confirms every text style's font is loaded.
+- **Earlier parts still good:** `pointsBreakdown` is a pure domain function, the screen uses only `@/ui`, and "Confirmado pelo servidor" only shows when none of the block's answers are still queued.
+
+**Blocking: test-first history squashed**
+- The first attempt had a red commit `e110b98` and a green commit `d199c2f`. On this branch both are folded into one commit, `78eeea4 wip: F13-T06 - previous work`, which holds the tests and the code together.
+- `e110b98` now only exists on the old remote branch `origin/devloop/app/F13-T06`, which this branch's push will replace.
+- So the published history will not show the test before the code for `pointsBreakdown` and `ResultScreen`. CLAUDE.md requires that, with real history and no squash. The AI_LOG (line 426) still cites `e110b98` as the red commit.
+- The F13-T12 review blocked for the same thing.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 426, "rule": "CLAUDE.md: Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash", "problem": "The first attempt's red commit e110b98 and green commit d199c2f are not on this branch. The branch has them folded into one commit, 78eeea4 'wip: F13-T06 - previous work', with tests and code (pointsBreakdown, ResultScreen, PixelStar, Button variants) together. e110b98 is only on the old origin/devloop/app/F13-T06, which this push will replace. The AI_LOG cites e110b98 as the red commit, but it will not be in the published history.", "fix": "Rebuild the branch on 70a6342: cherry-pick e110b98 (red), then d199c2f (green), then redo the token conflict fix (as in fc1b3d5), then 44ea62f, c705f13 and the records commit. Or rewrite the red and green commits in order. Either way, the AI_LOG must cite hashes that are on the branch."}], "nits": [{"file": "src/features/block/screens/ResultScreen.tsx", "line": 170, "rule": "Texto fiel ao protótipo", "fix": "The prototype line starts with 'Nível 4: ...'. If the badge keeps 'Nível N', the text can stay; otherwise start the line with 'Nível N:'."}, {"file": "design-system/tokens.json", "line": 2363, "rule": "Origem do token", "fix": "fonte.familia.pixel is read directly from the prototype (.pxf = Pixelify Sans), so 'observado' fits better than 'derivado'."}, {"file": "src/theme/tokens.ts", "line": 326, "rule": "Clareza", "fix": "chestLabel calls textStyle(16, 400, ...) and then overrides the font family. Write the 500 weight from the token, or add a comment."}, {"file": "src/features/block/screens/ResultScreen.tsx", "line": 87, "rule": "UX", "fix": "'Voltar ao mapa' and 'Voltar à trilha' go to the same place. Check whether the prototype wants different destinations."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
