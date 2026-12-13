@@ -209,3 +209,68 @@ The remaining notes are nits and do not block.
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-13T00:11:17Z - F07-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, base red, work kept on devloop/app/F07-T01 for a fix-forward)
+```
+FAIL  typecheck         3s  npx tsc --noEmit  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-typecheck.log)  (queued 0s)
+src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
+src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
+FAIL  lint              4s  npx eslint . --max-warnings 0  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-lint.log)  (queued 0s)
+
+/home/tiago/devloop-app-w2/src/domain/blockRun.test.ts
+  1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
+
+/home/tiago/devloop-app-w2/src/features/block/screens/BlockScreen.test.tsx
+  11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
+
+✖ 2 problems (2 errors, 0 warnings)
+
+FAIL  unit              9s  npx jest --ci  (log: /home/tiago/devloop-app-w2/.devloop/logs/gate-unit.log)  (queued 0s)
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+    > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+        | ^
+      2 | import type { Block } from './schemas';
+      3 |
+      4 | const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/domain/blockRun.test.ts:1:1)
+
+FAIL src/features/block/screens/BlockScreen.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './BlockScreen' from 'src/features/block/screens/BlockScreen.test.tsx'
+
+    However, Jest was able to find:
+    	'./BlockScreen.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       9 | import { setDeviceOnline } from '../../../../mock/offline';
+      10 | import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+    > 11 | import { BlockScreen } from './BlockScreen';
+         | ^
+      12 |
+      13 | const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+      14 | const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/features/block/screens/BlockScreen.test.tsx:11:1)
+
+
+Test Suites: 2 failed, 48 passed, 50 total
+Tests:       284 passed, 284 total
+Snapshots:   0 total
+Time:        8.097 s, estimated 25 s
+Ran all test suites.
+PASS  format            1s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T001011Z-F07-T01-w2-story
+Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/devloop/app/loop/failures/20261213T001054Z-F07-T01-w2-base
+BASE RED: gate(s) lint typecheck unit also fail on the integration base fa180678 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
