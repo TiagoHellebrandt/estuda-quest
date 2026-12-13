@@ -1176,7 +1176,6 @@
       "id": "F10-T02",
       "title": "Skeletons nas telas que carregam",
       "priority": 44,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R13"
@@ -1195,7 +1194,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: carregando mostra skeleton, não spinner"
       ],
-      "notes": ""
+      "claimed": true,
+      "notes": "f1ad546 (vermelho, 6 testes) → fc9008e (verde); verify --quick GREEN (typecheck, lint, unit, format); skeleton com a forma de cada tela e sem ActivityIndicator",
+      "passes": false
     },
     {
       "id": "F10-T03",
