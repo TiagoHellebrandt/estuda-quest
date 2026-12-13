@@ -23,7 +23,7 @@
     "records": []
   },
   "workers": {
-    "count": 1,
+    "count": 2,
     "portBase": 3000,
     "dir": "{parent}/devloop-{feature}-w{n}",
     "cleanPaths": [
