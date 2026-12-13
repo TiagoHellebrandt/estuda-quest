@@ -1263,3 +1263,9 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## F13-T03 (2026-12-13)
+
+- O que mudou: o mapa do dia (S06) virou o mundo de `Trilha.dc.html` (390 × 1230, casas de 30, escalado para a largura da tela) num ScrollView com câmera que segue o personagem; baús com selos AGORA / 5/5 / BAÚ N, botões de 48 dp com label; cartão "Missões de hoje" (dados de `useMissions`, montado em `src/app/MapRoute.tsx`); aviso do baú que brilha; toasts do baú feito, trancado e do toque fora da trilha. Sem a lista "Baús".
+- Arquivos: `src/features/map/logic/trailMap.ts` (+teste), `components/{DayMap,MapBoard,MissionsPeek,PixelSprite,trailScenery}`, `hooks/useWalker.ts` (`face`), `src/ui/Screen.tsx` (`overlayHeader`), `src/features/block/screens/MapScreen.tsx`, `src/app/MapRoute.tsx`, tokens (`cor.mapa.*`, `medida.mapa*`, 4 estilos, 2 sombras), `generate_preview.py` (par da trilha no xadrez).
+- Gates: verify --quick verde. `npm run screens -- map` ok.
+- Aprendizados: `cor.mapa.trilha` tem de ficar a 3:1 da grama (teste em tokens.test.ts), então é o contorno da trilha, não a areia; o `DAY_MAP` antigo ficou só com os testes dele. Para ver baús feitos no print, troque `blocksCompleted` do demo em `mock/core/db.ts` só localmente e desfaça. Texto aninhado em `<Text>` quebra `getByText` do pedaço: use irmãos numa linha.
