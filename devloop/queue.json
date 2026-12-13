@@ -1397,7 +1397,6 @@
       "id": "F09-T02",
       "title": "Ligar o mapa top-down do PR #2 no lugar da lista de baús, com os blocos e o blocksCompleted reais",
       "priority": 52,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R15",
@@ -1412,7 +1411,8 @@
       ],
       "touches": [
         "src/features/block",
-        "src/app"
+        "src/app",
+        "src/features/map"
       ],
       "blockedOn": [
         "PR2-merged"
@@ -1421,7 +1421,9 @@
         "Teste primeiro: a tela abre pela navegação real e fala com o mock",
         "Não recriar o que o Mac fez (src/features/map): só ligar"
       ],
-      "notes": ""
+      "notes": "e22039c (vermelho) -> 4d1fc22 (verde): MapRoute encaixa o DayMap do PR #2 com blocksCompleted e avatar do /me; src/app/map.test.tsx pelo AppRoot; verify --quick GREEN, 466 testes",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F09-T03",
