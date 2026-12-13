@@ -1193,3 +1193,15 @@ REVIEW: FAIL
 - Aprendizados: no Yoga e no web, um filho `position: absolute` com `left: 0` ignora o padding do pai: serve para
   faixas de fundo que vão de borda a borda dentro do ScrollView. O alerta do ErrorPanel tem só o título, para o
   nome acessível continuar igual ao título (testes do ErrorBoundary). No HTML dos protótipos, peso 800 sai 900.
+
+## F13-T11 (2026-12-13) — conflito de merge com F13-T07
+
+- Resolvidos os marcadores em tokens.json, tokens.ts, tokens.test.ts, Button, Screen, gameIcons e preview.html
+  (`9cf6a14`). tokens.json foi refeito por merge de três vias do JSON (base 36d954d, integração 57d7525, tentativa
+  d331c71): só `fonte.estilo.nota` colidia; a do Plano virou `notaRodape`. `cardTitle` do Plano virou `planTitle`
+  (o das Missões é 16/900). Button tem `claim` e `celebration`; Screen tem `density`, `topInsetColor` e
+  `contentStyle`; preview.html regerado com `generate_preview.py`.
+- Gates: quick verde (typecheck, lint, unit, format). `npm run screens -- plan` rodou neste servidor e regerou
+  plan.png e plan-compare.png (a falha anterior era a captura, não o código).
+- Aprendizado: em conflito de tokens.json, mesclar o JSON por chave em vez de editar os marcadores à mão, e
+  procurar nomes iguais com valores diferentes (estilos de texto) também no tokens.ts.
