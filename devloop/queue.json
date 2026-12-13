@@ -879,7 +879,8 @@
       ],
       "notes": "useLeftApp (AppState background) tira o bônus, aviso neutro na questão e leftAppDuringQuestion gravado no mock; 4 testes novos; verify --quick verde",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T00:32:35Z"
     },
     {
       "id": "F07-T01",

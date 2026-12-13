@@ -8,3 +8,4 @@
 - [008 F06-T04 — PASSED](008-F06-T04.md)
 - [009 F07-T01 — FAILED: red (work discarded)](009-F07-T01.md)
 - [010 F10-T05 — PASSED](010-F10-T05.md)
+- [011 F06-T06 — PASSED](011-F06-T06.md)
