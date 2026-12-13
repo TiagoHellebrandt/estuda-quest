@@ -920,3 +920,9 @@ Não consegui rodar o Jest nesta sessão (o comando pediu permissão). O teste e
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-13 - F09-T03 - baú do PR #2 na abertura do bloco (srv2170663/w2)
+
+- Feito: `BlockScreen` ganhou o encaixe `renderOpening({ blockIndex, onDone })`; o `OpenedBlock` mostra a abertura e só monta o `BlockRun` (questão e timer) depois do `onDone`. O `BlockRoute` em `src/app/RootNavigator.tsx` passa o `ChestReveal` do PR #2, sem mudá-lo. Com "reduzir movimento", o próprio `ChestReveal` chama `onDone` na hora.
+- Testes: `src/app/chestReveal.test.tsx` (AppRoot + mock: o baú abre antes da questão; reduzir movimento entra direto). Commits `c44b9da` (vermelho) → `ca36626` (verde).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizado: a abertura soma 900 ms (300 + 600) antes da primeira questão. Teste que abre o bloco pelo `BlockRoute` ou `AppRoot` precisa de `findBy(..., {}, { timeout: 4000 })`; com o padrão de 1000 ms ele passa em ~950 ms e fica no limite (ajustados `hint`, `a11y` e `map`). Testes que montam o `BlockScreen` sozinho (sem `renderOpening`) não mudam.
