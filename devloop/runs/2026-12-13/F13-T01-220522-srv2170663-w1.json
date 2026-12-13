@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F13-T01",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "ca3fbe9",
+  "at": "2026-12-13T22:05:22Z",
+  "wallSeconds": 828,
+  "agent": {
+    "turns": 64,
+    "costUsd": 2.4316910999999997,
+    "durationMs": 649690,
+    "inputTokens": 70,
+    "outputTokens": 57952,
+    "cacheReadTokens": 7387431,
+    "cacheWriteTokens": 278322,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 10
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 19,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "hard",
+    "why": "hard (rated: muda a navega\u00e7\u00e3o de todas as telas, exige lado a lado fiel ao prot\u00f3tipo e cobre cinco hist\u00f3rias`); sonnet was green in 6 of 6 builds in app-nav"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 916,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3789,
+        "cpuSec": 304.0,
+        "seconds": 656,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 108,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 641,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 3308,
+        "cpuSec": 40.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 1925,
+        "cpuSec": 5.0,
+        "seconds": 91,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3789,
+    "cpuSec": 371.0,
+    "sampleSeconds": 799,
+    "pressureAtStart": {
+      "memAvailMb": 10105,
+      "swapUsedMb": 0,
+      "load1": 1.24,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.08,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5375,
+      "swapUsedMb": 0,
+      "load1": 5.56,
+      "psiMemSome10": 0.97,
+      "psiCpuSome10": 47.94
+    }
+  }
+}
