@@ -1423,7 +1423,8 @@
       ],
       "notes": "e22039c (vermelho) -> 4d1fc22 (verde): MapRoute encaixa o DayMap do PR #2 com blocksCompleted e avatar do /me; src/app/map.test.tsx pelo AppRoot; verify --quick GREEN, 466 testes",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T16:31:04Z"
     },
     {
       "id": "F09-T03",
