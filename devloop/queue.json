@@ -1196,7 +1196,8 @@
       ],
       "claimed": true,
       "notes": "f1ad546 (vermelho, 6 testes) → fc9008e (verde); verify --quick GREEN (typecheck, lint, unit, format); skeleton com a forma de cada tela e sem ActivityIndicator",
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T03:48:28Z"
     },
     {
       "id": "F10-T03",
