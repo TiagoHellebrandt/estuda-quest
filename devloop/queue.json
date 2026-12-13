@@ -1110,7 +1110,8 @@
       ],
       "notes": "1aaa4eb/d7e1665 (vermelho) -> 587ee37: MissionsScreen com pickMissions (padrão silenciosa + reporter), progresso do /me de hoje, resgate POST /missions/claim; padrão sem resgate; cherry-pick dos originais sobre a base com o ranking (F08-T04) junto; verify --quick GREEN",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T03:03:34Z"
     },
     {
       "id": "F08-T06",
