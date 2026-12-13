@@ -41,6 +41,12 @@ async function openBlock(services: TestServices) {
 const option = (label: string, text: string) =>
   screen.getByRole('button', { name: `Alternativa ${label}: ${text}` });
 
+/** Como no protótipo do pergaminho (F13-T04): o toque escolhe e o Confirmar responde. */
+async function answer(alternative: { label: string; text: string }) {
+  await fireEvent.press(option(alternative.label, alternative.text));
+  await fireEvent.press(screen.getByRole('button', { name: 'Confirmar resposta' }));
+}
+
 beforeEach(() => {
   resetMock({ seed: 2026, now: NOW, faults: 'off' });
   setDeviceOnline(true);
@@ -56,8 +62,8 @@ describe('Dica só depois de errar (S08)', () => {
     const block = await openBlock(createTestServices());
     const q1 = block.questions[0];
     const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
-    await fireEvent.press(option(right.label, right.text));
-    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
+    await answer(right);
+    expect(screen.getByText(/^Acertou!/)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
   });
 
@@ -66,8 +72,8 @@ describe('Dica só depois de errar (S08)', () => {
     const block = await openBlock(services);
     const q1 = block.questions[0];
     const wrong = q1.alternatives.find((a) => a.id !== q1.correctAlternativeId)!;
-    await fireEvent.press(option(wrong.label, wrong.text));
-    expect(screen.getByText('Não foi dessa vez')).toBeOnTheScreen();
+    await answer(wrong);
+    expect(screen.getByText(/^Não foi dessa vez\./)).toBeOnTheScreen();
     // a resposta já foi confirmada (esperar a fila é a F07-T04)
     await waitFor(() => expect(services.queue.getState().queue.items).toHaveLength(0));
 
@@ -85,7 +91,7 @@ describe('Dica só depois de errar (S08)', () => {
 
     now += block.questions[0].timeLimitSec * 1000; // o próximo tique do timer zera
 
-    expect(await screen.findByText('Tempo esgotado')).toBeOnTheScreen();
+    expect(await screen.findByText(/^O tempo acabou\./)).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: HINT_BUTTON })).toBeOnTheScreen();
   });
 });
@@ -98,7 +104,7 @@ describe('Limite do Freemium (R08, S17)', () => {
     for (const [i, question] of block.questions.slice(0, 4).entries()) {
       await screen.findByText(question.statement);
       const wrong = question.alternatives.find((a) => a.id !== question.correctAlternativeId)!;
-      await fireEvent.press(option(wrong.label, wrong.text));
+      await answer(wrong);
       await waitFor(() => expect(services.queue.getState().queue.items).toHaveLength(0));
       if (i === 3) break;
 
@@ -107,7 +113,7 @@ describe('Limite do Freemium (R08, S17)', () => {
       const hint = getMock().data.hintFor(question.id, wrong.id);
       expect(await screen.findByText(hint, {}, { timeout: 5000 })).toBeOnTheScreen();
       expect(await screen.findByText(`${i + 1} de 3 dicas hoje`)).toBeOnTheScreen();
-      await fireEvent.press(screen.getByRole('button', { name: 'Próxima questão' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Pegar o próximo pergaminho' }));
     }
 
     expect(await screen.findByText('3 de 3 dicas hoje')).toBeOnTheScreen();
