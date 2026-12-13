@@ -1019,7 +1019,6 @@
       "id": "F08-T02",
       "title": "Streak na tela e streak perdido (S16)",
       "priority": 38,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R03"
@@ -1036,7 +1035,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: mostra só o valor do servidor"
       ],
-      "notes": ""
+      "notes": "27ca2e7 vermelho -> 849be14 verde (origin/devloop/app/F08-T02); ed3d0e6 wip + e5346cf resolve o conflito com F11/F10/F08 integradas; verify --quick verde (typecheck, lint, unit, format)",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F08-T03",
