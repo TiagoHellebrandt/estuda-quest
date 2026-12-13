@@ -274,3 +274,16 @@ Evidence (base): full gate logs and artifacts in /home/tiago/estuda-quest/.git/d
 BASE RED: gate(s) lint typecheck unit also fail on the integration base fa180678 without this story (a flake or a broken base). This does not count toward parking; the next attempt continues from this one and must fix that cause at its root.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## F06-T02 (2026-12-13, tentativa 004)
+
+- src/domain/blockRun.ts (startBlockRun, answerQuestion, nextQuestion): certo ou errado pelo gabarito do bloco; tempo cortado no limite, e no limite conta como errada
+- features/block: BlockScreen (rota Block com afterBlockId), useBlockRun (enfileira com uuid v4 e chama sender.flush), useCountdown (relógio injetado, tique de 250 ms, recomeça pela chave da questão), AlternativeButton e AnswerFeedback
+- src/ui/Icon.tsx: ícone decorativo com cor por token. Feature nenhuma importa `@expo/vector-icons`; só `src/ui`
+- src/lib/uuid.ts com o randomUUID do expo-crypto; no Jest, o jest.setup troca pelo do Node (o mock do jest-expo devolve undefined)
+- streakActive vai false no otimista até o /me existir (TODO da F08-T02 no useBlockRun)
+- Depois da 5ª questão a tela mostra só "Bloco concluído": o resultado é a F06-T04; o timer zerado é a F06-T03 (useCountdown já expõe remainingMs)
+- O que a revisão 003 barrou e como ficou: os dois commits verdes da tentativa 002 voltaram por cherry-pick (`e188d39`, `4b0bac7`), sem commit `wip`; o AI_LOG cita só hashes deste branch; o ícone saiu da feature
+- Gates: verify --quick verde (typecheck, lint, unit, format)
+- Aprendizado: quando o trabalho de uma tentativa é descartado, os commits ainda existem no repositório; `git cherry-pick <hash>` traz cada passo de volta com a hora de autoria original. Nunca juntar num `wip` nem citar no AI_LOG hash que não está no branch
+- Aprendizado: no RNTL 14 o `fireEvent.press` é assíncrono; dois toques "no mesmo render" se testam no hook, chamando a mesma função duas vezes dentro de um `act`
+- Aprendizado: rodar um arquivo de teste só (useBlock ou BlockScreen) deixa o Jest aberto depois do fim (já acontecia na base); a suíte inteira com --ci sai normal
