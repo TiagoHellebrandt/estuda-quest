@@ -38,6 +38,18 @@ describe('useLeftApp', () => {
     expect(result.current).toBe(false);
   });
 
+  it('responder a questão (watching false) mantém a marca e para de observar', async () => {
+    const { result, rerender } = await renderHook(
+      ({ watching }: { watching: boolean }) => useLeftApp('q1', watching),
+      { initialProps: { watching: true } },
+    );
+    await goTo('background');
+    await goTo('active');
+    await rerender({ watching: false });
+    expect(result.current).toBe(true);
+    expect(listeners).toHaveLength(0);
+  });
+
   it('fora da questão (já respondida), sair do app não marca nada', async () => {
     const { result } = await renderHook(() => useLeftApp('q1', false));
     await goTo('background');

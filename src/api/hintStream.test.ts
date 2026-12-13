@@ -147,7 +147,17 @@ describe('hintStream', () => {
     expect(userOf().hintsUsed.get('2026-12-12') ?? 0).toBe(0);
   });
 
-  it('20 s no total: corta a leitura mesmo com pedaços chegando, dica padrão', async () => {
+  it('5 s sem pedaço novo depois de um pedaço: o tempo recomeça a cada pedaço e desiste', async () => {
+    const { source, fire } = setup(linesOf(start, delta('Pense na '), 'hang'));
+    const seen: string[] = [];
+    const run = source.stream(wrongAnswer(), { onText: (text) => seen.push(text) });
+    await tick();
+    expect(seen).toEqual(['Pense na ']);
+    fire(HINT_IDLE_MS);
+    expect(await run).toEqual({ kind: 'fallback', reason: 'idleTimeout' });
+  });
+
+  it('20 s no total: corta a leitura depois de pedaços já recebidos, dica padrão', async () => {
     const { source, fire } = setup(linesOf(start, delta('Pense na '), 'hang'));
     const run = source.stream(wrongAnswer());
     await tick();
@@ -206,6 +216,15 @@ describe('hintStream', () => {
     expect(await source.stream(req)).toMatchObject({
       kind: 'done',
       text: core.data.hintFor(req.questionId, req.alternativeId),
+    });
+  });
+
+  it('plano B: sem sessão, o erro é o 401 do contrato do mock', async () => {
+    const { source } = setup(createMockLines({ getAccessToken: () => 'vencido' }));
+    expect(await source.stream(wrongAnswer())).toEqual({
+      kind: 'fallback',
+      reason: 'rejected',
+      code: 'TOKEN_EXPIRED',
     });
   });
 

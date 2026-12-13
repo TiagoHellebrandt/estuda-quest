@@ -70,6 +70,18 @@ describe('Dica só depois de errar (S08)', () => {
     expect(await screen.findByText(hint, {}, { timeout: 5000 })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Parar a dica' })).toBeNull();
   });
+
+  it('quando o tempo acaba, o botão da dica aparece (R10)', async () => {
+    let now = NOW;
+    const services = createTestServices({ clock: { now: () => now } });
+    const block = await openBlock(services);
+    expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
+
+    now += block.questions[0].timeLimitSec * 1000; // o próximo tique do timer zera
+
+    expect(await screen.findByText('Tempo esgotado')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: HINT_BUTTON })).toBeOnTheScreen();
+  });
 });
 
 describe('Limite do Freemium (R08, S17)', () => {

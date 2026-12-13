@@ -1,8 +1,9 @@
-import { NavigationContainer } from '@react-navigation/native';
+import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 
+import { TIMED_OUT_ALTERNATIVE_ID } from '@/domain/blockRun';
 import type { RootStackParams } from '@/lib/navigation';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
@@ -15,11 +16,12 @@ import { ResultScreen } from './ResultScreen';
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const Stack = createNativeStackNavigator<RootStackParams>();
+const navigationRef = createNavigationContainerRef<RootStackParams>();
 
 async function openBlock(services: TestServices) {
   await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
   await renderWithServices(
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Block" component={BlockScreen} initialParams={{ afterBlockId: null }} />
         <Stack.Screen name="Result" component={ResultScreen} />
@@ -118,7 +120,7 @@ describe('Questão (S07)', () => {
     expect(items).toHaveLength(1);
     expect(items[0].answer).toMatchObject({
       questionId: q1.id,
-      alternativeId: '',
+      alternativeId: TIMED_OUT_ALTERNATIVE_ID,
       elapsedMs: q1.timeLimitSec * 1000,
     });
     expect(items[0].answer.answerId).toMatch(UUID_V4);
@@ -145,10 +147,35 @@ describe('Questão (S07)', () => {
   });
 });
 
+describe('Troca de bloco na mesma tela', () => {
+  it('o bloco novo começa do zero, sem a resposta do anterior', async () => {
+    const services = createTestServices();
+    const block = await openBlock(services);
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    await fireEvent.press(option(right.label, right.text));
+    expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
+    const next = getMock().data.blocks.find((b) => b.index === 2)!;
+    // o próximo bloco já foi pré-carregado: a troca não passa pelo carregando
+    await waitFor(() =>
+      expect(services.queryClient.getQueryData(['block', block.id])).toBeDefined(),
+    );
+
+    await act(async () => navigationRef.setParams({ afterBlockId: block.id }));
+
+    expect(await screen.findByText(next.questions[0].statement)).toBeOnTheScreen();
+    expect(screen.getByText('Questão 1 de 5')).toBeOnTheScreen();
+    expect(screen.queryByText('Você acertou!')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Próxima questão' })).toBeNull();
+  });
+});
+
 describe('Anti-cola (S09)', () => {
+  afterEach(() => jest.restoreAllMocks()); // devolve o AppState mesmo se uma asserção falhar
+
   it('sair do app na questão tira o bônus de rapidez, mostra o aviso neutro e o servidor registra', async () => {
     const listeners: ((state: AppStateStatus) => void)[] = [];
-    const spy = jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
       listeners.push(listener as (state: AppStateStatus) => void);
       return { remove: () => undefined };
     });
@@ -159,9 +186,11 @@ describe('Anti-cola (S09)', () => {
 
     await act(async () => listeners.forEach((l) => l('background')));
     await act(async () => listeners.forEach((l) => l('active')));
-    expect(
-      screen.getByText('Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.'),
-    ).toBeOnTheScreen();
+    const notice = screen.getByText(
+      'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
+    );
+    expect(notice).toBeOnTheScreen();
+    expect(notice).toHaveProp('accessibilityLiveRegion', 'polite'); // o leitor de tela anuncia
 
     await fireEvent.press(option(right.label, right.text));
     expect(screen.getByText('Você acertou!')).toBeOnTheScreen();
@@ -172,6 +201,5 @@ describe('Anti-cola (S09)', () => {
     const stored = [...getMock().db.answers.values()].find((a) => a.request.questionId === q1.id);
     expect(stored?.request).toMatchObject({ leftAppDuringQuestion: true });
     expect(stored?.response.points).toMatchObject({ speedBonus: 0, total: 10 });
-    spy.mockRestore();
   });
 });

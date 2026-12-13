@@ -1,6 +1,8 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 
 import type { HintOutcome, HintSource, HintStreamOptions } from '@/api/hintStream';
+import { ME_KEY } from '@/api/me';
+import { texts } from '@/content/pt-BR';
 import type { HintRequest } from '@/domain/schemas';
 
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_PREMIUM_EMAIL } from '../../../../mock/core/db';
@@ -85,11 +87,7 @@ describe('Dica dentro da questão (S08)', () => {
 
     await fake.end({ kind: 'fallback', reason: 'brokenJson' });
     expect(screen.queryByText('Um subnível p tem')).toBeNull();
-    expect(
-      screen.getByText(
-        'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.',
-      ),
-    ).toBeOnTheScreen();
+    expect(screen.getByText(texts.hint.fallback)).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Parar a dica' })).toBeNull();
   });
 });
@@ -102,7 +100,7 @@ async function openAs(email: string, used: number) {
   await services.auth.login(email, DEMO_PASSWORD);
   const onOpenPlan = jest.fn();
   await renderWithServices(<HintPanel request={REQUEST} onOpenPlan={onOpenPlan} />, services);
-  return { fake, onOpenPlan };
+  return { fake, onOpenPlan, services };
 }
 
 const serverUses = (used: number) =>
@@ -158,20 +156,17 @@ describe('Contador e limite de dicas (R08)', () => {
     expect(await screen.findByText('3 de 3 dicas hoje')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: PLAN_BUTTON })).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: HINT_BUTTON })).toBeNull();
-    expect(screen.queryByText(/Releia o enunciado/)).toBeNull();
+    expect(screen.queryByText(texts.hint.fallback)).toBeNull();
   });
 
   it('o Premium não tem contador nem limite', async () => {
-    await openAs(DEMO_PREMIUM_EMAIL, 9);
-    await waitFor(() => expect(getMock().db.accessTokens.size).toBeGreaterThan(0));
-    await act(() => new Promise((resolve) => setTimeout(resolve, 100))); // o GET /me responde
+    const { services } = await openAs(DEMO_PREMIUM_EMAIL, 9);
+    // o GET /me respondeu: daqui em diante o painel já sabe que é Premium
+    await waitFor(() => expect(services.queryClient.getQueryState(ME_KEY)?.status).toBe('success'));
     expect(screen.queryByText(/dicas hoje/)).toBeNull();
     expect(screen.getByRole('button', { name: HINT_BUTTON })).toBeOnTheScreen();
   });
 });
-
-const FALLBACK_TEXT =
-  'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.';
 
 let current: TestServices | null = null;
 
@@ -215,7 +210,7 @@ describe('Dica offline e resposta ainda na fila (R06, R08)', () => {
     await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
 
     expect(fake.calls).toHaveLength(0); // nem pede ao servidor
-    expect(screen.getByText(FALLBACK_TEXT)).toBeOnTheScreen();
+    expect(screen.getByText(texts.hint.fallback)).toBeOnTheScreen();
     expect(screen.getByText('1 de 3 dicas hoje')).toBeOnTheScreen();
     expect(getMock().db.findUserByEmail(DEMO_EMAIL)!.hintsUsed.get('2026-12-12')).toBe(1);
   });
@@ -238,6 +233,17 @@ describe('Dica offline e resposta ainda na fila (R06, R08)', () => {
     expect(fake.calls[0].req).toEqual(REQUEST);
   });
 
+  it('resposta descartada pela fila (4xx) também libera o pedido; o erro do servidor vira a dica padrão', async () => {
+    const { fake, services } = await openWithServices();
+    await act(() => queued(services));
+    await fireEvent.press(screen.getByRole('button', { name: HINT_BUTTON }));
+
+    await act(() => services.queue.getState().drop(REQUEST.answerId));
+    await waitFor(() => expect(fake.calls).toHaveLength(1));
+    await fake.end({ kind: 'fallback', reason: 'rejected', code: 'ANSWER_NOT_FOUND' });
+    expect(screen.getByText(texts.hint.fallback)).toBeOnTheScreen();
+  });
+
   it('se a rede cai durante a espera, entra a dica padrão sem pedir ao servidor', async () => {
     const { fake, services } = await openWithServices();
     await act(() => queued(services));
@@ -245,7 +251,7 @@ describe('Dica offline e resposta ainda na fila (R06, R08)', () => {
 
     await act(() => services.network.set(false));
 
-    expect(await screen.findByText(FALLBACK_TEXT)).toBeOnTheScreen();
+    expect(await screen.findByText(texts.hint.fallback)).toBeOnTheScreen();
     expect(fake.calls).toHaveLength(0);
     expect(screen.getByText('1 de 3 dicas hoje')).toBeOnTheScreen();
   });
