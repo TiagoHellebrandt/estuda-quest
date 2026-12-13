@@ -4,13 +4,12 @@ import { View } from 'react-native';
 import { avatarText } from '../../../content/pt-BR.extras';
 import { makeStyles } from '../../../theme/makeStyles';
 import { useTheme } from '../../../theme/useTheme';
-import { Avatar } from '../../../ui/Avatar';
 import { Button } from '../../../ui/Button';
+import { PixelCharacter } from '../../../ui/PixelCharacter';
 import { Screen } from '../../../ui/Screen';
 import { Text } from '../../../ui/Text';
 import { OptionSwatch } from '../components/OptionSwatch';
 import { OutfitButton } from '../components/OutfitButton';
-import { OutfitLayer } from '../components/OutfitLayer';
 import {
   HAIR_STYLES,
   isUnlocked,
@@ -28,7 +27,8 @@ export type CreateAvatarScreenProps = {
   onDone: () => void;
 };
 
-const PREVIEW = 160;
+// O personagem grande de Avatar.dc.html: 144 × 198 (9 dp por pixel do sprite).
+const PREVIEW = 144;
 
 // S05 Criar avatar. Quem chama liga onSave ao PUT /me/avatar; o servidor ainda confere a roupa.
 export function CreateAvatarScreen({
@@ -43,10 +43,6 @@ export function CreateAvatarScreen({
   const [draft, setDraft] = useState(() => sanitize(initial, unlockedItemIds));
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
-  const equipped = useMemo(
-    () => catalog.filter((i) => draft.equippedItemIds.includes(i.id)),
-    [catalog, draft.equippedItemIds],
-  );
   const sorted = useMemo(() => [...catalog].sort((a, b) => a.level - b.level), [catalog]);
 
   const set = (patch: Partial<AvatarDraft>) => setDraft((d) => ({ ...d, ...patch }));
@@ -68,9 +64,7 @@ export function CreateAvatarScreen({
     <Screen scroll>
       <Text variant="title">{avatarText.title}</Text>
       <View style={styles.preview}>
-        <Avatar {...draft} size={PREVIEW} accessibilityLabel={avatarText.preview}>
-          <OutfitLayer items={equipped} size={PREVIEW} />
-        </Avatar>
+        <PixelCharacter look={draft} width={PREVIEW} accessibilityLabel={avatarText.preview} />
       </View>
 
       <Text variant="subtitle">{avatarText.skinTitle}</Text>

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { chromePath } from './chrome.mjs';
 import { RECIPES, STEP_KINDS } from './screens.recipes.mjs';
 
 const SCREENS_DIR = join(__dirname, '..', 'docs', 'prototype', 'screens');
@@ -45,5 +46,19 @@ describe('receitas do npm run screens', () => {
     for (const name of Object.keys(RECIPES)) {
       expect(name).toMatch(/^[a-z][a-z0-9-]*$/);
     }
+  });
+});
+
+describe('Chrome do npm run screens', () => {
+  it('usa o CHROME_PATH quando ele existe', () => {
+    expect(chromePath({ CHROME_PATH: '/opt/chrome' }, () => false)).toBe('/opt/chrome');
+  });
+
+  it('sem CHROME_PATH, acha o Chrome do macOS quando o do Linux não existe', () => {
+    const mac = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+    expect(chromePath({}, (path: string) => path === mac)).toBe(mac);
+    expect(chromePath({}, (path: string) => path === '/usr/bin/google-chrome')).toBe(
+      '/usr/bin/google-chrome',
+    );
   });
 });

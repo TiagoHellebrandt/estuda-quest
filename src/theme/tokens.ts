@@ -44,25 +44,40 @@ export const palette = {
   'acessivel.verde': '#00800F',
   'acessivel.vermelho': '#C9281C',
   'acessivel.borda': '#858585',
-  'avatar.pele0': '#F9D7BE',
-  'avatar.pele1': '#EDB98A',
-  'avatar.pele2': '#D29A6C',
-  'avatar.pele3': '#AE6F45',
-  'avatar.pele4': '#8A5332',
+  'avatar.pele0': '#FCE0C8',
+  'avatar.pele1': '#F1C9A5',
+  'avatar.pele2': '#D9A47C',
+  'avatar.pele3': '#A86F4C',
+  'avatar.pele4': '#6E4630',
   'avatar.pele5': '#5C3A24',
-  'avatar.cabelo0': '#1F1A17',
-  'avatar.cabelo1': '#4A2C1D',
-  'avatar.cabelo2': '#8B5A2B',
-  'avatar.cabelo3': '#D9B061',
-  'avatar.cabelo4': '#B5492A',
-  'avatar.cabelo5': '#7B3FE4',
+  'avatar.cabelo0': '#1D1530',
+  'avatar.cabelo1': '#5A3825',
+  'avatar.cabelo2': '#C98A3D',
+  'avatar.cabelo3': '#E0503A',
+  'avatar.cabelo4': '#8C3FFF',
+  'avatar.cabelo5': '#D9B061',
+  'avatar.roupa0': '#00A3DE',
+  'avatar.roupa1': '#8C3FFF',
+  'avatar.roupa2': '#FF7240',
+  'avatar.roupa3': '#C5FF40',
+  'avatar.roupa4': '#F267D4',
   'mapa.grama': '#4E8F3E',
   'mapa.trilha': '#F3E3B5',
   'mapa.arvore': '#2F5D2A',
   'mapa.agua': '#4FA3D9',
   'pixel.contorno': '#1D1530',
   'pixel.brilho': '#F7FBFF',
+<<<<<<< HEAD
   'pixel.sombra': '#141C26',
+=======
+  'pixel.bochecha': '#FF9DB0',
+  'pixel.boca': '#8A2A3A',
+  'pixel.sapato': '#3A2E4F',
+  'pixel.sola': '#5A4D70',
+  'pixel.couro': '#8A5A2B',
+  'pixel.lente': '#5EC8FF',
+  'pixel.calcaSombra': '#2D4C64',
+>>>>>>> 5c3b1b2 (wip: F13-T02 - previous work)
 } as const;
 
 const color = {
@@ -135,7 +150,8 @@ const subject = {
   artes: { color: '#13890D', surface: '#E9FFE8' },
 } as const;
 
-// Personagem: o índice é o do schema Avatar (skinTone e hairColor, de 0 a 5). Derivado.
+// Personagem: o índice é o do schema Avatar (skinTone e hairColor, de 0 a 5); as 5 primeiras
+// cores de cada são as do protótipo. A roupa tem as 5 cores do protótipo.
 const avatar = {
   skin: [
     palette['avatar.pele0'],
@@ -153,6 +169,34 @@ const avatar = {
     palette['avatar.cabelo4'],
     palette['avatar.cabelo5'],
   ],
+  shirt: [
+    palette['avatar.roupa0'],
+    palette['avatar.roupa1'],
+    palette['avatar.roupa2'],
+    palette['avatar.roupa3'],
+    palette['avatar.roupa4'],
+  ],
+} as const;
+
+// As cores do personagem em pixel art (as classes k-* do protótipo), por papel.
+const character = {
+  ...avatar,
+  outline: palette['pixel.contorno'],
+  eye: palette['pixel.contorno'],
+  white: palette['neutro.branco'],
+  blush: palette['pixel.bochecha'],
+  mouth: palette['pixel.boca'],
+  pants: palette['marca.marinho'],
+  pantsShade: palette['pixel.calcaSombra'],
+  shoes: palette['pixel.sapato'],
+  sneakers: palette['jogo.laranja'],
+  sole: palette['pixel.sola'],
+  leather: palette['pixel.couro'],
+  buckle: palette['jogo.amarelo'],
+  coat: palette['pixel.brilho'],
+  lens: palette['pixel.lente'],
+  scarf: palette['jogo.laranja'],
+  black: palette['jogo.contorno'],
 } as const;
 
 // Mapa visto de cima (extra P1). Derivado; a trilha fica a 3:1 da grama.
@@ -241,6 +285,7 @@ export const tokens = {
   color,
   subject,
   avatar,
+  character,
   map,
   pixel,
   typography,

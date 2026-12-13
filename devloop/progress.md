@@ -1205,3 +1205,11 @@ REVIEW: FAIL
   plan.png e plan-compare.png (a falha anterior era a captura, não o código).
 - Aprendizado: em conflito de tokens.json, mesclar o JSON por chave em vez de editar os marcadores à mão, e
   procurar nomes iguais com valores diferentes (estilos de texto) também no tokens.ts.
+
+## 2026-12-13 - F13-T02 - personagem em pixel art, 4 direções e passo (macbook-air-de-tiago/w1)
+
+- Feito: `src/ui/characterSprites.ts` (sprite 16 × 22 gerado dos `<rect>` de Trilha, Avatar e Entrar .dc.html, em linhas de texto como o `Flame`), `src/ui/characterLook.ts` (funções puras: penteado, roupas de nível, camadas, quadro composto, cores), `src/ui/PixelCharacter.tsx` (react-native-svg, passo de 140 ms, parado com reduzir movimento), `src/ui/Avatar.tsx` passa a desenhar o sprite numa caixa quadrada; Criar avatar mostra o personagem a 144 × 198; tokens novos de pele, cabelo, roupa e pixel (`tokens.character`), `src/theme/color.ts` (`mixHex`, o color-mix do protótipo). `OutfitLayer` removido (a roupa agora é camada do sprite).
+- Causa da tentativa anterior: `npm run screens` só procurava o Chrome do Linux; `scripts/chrome.mjs` acha o do macOS (teste em `scripts/screens.test.ts`).
+- Commits: `e9ecd8c` e `978ca9a` (vermelhos), `1fe78a7` e `41261ee` (código). Por engano, a remoção do `OutfitLayer.tsx` entrou no commit de teste `978ca9a` (o `git rm` estava no índice); o histórico não foi reescrito.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format); `npm run screens -- avatar` ok, o personagem bate com o do protótipo; o resto da tela é da F13-T09.
+- Para as próximas F13: use `<PixelCharacter look={...} facing walking width />` (largura em dp, altura = largura × 22/16; 144 é o grande do Avatar, 32 o do mapa da Trilha) ou o `Avatar` (caixa quadrada). Mão nos olhos: `coverEyes`. As roupas seguem o nível (2 boné … 8 coroa). No Jest, a cor de um `Rect` do react-native-svg chega ao host como `{ payload: 0xAARRGGBB }` (ver o `hexOf` de `PixelCharacter.test.tsx`); `screen.container.queryAll` substitui o `UNSAFE_root` no RNTL 14.

@@ -43,6 +43,15 @@ describe('CreateAvatarScreen', () => {
     expect(screen.getByRole('image', { name: avatarText.preview })).toBeOnTheScreen();
   });
 
+  it('a prévia é o personagem em pixel art do protótipo, de frente, com 144 × 198', async () => {
+    await setup().view;
+    expect(screen.getByRole('image', { name: avatarText.preview })).toHaveStyle({
+      width: 144,
+      height: 198,
+    });
+    expect(screen.getByTestId('character-down-0')).toBeOnTheScreen();
+  });
+
   it('escolher tom de pele, penteado e cor marca a opção como selecionada', async () => {
     await setup().view;
     await fireEvent.press(screen.getByRole('button', { name: avatarText.skin(3) }));

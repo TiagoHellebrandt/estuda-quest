@@ -5,7 +5,8 @@
 // protótipo à esquerda, app à direita, mesmo tamanho). Sem nomes, roda todas as receitas.
 // --labels lista as labels de acessibilidade visíveis no fim de cada receita (para escrever passos novos).
 //
-// Chrome: CHROME_PATH ou /usr/bin/google-chrome. O playwright-core não baixa navegador.
+// Chrome: CHROME_PATH, ou o primeiro que existir entre o do Linux (/usr/bin/google-chrome) e o do
+// macOS (/Applications/Google Chrome.app). O playwright-core não baixa navegador.
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -14,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 import { chromium } from 'playwright-core';
 
+import { chromePath } from './chrome.mjs';
 import { RECIPES } from './screens.recipes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -211,7 +213,7 @@ async function main() {
   try {
     await waitForServer(url, server);
     browser = await chromium.launch({
-      executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+      executablePath: chromePath(),
       args: ['--no-sandbox'],
     });
     for (const name of names) {
