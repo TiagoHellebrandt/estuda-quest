@@ -458,3 +458,68 @@ REVIEW: FAIL
 - Gates: `verify --quick` verde (typecheck, lint, unit, format); `npx jest src/api/hintStream` com 13 testes verdes. Depois de `a327f10` o teste falha por faltar `./hintStream`.
 - Aprendizado: se a tentativa anterior foi descartada mas os commits `test:`/`feat:` ainda existem como objetos (`git log -1 <hash>` do relatório), traga-os com `git cherry-pick` em vez de reescrever; os hashes mudam, então AI_LOG e `notes` citam só os de `git log` deste branch.
 - Não feito: o `touches` da fila continua só com `hintStream.ts` (o teste ao lado não está listado); ajuste de fila é da sessão. O import de `mock/core` em `src/api/hintStream.ts` (plano B) segue direto no arquivo; o lint passa.
+
+## 2026-12-13T00:39:21Z - F08-T01 - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, macbook-air-de-tiago environment, work kept on devloop/app/F08-T01 for a fix-forward)
+```
+FAIL  typecheck        13s  npx tsc --noEmit  (log: /Users/tiagohellebrandt/workspace/devloop-app-w1/.devloop/logs/gate-typecheck.log)  (queued 0s)
+src/domain/blockRun.test.ts(1,61): error TS2307: Cannot find module './blockRun' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(11,29): error TS2307: Cannot find module './BlockScreen' or its corresponding type declarations.
+src/features/block/screens/BlockScreen.test.tsx(22,23): error TS2322: Type '"Block"' is not assignable to type 'keyof RootStackParams'.
+src/features/block/screens/BlockScreen.test.tsx(22,60): error TS2322: Type '{ afterBlockId: null; }' is not assignable to type 'undefined'.
+FAIL  lint             21s  npx eslint . --max-warnings 0  (log: /Users/tiagohellebrandt/workspace/devloop-app-w1/.devloop/logs/gate-lint.log)  (queued 0s)
+
+/Users/tiagohellebrandt/workspace/devloop-app-w1/src/domain/blockRun.test.ts
+  1:61  error  Unable to resolve path to module './blockRun'  import/no-unresolved
+
+/Users/tiagohellebrandt/workspace/devloop-app-w1/src/features/block/screens/BlockScreen.test.tsx
+  11:29  error  Unable to resolve path to module './BlockScreen'  import/no-unresolved
+
+✖ 2 problems (2 errors, 0 warnings)
+
+FAIL  unit             78s  npx jest --ci  (log: /Users/tiagohellebrandt/workspace/devloop-app-w1/.devloop/logs/gate-unit.log)  (queued 0s)
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+    > 1 | import { answerQuestion, nextQuestion, startBlockRun } from './blockRun';
+        | ^
+      2 | import type { Block } from './schemas';
+      3 |
+      4 | const question = (n: number, difficulty: 'easy' | 'medium' | 'hard' = 'easy') => ({
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.<anonymous> (src/domain/blockRun.test.ts:1:1)
+
+FAIL src/features/block/screens/BlockScreen.test.tsx
+  ● Test suite failed to run
+
+    Cannot find module './BlockScreen' from 'src/features/block/screens/BlockScreen.test.tsx'
+
+    However, Jest was able to find:
+    	'./BlockScreen.test.tsx'
+
+    You might want to include a file extension in your import, or update your 'moduleFileExtensions', which is currently ['js', 'mjs', 'cjs', 'jsx', 'ts', 'tsx', 'json', 'node'].
+
+    See https://jestjs.io/docs/configuration#modulefileextensions-arraystring
+
+       9 | import { setDeviceOnline } from '../../../../mock/offline';
+      10 | import { createTestServices, renderWithServices, type TestServices } from '../../../../test/utils';
+    > 11 | import { BlockScreen } from './BlockScreen';
+         | ^
+      12 |
+      13 | const NOW = Date.parse('2026-12-12T15:00:00.000Z');
+      14 | const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (src/features/block/screens/BlockScreen.test.tsx:11:1)
+
+
+Test Suites: 2 failed, 48 passed, 50 total
+Tests:       276 passed, 276 total
+Snapshots:   0 total
+Time:        66.152 s
+Ran all test suites.
+PASS  format            7s  npx prettier --check .  (queued 0s)
+Evidence (story): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T002445Z-F08-T01-w1-story
+Evidence (base): full gate logs and artifacts in /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/failures/20261213T002927Z-F08-T01-w1-base
+MACHINE RED: gate(s) lint typecheck unit fail on macbook-air-de-tiago on the integration base b386a822, which another machine passed: this machine's environment (memory, a tool), not the code. Do not change the project for it. This does not count toward parking; macbook-air-de-tiago now leaves these gates to a verifying peer (clear: rm /Users/tiagohellebrandt/workspace/estuda-quest/.git/devloop/app/loop/machine-leave).
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
