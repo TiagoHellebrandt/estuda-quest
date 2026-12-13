@@ -964,7 +964,6 @@
       "id": "F07-T04",
       "title": "Dica offline padrão e espera da resposta confirmada",
       "priority": 36,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R08",
@@ -982,7 +981,9 @@
       "acceptanceCriteria": [
         "Teste primeiro: offline, a dica padrão não gasta cota"
       ],
-      "notes": ""
+      "notes": "Commits originais por cherry-pick sobre a integração (e5f020f vermelho -> 735c013 verde -> b4d2ebf ajuste dos nits); 4 testes em src/features/hint/components/HintPanel.test.tsx; verify --quick verde",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F08-T01",
