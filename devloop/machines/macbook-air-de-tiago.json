@@ -11,8 +11,8 @@
   "docker": true,
   "dockerMemGb": 3.8,
   "playwright": null,
-  "fontsHash": "8532237191e21d4a3b40e91956b8e83543a33c01210c27e7e2798aebff2393f6",
-  "fingerprint": "9ae96b000422009a",
+  "fontsHash": "71cd6f043ea6d0548312b01c510aa9e0f75da5fa04900f60451e49105e6363eb",
+  "fingerprint": "38ab71ea78b719c1",
   "capabilities": [
     "build",
     "docker"
@@ -25,5 +25,5 @@
     "load1AtBench": 2.41748046875,
     "at": "2026-12-13T00:05:51Z"
   },
-  "profiledAt": "2026-12-13T00:05:51Z"
+  "profiledAt": "2026-12-13T01:51:50Z"
 }
