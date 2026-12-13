@@ -766,7 +766,6 @@
       "id": "F06-T03",
       "title": "Timer zerado: errada, gabarito e dica liberada",
       "priority": 29,
-      "passes": false,
       "spec": "docs/SDD.md",
       "covers": [
         "R01"
@@ -778,12 +777,21 @@
         "block-question"
       ],
       "touches": [
-        "src/features/block/screens/BlockScreen.tsx"
+        "src/features/block/screens/BlockScreen.tsx",
+        "src/features/block/screens/BlockScreen.test.tsx",
+        "src/features/block/hooks/useBlockRun.ts",
+        "src/features/block/components/AnswerFeedback.tsx",
+        "src/domain/blockRun.ts",
+        "src/domain/blockRun.test.ts",
+        "src/content/pt-BR.ts",
+        "test/utils.tsx"
       ],
       "acceptanceCriteria": [
         "Teste primeiro: com o relógio falso, zera e marca errada"
       ],
-      "notes": ""
+      "notes": "timeUp e hintUnlocked no domínio (2 testes); BlockScreen com clock falso zera, marca errada, mostra Tempo esgotado e o gabarito, entra na fila com alternativeId vazio e o toque depois não conta; verify --quick verde",
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F06-T04",
