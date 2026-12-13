@@ -202,6 +202,22 @@ export function createFetchLines(deps: {
   };
 }
 
+/** O erro do contrato que o mock devolveu (code e message do corpo). */
+function mockResultError(result: { status: number; body?: unknown }): ApiError {
+  const body = result.body;
+  const field = (name: 'code' | 'message') =>
+    typeof body === 'object' && body !== null && name in body
+      ? (body as Record<typeof name, unknown>)[name]
+      : undefined;
+  const code = field('code');
+  const message = field('message');
+  return new ApiError(
+    result.status,
+    typeof code === 'string' ? code : `HTTP_${result.status}`,
+    typeof message === 'string' ? message : `HTTP ${result.status}`,
+  );
+}
+
 /**
  * Plano B do DATA-API: o expo/fetch não passa pelo MSW e o Hermes não tem ReadableStream, então no
  * app a porta chama direto o gerador hintLines do mock/core. A leitura das linhas é a mesma.
@@ -210,7 +226,7 @@ export function createMockLines(deps: { getAccessToken: () => string | null }): 
   return async (req, signal) => {
     const core = getMock();
     const user = authenticate(core, `Bearer ${deps.getAccessToken() ?? ''}`);
-    if (!('id' in user)) throw new ApiError(user.status, 'TOKEN_EXPIRED', 'Sessão expirada');
+    if (!('id' in user)) throw mockResultError(user);
     const lines = hintLines(core, user, req, signal);
     return {
       [Symbol.asyncIterator]: () => ({

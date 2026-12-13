@@ -2,7 +2,7 @@ import { getStateFromPath, type LinkingOptions } from '@react-navigation/native'
 
 import type { RootStackParams } from '@/lib/navigation';
 
-/** Esquema do app (o mesmo de app.json). */
+/** Esquema do app: o mesmo de expo.scheme no app.json, conferido em __tests__/maestro.test.ts. */
 export const SCHEME = 'estudaquest';
 
 /**

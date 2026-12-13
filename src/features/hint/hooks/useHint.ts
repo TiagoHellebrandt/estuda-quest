@@ -5,7 +5,7 @@ import { ME_KEY } from '@/api/me';
 import type { HintQuota, HintRequest, MeResponse } from '@/domain/schemas';
 import { useServices } from '@/lib/services';
 
-import { awaitConfirmed, isQueued } from './awaitConfirmed';
+import { awaitOutOfQueue, isQueued } from './awaitOutOfQueue';
 
 /** O que a tela mostra da dica. `fallback` = a dica padrão; `stopped` = o aluno tocou em Parar. */
 export type HintView =
@@ -37,13 +37,15 @@ export function useHint(request: HintRequest) {
     queryClient.setQueryData<MeResponse>(ME_KEY, (me) => me && { ...me, hintQuota });
 
   const ask = async () => {
-    if (controllerRef.current) return; // um pedido por questão
+    // Um pedido por questão, também depois da dica padrão offline: quando a rede volta, o aluno
+    // não pede de novo na mesma questão.
+    if (controllerRef.current) return;
     const controller = new AbortController();
     controllerRef.current = controller;
     if (!network.isOnline()) return setView({ status: 'fallback' });
     // só mostra a espera se a resposta ainda está na fila: confirmada, vai direto ao texto
     if (isQueued(queue, request.answerId)) setView({ status: 'waiting' });
-    const wait = await awaitConfirmed(queue, network, request.answerId, controller.signal);
+    const wait = await awaitOutOfQueue(queue, network, request.answerId, controller.signal);
     if (wait === 'stopped') return;
     if (wait === 'offline') return setView({ status: 'fallback' });
     setView({ status: 'streaming', text: '' });

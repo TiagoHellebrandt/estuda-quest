@@ -17,6 +17,8 @@ export function useLeftApp(resetKey: string, watching: boolean): boolean {
   useEffect(() => {
     if (!watching) return undefined;
     const subscription = AppState.addEventListener('change', (state) => {
+      // Só 'background' conta: o 'inactive' do iOS (seletor de apps, central de notificações)
+      // não tira o bônus, porque o aluno não chega a usar outro app.
       if (state === 'background') {
         setMark((m) => (m.key === resetKey && m.left ? m : { key: resetKey, left: true }));
       }

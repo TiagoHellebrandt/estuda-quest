@@ -33,7 +33,10 @@ export function BlockScreen({ route, renderHint }: Props) {
           onRetry: () => void query.refetch(),
         }}
       >
-        {query.data ? <BlockRun block={query.data} renderHint={renderHint} /> : null}
+        {/* key: outro bloco na mesma tela começa do zero, sem o estado do anterior */}
+        {query.data ? (
+          <BlockRun key={query.data.id} block={query.data} renderHint={renderHint} />
+        ) : null}
       </ScreenState>
     </Screen>
   );
@@ -74,7 +77,7 @@ function BlockRun({ block, renderHint }: { block: Block; renderHint?: RenderHint
         accessibilityLabel={texts.block.timeLeftA11y(Math.ceil(remainingMs / 1000))}
       />
       {run.leftApp ? (
-        <Text variant="caption" color="textSecondary">
+        <Text variant="caption" color="textSecondary" accessibilityLiveRegion="polite">
           {texts.block.leftApp}
         </Text>
       ) : null}

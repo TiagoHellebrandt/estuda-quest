@@ -7,7 +7,7 @@ export type BlockAnswer = {
   alternativeId: string;
   correct: boolean;
   elapsedMs: number; // já cortado no limite da questão
-  timedOut: boolean; // o timer zerou antes do toque
+  timedOut: boolean; // respondida no limite ou depois (ou sem toque)
   points: Points; // otimista, pelo mesmo núcleo do mock
 };
 
@@ -76,7 +76,10 @@ export function timeUp(
   });
 }
 
-/** A dica só se libera depois de errar ou de o tempo acabar (R10). */
+/**
+ * A dica se libera depois de errar ou de o tempo acabar (R10). Só diz se a questão permite a
+ * dica; a cota do dia é o canRequestHint, em domain/hints.ts.
+ */
 export const hintUnlocked = (answer: BlockAnswer): boolean => !answer.correct;
 
 /** Vai para a próxima questão; depois da última, o bloco termina. Sem resposta, não pula. */

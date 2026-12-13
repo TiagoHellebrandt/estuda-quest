@@ -1,7 +1,8 @@
 import type { Network } from '@/lib/network';
 import type { QueueStore } from '@/store/queue';
 
-export type WaitOutcome = 'confirmed' | 'offline' | 'stopped';
+/** `outOfQueue`: o servidor gravou a resposta ou a fila a descartou (4xx); quem decide é o servidor. */
+export type WaitOutcome = 'outOfQueue' | 'offline' | 'stopped';
 
 /** A resposta ainda está na fila, esperando o servidor gravar. */
 export const isQueued = (queue: QueueStore, answerId: string) =>
@@ -9,9 +10,10 @@ export const isQueued = (queue: QueueStore, answerId: string) =>
 
 /**
  * A dica só existe para resposta que o servidor já gravou. Se a resposta ainda está na fila,
- * espera ela sair; se a rede cai antes (ou o aluno para), desiste sem chamar o servidor.
+ * espera ela sair; se a rede cai antes (ou o aluno para), desiste sem chamar o servidor. Resposta
+ * descartada pela fila também sai: a dica é pedida e o erro do servidor vira a dica padrão.
  */
-export function awaitConfirmed(
+export function awaitOutOfQueue(
   queue: QueueStore,
   network: Network,
   answerId: string,
@@ -26,7 +28,7 @@ export function awaitConfirmed(
     const check = () => {
       if (signal.aborted) finish('stopped');
       else if (!network.isOnline()) finish('offline');
-      else if (!isQueued(queue, answerId)) finish('confirmed');
+      else if (!isQueued(queue, answerId)) finish('outOfQueue');
     };
     cleanups.push(queue.subscribe(check), network.subscribe(check));
     const onAbort = () => finish('stopped');
