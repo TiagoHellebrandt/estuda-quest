@@ -1,14 +1,14 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { http, HttpResponse } from 'msw';
 
-import { createMemoryStorage } from '@/lib/storage';
 import { QUERY_STORAGE_KEY } from '@/lib/queryPersistence';
+import { createMemorySecureStorage } from '@/lib/secureStorage';
+import { createMemoryStorage } from '@/lib/storage';
 
 import { API_URL, getMock, resetMock } from '../../mock/msw';
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { setDeviceOnline } from '../../mock/offline';
 import { server } from '../../mock/server';
-import { createMemorySecureStorage } from '@/lib/secureStorage';
 import { createTestServices, type TestServices } from '../../test/utils';
 import { AppRoot } from './AppRoot';
 
