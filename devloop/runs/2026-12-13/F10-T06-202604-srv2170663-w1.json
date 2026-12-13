@@ -1,0 +1,94 @@
+{
+  "feature": "app",
+  "story": "F10-T06",
+  "outcome": "conflict-limit",
+  "why": "merge conflict",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "bcfb68b",
+  "at": "2026-12-13T20:26:04Z",
+  "wallSeconds": 195,
+  "agent": {
+    "turns": 15,
+    "costUsd": 0.7704529999999999,
+    "durationMs": 103512,
+    "inputTokens": 30,
+    "outputTokens": 6299,
+    "cacheReadTokens": 916925,
+    "cacheWriteTokens": 57621,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: ordem de importa\u00e7\u00e3o e stubs de runtime no Hermes, aceite nulo, e a hist\u00f3ria j\u00e1 falhou antes (app quebra ao abrir no Expo Go)); last attempt, but fable already built 3 in 24 h (models.topPerDay)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 904,
+        "cpuSec": 10.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2697,
+        "cpuSec": 36.0,
+        "seconds": 106,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 176,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 551,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 3109,
+        "cpuSec": 38.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 195,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3109,
+    "cpuSec": 88.0,
+    "sampleSeconds": 172,
+    "pressureAtStart": {
+      "memAvailMb": 9427,
+      "swapUsedMb": 0,
+      "load1": 2.46,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 1.84,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5601,
+      "swapUsedMb": 0,
+      "load1": 3.44,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 35.36
+    }
+  }
+}

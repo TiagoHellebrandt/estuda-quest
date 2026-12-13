@@ -956,3 +956,22 @@ REVIEW: FAIL
 - Arquivos: `RootNavigator.tsx`, `LoginScreen.tsx`, `lib/navigation.ts`, `pt-BR.ts`, `src/app/accountScreens.test.tsx` (3), `AI_LOG.md`.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Aprendizado: tela "só tela" se liga por um `XxxRoute` no `src/app` que passa os callbacks; o `LoginScreen` agora recebe `navigation` e `route`.
+
+## 2026-12-13T20:26:04Z - F10-T06 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, merge conflict, green work kept on devloop/app/F10-T06)
+```
+conflict: merge conflict 3 times
+No blocking findings: the change does what F10-T06 asks.
+
+I couldn't run Jest or the other gates here because running them needs approval. So this verdict comes from reading the code, not from a test run.
+
+- **Test first:** commit `80541bb` adds only `mock/polyfills.test.ts`. The code comes in the next commit, `1874d02`.
+- **What the test checks:** it deletes the five globals, then loads `./polyfills`, `msw/native` and `./msw` inside `jest.isolateModules`. It also checks that globals that already exist are left alone, and that the replacements actually work (listeners, `once`, `stopImmediatePropagation`, `MessageEvent` and `CloseEvent` fields). With an empty polyfill the load would fail, so the test catches the bug.
+- **`mock/polyfills.ts`:** it defines each global only when it is missing, keeps the types strict with no `any`, and uses classes so `@mswjs/interceptors` can extend `MessageEvent`.
+- **`index.ts`:** the polyfill import is first, with a comment explaining why. `mock/native.ts` is unchanged, as the criteria require.
+- **`AI_LOG.md`:** the entry is factual. It says the app was not checked on a device with Expo Go.
+
+{"blocking": [], "nits": [{"file": "index.ts", "line": 4, "rule": "escopo/runtime", "fix": "The Event and EventTarget replacements are loaded for the whole app, not just for the mock. A library that checks `typeof Event` to guess its environment could change behavior. Note this limit in the ADR or AI_LOG, or load the polyfill only when the mock is on."}, {"file": "mock/polyfills.test.ts", "line": 65, "rule": "teste robusto", "fix": "The 'não troca um global que já existe' test depends on Node already having these globals. If the test environment changes and they disappear, `existing.length > 0` fails. Plant a fake global (for example `globals.Event = sentinel`) so the test does not depend on the environment."}, {"file": "mock/polyfills.ts", "line": 28, "rule": "encapsulamento", "fix": "The `stopped` field is internal but public. Make it `private` or use a symbol so it doesn't look like part of the Event interface."}, {"file": "mock/polyfills.ts", "line": 128, "rule": "fidelidade mínima", "fix": "`onmessage` and `onmessageerror` are never called by `dispatchEvent`. That is harmless because nothing calls `postMessage`, but say so in the comment."}]}
+REVIEW: PASS
+QA: SKIPPED (QA disabled)
+```
+- Next attempt: continues from the green work; it resolves the conflict on the new base.
