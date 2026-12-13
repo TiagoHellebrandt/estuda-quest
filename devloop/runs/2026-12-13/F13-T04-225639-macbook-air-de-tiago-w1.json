@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T04",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: lint typecheck unit",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "70a6342",
+  "at": "2026-12-13T22:56:40Z",
+  "wallSeconds": 1438,
+  "agent": {
+    "turns": 99,
+    "costUsd": 6.5569342000000015,
+    "durationMs": 1282331,
+    "inputTokens": 186,
+    "outputTokens": 78648,
+    "cacheReadTokens": 15687151,
+    "cacheWriteTokens": 230725,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: touches screen plus cross-feature tokens and prototype fidelity (F06/F09 covers, F13-T01/T02 deps), pixel-exact visuals, timer/answer states, and a repair-level)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1014,
+        "cpuSec": 28.5,
+        "seconds": 16,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3897,
+        "cpuSec": 1155.9,
+        "seconds": 1286,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 178,
+        "cpuSec": 0.6,
+        "seconds": 12,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 1908,
+        "cpuSec": 25.2,
+        "seconds": 95,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3897,
+    "cpuSec": 1210.2,
+    "sampleSeconds": 1409,
+    "pressureAtStart": {
+      "memAvailMb": 6307,
+      "swapUsedMb": 1187,
+      "load1": 2.28,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2375,
+      "swapUsedMb": 5163,
+      "load1": 23.14
+    }
+  }
+}
