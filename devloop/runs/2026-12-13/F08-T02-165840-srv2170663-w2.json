@@ -1,0 +1,113 @@
+{
+  "feature": "app",
+  "story": "F08-T02",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "e515073",
+  "at": "2026-12-13T16:58:40Z",
+  "wallSeconds": 234,
+  "agent": {
+    "turns": 23,
+    "costUsd": 1.0766292,
+    "durationMs": 125368,
+    "inputTokens": 44,
+    "outputTokens": 10130,
+    "cacheReadTokens": 1485546,
+    "cacheWriteTokens": 72093,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 12,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 4
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: streak \"perdido\" depende do dia em America/Sao_Paulo contra a data UTC do servidor, sem rel\u00f3gio do aparelho, com regras sutis de perda e todos os gates exigidos)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 932,
+        "cpuSec": 12.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3477,
+        "cpuSec": 51.0,
+        "seconds": 131,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 256,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2941,
+        "cpuSec": 26.0,
+        "seconds": 21,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 194,
+        "cpuSec": 1.0,
+        "seconds": 35,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3477,
+    "cpuSec": 90.0,
+    "sampleSeconds": 202,
+    "pressureAtStart": {
+      "memAvailMb": 10775,
+      "swapUsedMb": 0,
+      "load1": 1.23,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 2.84,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8006,
+      "swapUsedMb": 0,
+      "load1": 3.16,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 34.45
+    }
+  }
+}

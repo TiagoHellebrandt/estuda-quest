@@ -1037,7 +1037,8 @@
       ],
       "notes": "27ca2e7 vermelho -> 849be14 verde (origin/devloop/app/F08-T02); ed3d0e6 wip + e5346cf resolve o conflito com F11/F10/F08 integradas; verify --quick verde (typecheck, lint, unit, format)",
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-13T16:58:39Z"
     },
     {
       "id": "F08-T03",
