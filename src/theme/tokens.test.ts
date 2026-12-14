@@ -240,6 +240,7 @@ describe('tokens', () => {
       outfitBoxHeight: 'medida.roupaAltura',
       outfitPixel: 'medida.pixelRoupa',
       tallButton: 'medida.botaoAlto',
+      narrowText: 'medida.textoEstreito',
       stepDot: 'medida.passo',
       countWidth: 'medida.contagemLargura',
       panelPaddingV: 'medida.cartaoRecuo',

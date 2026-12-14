@@ -114,6 +114,11 @@ describe('SignUpScreen (S03, protótipo CriarConta)', () => {
       expect(screen.getByText(error)).toBeOnTheScreen();
     }
     expect(onSubmit).not.toHaveBeenCalled();
+    // o erro dos termos também fica preso à caixa, para quem navega pelo leitor de tela
+    expect(screen.getByRole('checkbox')).toHaveProp(
+      'accessibilityHint',
+      'Para criar a conta, aceite os termos.',
+    );
   });
 
   it('dados certos: envia o apelido, o e-mail sem espaços nas pontas e a senha', async () => {

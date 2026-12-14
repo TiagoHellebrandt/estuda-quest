@@ -129,4 +129,32 @@ describe('TextField (rótulo como nome, foco e ícone de erro)', () => {
     expect(onFocus).toHaveBeenCalledTimes(1);
     expect(onBlur).toHaveBeenCalledTimes(1);
   });
+
+  it('a nota embaixo do campo chega ao leitor de tela; com erro, o erro vem no lugar', async () => {
+    const { rerender } = await render(
+      <TextField
+        label="Apelido"
+        value=""
+        onChangeText={jest.fn()}
+        hint="É o que os outros alunos veem."
+      />,
+    );
+    expect(screen.getByLabelText('Apelido')).toHaveProp(
+      'accessibilityHint',
+      'É o que os outros alunos veem.',
+    );
+    await rerender(
+      <TextField
+        label="Apelido"
+        value=""
+        onChangeText={jest.fn()}
+        hint="É o que os outros alunos veem."
+        error="Use pelo menos 2 letras."
+      />,
+    );
+    expect(screen.getByLabelText('Apelido')).toHaveProp(
+      'accessibilityHint',
+      'Use pelo menos 2 letras.',
+    );
+  });
 });
