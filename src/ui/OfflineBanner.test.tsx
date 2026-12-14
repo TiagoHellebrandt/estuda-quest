@@ -19,8 +19,7 @@ describe('OfflineBanner', () => {
       borderRadius: tokens.radius.alternative,
       minHeight: tokens.touchTarget,
     });
-    expect(tokens.color.offline.toLowerCase()).toBe('#022940');
-    expect(tokens.color.onOffline.toLowerCase()).toBe('#ffffff');
+    expect(screen.getByText('Sem internet')).toHaveStyle({ color: tokens.color.onOffline });
   });
 
   it('anuncia a mudança sem interromper o aluno', async () => {

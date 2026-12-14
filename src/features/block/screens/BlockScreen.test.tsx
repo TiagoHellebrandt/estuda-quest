@@ -2,7 +2,7 @@ import { createNavigationContainerRef, NavigationContainer } from '@react-naviga
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { http, HttpResponse } from 'msw';
-import { AppState, Text, type AppStateStatus } from 'react-native';
+import { AppState, BackHandler, Text, type AppStateStatus } from 'react-native';
 
 import { TIMED_OUT_ALTERNATIVE_ID } from '@/domain/blockRun';
 import type { RootStackParams } from '@/lib/navigation';
@@ -240,6 +240,11 @@ describe('Pergaminho como no protótipo (S07, F13-T04)', () => {
     expect(screen.getByText('+10 acerto')).toBeOnTheScreen();
     expect(screen.getByText('+5 rápido')).toBeOnTheScreen();
     expect(screen.queryByText('×1,2 streak')).toBeNull(); // sem streak ativo no começo
+    // o leitor de tela lê título, parcelas e aviso juntos, num quadro só
+    const panel = screen.getByTestId('answer-feedback');
+    expect(panel.props.accessible).toBe(true);
+    expect(within(panel).getByText('Acertou! +15 pontos')).toBeOnTheScreen();
+    expect(within(panel).getByText('+10 acerto')).toBeOnTheScreen();
     expect(screen.getByText('CERTA')).toBeOnTheScreen();
     expect(
       screen.getByRole('button', {
@@ -356,6 +361,46 @@ describe('Folha de sair do baú (S07, F13-T04)', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Voltar ao mapa' }));
     expect(await screen.findByText('Mapa de teste')).toBeOnTheScreen();
+  });
+});
+
+describe('Voltar do Android no baú (S07, F13-T04)', () => {
+  function MapStub() {
+    return <Text>Mapa de teste</Text>;
+  }
+
+  it('o voltar do aparelho também abre a folha de sair, em vez de sair direto', async () => {
+    type Handler = () => boolean | null | undefined;
+    const handlers: Handler[] = [];
+    const spy = jest
+      .spyOn(BackHandler, 'addEventListener')
+      .mockImplementation((_event, handler: Handler) => {
+        handlers.push(handler);
+        return { remove: () => void handlers.splice(handlers.indexOf(handler), 1) };
+      });
+    const services = createTestServices();
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await renderWithServices(
+      <NavigationContainer ref={navigationRef}>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="Tabs" component={MapStub} />
+          <Stack.Screen name="Block" component={BlockScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>,
+      services,
+    );
+    await act(async () => navigationRef.navigate('Block', { afterBlockId: null }));
+    const block = getMock().data.blocks.find((b) => b.index === 1)!;
+    await screen.findByText(block.questions[0].statement);
+
+    let handled: boolean | null | undefined;
+    await act(async () => {
+      handled = handlers[handlers.length - 1]?.();
+    });
+    expect(handled).toBe(true);
+    expect(screen.getByText('Sair do baú agora?')).toBeOnTheScreen();
+    expect(screen.queryByText('Mapa de teste')).toBeNull();
+    spy.mockRestore();
   });
 });
 

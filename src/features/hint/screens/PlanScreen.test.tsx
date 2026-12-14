@@ -131,6 +131,8 @@ describe('Plano e dicas da IA (S17), como no protótipo Plano', () => {
       await screen.findByText('O plano não abriu. O resto do app continua funcionando.'),
     ).toBeOnTheScreen();
     expect(screen.getByTestId('error-icon', { includeHiddenElements: true })).toBeTruthy();
+    // sem plano, sem a faixa marinho por trás: o cartão de erro fica no fundo da tela
+    expect(screen.queryByTestId('plan-band', { includeHiddenElements: true })).toBeNull();
     const retry = screen.getByRole('button', { name: 'Tentar de novo' });
     await fireEvent.press(retry);
     expect(screen.queryByText('SEU PLANO')).toBeNull();
@@ -148,5 +150,6 @@ describe('Carregando o plano (R13)', () => {
     release();
     expect(await screen.findByLabelText('Seu plano: Freemium')).toBeOnTheScreen();
     expect(screen.queryByTestId('plan-skeleton', { includeHiddenElements: true })).toBeNull();
+    expect(screen.getByTestId('plan-band', { includeHiddenElements: true })).toBeTruthy();
   });
 });

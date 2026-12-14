@@ -125,6 +125,16 @@ describe('Configurações pelo perfil (S21)', () => {
     expect(services.queue.getState().queue.items).toHaveLength(1);
     expect(services.session.getState().status).toBe('signedIn');
   });
+  it('se sair der erro, avisa na tela, fica nas configurações e manda para o reporter', async () => {
+    const services = createTestServices();
+    await openSettings(services);
+    jest.spyOn(services.auth, 'logout').mockRejectedValueOnce(new Error('cofre indisponível'));
+
+    await press(settingsText.logout);
+    expect(await screen.findByRole('alert')).toHaveTextContent(settingsText.logoutFailed);
+    expect(screen.getByRole('header', { name: settingsText.title })).toBeOnTheScreen();
+    expect(services.reporter.report).toHaveBeenCalledWith(expect.any(Error), { where: 'logout' });
+  });
 });
 
 describe('Notificações pelas configurações (S22)', () => {
