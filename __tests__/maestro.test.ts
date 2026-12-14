@@ -89,6 +89,10 @@ describe('E2E do fluxo do bloco no Maestro', () => {
     expect(valuesOf('tapOn').map(selectorText)).toEqual(
       expect.arrayContaining([texts.block.confirm, texts.block.next, texts.block.toResult]),
     );
+    // o baú abre antes da primeira questão (F13-T04b)
+    expect(valuesOf('tapOn').map(selectorText)).toEqual(
+      expect.arrayContaining([texts.chest.open, 'Pegar o pergaminho \\d']),
+    );
     expect(valuesOf('assertVisible').map(selectorText)).toEqual(
       expect.arrayContaining([texts.result.title]),
     );

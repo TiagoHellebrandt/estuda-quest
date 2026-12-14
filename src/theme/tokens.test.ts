@@ -359,6 +359,9 @@ describe('tokens', () => {
     expect(tokens.motion.fast).toBe(dimension('movimento.duracao.rapida'));
     expect(tokens.motion.medium).toBe(dimension('movimento.duracao.media'));
     expect(tokens.motion.celebration).toBe(dimension('movimento.duracao.festa'));
+    expect(tokens.motion.scrollUnroll).toBe(dimension('movimento.duracao.pergaminho'));
+    expect(tokens.motion.scrollSwap).toBe(dimension('movimento.duracao.pergaminhoTroca'));
+    expect(tokens.motion.heroArrive).toBe(dimension('movimento.duracao.chegada'));
     expect(tokens.motion.easing).toEqual(value('movimento.curva.padrao'));
   });
 });

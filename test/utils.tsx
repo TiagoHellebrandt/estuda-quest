@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { http } from 'msw';
 import type { ReactElement, ReactNode } from 'react';
 
@@ -19,6 +19,18 @@ import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
  * (300 ms) e pergaminho (600 ms), com folga para o personagem andar até o baú.
  */
 export const CHEST_REVEAL_WAIT = { timeout: 4000 } as const;
+
+/**
+ * Do baú à primeira questão (F13-T04b): abre o baú, pega o pergaminho 1 e pula a animação dele.
+ * Com "reduzir movimento" não há animação para pular.
+ */
+export async function takeFirstScroll({ skip = true }: { skip?: boolean } = {}) {
+  await fireEvent.press(
+    await screen.findByRole('button', { name: 'Abrir o baú' }, CHEST_REVEAL_WAIT),
+  );
+  await fireEvent.press(screen.getByRole('button', { name: 'Pegar o pergaminho 1' }));
+  if (skip) await fireEvent.press(screen.getByRole('button', { name: 'Pular animação' }));
+}
 
 export type TestServices = Services & { network: ManualNetwork };
 

@@ -1,5 +1,8 @@
 import { createNavigationContainerRef, NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {
+  createNativeStackNavigator,
+  type NativeStackScreenProps,
+} from '@react-navigation/native-stack';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react-native';
 import { http, HttpResponse } from 'msw';
 import { AppState, BackHandler, Text, type AppStateStatus } from 'react-native';
@@ -50,6 +53,13 @@ const option = (label: string, text: string) =>
 
 const CONFIRM = 'Confirmar resposta';
 const NEXT = 'Pegar o próximo pergaminho';
+const SKIP = 'Pular animação';
+
+/** Pega o próximo pergaminho e pula a animação dele (F13-T04b). */
+async function takeNext() {
+  await fireEvent.press(screen.getByRole('button', { name: NEXT }));
+  await fireEvent.press(screen.getByRole('button', { name: SKIP }));
+}
 
 /** Como no protótipo: o toque escolhe e o Confirmar responde. */
 async function answer(alternative: { label: string; text: string }) {
@@ -107,7 +117,7 @@ describe('Questão (S07)', () => {
     });
     expect(items[0].answer.answerId).toMatch(UUID_V4);
 
-    await fireEvent.press(screen.getByRole('button', { name: NEXT }));
+    await takeNext();
     const q2 = block.questions[1];
     expect(screen.getByText(q2.statement)).toBeOnTheScreen();
     expect(screen.getByText('PERGAMINHO 2 DE 5')).toBeOnTheScreen();
@@ -170,9 +180,9 @@ describe('Questão (S07)', () => {
       await answer(right);
       const last = i === block.questions.length - 1;
       // na última, o rodapé leva ao resultado, como em PerguntaUltima
-      await fireEvent.press(
-        screen.getByRole('button', { name: last ? 'Ver resultado do bloco' : NEXT }),
-      );
+      if (last)
+        await fireEvent.press(screen.getByRole('button', { name: 'Ver resultado do bloco' }));
+      else await takeNext();
     }
 
     expect(await screen.findByText('5 de 5 acertos')).toBeOnTheScreen();
@@ -485,5 +495,89 @@ describe('Carregando o bloco (R13)', () => {
     const block = getMock().data.blocks.find((b) => b.index === 1)!;
     expect(await screen.findByText(block.questions[0].statement)).toBeOnTheScreen();
     expect(screen.queryByTestId('block-skeleton', { includeHiddenElements: true })).toBeNull();
+  });
+});
+
+describe('Baú e pergaminho abrindo (Carta, S07, F13-T04b)', () => {
+  /** O baú de mentira no encaixe: o de verdade é da feature map e só se junta no src/app. */
+  function BlockWithChest(props: NativeStackScreenProps<RootStackParams, 'Block'>) {
+    return (
+      <BlockScreen
+        {...props}
+        renderOpening={({ blockIndex, total, taken, subjectName, onTake }) =>
+          onTake ? (
+            <Text accessibilityRole="button" onPress={onTake}>
+              {`baú ${blockIndex}: ${taken} de ${total}, ${subjectName}`}
+            </Text>
+          ) : (
+            <Text>{`baú atrás do pergaminho: ${taken} de ${total}`}</Text>
+          )
+        }
+      />
+    );
+  }
+
+  async function openChest(services: TestServices) {
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await renderWithServices(
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen
+            name="Block"
+            component={BlockWithChest}
+            initialParams={{ afterBlockId: null }}
+          />
+          <Stack.Screen name="Result" component={ResultScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>,
+      services,
+    );
+    await screen.findByRole('button', { name: 'baú 1: 0 de 5, Química' });
+    return getMock().data.blocks.find((b) => b.index === 1)!;
+  }
+
+  it('o baú vem antes da questão, e o timer só começa quando o pergaminho abre', async () => {
+    let now = NOW;
+    const services = createTestServices({ clock: { now: () => now } });
+    const block = await openChest(services);
+    const q1 = block.questions[0];
+    expect(screen.queryByText(q1.statement)).toBeNull();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'baú 1: 0 de 5, Química' }));
+    expect(screen.getByLabelText('Abrindo o pergaminho')).toBeOnTheScreen();
+    expect(screen.queryByText(q1.statement)).toBeNull();
+
+    now += 20_000; // a animação não gasta o tempo da questão
+    await fireEvent.press(screen.getByRole('button', { name: SKIP }));
+    expect(screen.getByText(q1.statement)).toBeOnTheScreen();
+    expect(
+      screen.getByRole('timer', { name: `Faltam ${q1.timeLimitSec} segundos` }),
+    ).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Abrindo o pergaminho')).toBeNull();
+  });
+
+  it('o próximo pergaminho desenrola com o baú atrás, e o timer dele também espera', async () => {
+    let now = NOW;
+    const services = createTestServices({ clock: { now: () => now } });
+    const block = await openChest(services);
+    await fireEvent.press(screen.getByRole('button', { name: 'baú 1: 0 de 5, Química' }));
+    await fireEvent.press(screen.getByRole('button', { name: SKIP }));
+    const q1 = block.questions[0];
+    const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
+    await answer(right);
+
+    await fireEvent.press(screen.getByRole('button', { name: NEXT }));
+    const q2 = block.questions[1];
+    expect(screen.getByLabelText('Abrindo o pergaminho')).toBeOnTheScreen();
+    expect(screen.getByText('baú atrás do pergaminho: 1 de 5')).toBeOnTheScreen();
+    expect(screen.queryByText(q2.statement)).toBeNull();
+
+    now += 20_000;
+    await fireEvent.press(screen.getByRole('button', { name: SKIP }));
+    expect(screen.getByText(q2.statement)).toBeOnTheScreen();
+    expect(screen.getByText('PERGAMINHO 2 DE 5')).toBeOnTheScreen();
+    expect(
+      screen.getByRole('timer', { name: `Faltam ${q2.timeLimitSec} segundos` }),
+    ).toBeOnTheScreen();
   });
 });

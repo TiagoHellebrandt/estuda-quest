@@ -11,6 +11,7 @@ import {
   CHEST_REVEAL_WAIT,
   createTestServices,
   renderWithServices,
+  takeFirstScroll,
   type TestServices,
 } from '../../test/utils';
 import { PlanScreen } from '@/features/hint/screens/PlanScreen';
@@ -33,6 +34,7 @@ async function openBlock(services: TestServices) {
     services,
   );
   const block = getMock().data.blocks.find((b) => b.index === 1)!;
+  await takeFirstScroll();
   await screen.findByText(block.questions[0].statement, {}, CHEST_REVEAL_WAIT);
   return block;
 }
@@ -113,6 +115,7 @@ describe('Limite do Freemium (R08, S17)', () => {
       expect(await screen.findByText(hint, {}, { timeout: 5000 })).toBeOnTheScreen();
       expect(await screen.findByText(`${i + 1} de 3 dicas hoje`)).toBeOnTheScreen();
       await fireEvent.press(screen.getByRole('button', { name: 'Pegar o próximo pergaminho' }));
+      await fireEvent.press(screen.getByRole('button', { name: 'Pular animação' }));
     }
 
     expect(await screen.findByText('3 de 3 dicas hoje')).toBeOnTheScreen();

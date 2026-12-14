@@ -125,7 +125,14 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     await fireEvent.press(await button(mapText.chest(1, 'next')));
     const block = getMock().data.blocks.find((b) => b.index === 1)!;
     const q1 = block.questions[0];
-    // o baú abre e o pergaminho sobe antes da questão (F09-T03)
+    // o baú abre e o pergaminho sobe antes da questão (F09-T03, F13-T04b)
+    await screen.findByRole('button', { name: 'Abrir o baú' }, CHEST_REVEAL_WAIT);
+    expectEveryActionAccessible(); // a folha do baú fechado
+    await fireEvent.press(await button('Abrir o baú'));
+    expectEveryActionAccessible(); // o baú aberto com os pergaminhos
+    await fireEvent.press(await button('Pegar o pergaminho 1'));
+    expectEveryActionAccessible(); // o pergaminho desenrolando, com "Pular animação"
+    await fireEvent.press(await button('Pular animação'));
     await screen.findByText(q1.statement, {}, CHEST_REVEAL_WAIT);
     expectEveryActionAccessible();
 
