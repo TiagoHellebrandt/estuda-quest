@@ -24,15 +24,17 @@ export function AchievementDetails({ card, onClose }: AchievementDetailsProps) {
     <Sheet visible title={t.names[card.code]} closeLabel={t.sheetCloseA11y} onClose={onClose}>
       <View style={styles.body}>
         <View
+          testID="achievement-sheet-badge"
           style={[
             styles.badge,
-            { backgroundColor: theme.color[unlocked ? look.tone : 'background'] },
+            { backgroundColor: theme.color[unlocked ? look.tone : 'achievementIdleBadge'] },
           ]}
         >
           <GameIcon
+            testID="achievement-sheet-icon"
             name={look.icon}
             size={theme.size.achievementSheetIcon}
-            color="text"
+            color={unlocked ? 'text' : 'achievementIdleIcon'}
             strokeWidth={2.2}
           />
         </View>

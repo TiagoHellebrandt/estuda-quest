@@ -60,6 +60,8 @@ export const palette = {
   'neutro.cinza700': '#3D4B57',
   'neutro.ponto': '#B8C2CC',
   'neutro.cinzaConquista': '#8A96A3',
+  'neutro.cinzaSeloInativo': '#F0F0F0',
+  'neutro.grafiteSeloInativo': '#222222',
   'neutro.brancoCeu': '#FFFFFF',
   'acessivel.azul': '#005C99',
   'acessivel.verde': '#00800F',
@@ -204,6 +206,9 @@ const color = {
   questionsBadge: palette['jogo.menta'],
   // só decorativo (2,7 sobre o fundo): o cadeado e o texto da meta levam o sentido
   achievementLockedIcon: palette['neutro.cinzaConquista'],
+  // selo começado: o grayscale(1) do protótipo sobre o fundo e o ícone marinho
+  achievementIdleBadge: palette['neutro.cinzaSeloInativo'],
+  achievementIdleIcon: palette['neutro.grafiteSeloInativo'],
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.

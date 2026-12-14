@@ -91,13 +91,14 @@ export function AchievementCard({ card, onPress }: AchievementCardProps) {
         style={[
           styles.badge,
           styles.outlined,
-          { backgroundColor: theme.color[unlocked ? look.tone : 'background'] },
+          { backgroundColor: theme.color[unlocked ? look.tone : 'achievementIdleBadge'] },
         ]}
       >
         <GameIcon
+          testID={`achievement-icon-${card.code}`}
           name={look.icon}
           size={theme.size.achievementBadgeIcon}
-          color="text"
+          color={unlocked ? 'text' : 'achievementIdleIcon'}
           strokeWidth={2.3}
         />
       </View>

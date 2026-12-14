@@ -51,10 +51,16 @@ function setSomeProgress() {
 
 // o react-native-svg guarda a cor já processada
 const svgColor = (hex: string) => ({ type: 0, payload: processColor(hex) });
-const iconStroke = (testID: string): unknown =>
-  screen
-    .getByTestId(testID, { includeHiddenElements: true })
-    .findAll((node) => node.props.stroke !== undefined)[0]?.props.stroke;
+type JsonNode = { props: Record<string, unknown>; children: (JsonNode | string)[] | null };
+const nodes = (node: JsonNode | string | null): JsonNode[] =>
+  !node || typeof node === 'string' ? [] : [node, ...(node.children ?? []).flatMap(nodes)];
+// o traço do primeiro caminho dentro do ícone com esse testID
+const iconStroke = (testID: string): unknown => {
+  const tree = screen.toJSON() as JsonNode | JsonNode[] | null;
+  const all = (Array.isArray(tree) ? tree : [tree]).flatMap(nodes);
+  const icon = all.find((node) => node.props.testID === testID) ?? null;
+  return nodes(icon).find((node) => node.props.stroke !== undefined)?.props.stroke;
+};
 
 function flat(testID: string) {
   return StyleSheet.flatten(screen.getByTestId(testID).props.style);
