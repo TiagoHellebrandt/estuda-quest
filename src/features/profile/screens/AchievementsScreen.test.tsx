@@ -167,8 +167,9 @@ describe('Aba Conquistas com progresso, como em Conquistas.dc.html (S11)', () =>
   it('com 7 dias de streak e a conquista ainda não liberada pelo servidor, não diz "Faltam 0"', async () => {
     setSomeProgress();
     const user = getMock().db.findUserByEmail(DEMO_EMAIL)!;
+    // domingo (06/12) não entra no streak
     user.activeDays = new Set(
-      ['06', '07', '08', '09', '10', '11', '12'].map((d) => `2026-12-${d}`),
+      ['05', '07', '08', '09', '10', '11', '12'].map((d) => `2026-12-${d}`),
     );
     await open();
     const streak = await screen.findByRole('button', {
