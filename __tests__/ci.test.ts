@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
-type Step = { run?: string; uses?: string };
+type Step = { run?: string; uses?: string; env?: Record<string, string> };
 type Workflow = {
   on: Record<string, unknown>;
   jobs: Record<string, { steps: Step[] }>;
@@ -36,6 +36,23 @@ describe('CI no GitHub Actions', () => {
     expect(testStep).toBeDefined();
     expect(testStep?.split(' ')).toEqual(expect.arrayContaining(['--ci', '--coverage']));
   });
+
+  // O runner do GitHub tem pouca memória: sem limite, o npm test estourou o heap (exit 134).
+  const testStep = Object.values(workflow.jobs)
+    .flatMap((job) => job.steps)
+    .find((step) => (step.run ?? '').startsWith('npm test'));
+
+  it('limita os workers do Jest no passo de testes', () => {
+    const match = /--maxWorkers[= ](\d+)/.exec(testStep?.run ?? '');
+    expect(match).not.toBeNull();
+    expect(Number(match?.[1])).toBeGreaterThanOrEqual(1);
+    expect(Number(match?.[1])).toBeLessThanOrEqual(2);
+  });
+
+  it('dá memória ao Node no passo de testes (NODE_OPTIONS com --max-old-space-size)', () => {
+    const options = `${testStep?.env?.NODE_OPTIONS ?? ''} ${testStep?.run ?? ''}`;
+    expect(options).toMatch(/--max-old-space-size=\d+/);
+  });
 });
 
 type Thresholds = Record<
@@ -58,5 +75,21 @@ describe('Limite de cobertura no jest.config.js', () => {
     for (const key of ['statements', 'branches', 'functions', 'lines'] as const) {
       expect(domain?.[key]).toBeGreaterThanOrEqual(80);
     }
+  });
+});
+
+describe('Memória dos workers no jest.config.js', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const config = require('../jest.config.js') as {
+    workerIdleMemoryLimit?: string | number;
+    maxWorkers?: string | number;
+  };
+
+  it('define workerIdleMemoryLimit, para reciclar o worker que acumula memória', () => {
+    expect(config.workerIdleMemoryLimit).toBeDefined();
+  });
+
+  it('mantém o maxWorkers local em 50%', () => {
+    expect(config.maxWorkers).toBe('50%');
   });
 });
