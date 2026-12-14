@@ -297,6 +297,7 @@ rodar o app. Nada muda nas regras nem nas telas.
 
 | Tarefa | Teste primeiro | Prioridade |
 | --- | --- | --- |
+| F14-T00 CI verde: o `npm test` do GitHub Actions estoura a memória | O CI limita os workers e a memória do Jest | P0 |
 | F14-T01 README de entrega: etapa atual, tabela requisito → código → teste e "Como demonstrar" | Todo caminho citado na tabela existe | P0 |
 | F14-T02 ADR em dia, em até uma página | Não se aplica | P0 |
 | F14-T03 Cobertura no CI, com limite em `src/domain` | O CI roda com `--coverage` e o limite existe | P0 |

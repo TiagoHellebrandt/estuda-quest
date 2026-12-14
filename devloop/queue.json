@@ -2577,6 +2577,7 @@
         "A 'Etapa atual' diz que o MVP está implementado e testado, e o que ficou de fora (extras), sem prometer o que não existe.",
         "Tabela 'Requisito → onde está → teste': uma linha por item de docs/REQUIREMENTS.md (pontos, streak, missões, ranking, dica ao errar, offline com idempotência, token e refresh, Zod, feature flag, acessibilidade, Error Boundary, skeleton), com o arquivo de src/ e o arquivo de teste reais.",
         "Seção 'Como demonstrar': como rodar (npm ci, npx expo start), a conta de demonstração do mock, o toque longo no título que abre o painel de falhas e o que cada chave mostra (erro 500 depois de gravar, 401 na 3ª resposta, missões inválidas, dica que para, JSON quebrado, sem internet).",
+        "Corrigir no README onde abre o painel de falhas: o toque longo é no título do passo das boas-vindas (WelcomeScreen.tsx), não no título 'Estuda Quest'; conferir no código antes de escrever.",
         "Done when: lint, typecheck, prettier e testes verdes; o teste novo passa e falharia com um caminho inexistente."
       ]
     },
@@ -2603,6 +2604,7 @@
         "Limites conhecidos só com o que é verdade hoje: mock em memória (reabrir zera o progresso), fuso fixo de São Paulo, gabarito no bloco, o que pede build próprio.",
         "Continua com no máximo uma página, com o motivo do Expo.",
         "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
+        "Limites conhecidos também com: o fluxo do Maestro (.maestro/block-flow.yaml) nunca rodou num aparelho; src/api/hintStream.ts importa o mock (plano B registrado); useAnimatedNumber atualiza o número pelo JS, sem medida de 60 fps. Conferir cada um no código antes.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ],
       "passes": true,
@@ -2689,6 +2691,33 @@
         "Parágrafo novo no AI_LOG, em 'Erros do processo': as 5 tarefas (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05) entraram no ramo com teste e código num commit 'wip: <tarefa> - previous work', porque o harness juntava o trabalho anterior ao retomar uma tarefa; o commit vermelho original de cada uma está na tag evidence/<tarefa>-red (e -red-2 onde houve dois); o devloop 0.20.2 passou a refazer cada commit em vez de juntar. Só o que de fato aconteceu.",
         "Não reescrever histórico nem mexer em tags.",
         "Done when: lint, typecheck, prettier e testes verdes; o script roda sem erro e a conferência do item 3 passa."
+      ]
+    },
+    {
+      "id": "F14-T00",
+      "title": "CI verde: o npm test do GitHub Actions estoura a memória (heap out of memory)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F10"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "ci"
+      ],
+      "touches": [
+        ".github/workflows/ci.yml",
+        "jest.config.js",
+        "package.json",
+        "__tests__/ci.test.ts"
+      ],
+      "priority": 1,
+      "notes": "Desde 13/12 22:35 UTC nenhum run do CI passou no devloop/app/main. O run 49261069272 (14/12 10:04 UTC) parou no 'npm test -- --ci' com 'JavaScript heap out of memory' (exit 134); lint e typecheck passaram. jest.config.js tem maxWorkers '50%' sem limite de memória por worker. Sem CI verde não há merge no main.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Teste primeiro (commit vermelho antes): __tests__/ci.test.ts confere que o jest.config.js define workerIdleMemoryLimit e que o passo de testes do .github/workflows/ci.yml limita os workers (--maxWorkers=2 ou parecido) e dá memória ao Node (NODE_OPTIONS=--max-old-space-size=...).",
+        "Ajustar o jest.config.js (workerIdleMemoryLimit, sem baixar o maxWorkers local de quem roda o loop abaixo do que já é) e o ci.yml; nenhum teste é pulado, apagado ou enfraquecido.",
+        "Não mexer em regra do app nem nos testes existentes.",
+        "Done when: lint, typecheck, prettier e testes verdes localmente. Depois do merge, o run do GitHub Actions do devloop/app/main fica verde (a sessão confere com gh run list)."
       ]
     }
   ]
