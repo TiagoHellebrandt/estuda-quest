@@ -56,6 +56,7 @@ export function useFollowList(userId: string | null, list: FollowList) {
   const result = useQuery(followListQuery(http, userId, list));
   return {
     people: result.data?.items ?? [],
+    total: result.data?.total,
     status: statusOf(result.data !== undefined, result.isError, online),
     retry: () => void result.refetch(),
   } as const;

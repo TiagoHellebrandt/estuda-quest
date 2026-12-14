@@ -111,6 +111,8 @@ PARES = [
     # Texto grande (28/900): mínimo 3, também pelo WCAG 1.4.3.
     ("Pontos do bloco no cartão (grande)", "cor.jogo.roxo", "semantico.fundo.cartao", 3.0),
     ("Destaque no roxo (grande)", "cor.jogo.amarelo", "semantico.fundo.festa", 3.0),
+    ("Streak no perfil de outro aluno (grande)", "semantico.texto.streak", "semantico.fundo.cartao", 3.0),
+    ("Pontos no perfil de outro aluno (grande)", "semantico.quest.conquista", "semantico.fundo.cartao", 3.0),
 ]
 
 # Elementos de interface: mínimo 3 (WCAG 1.4.11).

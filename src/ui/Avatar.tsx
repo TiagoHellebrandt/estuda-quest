@@ -20,6 +20,11 @@ export type AvatarProps = CharacterLook & {
   round?: boolean;
   /** Contorno preto de 2 no círculo, como na minha linha do ranking. */
   outlined?: boolean;
+  /**
+   * Com `round`, o personagem da largura do círculo, 4 abaixo do topo, como nas linhas de aluno
+   * de Pesquisar.dc.html (48 dentro de 48), no lugar do corte maior do ranking.
+   */
+  fill?: boolean;
 };
 
 // O personagem em pixel art do protótipo numa caixa quadrada, para as telas que já reservam
@@ -32,11 +37,13 @@ export function Avatar({
   coverEyes = false,
   round = false,
   outlined = false,
+  fill = false,
   ...look
 }: AvatarProps) {
   const styles = useStyles();
   if (round) {
-    const width = size * ROUND_SCALE;
+    const crop = fill ? FILL : ROUND;
+    const width = size * crop.scale;
     return (
       <View
         accessible
@@ -44,7 +51,7 @@ export function Avatar({
         accessibilityLabel={accessibilityLabel}
         style={[styles.round, outlined && styles.outlined, { width: size, height: size }]}
       >
-        <View style={{ marginLeft: -size * ROUND_LEFT, marginTop: size * ROUND_TOP }}>
+        <View style={{ marginLeft: -size * crop.left, marginTop: size * crop.top }}>
           <PixelCharacter look={look} facing={facing} coverEyes={coverEyes} width={width} />
         </View>
       </View>
@@ -68,10 +75,10 @@ export function Avatar({
   );
 }
 
-// 48 / 40, 4 / 40 e 3 / 40 do protótipo
-const ROUND_SCALE = 1.2;
-const ROUND_LEFT = 0.1;
-const ROUND_TOP = 0.075;
+// 48 / 40, 4 / 40 e 3 / 40 do protótipo do ranking
+const ROUND = { scale: 1.2, left: 0.1, top: 0.075 };
+// 48 / 48, 0 e 4 / 48 das linhas de aluno
+const FILL = { scale: 1, left: 0, top: 4 / 48 };
 
 const useStyles = makeStyles((t) => ({
   frame: { alignItems: 'center', justifyContent: 'center' },

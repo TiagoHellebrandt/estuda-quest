@@ -1,23 +1,36 @@
 import { Pressable, View } from 'react-native';
 
-import { socialText } from '../../../content/pt-BR.extras';
-import { makeStyles } from '../../../theme/makeStyles';
-import { Avatar } from '../../../ui/Avatar';
-import { Text } from '../../../ui/Text';
+import { socialText } from '@/content/pt-BR.extras';
+import { makeStyles } from '@/theme';
+import { Avatar, Text } from '@/ui';
+
 import type { StudentSummary } from '../types';
 import { FollowButton } from './FollowButton';
 
 type Props = {
   student: StudentSummary;
+  /** A segunda linha: "Nível 12" ou "Nível 12 · segue você". */
+  detail: string;
   onOpen: (id: string) => void;
+  /** Sem isso, a linha fica sem o botão (o próprio aluno). */
   onToggleFollow?: (id: string, follow: boolean) => void;
+  followBack?: boolean;
+  last?: boolean;
 };
 
-// Linha de aluno: o toque no nome abre o perfil; o botão ao lado segue ou deixa de seguir.
-export function StudentRow({ student, onOpen, onToggleFollow }: Props) {
+// Linha de aluno (Pesquisar.dc.html): o toque no nome abre o perfil; a pílula ao lado segue ou
+// deixa de seguir.
+export function StudentRow({
+  student,
+  detail,
+  onOpen,
+  onToggleFollow,
+  followBack = false,
+  last = false,
+}: Props) {
   const styles = useStyles();
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, last ? null : styles.divider]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={socialText.openProfile(student)}
@@ -26,13 +39,17 @@ export function StudentRow({ student, onOpen, onToggleFollow }: Props) {
       >
         <Avatar
           {...student.avatar}
+          round
+          fill
           size={48}
           accessibilityLabel={socialText.characterOf(student.displayName)}
         />
         <View style={styles.names}>
-          <Text variant="bodyStrong">{student.displayName}</Text>
-          <Text variant="caption" color="textSecondary">
-            {socialText.level(student.level)}
+          <Text variant="itemTitle" numberOfLines={1}>
+            {student.displayName}
+          </Text>
+          <Text variant="fine" color="textSecondary">
+            {detail}
           </Text>
         </View>
       </Pressable>
@@ -40,6 +57,7 @@ export function StudentRow({ student, onOpen, onToggleFollow }: Props) {
         <FollowButton
           name={student.displayName}
           following={student.following}
+          followBack={followBack}
           onToggle={(follow) => onToggleFollow(student.id, follow)}
         />
       ) : null}
@@ -52,17 +70,17 @@ const useStyles = makeStyles((t) => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: t.space[12],
-    padding: t.space[12],
-    backgroundColor: t.color.surface,
-    borderRadius: t.radius.card,
-    boxShadow: t.shadow.card,
+    paddingVertical: t.size.studentRowPaddingV,
+    paddingHorizontal: t.space[12],
   },
+  divider: { borderBottomWidth: t.size.cardBorder, borderBottomColor: t.color.rowDivider },
   who: {
     flex: 1,
+    minWidth: t.touchTarget,
     flexDirection: 'row',
     alignItems: 'center',
     gap: t.space[12],
     minHeight: t.touchTarget,
   },
-  names: { flex: 1 },
+  names: { flex: 1, minWidth: 0 },
 }));

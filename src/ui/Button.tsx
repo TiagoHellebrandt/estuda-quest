@@ -30,7 +30,12 @@ export type ButtonVariant =
   | 'onSky'
   | 'result'
   | 'outlineLight'
-  | 'formOutline';
+  | 'formOutline'
+  | 'follow'
+  | 'following'
+  | 'example'
+  | 'followGame'
+  | 'followingGame';
 
 export type ButtonProps = {
   label: string;
@@ -73,6 +78,11 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   result: 'text',
   outlineLight: 'onCelebration',
   formOutline: 'text',
+  follow: 'onPrimary',
+  following: 'text',
+  example: 'text',
+  followGame: 'onPrimary',
+  followingGame: 'text',
 };
 
 // Os botões da dica usam o texto do protótipo (15 e 14 em negrito), não o de 16.
@@ -90,6 +100,12 @@ const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
   result: 'resultButton',
   outlineLight: 'priceNote',
   formOutline: 'leadStrong',
+  // a linha de aluno (.fol, 14/700), os exemplos da busca (13/600) e o Seguir do perfil (17/800)
+  follow: 'label',
+  following: 'label',
+  example: 'fineSemi',
+  followGame: 'levelUpButton',
+  followingGame: 'levelUpButton',
 };
 
 // Os links sublinhados do protótipo Entrar (.bl).
@@ -275,6 +291,51 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: 'transparent',
     borderColor: t.color.onCelebration,
     borderWidth: t.size.sealBorder,
+  },
+  // Seguir e Seguindo da linha de aluno (Pesquisar.dc.html, .fol): pílula com contorno de 2;
+  // 40 no protótipo, 48 pelo toque com hitHeight
+  follow: {
+    minWidth: t.size.followMinWidth,
+    borderRadius: t.radius.pill,
+    paddingHorizontal: t.space[12] + t.space[4] / 2,
+    backgroundColor: t.color.primary,
+    borderColor: t.color.primary,
+    borderWidth: t.size.fieldBorder,
+  },
+  following: {
+    minWidth: t.size.followMinWidth,
+    borderRadius: t.radius.pill,
+    paddingHorizontal: t.space[12] + t.space[4] / 2,
+    backgroundColor: t.color.surface,
+    borderColor: t.color.text,
+    borderWidth: t.size.fieldBorder,
+  },
+  // os exemplos da busca (bia, @enzo, xyz): pílula branca com contorno de 1; 36 no protótipo
+  example: {
+    borderRadius: t.radius.pill,
+    paddingHorizontal: t.space[12],
+    backgroundColor: t.color.surface,
+    borderColor: t.color.border,
+    borderWidth: t.size.cardBorder,
+  },
+  // Seguir do perfil de outro aluno (PerfilAluno.dc.html): 52, raio 14, contorno e sombra dura
+  followGame: {
+    alignSelf: 'stretch',
+    minHeight: t.size.tallButton,
+    borderRadius: t.radius.alternative,
+    backgroundColor: t.color.primary,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+  },
+  followingGame: {
+    alignSelf: 'stretch',
+    minHeight: t.size.tallButton,
+    borderRadius: t.radius.alternative,
+    backgroundColor: t.color.surface,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
   },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },

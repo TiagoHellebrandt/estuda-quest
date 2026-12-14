@@ -32,6 +32,7 @@ export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { ProgressRing, type ProgressRingProps } from './ProgressRing';
 export { Screen, type ScreenProps } from './Screen';
 export { ScreenState, type ScreenStateProps, type ScreenStatus } from './ScreenState';
+export { SegmentedTabs, type SegmentedTab, type SegmentedTabsProps } from './SegmentedTabs';
 export { Sheet, type SheetProps } from './Sheet';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { SkyScene, type SkyCloud, type SkySceneProps } from './SkyScene';

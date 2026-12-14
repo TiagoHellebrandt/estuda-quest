@@ -24,9 +24,10 @@ export type TextFieldProps = {
   trailing?: ReactNode;
   /**
    * 'form': o campo dos protótipos de conta (Entrar.dc.html): 52 de altura, contorno de 2, rótulo
-   * de 14 e o anel azul claro com o campo em foco.
+   * de 14 e o anel azul claro com o campo em foco. 'search': o mesmo campo com a lupa dentro e o
+   * rótulo só para o leitor de tela (Pesquisar.dc.html).
    */
-  variant?: 'app' | 'form';
+  variant?: 'app' | 'form' | 'search';
   onFocus?: () => void;
   onBlur?: () => void;
   autoCapitalize?: TextInputProps['autoCapitalize'];
@@ -57,7 +58,8 @@ export function TextField({
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const [shown, setShown] = useState(false);
-  const form = variant === 'form';
+  const search = variant === 'search';
+  const form = variant === 'form' || search;
   const eye =
     secure && reveal ? (
       <Pressable
@@ -77,8 +79,13 @@ export function TextField({
   const inside = trailing ?? eye;
   return (
     <View style={[styles.root, form && styles.formRoot]}>
-      <Text variant={form ? 'label' : 'bodyStrong'}>{label}</Text>
+      {search ? null : <Text variant={form ? 'label' : 'bodyStrong'}>{label}</Text>}
       <View style={styles.box}>
+        {search ? (
+          <View style={styles.leading} pointerEvents="none">
+            <GameIcon name="search" size={22} color="textSecondary" strokeWidth={2.1} />
+          </View>
+        ) : null}
         <TextInput
           {...input}
           onFocus={() => {
@@ -100,6 +107,7 @@ export function TextField({
             styles.input,
             form && styles.formInput,
             form && focused && styles.formFocus,
+            search && styles.searchInput,
             inside ? styles.withTrailing : null,
             error ? styles.inputError : null,
           ]}
@@ -160,6 +168,13 @@ const useStyles = makeStyles((t) => ({
     boxShadow: `0px 0px 0px 3px ${t.color.selected}`,
   },
   withTrailing: { paddingRight: t.size.loginFieldEye },
+  searchInput: { paddingLeft: t.size.searchIndent },
+  leading: {
+    position: 'absolute',
+    left: t.size.searchIconInset,
+    top: t.size.searchIconInset,
+    zIndex: 1,
+  },
   trailing: { position: 'absolute', right: t.space[4] },
   eye: {
     width: t.touchTarget,

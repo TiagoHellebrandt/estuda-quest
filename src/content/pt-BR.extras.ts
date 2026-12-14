@@ -141,20 +141,28 @@ export const accountText = {
 };
 
 const ACHIEVEMENT_NAME = {
-  FIRST_PERFECT_BLOCK: 'Bloco perfeito',
+  FIRST_PERFECT_BLOCK: 'Primeiro bloco perfeito',
   STREAK_7: '7 dias de streak',
   QUESTIONS_100: '100 questões',
 } as const;
 
+// S18 a S20, com os textos de Pesquisar, PesquisarVazio, PerfilAluno, Seguindo e SeguindoVazio.
 export const socialText = {
   searchTitle: 'Pesquisar alunos',
   profileTitle: 'Perfil',
   followsTitle: 'Seguidores e seguindo',
-  searchLabel: 'Apelido do aluno',
-  searchHint: 'Digite um apelido para achar outros alunos.',
+  myFollowsTitle: 'Seus amigos',
+  searchLabel: 'Nome ou apelido',
+  searchPlaceholder: 'Nome ou @apelido',
+  searchHint: 'Digite um nome ou @apelido para achar outros alunos.',
+  examplesLabel: 'Exemplos:',
+  examples: ['bia', '@enzo', 'xyz'],
+  searchExample: (example: string) => `Buscar ${example}`,
+  resultsCount: (n: number) => (n === 1 ? '1 aluno' : `${n} alunos`),
   searching: 'Buscando alunos',
-  noResults: 'Nenhum aluno com esse apelido',
-  noResultsHint: 'Confira como se escreve ou tente outro apelido.',
+  noResults: (query: string) => `Ninguém com “${query}”`,
+  noResultsHint: 'Confira o apelido ou procure pelo nome.',
+  visibleNote: 'Só aparece aqui quem deixou o perfil visível nas configurações.',
   errorTitle: 'Não deu para buscar',
   errorHint: 'Tente de novo em instantes.',
   offlineTitle: 'Sem internet',
@@ -171,22 +179,47 @@ export const socialText = {
     `${s.displayName}, nível ${s.level}. Abrir perfil`,
   characterOf: (name: string) => `Personagem de ${name}`,
   level: (level: number) => `Nível ${level}`,
+  followsYou: 'segue você',
+  rowDetail: (level: number, followsYou: boolean) =>
+    followsYou ? `Nível ${level} · segue você` : `Nível ${level}`,
+  streakDays: (n: number) => (n === 1 ? '1 dia' : `${n} dias`),
+  streakLabel: 'Streak',
+  rankPosition: (position: number) => `${position}º`,
+  noRank: '—',
+  noRankA11y: 'Fora do ranking da semana',
+  rankA11y: (position: number) => `${position}º lugar no ranking da semana`,
+  rankLabel: 'No ranking',
+  weekPointsLabel: 'Pontos na semana',
   weekPoints: (formatted: string) => `${formatted} pontos na semana`,
   achievementName: (code: keyof typeof ACHIEVEMENT_NAME) => ACHIEVEMENT_NAME[code],
   achievement: (code: keyof typeof ACHIEVEMENT_NAME, unlocked: boolean) =>
     `${ACHIEVEMENT_NAME[code]}, ${unlocked ? 'conquistada' : 'ainda não conquistada'}`,
-  achievementsTitle: 'Selos',
+  achievementsTitle: 'Conquistas',
+  privacyNote:
+    'Aqui aparecem só o personagem, o nível, o streak, as conquistas e a posição. Respostas, erros, e-mail e escola ficam privados.',
   followButton: 'Seguir',
   followingButton: 'Seguindo',
+  followBackButton: 'Seguir de volta',
   follow: (name: string) => `Seguir ${name}`,
   unfollow: (name: string) => `Deixar de seguir ${name}`,
   followersCount: (n: number) => `${n} ${n === 1 ? 'seguidor' : 'seguidores'}`,
   followingCount: (n: number) => `Seguindo ${n}`,
+  followersWord: (n: number) => (n === 1 ? 'seguidor' : 'seguidores'),
+  followingWord: 'seguindo',
   followersTab: 'Seguidores',
   followingTab: 'Seguindo',
+  tabWithCount: (label: string, n?: number) => (n === undefined ? label : `${label} · ${n}`),
+  followersIntro: 'Quem segue você. Toque em Seguir de volta para seguir também.',
   noFollowers: 'Ninguém segue ainda',
   noFollowing: 'Ainda não segue ninguém',
   noFollowsHint: 'Pesquise alunos pelo apelido para seguir.',
+  myNoFollowing: 'Você ainda não segue ninguém',
+  myNoFollowingHint:
+    'Busque seus colegas pelo nome ou @apelido. Quem você segue aparece aqui com o nível e o streak.',
+  myNoFollowers: 'Ninguém segue você ainda',
+  myNoFollowersHint: 'Quando alguém seguir você, aparece aqui. Siga seus colegas para começar.',
+  myNoFollowersNote: 'Ninguém segue você ainda. Quando seguirem, aparece em Seguidores.',
+  findClassmates: 'Buscar colegas',
 };
 
 export const settingsText = {

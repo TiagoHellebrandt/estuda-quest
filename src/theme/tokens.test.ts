@@ -119,6 +119,8 @@ describe('tokens', () => {
       achievementLockedIcon: 'semantico.icone.conquistaBloqueada',
       achievementIdleBadge: 'semantico.fundo.seloInativo',
       achievementIdleIcon: 'semantico.icone.seloInativo',
+      streakText: 'semantico.texto.streak',
+      emptyIcon: 'semantico.icone.vazio',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -241,6 +243,21 @@ describe('tokens', () => {
       outfitPixel: 'medida.pixelRoupa',
       tallButton: 'medida.botaoAlto',
       narrowText: 'medida.textoEstreito',
+      followHeight: 'medida.seguirAltura',
+      followMinWidth: 'medida.seguirLargura',
+      exampleHeight: 'medida.exemploAltura',
+      searchIconInset: 'medida.buscaIconeRecuo',
+      searchIndent: 'medida.buscaTextoRecuo',
+      studentRowPaddingV: 'medida.linhaAlunoVertical',
+      emptySearchIcon: 'medida.buscaVaziaIcone',
+      profileStageWidth: 'medida.palcoPerfilLargura',
+      profileStageHeight: 'medida.palcoPerfilAltura',
+      profileShadowHeight: 'medida.sombraPerfilAltura',
+      profileShadowInset: 'medida.sombraPerfilRecuo',
+      profileCountsGap: 'medida.contadoresGap',
+      noteIcon: 'medida.notaIcone',
+      emptyCircle: 'medida.vazioCirculo',
+      emptyCircleIcon: 'medida.vazioCirculoIcone',
       stepDot: 'medida.passo',
       countWidth: 'medida.contagemLargura',
       panelPaddingV: 'medida.cartaoRecuo',
@@ -539,6 +556,7 @@ describe('tokens', () => {
       fieldNoteBold: 'notaCampoNegrito',
       lead: 'chamada',
       leadStrong: 'chamadaForte',
+      profileName: 'nomePerfil',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

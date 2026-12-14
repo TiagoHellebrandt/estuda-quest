@@ -22,6 +22,7 @@ export type StudentSummary = {
 
 export type PublicProfile = StudentSummary & {
   weekPoints: number;
+  streakCurrent: number;
   achievements: readonly AchievementCode[];
   followers: number;
   followingCount: number;

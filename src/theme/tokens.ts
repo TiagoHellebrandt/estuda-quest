@@ -212,6 +212,9 @@ const color = {
   // selo começado: o grayscale(1) do protótipo sobre o fundo e o ícone marinho
   achievementIdleBadge: palette['neutro.cinzaSeloInativo'],
   achievementIdleIcon: palette['neutro.grafiteSeloInativo'],
+  // perfil de outro aluno e busca (F13-T12b)
+  streakText: palette['marca.laranja'], // 3,52 no branco: texto grande
+  emptyIcon: palette['neutro.ponto'], // só decorativo: o texto ao lado leva o sentido
   // Ranking com pontos (protótipo): o cabeçalho roxo e o que fica por cima dele
   onCelebrationButton: 'rgba(255, 255, 255, 0.18)', // neutro.brancoBotaoRoxo
   onCelebrationPanel: 'rgba(255, 255, 255, 0.16)', // neutro.brancoPainelRoxo
@@ -549,6 +552,7 @@ const typography = {
   fieldNoteBold: textStyle(13, 700, 1.21),
   lead: textStyle(15, 400, 1.5),
   leadStrong: textStyle(15, 700, 1.21),
+  profileName: textStyle(24, 900, 1.21),
 } as const;
 
 export const tokens = {
@@ -839,6 +843,21 @@ export const tokens = {
     ruleIcon: 20,
     rulesTop: 10,
     narrowText: 300,
+    followHeight: 40,
+    followMinWidth: 96,
+    exampleHeight: 36,
+    searchIconInset: 14,
+    searchIndent: 46,
+    studentRowPaddingV: 10,
+    emptySearchIcon: 40,
+    profileStageWidth: 160,
+    profileStageHeight: 176,
+    profileShadowHeight: 12,
+    profileShadowInset: 24,
+    profileCountsGap: 18,
+    noteIcon: 18,
+    emptyCircle: 120,
+    emptyCircleIcon: 56,
     gameIcon: 56,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android

@@ -242,4 +242,53 @@ export const RECIPES = {
       { wait: 'Seu plano: Freemium' },
     ],
   },
+  search: {
+    prototype: 'PesquisarVazio',
+    // a lupa do Ranking abre a busca; o apelido do protótipo não existe no mock: "0 alunos"
+    steps: [
+      ...toMap,
+      { tap: 'Ranking' },
+      { wait: 'Topo da semana' },
+      { tap: 'Pesquisar alunos' },
+      { fill: ['Nome ou apelido', 'joaozinho.ifmt'] },
+      { pause: 1500 },
+    ],
+  },
+  // a busca com resultados; o protótipo mostra sugestões sem texto, que a API não tem
+  'search-list': {
+    prototype: 'Pesquisar',
+    steps: [
+      ...toMap,
+      { tap: 'Ranking' },
+      { wait: 'Topo da semana' },
+      { tap: 'Pesquisar alunos' },
+      { fill: ['Nome ou apelido', 'a'] },
+      { wait: 'Seguir ' },
+      { pause: 800 },
+    ],
+  },
+  // o perfil de outro aluno, aberto pela busca (o mock não tem a Bia do protótipo)
+  student: {
+    prototype: 'PerfilAluno',
+    steps: [
+      ...toMap,
+      { tap: 'Ranking' },
+      { wait: 'Topo da semana' },
+      { tap: 'Pesquisar alunos' },
+      { fill: ['Nome ou apelido', 'ana'] },
+      { tap: 'Ana ' },
+      { wait: 'Primeiro bloco perfeito' },
+      { pause: 800 },
+    ],
+  },
+  // as minhas listas, ainda vazias, abertas pelo Seguindo do Perfil
+  friends: {
+    prototype: 'SeguindoVazio',
+    steps: [
+      ...toMap,
+      { tap: 'Perfil' },
+      { tap: 'Ver os 0 alunos que você segue' },
+      { pause: 1500 },
+    ],
+  },
 };
