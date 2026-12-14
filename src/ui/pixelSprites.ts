@@ -27,3 +27,12 @@ export const STAR_ROWS = [
   '.oYo.oYo.',
   '.oo...oo.',
 ] as const;
+
+/** A nuvem de chuva do Streak perdido, 12 × 5 (StreakPerdido.dc.html). Q = contorno claro, Z = nuvem. */
+export const CLOUD_ROWS = [
+  '...QQQQ.....',
+  '.QQZZZZQQQQ.',
+  'QZZZZZZZZZZQ',
+  'QZZZZZZZZZZQ',
+  '.QQQQQQQQQQ.',
+] as const;

@@ -22,6 +22,7 @@ export type ButtonVariant =
   | 'hintSoft'
   | 'stop'
   | 'levelUp'
+  | 'streak'
   | 'outlineOnDark';
 
 export type ButtonProps = {
@@ -51,6 +52,7 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   hintSoft: 'text',
   stop: 'text',
   levelUp: 'text',
+  streak: 'onWarning',
   outlineOnDark: 'onDark',
 };
 
@@ -60,6 +62,7 @@ const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
   hintSoft: 'label',
   stop: 'label',
   levelUp: 'levelUpButton',
+  streak: 'levelUpButton',
   outlineOnDark: 'rowTitle',
 };
 
@@ -180,6 +183,14 @@ const useStyles = makeStyles((t) => ({
   // "Vestir agora" (SubiuNivel.dc.html): lima de 54 com o contorno e a sombra dura do jogo
   levelUp: {
     backgroundColor: t.color.xp,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+    minHeight: t.size.levelUpButton,
+  },
+  // "Começar um novo streak hoje" (StreakPerdido.dc.html): laranja do streak com contorno de jogo
+  streak: {
+    backgroundColor: t.color.streak,
     borderColor: t.color.gameOutline,
     borderWidth: t.size.gameBorder,
     boxShadow: t.shadow.game,

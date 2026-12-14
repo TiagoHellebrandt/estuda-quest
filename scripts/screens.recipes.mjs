@@ -9,10 +9,11 @@
 // - { wait: 'label' }         espera o elemento aparecer;
 // - { gone: 'label' }         espera o elemento sumir;
 // - { pause: 500 }            espera um tempo fixo, em ms (animação);
-// - { xp: 1400 }              muda o XP do aluno de demonstração no mock (só em desenvolvimento).
+// - { xp: 1400 }              muda o XP do aluno de demonstração no mock (só em desenvolvimento);
+// - { streak: 'lit' }         põe o aluno no streak do Perfil ('lit') ou no streak perdido ('lost').
 
 /** Tipos de passo que o scripts/screens.mjs sabe rodar. */
-export const STEP_KINDS = ['login', 'tap', 'fill', 'wait', 'gone', 'pause', 'xp'];
+export const STEP_KINDS = ['login', 'tap', 'fill', 'wait', 'gone', 'pause', 'xp', 'streak'];
 
 const login = { login: true };
 
@@ -125,6 +126,22 @@ export const RECIPES = {
   profile: {
     prototype: 'PerfilNovo',
     steps: [...toMap, { tap: 'Perfil' }, { wait: 'Abrir as configurações' }],
+  },
+  // S15 com o streak aceso e a semana (sexta, 6 dias, hoje contado), como no Perfil.dc.html
+  'profile-streak': {
+    prototype: 'Perfil',
+    steps: [{ streak: 'lit' }, ...toMap, { tap: 'Perfil' }, { wait: 'Semana atual' }],
+  },
+  // S16: o streak voltou a zero depois de o aluno já ter respondido; a cena abre com o Perfil
+  'streak-lost': {
+    prototype: 'StreakPerdido',
+    steps: [
+      { streak: 'lost' },
+      ...toMap,
+      { tap: 'Perfil' },
+      { wait: 'Começar um novo streak hoje' },
+      { pause: 500 },
+    ],
   },
   // S13: o aluno entra num nível e o servidor confirma o seguinte; abrir o Perfil busca o /me de novo.
   // XP total: nível 4 = 900, 5 = 1400 (faltam 600 para o 6, como no protótipo), 8 = 3500, 9 = 4400.

@@ -10,6 +10,7 @@ import {
   composeSprite,
   nextWalkFrame,
   outfitLook,
+  withSadFace,
   type CharacterLook,
   type Facing,
   type WalkFrame,
@@ -25,6 +26,8 @@ export type PixelCharacterProps = {
   /** Largura em dp; a altura segue o sprite de 16 × 22. */
   width?: number;
   coverEyes?: boolean;
+  /** O rosto triste do Streak perdido (StreakPerdido.dc.html); só de frente e parado. */
+  sad?: boolean;
   /** Sem label, quem chama (como o Avatar) carrega o label do personagem. */
   accessibilityLabel?: string;
 };
@@ -57,6 +60,7 @@ export function PixelCharacter({
   walking = false,
   width = 48,
   coverEyes = false,
+  sad = false,
   accessibilityLabel,
 }: PixelCharacterProps) {
   const theme = useTheme();
@@ -87,8 +91,9 @@ export function PixelCharacter({
       { skinTone, hairStyle, hairColor, bottom, equippedItemIds },
       false,
     );
-    return runsOf(composeSprite(facing, frame, layers));
-  }, [facing, frame, skinTone, hairStyle, hairColor, bottom, equippedItemIds]);
+    const rows = composeSprite(facing, frame, layers);
+    return runsOf(sad && facing === 'down' && frame === 0 ? withSadFace(rows) : rows);
+  }, [facing, frame, sad, skinTone, hairStyle, hairColor, bottom, equippedItemIds]);
 
   // As mãos que tapam os olhos (Entrar.dc.html): só de frente, uma de cada lado.
   const hands = coverEyes && facing === 'down' ? LAYERS.maos.down : undefined;
@@ -106,7 +111,7 @@ export function PixelCharacter({
 
   return (
     <View
-      testID={`character-${facing}-${frame}`}
+      testID={sad ? 'character-sad' : `character-${facing}-${frame}`}
       accessible={accessibilityLabel !== undefined}
       accessibilityRole={accessibilityLabel !== undefined ? 'image' : undefined}
       accessibilityLabel={accessibilityLabel}

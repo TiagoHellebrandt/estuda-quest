@@ -1,4 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
@@ -10,6 +11,7 @@ import { Button, Screen, ScreenState } from '@/ui';
 import { ProfileAchievements } from '../components/ProfileAchievements';
 import { ProfileHeader } from '../components/ProfileHeader';
 import { ProfileSkeleton } from '../components/ProfileSkeleton';
+import { StreakLostScene } from '../components/StreakLostScene';
 import { StreakSummary } from '../components/StreakSummary';
 import { Wardrobe } from '../components/Wardrobe';
 import { useFollowCounts } from '../hooks/useFollowCounts';
@@ -19,7 +21,7 @@ type Props = NativeStackScreenProps<RootStackParams, 'Profile'>;
 
 /**
  * S15 Perfil, como em PerfilNovo.dc.html e Perfil.dc.html: o topo azul com o personagem, o streak
- * (e o streak perdido, S16), o primeiro baú do aluno novo, as conquistas (R04) e o guarda-roupa
+ * com a semana (e o streak perdido, S16, em tela cheia como StreakPerdido.dc.html), o primeiro baú do aluno novo, as conquistas (R04) e o guarda-roupa
  * (R15). Tudo do GET /me; os seguidores, das listas do servidor.
  */
 export function ProfileScreen({ navigation }: Props) {
@@ -28,6 +30,8 @@ export function ProfileScreen({ navigation }: Props) {
   const follows = useFollowCounts();
   const online = useOnline();
   const data = profile.data;
+  // S16: a cena abre uma vez quando o perfil mostra o streak perdido; fechada, fica o cartão
+  const [lostClosed, setLostClosed] = useState(false);
   const status = data ? 'ready' : profile.isError ? 'error' : 'loading';
 
   return (
@@ -56,6 +60,7 @@ export function ProfileScreen({ navigation }: Props) {
               <StreakSummary
                 current={data.streak.current}
                 view={data.streak.view}
+                week={data.streak.week}
                 multiplier={data.streak.multiplier}
                 online={online}
                 onRestart={() => navigation.navigate('Block', { afterBlockId: null })}
@@ -80,6 +85,16 @@ export function ProfileScreen({ navigation }: Props) {
                 today={data.today}
               />
               <Wardrobe outfits={data.outfits} />
+              <StreakLostScene
+                visible={data.streak.view === 'lost' && !lostClosed}
+                avatar={data.avatar}
+                fireBadgeDays={data.streak.fireBadgeDays}
+                onClose={() => setLostClosed(true)}
+                onStart={() => {
+                  setLostClosed(true);
+                  navigation.navigate('Map');
+                }}
+              />
             </>
           ) : null}
         </ScreenState>

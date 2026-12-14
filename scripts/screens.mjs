@@ -134,6 +134,13 @@ async function runStep(page, step, account) {
       });
       await page.evaluate((xp) => globalThis.estudaDemoXp(xp), value);
       return;
+    case 'streak':
+      // mock/native.ts: põe o aluno de demonstração no streak dos protótipos (só em desenvolvimento)
+      await page.waitForFunction(() => typeof globalThis.estudaDemoStreak === 'function', null, {
+        timeout: BUNDLE_TIMEOUT_MS,
+      });
+      await page.evaluate((preset) => globalThis.estudaDemoStreak(preset), value);
+      return;
     default:
       throw new Error(`passo desconhecido: ${kind}`);
   }

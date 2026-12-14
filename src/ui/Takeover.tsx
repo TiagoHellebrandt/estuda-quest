@@ -10,13 +10,15 @@ export type TakeoverProps = {
   /** O voltar do Android fecha como o botão de sair da tela. */
   onRequestClose: () => void;
   children: ReactNode;
+  /** dark: o marinho do Subiu de nível. rain: o céu fechado do Streak perdido. */
+  tone?: 'dark' | 'rain';
 };
 
 /**
- * Tela cheia marinha por cima de tudo, como o Subiu de nível (SubiuNivel.dc.html). Entra com
+ * Tela cheia por cima de tudo, como o Subiu de nível (SubiuNivel.dc.html) e o Streak perdido. Entra com
  * fade; com "reduzir movimento", aparece direto.
  */
-export function Takeover({ visible, onRequestClose, children }: TakeoverProps) {
+export function Takeover({ visible, onRequestClose, children, tone = 'dark' }: TakeoverProps) {
   const styles = useStyles();
   const reduceMotion = useReduceMotion();
   const insets = useSafeAreaInsets();
@@ -30,7 +32,11 @@ export function Takeover({ visible, onRequestClose, children }: TakeoverProps) {
     >
       <View
         accessibilityViewIsModal
-        style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}
+        style={[
+          styles.root,
+          tone === 'rain' && styles.rain,
+          { paddingTop: insets.top, paddingBottom: insets.bottom },
+        ]}
       >
         {children}
       </View>
@@ -40,4 +46,5 @@ export function Takeover({ visible, onRequestClose, children }: TakeoverProps) {
 
 const useStyles = makeStyles((t) => ({
   root: { flex: 1, backgroundColor: t.color.dark, overflow: 'hidden' },
+  rain: { backgroundColor: t.lostScene.sky },
 }));

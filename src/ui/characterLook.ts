@@ -5,6 +5,7 @@ import {
   BODY,
   CHARACTER_LAYERS,
   LAYERS,
+  SAD_FACE,
   WALK_LIFT,
   type CharacterLayer,
   type SpriteDirection,
@@ -151,4 +152,18 @@ export function characterColors(
     t: palette.lens,
     F: palette.scarf,
   };
+}
+
+// Só o rosto muda: cabelo, óculos e roupa por cima ficam como estão.
+const FACE_CHARS = new Set(['s', 'w', 'e', 'k', 'm']);
+
+/** O sprite de frente com o rosto triste do Streak perdido por cima do rosto. */
+export function withSadFace(rows: readonly string[]): string[] {
+  return rows.map((row, y) => {
+    const face = SAD_FACE.rows[y - SAD_FACE.fromRow];
+    if (!face) return row;
+    return [...row]
+      .map((char, x) => (face[x] !== '.' && FACE_CHARS.has(char) ? face[x]! : char))
+      .join('');
+  });
 }

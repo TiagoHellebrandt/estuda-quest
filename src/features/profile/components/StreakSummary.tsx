@@ -2,12 +2,17 @@ import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
 import type { StreakView } from '@/domain/streakView';
+import type { WeekDay } from '@/domain/streakWeek';
 import { makeStyles, useTheme } from '@/theme';
 import { Button, Card, DROP_ROWS, Flame, PixelArt, Text } from '@/ui';
+
+import { StreakWeek } from './StreakWeek';
 
 export type StreakSummaryProps = {
   current: number;
   view: StreakView;
+  /** A semana atual (S T Q Q S S D), só com o streak aceso. */
+  week: WeekDay[];
   /** O streak vale o ×1,2 nos pontos agora (activeForMultiplier do servidor). */
   multiplier: boolean;
   online: boolean;
@@ -21,11 +26,12 @@ const STATUS: Record<'counted' | 'pending', string> = {
 
 /**
  * O streak no perfil. Zerado: a gota apagada e "0 dias de streak" (PerfilNovo.dc.html). Aceso:
- * o fogo e os dias em número grande (Perfil.dc.html). Perdido (S16): avisa e leva a um bloco.
+ * o fogo, os dias em número grande e a semana (Perfil.dc.html). Perdido (S16): avisa e leva a um bloco.
  */
 export function StreakSummary({
   current,
   view,
+  week,
   multiplier,
   online,
   onRestart,
@@ -54,6 +60,10 @@ export function StreakSummary({
             </Text>
           </View>
         </View>
+        <StreakWeek week={week} />
+        <Text variant="wardrobeNote" color="textSecondary" style={styles.rule}>
+          {texts.streak.week.rule}
+        </Text>
         {offline}
       </Card>
     );
@@ -95,6 +105,7 @@ const useStyles = makeStyles((t) => ({
   lit: { gap: t.space[8] },
   row: { flexDirection: 'row', alignItems: 'center', gap: t.space[12] },
   text: { flex: 1, gap: t.space[4] },
+  rule: { marginTop: t.space[4] },
   tile: {
     width: t.size.streakTile,
     height: t.size.streakTile,

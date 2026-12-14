@@ -1,4 +1,5 @@
 import type { AchievementCode, Mission, Subject } from '@/domain/schemas';
+import type { WeekDayState } from '@/domain/streakWeek';
 
 // Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
 
@@ -219,6 +220,33 @@ export const texts = {
     lostMessage: 'Sua sequência voltou para zero. Responda um bloco hoje para começar de novo.',
     restart: 'Começar de novo',
     restartA11y: 'Responder um bloco para começar um novo streak',
+    // A semana do streak (Perfil.dc.html): segunda a domingo
+    week: {
+      a11y: 'Semana atual',
+      letters: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+      names: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+      states: {
+        done: 'feito',
+        doneToday: 'feito hoje',
+        today: 'hoje, ainda não',
+        later: 'ainda não',
+        missed: 'sem bloco',
+        sunday: 'domingo não quebra o streak',
+      } satisfies Record<WeekDayState, string>,
+      day: (name: string, date: number, state: string) => `${name} ${date}, ${state}`,
+      rule: 'O streak conta de segunda a sábado. Domingo não quebra. O dia vira à meia-noite de Brasília, pelo relógio do servidor.',
+    },
+    // S16 Streak perdido (StreakPerdido.dc.html). O contrato não manda o recorde nem o tamanho do
+    // streak que acabou: o título e o texto não citam número.
+    lostScene: {
+      title: 'Seu streak acabou',
+      message:
+        'Um dia ficou sem nenhum bloco respondido. O streak conta de segunda a sábado e o domingo não quebra.',
+      fireBadge: 'Para o selo de fogo',
+      clock:
+        'A conta é feita pelo servidor no horário de Brasília. Mudar o relógio do celular não cria nem salva streak.',
+      start: 'Começar um novo streak hoje',
+    },
   },
   block: {
     // Protótipo PerguntaAberta e estados (docs/prototype/source/Pergunta*.dc.html)

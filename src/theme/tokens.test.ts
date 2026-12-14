@@ -281,6 +281,38 @@ describe('tokens', () => {
       collectionGap: 'medida.colecaoGap',
       confetti: 'medida.confete',
       confettiFall: 'medida.confeteQueda',
+      weekDay: 'medida.semanaDia',
+      weekBorder: 'medida.semanaBorda',
+      weekFlamePixel: 'medida.semanaFogoPixel',
+      weekRing: 'medida.semanaAnel',
+      weekRingOffset: 'medida.semanaAnelRecuo',
+      weekTop: 'medida.semanaTopo',
+      lostStage: 'medida.perdidoPalco',
+      lostGround: 'medida.perdidoChao',
+      lostGroundEdge: 'medida.perdidoChaoBorda',
+      lostCloudX: 'medida.perdidoNuvemX',
+      lostCloudY: 'medida.perdidoNuvemY',
+      lostCloudPixel: 'medida.perdidoNuvemPixel',
+      lostRainX: 'medida.perdidoGotaX',
+      lostRainY: 'medida.perdidoGotaY',
+      lostRainStep: 'medida.perdidoGotaPasso',
+      lostRainWidth: 'medida.perdidoGotaLargura',
+      lostRainHeight: 'medida.perdidoGotaAltura',
+      lostRainFall: 'medida.perdidoGotaQueda',
+      lostCharacterX: 'medida.perdidoPersonagemX',
+      lostCharacterY: 'medida.perdidoPersonagemY',
+      lostCharacter: 'medida.perdidoPersonagem',
+      lostDropX: 'medida.perdidoFogoX',
+      lostDropY: 'medida.perdidoFogoY',
+      lostDropGap: 'medida.perdidoFogoRecuo',
+      lostSmokeStep: 'medida.perdidoFumacaPasso',
+      lostDropPixel: 'medida.perdidoFogoPixel',
+      lostSmoke: 'medida.perdidoFumaca',
+      lostSmokeRise: 'medida.perdidoFumacaSobe',
+      lostSheetTop: 'medida.perdidoFolhaTopo',
+      lostSheetBottom: 'medida.perdidoFolhaBaixo',
+      lostTileGap: 'medida.perdidoQuadroGap',
+      lostTilePaddingV: 'medida.perdidoQuadroVertical',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -350,6 +382,7 @@ describe('tokens', () => {
       levelUpTitle: 'subiuTitulo',
       captionStrong: 'apoioForte',
       levelUpButton: 'botaoSubiu',
+      lostNumber: 'perdidoNumero',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {
@@ -394,6 +427,8 @@ describe('tokens', () => {
     expect(tokens.motion.heroArrive).toBe(dimension('movimento.duracao.chegada'));
     expect(tokens.motion.rays).toBe(dimension('movimento.duracao.raios'));
     expect(tokens.motion.confetti).toBe(dimension('movimento.duracao.confete'));
+    expect(tokens.motion.rain).toBe(dimension('movimento.duracao.chuva'));
+    expect(tokens.motion.smoke).toBe(dimension('movimento.duracao.fumaca'));
     expect(tokens.motion.easing).toEqual(value('movimento.curva.padrao'));
   });
 });

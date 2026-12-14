@@ -21,6 +21,8 @@ const INITIAL = [
   ['plan', 'Plano'],
   ['level-up', 'SubiuNivel'],
   ['level-up-max', 'SubiuNivelMax'],
+  ['profile-streak', 'Perfil'],
+  ['streak-lost', 'StreakPerdido'],
 ] as const;
 
 describe('receitas do npm run screens', () => {

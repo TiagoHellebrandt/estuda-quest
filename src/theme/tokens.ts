@@ -107,6 +107,12 @@ export const palette = {
   'pixel.calcaSombra': '#2D4C64',
   'pixel.gotaClara': '#B9BFC7',
   'pixel.gotaEscura': '#8A8F99',
+  'pixel.ceuChuva': '#3A4A63',
+  'pixel.gramaChuva': '#4B6B52',
+  'pixel.gramaChuvaBorda': '#3B5741',
+  'pixel.chuva': '#5B8FD6',
+  'pixel.nuvem': '#A9C4E0',
+  'pixel.fumaca': '#B8C2CC',
 } as const;
 
 const color = {
@@ -321,6 +327,18 @@ const pixel = {
   dropDark: palette['pixel.gotaEscura'],
 } as const;
 
+// A cena do Streak perdido (StreakPerdido.dc.html): céu fechado, chuva, chão apagado. Só decorativo:
+// o sentido está no texto da folha branca.
+const lostScene = {
+  sky: palette['pixel.ceuChuva'],
+  ground: palette['pixel.gramaChuva'],
+  groundEdge: palette['pixel.gramaChuvaBorda'],
+  rain: palette['pixel.chuva'],
+  cloudEdge: palette['pixel.nuvem'],
+  cloud: palette['pixel.gotaClara'],
+  smoke: palette['pixel.fumaca'],
+} as const;
+
 export type FontWeight = 400 | 600 | 700 | 900;
 
 // No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
@@ -408,6 +426,7 @@ const typography = {
   levelUpTitle: textStyle(26, 700, 1.21),
   captionStrong: textStyle(14, 700, 1.4),
   levelUpButton: textStyle(17, 900, 1.21),
+  lostNumber: textStyle(24, 900, 1.21, true),
 } as const;
 
 export const tokens = {
@@ -419,6 +438,7 @@ export const tokens = {
   parchment,
   confetti,
   pixel,
+  lostScene,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
   radius: {
@@ -540,6 +560,38 @@ export const tokens = {
     collectionGap: 6,
     confetti: 10,
     confettiFall: 560,
+    weekDay: 36,
+    weekBorder: 2,
+    weekFlamePixel: 2,
+    weekRing: 3,
+    weekRingOffset: 2,
+    weekTop: 14,
+    lostStage: 390,
+    lostGround: 420,
+    lostGroundEdge: 6,
+    lostCloudX: 120,
+    lostCloudY: 150,
+    lostCloudPixel: 8,
+    lostRainX: 12,
+    lostRainY: 44,
+    lostRainStep: 14,
+    lostRainWidth: 3,
+    lostRainHeight: 12,
+    lostRainFall: 34,
+    lostCharacterX: 96,
+    lostCharacterY: 280,
+    lostCharacter: 96,
+    lostDropX: 200,
+    lostDropY: 300,
+    lostDropGap: 22,
+    lostSmokeStep: 10,
+    lostDropPixel: 5,
+    lostSmoke: 18,
+    lostSmokeRise: 60,
+    lostSheetTop: 22,
+    lostSheetBottom: 26,
+    lostTileGap: 10,
+    lostTilePaddingV: 10,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
@@ -567,6 +619,8 @@ export const tokens = {
     heroArrive: 2100,
     rays: 10000,
     confetti: 2000,
+    rain: 900,
+    smoke: 2400,
     easing: [0.25, 0.1, 0.25, 1] as const,
   },
   touchTarget: 48,

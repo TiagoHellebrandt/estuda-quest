@@ -1153,3 +1153,12 @@ export const LAYERS: Record<CharacterLayer, Partial<Record<SpriteDirection, Spri
     ],
   },
 };
+
+/**
+ * O rosto triste do Streak perdido (StreakPerdido.dc.html), de frente, sobre as linhas 9 a 12 do
+ * corpo: olhos fechados, a lágrima (t) e a boca para baixo. '.' mantém o que já está no sprite.
+ */
+export const SAD_FACE: { fromRow: number; rows: SpriteRows } = {
+  fromRow: 9,
+  rows: ['....ss....ss....', '...s........s...', '....t.smms......', '....t.mssm......'],
+};

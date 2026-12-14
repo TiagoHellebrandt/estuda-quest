@@ -22,7 +22,7 @@ export type { IconName } from './icons';
 export { OutfitArt, type OutfitArtProps } from './OutfitArt';
 export { PixelArt, type PixelArtProps } from './PixelArt';
 export { PixelCharacter, type PixelCharacterProps } from './PixelCharacter';
-export { DROP_ROWS, STAR_ROWS } from './pixelSprites';
+export { CLOUD_ROWS, DROP_ROWS, STAR_ROWS } from './pixelSprites';
 export { OfflineBanner, type OfflineBannerProps } from './OfflineBanner';
 export { LockedItemArt } from './LockedItemArt';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
