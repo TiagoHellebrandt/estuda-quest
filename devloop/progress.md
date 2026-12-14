@@ -1487,3 +1487,11 @@ agent: FAIL — the story was not committed and claimed (2 commits, claimed=).
 agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-14 - QC-04 - limpeza dos 34 nits abertos (srv2170663/w1)
+
+- Commits: `aa025c7` (teste vermelho: `cancel` ausente antes do `clear`, sem alerta de erro ao sair, sem `plan-band`, sem `answer-feedback`, voltar do Android sem folha) → `27e6e4b` (código).
+- `devloop/nits.jsonl`: 34 status por `QC-04` (16 done, 9 wontfix, 9 ask). Arquivos: `src/app/logout.ts`, `SettingsRoutes.tsx`, `SettingsScreen.tsx`, `pt-BR.extras.ts` (`logoutFailed`), `PlanScreen.tsx`, `AnswerFeedback.tsx`, `BlockScreen.tsx` (BackHandler), `useGameSeals.ts`, `ProfileScreen.tsx`, `expoSecureStorage.web.ts`, `scripts/screens*.mjs`, `test/utils.tsx`, README e AI_LOG (F13-T10 no lugar de F13-T09 na linha da F13-T02).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Correção de aprendizado anterior (F13-T00): o Jest **lê** o `babel.config.js` da raiz; o `jest-expo/jest-preset.js` o resolve e passa ao `babel-jest`.
+- Aprendizado: no Jest (plataforma iOS) o `BackHandler` é vazio; para testar o voltar do Android, `jest.spyOn(BackHandler, 'addEventListener')` guardando o handler e chamando o último. Handler de voltar numa tela precisa conferir `navigation.isFocused()`, senão age com outra tela por cima.
