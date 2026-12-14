@@ -50,8 +50,11 @@ envelope, porque o conteúdo é revisado no lote.
 - **Fuso:** São Paulo fixo em UTC−3; se o horário de verão voltar, muda uma função.
 - **Erros:** o reporter só escreve no console em desenvolvimento. O Sentry nativo pediria build próprio. No iOS, um erro
   que se repete no bloco ou no resultado só sai reabrindo o app.
-- **Aparelho:** o app abriu no Expo Go em 13/12; o E2E com Maestro nunca rodou. Os prints do protótipo × app são do
-  navegador.
+- **Aparelho:** o app abriu no Expo Go em 13/12; o fluxo do Maestro (`.maestro/block-flow.yaml`) nunca rodou num
+  aparelho. Os prints do protótipo × app são do navegador.
+- **Dica:** `src/api/hintStream.ts` importa o mock (plano B da decisão 6), então o mock vai junto no app.
+- **Pontos animados:** a animação corre na thread de UI, mas o `useAnimatedNumber` troca o número na tela pelo JS, a
+  cada inteiro. Os 60 fps não foram medidos.
 - **Protótipo:** falta acertar Criar avatar, criar conta, recuperar senha, pesquisa, seguidores, configurações e
   notificações (F13-T10b e F13-T12, na [fila](devloop/queue.json)).
 - **Só tela:** sem rota no contrato, cadastro e senha não enviam nada e Notificações abre vazia. Configurações só
