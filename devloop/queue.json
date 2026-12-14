@@ -2717,14 +2717,15 @@
         "__tests__/ci.test.ts"
       ],
       "priority": 1,
-      "notes": "Desde 13/12 22:35 UTC nenhum run do CI passou no devloop/app/main. O run 49261069272 (14/12 10:04 UTC) parou no 'npm test -- --ci' com 'JavaScript heap out of memory' (exit 134); lint e typecheck passaram. jest.config.js tem maxWorkers '50%' sem limite de memória por worker. Sem CI verde não há merge no main.",
+      "notes": "30e1334 vermelho; 3ecf179 verde: workerIdleMemoryLimit 512MB, CI com --maxWorkers=2 e heap de 4 GB; verify --quick verde; o comando do CI passa aqui (848 testes, pico de 1,3 GB)",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Teste primeiro (commit vermelho antes): __tests__/ci.test.ts confere que o jest.config.js define workerIdleMemoryLimit e que o passo de testes do .github/workflows/ci.yml limita os workers (--maxWorkers=2 ou parecido) e dá memória ao Node (NODE_OPTIONS=--max-old-space-size=...).",
         "Ajustar o jest.config.js (workerIdleMemoryLimit, sem baixar o maxWorkers local de quem roda o loop abaixo do que já é) e o ci.yml; nenhum teste é pulado, apagado ou enfraquecido.",
         "Não mexer em regra do app nem nos testes existentes.",
         "Done when: lint, typecheck, prettier e testes verdes localmente. Depois do merge, o run do GitHub Actions do devloop/app/main fica verde (a sessão confere com gh run list)."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F14-T02b",
