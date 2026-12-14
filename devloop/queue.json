@@ -2580,7 +2580,9 @@
         "Corrigir no README onde abre o painel de falhas: o toque longo é no título do passo das boas-vindas (WelcomeScreen.tsx), não no título 'Estuda Quest'; conferir no código antes de escrever.",
         "Done when: lint, typecheck, prettier e testes verdes; o teste novo passa e falharia com um caminho inexistente."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:36:38Z"
     },
     {
       "id": "F14-T02",
