@@ -20,6 +20,7 @@ import {
   nextLevelItem,
   pickInGroup,
   randomLook,
+  withinPrototype,
   type Bottom,
 } from '../logic/look';
 
@@ -63,7 +64,7 @@ export function CreateAvatarScreen({
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const bob = useBob();
-  const [draft, setDraft] = useState(() => sanitize(initial, unlockedItemIds));
+  const [draft, setDraft] = useState(() => withinPrototype(sanitize(initial, unlockedItemIds)));
   const [shirtColor, setShirtColor] = useState(0);
   const [bottom, setBottom] = useState<Bottom>('calca');
   const [lockMessage, setLockMessage] = useState('');

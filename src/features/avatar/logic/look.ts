@@ -8,6 +8,20 @@ export type Bottom = 'calca' | 'saia';
 /** As opções de cada seletor do protótipo: 5 peles, 5 cabelos, 5 cores de cabelo e de roupa. */
 export const PROTOTYPE_CHOICES = 5;
 
+/**
+ * O personagem salvo dentro das 5 opções do protótipo. O contrato aceita pele e cor do cabelo até
+ * 5 e cabelo até 7; o que passa disso vira a última opção, para cada grupo ter uma marcada.
+ */
+export function withinPrototype(draft: AvatarDraft): AvatarDraft {
+  const last = PROTOTYPE_CHOICES - 1;
+  return {
+    ...draft,
+    skinTone: Math.min(draft.skinTone, last),
+    hairStyle: Math.min(draft.hairStyle, last),
+    hairColor: Math.min(draft.hairColor, last),
+  };
+}
+
 /** Roupa especial: bolsa de explorador (nível 3) e jaleco de química (nível 7). */
 export const SPECIAL_OUTFITS: readonly string[] = ['outfit-2', 'outfit-6'];
 

@@ -51,7 +51,15 @@ export const RECIPES = {
   },
   avatar: {
     prototype: 'Avatar',
-    steps: [login, { wait: 'Começar a trilha' }, { pause: 800 }],
+    // o aluno de demonstração tem pele e cabelo sorteados; escolhe o estado do Avatar.dc.html
+    steps: [
+      login,
+      { wait: 'Começar a trilha' },
+      { tap: 'Pele média clara' },
+      { tap: 'Curto' },
+      { tap: 'Castanho' },
+      { pause: 800 },
+    ],
   },
   map: {
     prototype: 'Trilha',

@@ -62,6 +62,8 @@ envelope, porque o conteúdo é revisado no lote.
 - **Primeiro login:** o contrato não diz se é o primeiro acesso; o aparelho guarda quem já criou o personagem. O Criar
   avatar só abre depois do login digitado, nunca ao reabrir o app com a sessão salva.
 - **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.
+- **Criar avatar:** cor da roupa e parte de baixo mudam só a prévia, porque o contrato `Avatar` não as guarda. O selo do
+  visual leva contorno preto e sombra dura como no protótipo, exceção à regra de usar isso só na gamificação.
 
 ## Extras, fora da entrega obrigatória
 
