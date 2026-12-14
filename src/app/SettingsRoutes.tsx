@@ -15,14 +15,17 @@ export function SettingsRoute({ navigation }: NativeStackScreenProps<RootStackPa
   const values = useStore(services.settings, (s) => s.values);
   const change = useStore(services.settings, (s) => s.change);
   const [logoutBlocked, setLogoutBlocked] = useState(false);
+  const [logoutFailed, setLogoutFailed] = useState(false);
 
   async function onLogout() {
     setLogoutBlocked(false);
+    setLogoutFailed(false);
     try {
       // Saindo, o grupo de telas troca e esta tela some: só mexe no estado se não saiu.
       if (!(await logout(services))) setLogoutBlocked(true);
     } catch (error) {
       services.reporter.report(error, { where: 'logout' });
+      setLogoutFailed(true);
     }
   }
 
@@ -34,6 +37,7 @@ export function SettingsRoute({ navigation }: NativeStackScreenProps<RootStackPa
       onOpenNotifications={() => navigation.navigate('Notifications')}
       onLogout={() => void onLogout()}
       logoutBlocked={logoutBlocked}
+      logoutFailed={logoutFailed}
       onBack={() => navigation.goBack()}
     />
   );

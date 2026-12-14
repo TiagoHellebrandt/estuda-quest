@@ -64,6 +64,8 @@ export const RECIPES = {
   },
   result: {
     prototype: 'Resultado',
+    // O baú 1 do mock tem 5 questões (mock/core/questions.ts): 4 aqui e a quinta logo depois.
+    // Se o mock mudar o tamanho do bloco, ajustar a contagem.
     steps: [
       ...toQuestion,
       ...[1, 2, 3, 4].flatMap(() => [

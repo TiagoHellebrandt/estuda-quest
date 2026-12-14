@@ -175,8 +175,13 @@ async function runRecipe(browser, url, name, account, showLabels) {
     const prototypePng = readFileSync(join(SCREENS_DIR, `${recipe.prototype}.png`));
     await compare(browser, prototypePng, appPng, join(OUT_DIR, `${name}-compare.png`));
   } catch (error) {
-    if (showLabels) console.log(`  labels: ${JSON.stringify(await visibleLabels(page))}`);
-    writeFileSync(join(OUT_DIR, `${name}-failed.png`), await page.screenshot());
+    // Se a página caiu, o print e as labels também falham: o erro que conta é o original.
+    try {
+      if (showLabels) console.log(`  labels: ${JSON.stringify(await visibleLabels(page))}`);
+      writeFileSync(join(OUT_DIR, `${name}-failed.png`), await page.screenshot());
+    } catch (captureError) {
+      console.error(`  sem o print da falha: ${String(captureError)}`);
+    }
     throw error;
   } finally {
     await context.close();

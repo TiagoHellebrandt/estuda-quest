@@ -20,6 +20,8 @@ export type SettingsScreenProps = {
   onBack?: () => void;
   /** Sair agora perderia respostas na fila: a tela avisa. */
   logoutBlocked?: boolean;
+  /** Sair deu erro: a tela avisa, e o aluno pode tentar de novo. */
+  logoutFailed?: boolean;
 };
 
 // S21 Configurações: só a tela; quem chama guarda os valores. Sem push de verdade.
@@ -31,6 +33,7 @@ export function SettingsScreen({
   onOpenNotifications,
   onBack,
   logoutBlocked = false,
+  logoutFailed = false,
 }: SettingsScreenProps) {
   const styles = useStyles();
   return (
@@ -103,6 +106,11 @@ export function SettingsScreen({
         {logoutBlocked ? (
           <Text accessibilityRole="alert" color="textSecondary">
             {settingsText.logoutPending}
+          </Text>
+        ) : null}
+        {logoutFailed ? (
+          <Text accessibilityRole="alert" color="textSecondary">
+            {settingsText.logoutFailed}
           </Text>
         ) : null}
       </View>

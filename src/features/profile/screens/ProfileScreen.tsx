@@ -72,6 +72,7 @@ export function ProfileScreen({ navigation }: Props) {
               <ProfileAchievements
                 unlocked={data.achievements}
                 stats={{
+                  // o contrato do /me não manda blocos perfeitos; a liberada vem pela data dela
                   perfectBlocks: 0,
                   streakCurrent: data.streak.current,
                   questionsAnswered: data.questionsAnswered,

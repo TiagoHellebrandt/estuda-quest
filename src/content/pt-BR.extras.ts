@@ -141,6 +141,7 @@ export const settingsText = {
   accountSection: 'Conta',
   plan: 'Plano e dicas da IA',
   logout: 'Sair da conta',
+  logoutFailed: 'Não deu para sair agora. Tente de novo.',
   logoutPending: 'Há respostas ainda não enviadas. Conecte-se à internet para sair sem perdê-las.',
   openNotifications: 'Ver notificações',
   back: 'Voltar',

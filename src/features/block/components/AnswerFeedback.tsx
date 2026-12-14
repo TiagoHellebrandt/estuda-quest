@@ -43,7 +43,13 @@ export function AnswerFeedback({ question, given, delivery, hint }: AnswerFeedba
   const rightLabel = right?.label ?? '';
   if (given.correct) {
     return (
-      <View accessibilityLiveRegion="polite" style={[styles.panel, styles.right]}>
+      // accessible: o leitor de tela lê título, parcelas e aviso juntos
+      <View
+        accessible
+        testID="answer-feedback"
+        accessibilityLiveRegion="polite"
+        style={[styles.panel, styles.right]}
+      >
         <View style={styles.title}>
           <GameIcon
             name="check"

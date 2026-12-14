@@ -37,7 +37,8 @@ export function PlanScreen() {
         />
       }
     >
-      <View style={styles.band} />
+      {/* sem plano (erro ou carregando), o cartão de erro não fica por cima da faixa */}
+      {plan && quota ? <View testID="plan-band" style={styles.band} /> : null}
       <ScreenState
         status={status}
         loadingLabel={texts.loading}

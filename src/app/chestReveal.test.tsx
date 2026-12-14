@@ -12,7 +12,6 @@ import { AppRoot } from './AppRoot';
 // F09-T03: o baú do PR #2 (ChestReveal) abre, o pergaminho sobe e só então a questão entra.
 
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
-// baú (300 ms) + pergaminho (600 ms), com folga para o personagem andar até o baú
 
 const firstStatement = () =>
   getMock().data.blocks.find((b) => b.index === 1)!.questions[0].statement;

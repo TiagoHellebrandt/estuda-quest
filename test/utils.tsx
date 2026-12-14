@@ -14,7 +14,10 @@ import { createMemoryStorage, type KeyValueStorage } from '../src/lib/storage';
 
 // Utilitários de teste de tela: serviços com portas em memória e o mock do MSW como servidor.
 
-/** Espera da abertura do baú (ChestReveal) até a questão aparecer, igual em todo teste de tela. */
+/**
+ * Espera da abertura do baú (ChestReveal) até a questão aparecer, igual em todo teste de tela: baú
+ * (300 ms) e pergaminho (600 ms), com folga para o personagem andar até o baú.
+ */
 export const CHEST_REVEAL_WAIT = { timeout: 4000 } as const;
 
 export type TestServices = Services & { network: ManualNetwork };

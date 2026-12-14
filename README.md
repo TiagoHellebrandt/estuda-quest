@@ -22,8 +22,8 @@ npm ci
 npx expo start
 ```
 
-A API é simulada dentro do app, e a conta de demonstração só existe nesse mock: `aluno@estudaquest.test` (ou `premium@estudaquest.test`), senha
-`estuda123`. O painel de falhas abre com um toque longo no título "Estuda Quest" (boas-vindas) ou "Mapa de hoje".
+A API é simulada dentro do app, e a conta de demonstração só existe nesse mock: `aluno@estudaquest.test`
+(ou `premium@estudaquest.test`), senha `estuda123`. O painel de falhas abre com um toque longo no título "Estuda Quest" (boas-vindas) ou "Mapa de hoje".
 `npm test` roda os testes.
 
 ## Protótipos

@@ -10,6 +10,8 @@ export async function logout({ sender, queue, auth, queryClient }: Services): Pr
   if (queue.getState().queue.items.length > 0) return false;
   await auth.logout();
   queue.getState().reset();
+  // Uma recarga em andamento (a do onDrained, por exemplo) não pode repor dados de quem saiu.
+  await queryClient.cancelQueries();
   queryClient.clear();
   return true;
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useStore } from 'zustand';
 
 import { texts } from '@/content/pt-BR';
@@ -22,9 +22,15 @@ export function useGameSeals() {
   const progress = useMe((me) => me.progress).data;
   const totals = useStore(queue, (s) => s.totals);
 
+  // já no primeiro desenho com o valor do servidor, sem passar pelo zero; uma conta por desenho
+  const seeded = useMemo(
+    () => (progress ? seedTotals(totals, totalsOf(progress)) : null),
+    [progress, totals],
+  );
+
   useEffect(() => {
-    if (!progress) return;
-    const { confirmed } = seedTotals(totals, totalsOf(progress));
+    if (!seeded) return;
+    const { confirmed } = seeded;
     // grava só quando muda algum número, senão o próprio efeito se chamaria de novo
     if (
       confirmed.totalPoints !== totals.confirmed.totalPoints ||
@@ -32,12 +38,10 @@ export function useGameSeals() {
     ) {
       queue.getState().setConfirmed(confirmed);
     }
-  }, [progress, totals, queue]);
+  }, [seeded, totals, queue]);
 
-  if (!progress) return {};
+  if (!progress || !seeded) return {};
   const days = progress.streak.current;
-  // já no primeiro desenho com o valor do servidor, sem passar pelo zero
-  const seeded = seedTotals(totals, totalsOf(progress));
   return {
     streak: { days, accessibilityLabel: texts.header.streakA11y(days) },
     points: {

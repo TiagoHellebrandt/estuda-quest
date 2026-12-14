@@ -1,6 +1,7 @@
 import { StackActions, useNavigation, type NavigationProp } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useEffect, useState, type ReactNode } from 'react';
+import { BackHandler } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
 import { hintUnlocked, type BlockAnswer } from '@/domain/blockRun';
@@ -46,6 +47,18 @@ export function BlockScreen({ route, navigation, renderHint, renderOpening }: Pr
   const status = block ? 'ready' : query.isError ? 'error' : 'loading';
   // Antes de o bloco chegar não há o que perder: a seta volta direto.
   const askLeave = () => (block ? setLeaving(true) : navigation.goBack());
+  // O voltar do Android pergunta como a seta; antes de o bloco chegar, segue o padrão.
+  const hasBlock = Boolean(block);
+  useEffect(() => {
+    if (!hasBlock) return undefined;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      // com outra tela por cima (o plano aberto pela dica), o voltar é dela
+      if (!navigation.isFocused()) return false;
+      setLeaving(true);
+      return true;
+    });
+    return () => subscription.remove();
+  }, [hasBlock, navigation]);
   return (
     <Screen
       background="field"
