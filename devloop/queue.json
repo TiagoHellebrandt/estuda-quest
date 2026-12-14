@@ -2552,6 +2552,111 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-14T08:00:54Z"
+    },
+    {
+      "id": "F14-T01",
+      "title": "README de entrega: etapa atual, tabela requisito → código → teste e Como demonstrar",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F12-T01"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "readme"
+      ],
+      "touches": [
+        "README.md",
+        "__tests__/readme.test.ts"
+      ],
+      "priority": 5,
+      "notes": "Revisão isolada de 14/12: o README ainda diz que a implementação segue pelo devloop.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts lê o README, acha a tabela de requisitos e falha se algum caminho de arquivo citado nela não existir no repositório.",
+        "A 'Etapa atual' diz que o MVP está implementado e testado, e o que ficou de fora (extras), sem prometer o que não existe.",
+        "Tabela 'Requisito → onde está → teste': uma linha por item de docs/REQUIREMENTS.md (pontos, streak, missões, ranking, dica ao errar, offline com idempotência, token e refresh, Zod, feature flag, acessibilidade, Error Boundary, skeleton), com o arquivo de src/ e o arquivo de teste reais.",
+        "Seção 'Como demonstrar': como rodar (npm ci, npx expo start), a conta de demonstração do mock, o toque longo no título que abre o painel de falhas e o que cada chave mostra (erro 500 depois de gravar, 401 na 3ª resposta, missões inválidas, dica que para, JSON quebrado, sem internet).",
+        "Done when: lint, typecheck, prettier e testes verdes; o teste novo passa e falharia com um caminho inexistente."
+      ]
+    },
+    {
+      "id": "F14-T02",
+      "title": "ADR em dia, em até uma página",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F12-T02"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "adr"
+      ],
+      "touches": [
+        "ADR.md"
+      ],
+      "priority": 6,
+      "notes": "ADR.md:56 ainda diz que as telas não são fiéis ao protótipo (F13).",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Tirar do ADR o que deixou de ser verdade (ex.: 'as telas ainda não são fiéis ao protótipo'); conferir cada limite citado contra o código antes de manter.",
+        "Limites conhecidos só com o que é verdade hoje: mock em memória (reabrir zera o progresso), fuso fixo de São Paulo, gabarito no bloco, o que pede build próprio.",
+        "Continua com no máximo uma página, com o motivo do Expo.",
+        "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
+        "Done when: lint, typecheck, prettier e testes verdes."
+      ]
+    },
+    {
+      "id": "F14-T03",
+      "title": "Cobertura no CI, com limite em src/domain",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F10"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "ci"
+      ],
+      "touches": [
+        ".github/workflows/ci.yml",
+        "jest.config.js",
+        "package.json",
+        "__tests__/ci.test.ts"
+      ],
+      "priority": 7,
+      "notes": "O CI roda jest sem --coverage; o TDD não aparece em número.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Teste primeiro (commit vermelho antes): __tests__/ci.test.ts confere que o passo de testes do .github/workflows/ci.yml roda com --coverage e que o jest.config.js tem coverageThreshold para src/domain.",
+        "Limite de src/domain no valor que a cobertura de hoje já passa (medir antes; no máximo o valor medido arredondado para baixo, e não menos de 80%). Não baixar nem pular testes para caber.",
+        "O CI continua rodando lint, typecheck, prettier e testes; o relatório de cobertura sai no log do CI.",
+        "Done when: lint, typecheck, prettier e testes verdes, com a cobertura acima do limite."
+      ]
+    },
+    {
+      "id": "F14-T04",
+      "title": "Galeria protótipo × app no README",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F13-T00"
+      ],
+      "dependsOn": [
+        "F14-T01"
+      ],
+      "areas": [
+        "readme"
+      ],
+      "touches": [
+        "README.md",
+        "__tests__/readme.test.ts"
+      ],
+      "priority": 8,
+      "notes": "Mostra a fidelidade ao protótipo sem o avaliador rodar o app.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts passa a conferir que toda imagem citada na galeria existe em docs/prototype/app/.",
+        "Seção 'Protótipo × app' no README com 6 a 9 dos *-compare.png que já existem em docs/prototype/app/ (mapa, questão, dica, resultado, missões, ranking, perfil, sem internet), cada um com uma linha do que ainda difere de propósito, tirada da nota da tarefa no AI_LOG.",
+        "Não gerar prints novos nem mudar telas.",
+        "Done when: lint, typecheck, prettier e testes verdes."
+      ]
     }
   ]
 }

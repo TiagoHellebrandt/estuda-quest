@@ -289,6 +289,19 @@ o print do app ao lado do protótipo, conferido pelo revisor. As regras e os dad
 | F13-T11 Plano, carregando, erro e sem internet (S17 e estados) | Cada estado com o texto do protótipo | P0 |
 | F13-T12 Telas P2: criar conta, recuperar senha, pesquisa, seguidores, configurações e notificações (S03, S04, S18 a S22) | Vazio e preenchido como no protótipo | P2 |
 
+### F14 Acabamento da entrega (14/12/2026)
+
+Entrou depois de uma revisão isolada do case na manhã da entrega (nota 7,5): o código está pronto, mas o README e o
+ADR ainda falam do estado de antes, o CI não mostra a cobertura e o avaliador não vê a fidelidade ao protótipo sem
+rodar o app. Nada muda nas regras nem nas telas.
+
+| Tarefa | Teste primeiro | Prioridade |
+| --- | --- | --- |
+| F14-T01 README de entrega: etapa atual, tabela requisito → código → teste e "Como demonstrar" | Todo caminho citado na tabela existe | P0 |
+| F14-T02 ADR em dia, em até uma página | Não se aplica | P0 |
+| F14-T03 Cobertura no CI, com limite em `src/domain` | O CI roda com `--coverage` e o limite existe | P0 |
+| F14-T04 Galeria protótipo × app no README | Toda imagem da galeria existe | P1 |
+
 ### F12 Entrega
 
 | Tarefa | Teste primeiro | Prioridade |
