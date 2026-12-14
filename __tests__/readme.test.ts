@@ -1,0 +1,106 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { texts } from '@/content/pt-BR';
+
+const root = join(__dirname, '..');
+const readme = readFileSync(join(root, 'README.md'), 'utf8');
+
+const TITLE = '## Requisito → onde está → teste';
+const REQUIREMENTS = [
+  'Pontos',
+  'Streak',
+  'Missões',
+  'Ranking',
+  'Dica ao errar',
+  'Offline com idempotência',
+  'Token e refresh',
+  'Zod',
+  'Feature flag',
+  'Acessibilidade',
+  'Error Boundary',
+  'Skeleton',
+];
+
+/** Linhas da tabela de requisitos, sem o cabeçalho e o separador. */
+function tableRows(markdown: string): string[][] {
+  const section = markdown.split(`${TITLE}\n`)[1]?.split('\n## ')[0] ?? '';
+  return section
+    .split('\n')
+    .filter((line) => line.startsWith('|'))
+    .slice(2)
+    .map((line) =>
+      line
+        .split('|')
+        .slice(1, -1)
+        .map((cell) => cell.trim()),
+    );
+}
+
+/** Caminhos citados numa célula: entre crases ou como destino de link. */
+const paths = (cell: string): string[] =>
+  [...cell.matchAll(/`([^`]+)`|\]\(([^)#]+)\)/g)]
+    .map((match) => match[1] ?? match[2] ?? '')
+    .filter((text) => text.includes('/'));
+
+const missingPaths = (rows: string[][]): string[] =>
+  rows.flatMap((row) => row.flatMap(paths)).filter((path) => !existsSync(join(root, path)));
+
+const rows = tableRows(readme);
+
+describe('README de entrega: tabela requisito → código → teste', () => {
+  it('tem uma linha para cada item dos requisitos', () => {
+    const names = rows.map(([name]) => name);
+    expect(names).toEqual(expect.arrayContaining(REQUIREMENTS));
+  });
+
+  it('cada linha aponta um arquivo de src/ e um arquivo de teste', () => {
+    const incomplete = rows.filter(([, code = '', test = '']) => {
+      const hasCode = paths(code).some((path) => path.startsWith('src/'));
+      const hasTest = paths(test).some((path) => /\.test\.tsx?$/.test(path));
+      return !hasCode || !hasTest;
+    });
+    expect(rows.length).toBeGreaterThan(0);
+    expect(incomplete).toEqual([]);
+  });
+
+  it('todo caminho citado existe no repositório', () => {
+    expect(rows.length).toBeGreaterThan(0);
+    expect(missingPaths(rows)).toEqual([]);
+  });
+
+  it('a conferência acusa um caminho que não existe', () => {
+    const fake = tableRows(
+      `${TITLE}\n\n| a | b | c |\n|---|---|---|\n| X | \`src/nao-existe.ts\` | [t](src/nada.test.ts) |\n`,
+    );
+    expect(missingPaths(fake)).toEqual(['src/nao-existe.ts', 'src/nada.test.ts']);
+  });
+});
+
+/** Trecho da seção "Como demonstrar", até a próxima seção. */
+const demoSection = readme.split('## Como demonstrar\n')[1]?.split('\n## ')[0] ?? '';
+const panelLine =
+  demoSection.split('\n\n').find((paragraph) => paragraph.includes('Painel de falhas')) ?? '';
+
+describe('README de entrega: Como demonstrar', () => {
+  it('diz onde abre o painel de falhas, com os títulos que têm o toque longo no código', () => {
+    // WelcomeScreen: onLongPress no título do passo; MapScreen: onTitleLongPress no GameHeader.
+    expect(panelLine).toContain(texts.welcome.steps[0]!.title);
+    expect(panelLine).toContain(texts.map.title);
+    expect(panelLine).not.toContain(`"${texts.appName}"`);
+  });
+
+  it('cita a conta de demonstração do mock e o que cada chave do painel mostra', () => {
+    expect(demoSection).toContain('npm ci');
+    expect(demoSection).toContain('npx expo start');
+    expect(demoSection).toContain('aluno@estudaquest.test');
+    [
+      'Erro 500 depois de gravar',
+      'Token vence na 3ª resposta',
+      'Missões inválidas da IA',
+      'Dica para no meio',
+      'Dica com JSON quebrado',
+      'Simular sem internet',
+    ].forEach((key) => expect(demoSection).toContain(key));
+  });
+});
