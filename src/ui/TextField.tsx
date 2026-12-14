@@ -90,7 +90,7 @@ export function TextField({
             onBlur?.();
           }}
           accessibilityLabel={accessibilityLabel ?? label}
-          accessibilityHint={error}
+          accessibilityHint={error ?? hint}
           secureTextEntry={secure && !shown}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}

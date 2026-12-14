@@ -125,6 +125,6 @@ const useStyles = makeStyles((t) => ({
   sent: { alignItems: 'center', gap: t.space[16], paddingTop: t.space[20] },
   center: { textAlign: 'center' },
   // o protótipo limita o texto a 300 de largura
-  narrow: { textAlign: 'center', maxWidth: 300 },
+  narrow: { textAlign: 'center', maxWidth: t.size.narrowText },
   full: { alignSelf: 'stretch' },
 }));

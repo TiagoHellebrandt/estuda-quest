@@ -144,6 +144,7 @@ export function SignUpScreen({ onSubmit, onGoToLogin, onBack }: SignUpScreenProp
           checked={values.acceptedTerms}
           onToggle={() => setValues((v) => ({ ...v, acceptedTerms: !v.acceptedTerms }))}
           accessibilityLabel={t.termsCheckbox}
+          accessibilityHint={signUpErrorText('terms', errors.terms)}
         />
         <View style={styles.termsText}>
           <Text variant="caption">{t.termsBefore}</Text>

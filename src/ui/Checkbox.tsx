@@ -8,16 +8,24 @@ export type CheckboxProps = {
   checked: boolean;
   onToggle: () => void;
   accessibilityLabel: string;
+  /** O erro ligado à caixa (ex.: os termos sem marcar), lido depois do nome. */
+  accessibilityHint?: string;
 };
 
 /** Caixa de marcar dos protótipos (os termos do Criar conta): 28 no desenho, 48 dp no toque. */
-export function Checkbox({ checked, onToggle, accessibilityLabel }: CheckboxProps) {
+export function Checkbox({
+  checked,
+  onToggle,
+  accessibilityLabel,
+  accessibilityHint,
+}: CheckboxProps) {
   const styles = useStyles();
   const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="checkbox"
       accessibilityLabel={accessibilityLabel}
+      accessibilityHint={accessibilityHint}
       accessibilityState={{ checked }}
       onPress={onToggle}
       hitSlop={(theme.touchTarget - theme.size.checkbox) / 2}

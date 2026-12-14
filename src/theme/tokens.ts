@@ -838,6 +838,7 @@ export const tokens = {
     checkbox: 28,
     ruleIcon: 20,
     rulesTop: 10,
+    narrowText: 300,
     gameIcon: 56,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
