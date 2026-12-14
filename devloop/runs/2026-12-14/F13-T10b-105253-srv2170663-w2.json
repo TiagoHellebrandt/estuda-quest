@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T10b",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "01409b2",
+  "at": "2026-12-14T10:52:53Z",
+  "wallSeconds": 96,
+  "agent": {
+    "turns": 31,
+    "costUsd": 1.2091492,
+    "durationMs": 211151,
+    "inputTokens": 62,
+    "outputTokens": 10061,
+    "cacheReadTokens": 2138846,
+    "cacheWriteTokens": 72489,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 50,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: pixel-art fidelity to the prototype with a visual gate, and it is a split of F13-T10, which was too big for one attempt.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 988,
+        "cpuSec": 13.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2375,
+        "cpuSec": 119.0,
+        "seconds": 212,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 233,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 795,
+        "cpuSec": 9.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1592,
+        "cpuSec": 63.0,
+        "seconds": 51,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 44,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 1988,
+        "cpuSec": 3.0,
+        "seconds": 71,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2375,
+    "cpuSec": 207.0,
+    "sampleSeconds": 364,
+    "pressureAtStart": {
+      "memAvailMb": 9325,
+      "swapUsedMb": 0,
+      "load1": 2.69,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 12.16,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8662,
+      "swapUsedMb": 0,
+      "load1": 4.06,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 31.04
+    }
+  }
+}

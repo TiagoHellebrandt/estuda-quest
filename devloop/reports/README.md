@@ -106,3 +106,4 @@
 - [106 F14-T01 — PASSED](106-F14-T01.md)
 - [107 F13-T10b — FAILED: red (work discarded)](107-F13-T10b.md)
 - [108 F14-T04 — PASSED](108-F14-T04.md)
+- [109 F13-T10b — PASSED](109-F13-T10b.md)

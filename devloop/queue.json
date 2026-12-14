@@ -2473,7 +2473,9 @@
           "prototype": "docs/prototype/screens/Avatar.png"
         }
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:52:53Z"
     },
     {
       "id": "F13-T06b",
