@@ -53,6 +53,9 @@ export const palette = {
   'neutro.brancoVidro': '#FFFFFF',
   'neutro.brancoVidroBorda': '#FFFFFF',
   'neutro.cinza150': '#E9EDF3',
+  'neutro.brancoBotaoRoxo': '#FFFFFF',
+  'neutro.brancoPainelRoxo': '#FFFFFF',
+  'neutro.brancoBordaRoxo': '#FFFFFF',
   'neutro.cinza50': '#F6F6FA',
   'neutro.cinza100': '#F4F4F4',
   'neutro.cinza200': '#E3E6EA',
@@ -209,6 +212,10 @@ const color = {
   // selo começado: o grayscale(1) do protótipo sobre o fundo e o ícone marinho
   achievementIdleBadge: palette['neutro.cinzaSeloInativo'],
   achievementIdleIcon: palette['neutro.grafiteSeloInativo'],
+  // Ranking com pontos (protótipo): o cabeçalho roxo e o que fica por cima dele
+  onCelebrationButton: 'rgba(255, 255, 255, 0.18)', // neutro.brancoBotaoRoxo
+  onCelebrationPanel: 'rgba(255, 255, 255, 0.16)', // neutro.brancoPainelRoxo
+  onCelebrationBorder: 'rgba(255, 255, 255, 0.45)', // neutro.brancoBordaRoxo
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -411,6 +418,7 @@ type TextStyleToken = {
   fontFamily: string;
   fontSize: number;
   lineHeight: number;
+  letterSpacing?: number;
   textTransform?: 'uppercase';
 };
 
@@ -503,6 +511,18 @@ const typography = {
   achievementCount: textStyle(44, 900, 1, true),
   achievementTotal: textStyle(22, 900, 1, true),
   achievementGoal: textStyle(13, 400, 1.4),
+  inviteTitle: textStyle(21, 900, 1.21),
+  invite: textStyle(15, 400, 1.5),
+  overline: {
+    ...textStyle(12, 700, 1.21),
+    letterSpacing: 0.48,
+    textTransform: 'uppercase' as const,
+  } satisfies TextStyleToken,
+  topPoints: textStyle(14, 900, 1.21),
+  rowName: textStyle(15, 600, 1.21),
+  rowNameStrong: textStyle(15, 900, 1.21),
+  podiumFirst: textStyle(28, 900, 1.21, true),
+  podiumSecond: textStyle(22, 900, 1.21, true),
 } as const;
 
 export const tokens = {
@@ -529,6 +549,7 @@ export const tokens = {
     tile: 12,
     tag: 6,
     sheet: 24,
+    rankRow: 14,
   },
   size: {
     screenMargin: 20,
@@ -737,6 +758,21 @@ export const tokens = {
     achievementSheetIcon: 44,
     achievementRewardIcon: 22,
     stampTilt: -6, // graus
+    inviteCharacter: 110,
+    topAvatar: 40,
+    topPosition: 28,
+    topRow: 56,
+    rankRow: 52,
+    rankPosition: 40,
+    rankAvatar: 32,
+    rankPoints: 64,
+    myRankRow: 58,
+    podiumFirst: 96,
+    podiumSecond: 70,
+    podiumThird: 54,
+    infoDot: 24,
+    tieStep: 28,
+    podiumOverlap: 56,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

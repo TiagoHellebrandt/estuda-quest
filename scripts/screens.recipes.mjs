@@ -126,7 +126,30 @@ export const RECIPES = {
   },
   ranking: {
     prototype: 'RankingNovo',
-    steps: [...toMap, { tap: 'Ranking' }, { wait: 'Lista do ranking da semana' }],
+    steps: [...toMap, { tap: 'Ranking' }, { wait: 'Topo da semana' }],
+  },
+  'ranking-points': {
+    prototype: 'Ranking',
+    // acerta a primeira questão (C: água com sal), fecha o bloco e abre o ranking já com pontos
+    steps: [
+      ...toQuestion,
+      { tap: 'Alternativa C' },
+      confirm,
+      { tap: 'Pegar o próximo pergaminho' },
+      { wait: 'Alternativa A' },
+      ...[1, 2, 3].flatMap(() => [
+        { tap: 'Alternativa A' },
+        confirm,
+        { tap: 'Pegar o próximo pergaminho' },
+        { wait: 'Alternativa A' },
+      ]),
+      { tap: 'Alternativa A' },
+      confirm,
+      { tap: 'Ver resultado do bloco' },
+      { tap: 'Voltar ao mapa' },
+      { tap: 'Ranking' },
+      { wait: 'Pódio' },
+    ],
   },
   profile: {
     prototype: 'PerfilNovo',

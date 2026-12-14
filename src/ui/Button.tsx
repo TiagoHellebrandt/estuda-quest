@@ -12,6 +12,7 @@ import { Text } from './Text';
 export type ButtonVariant =
   | 'primary'
   | 'primaryGame'
+  | 'primaryShadow'
   | 'secondary'
   | 'outline'
   | 'ghost'
@@ -52,6 +53,7 @@ export type ButtonProps = {
 const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   primary: 'onPrimary',
   primaryGame: 'onPrimary',
+  primaryShadow: 'onPrimary',
   secondary: 'text',
   outline: 'text',
   ghost: 'link',
@@ -159,6 +161,8 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: t.color.primary,
     boxShadow: t.shadow.game,
   },
+  // azul com sombra dura e sem contorno (RankingNovo: o .bp vem depois do .gm e zera a borda)
+  primaryShadow: { backgroundColor: t.color.primary, boxShadow: t.shadow.game },
   secondary: {
     backgroundColor: t.color.surface,
     borderColor: t.color.border,

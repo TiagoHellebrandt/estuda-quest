@@ -102,7 +102,34 @@ export const texts = {
     you: 'Você',
     mineA11y: (position: number, points: string) =>
       `Sua posição: ${position}º lugar, ${points} pontos`,
-    noPoints: 'Você ainda não pontuou nesta semana',
+    myCharacterA11y: 'Seu personagem',
+    inviteTitle: 'Você ainda não está no ranking',
+    inviteText:
+      'Responda seu primeiro baú para entrar. Cada acerto vale 10 pontos, e a semana fecha domingo às 23h59 de Brasília.',
+    inviteButton: 'Abrir o primeiro baú',
+    topA11y: 'Topo da semana',
+    topTitle: 'Quem está no topo agora',
+    closes: 'Fecha dom 23h59 · Brasília',
+    tieIcon: 'i',
+    tieLead: 'Desempate:',
+    tieShort:
+      'com pontos iguais, fica na frente quem tem mais acertos na semana. Se empatar de novo, quem chegou primeiro aos pontos.',
+    podiumA11y: 'Pódio',
+    tieTitle: 'Como funciona o desempate',
+    tieClose: 'Fechar a explicação do desempate',
+    tieSteps: [
+      ['Ganha quem fez ', 'mais pontos', ' na semana.'],
+      ['Pontos iguais: fica na frente quem tem ', 'mais acertos', ' na semana.'],
+      [
+        'Acertos iguais também: fica na frente quem ',
+        'chegou primeiro',
+        ' àquela pontuação, pelo horário do servidor.',
+      ],
+    ] as const,
+    tieNoRepeat:
+      'Se alguém mudar de posição enquanto você troca de página, a lista não repete nem pula ninguém.',
+    tieNoShare: 'Assim ninguém divide posição.',
+    tieOk: 'Entendi',
     emptyTitle: 'Ninguém pontuou nesta semana ainda',
     emptyMessage: 'Responda um bloco e apareça no topo.',
     listA11y: 'Lista do ranking da semana',
