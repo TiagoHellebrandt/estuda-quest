@@ -1,0 +1,68 @@
+{
+  "feature": "app",
+  "story": "QC-04",
+  "outcome": "quota",
+  "why": "agent usage limit",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "f688ecc",
+  "at": "2026-12-13T23:29:18Z",
+  "wallSeconds": 31,
+  "agent": {
+    "turns": 1,
+    "costUsd": 0,
+    "durationMs": 281,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "models": []
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: 34 unrelated nits across unknown areas (`areas: []`), each needing test-first fixes and a status line, with no fixed scope beyond \"as many as fit\".)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1007,
+        "cpuSec": 17.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 164,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1007,
+    "cpuSec": 17.0,
+    "sampleSeconds": 15,
+    "pressureAtStart": {
+      "memAvailMb": 9995,
+      "swapUsedMb": 0,
+      "load1": 0.29,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.19,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8966,
+      "swapUsedMb": 0,
+      "load1": 1.01,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 6.55
+    }
+  }
+}
