@@ -2177,8 +2177,9 @@
         "F11-T03"
       ],
       "areas": [
+        "settings",
         "social",
-        "settings"
+        "ui-kit"
       ],
       "touches": [
         "src/features/auth/screens/SignUpScreen.tsx",
@@ -2444,7 +2445,8 @@
         "F13-T10"
       ],
       "areas": [
-        "avatar"
+        "avatar",
+        "ui-kit"
       ],
       "touches": [
         "src/features/avatar/",
