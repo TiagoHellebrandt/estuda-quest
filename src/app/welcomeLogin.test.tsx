@@ -195,7 +195,7 @@ describe('Entrar (S02) como Entrar.dc.html', () => {
     await openLogin();
     await press('Criar conta');
     expect(await header(accountText.signUpTitle)).toBeOnTheScreen();
-    await press(accountText.haveAccount);
+    await press(accountText.loginA11y);
     await press('Esqueci minha senha');
     expect(await header(accountText.recoverTitle)).toBeOnTheScreen();
     await press(accountText.back);

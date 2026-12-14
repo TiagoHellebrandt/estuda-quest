@@ -51,12 +51,12 @@ export const RECIPES = {
   },
   signup: {
     prototype: 'CriarConta',
-    steps: [{ tap: 'Ir para a tela de entrar' }, { tap: 'Criar conta' }, { wait: 'Nome' }],
+    steps: [{ tap: 'Já tenho conta' }, { tap: 'Criar conta' }, { wait: 'Nome' }],
   },
   recover: {
     prototype: 'RecuperarSenha',
     steps: [
-      { tap: 'Ir para a tela de entrar' },
+      { tap: 'Já tenho conta' },
       { tap: 'Esqueci minha senha' },
       { wait: 'Voltar para entrar' },
     ],
