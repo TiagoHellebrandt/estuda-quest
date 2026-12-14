@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T12c",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "cb44d1f",
+  "at": "2026-12-14T11:43:24Z",
+  "wallSeconds": 826,
+  "agent": {
+    "turns": 48,
+    "costUsd": 1.9525062999999996,
+    "durationMs": 716440,
+    "inputTokens": 62,
+    "outputTokens": 50623,
+    "cacheReadTokens": 5337043,
+    "cacheWriteTokens": 228112,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: two screens on the existing UI kit, with pixel-match gate against prototypes; part b already green.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1010,
+        "cpuSec": 19.3,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3233,
+        "cpuSec": 897.0,
+        "seconds": 718,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 16,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 1143,
+        "cpuSec": 6.0,
+        "seconds": 69,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3233,
+    "cpuSec": 922.3,
+    "sampleSeconds": 803,
+    "pressureAtStart": {
+      "memAvailMb": 5898,
+      "swapUsedMb": 910,
+      "load1": 4.25,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 3850,
+      "swapUsedMb": 910,
+      "load1": 10.24
+    }
+  }
+}
