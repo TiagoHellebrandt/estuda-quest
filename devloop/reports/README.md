@@ -90,3 +90,4 @@
 - [089 F13-T10b — FAILED: red (work discarded)](089-F13-T10b.md)
 - [091 F13-T08 — PASSED](091-F13-T08.md)
 - [092 QC-RED-1 — FAILED: red (work discarded)](092-QC-RED-1.md)
+- [093 QC-RED-1 — PASSED](093-QC-RED-1.md)

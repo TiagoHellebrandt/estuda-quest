@@ -2531,7 +2531,9 @@
         "Fix the cause at its root, in the code or the test that is wrong; never weaken, skip or retry a test.",
         "If the failure comes from two stories that each passed alone, keep both intents."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T07:45:57Z"
     }
   ]
 }
