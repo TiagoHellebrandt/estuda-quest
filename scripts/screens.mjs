@@ -103,7 +103,7 @@ async function runStep(page, step, account) {
   const [kind, value] = Object.entries(step)[0];
   switch (kind) {
     case 'login':
-      await byLabel(page, 'Ir para a tela de entrar').click({ timeout: BUNDLE_TIMEOUT_MS });
+      await byLabel(page, 'Já tenho conta').click({ timeout: BUNDLE_TIMEOUT_MS });
       await byLabel(page, 'Seu e-mail').fill(account.email, { timeout: STEP_TIMEOUT_MS });
       await byLabel(page, 'Sua senha').fill(account.password, { timeout: STEP_TIMEOUT_MS });
       await byLabel(page, 'Entrar na conta').click({ timeout: STEP_TIMEOUT_MS });

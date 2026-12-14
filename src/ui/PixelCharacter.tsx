@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import Svg, { G, Rect } from 'react-native-svg';
 
+import { mixHex } from '../theme/color';
 import { useTheme } from '../theme/useTheme';
 import {
   WALK_FRAME_MS,
@@ -15,7 +16,7 @@ import {
   type Facing,
   type WalkFrame,
 } from './characterLook';
-import { LAYERS } from './characterSprites';
+import { LAYERS, PEEK_HANDS } from './characterSprites';
 import { useReduceMotion } from './useReduceMotion';
 
 export type PixelCharacterProps = {
@@ -25,12 +26,20 @@ export type PixelCharacterProps = {
   walking?: boolean;
   /** Largura em dp; a altura segue o sprite de 16 × 22. */
   width?: number;
-  coverEyes?: boolean;
+  /** As mãos nos olhos (Entrar.dc.html); 'peek' é a mão esquerda aberta, com a senha à mostra. */
+  coverEyes?: boolean | 'peek';
+  /**
+   * Cores fora da paleta do avatar, para os personagens de exemplo dos protótipos (Boas-vindas e
+   * Entrar): pele, cabelo e camisa. A sombra da camisa sai da cor nova.
+   */
+  colors?: CharacterColorOverride;
   /** O rosto triste do Streak perdido (StreakPerdido.dc.html); só de frente e parado. */
   sad?: boolean;
   /** Sem label, quem chama (como o Avatar) carrega o label do personagem. */
   accessibilityLabel?: string;
 };
+
+export type CharacterColorOverride = { skin?: string; hair?: string; shirt?: string };
 
 const COLUMNS = 16;
 const ROWS = 22;
@@ -61,6 +70,7 @@ export function PixelCharacter({
   width = 48,
   coverEyes = false,
   sad = false,
+  colors: override,
   accessibilityLabel,
 }: PixelCharacterProps) {
   const theme = useTheme();
@@ -77,15 +87,32 @@ export function PixelCharacter({
 
   const frame: WalkFrame = animate ? step : 0;
   const { equippedItemIds, skinTone, hairStyle, hairColor, shirtColor, bottom } = look;
-  const colors = useMemo(
-    () =>
-      characterColors(
-        theme.character,
-        { skinTone, hairStyle, hairColor, shirtColor },
-        outfitLook(equippedItemIds ?? []).sneakers,
-      ),
-    [theme.character, skinTone, hairStyle, hairColor, shirtColor, equippedItemIds],
-  );
+  const { skin, hair, shirt } = override ?? {};
+  const colors = useMemo(() => {
+    const base = characterColors(
+      theme.character,
+      { skinTone, hairStyle, hairColor, shirtColor },
+      outfitLook(equippedItemIds ?? []).sneakers,
+    );
+    const merged: Record<string, string> = { ...base };
+    if (skin) merged.s = skin;
+    if (hair) merged.h = hair;
+    if (shirt) {
+      merged.c = shirt;
+      merged.d = mixHex(shirt, theme.character.black, 0.72);
+    }
+    return merged;
+  }, [
+    theme.character,
+    skinTone,
+    hairStyle,
+    hairColor,
+    shirtColor,
+    equippedItemIds,
+    skin,
+    hair,
+    shirt,
+  ]);
   const runs = useMemo(() => {
     const layers = characterLayers(
       { skinTone, hairStyle, hairColor, bottom, equippedItemIds },
@@ -96,7 +123,8 @@ export function PixelCharacter({
   }, [facing, frame, sad, skinTone, hairStyle, hairColor, bottom, equippedItemIds]);
 
   // As mãos que tapam os olhos (Entrar.dc.html): só de frente, uma de cada lado.
-  const hands = coverEyes && facing === 'down' ? LAYERS.maos.down : undefined;
+  const hands = coverEyes === true && facing === 'down' ? LAYERS.maos.down : undefined;
+  const peek = coverEyes === 'peek' && facing === 'down';
   const height = (width * ROWS) / COLUMNS;
   const draw = (run: Run) => (
     <Rect
@@ -125,6 +153,7 @@ export function PixelCharacter({
             <G testID="avatar-hand">{runsOf(hands, COLUMNS / 2).map(draw)}</G>
           </>
         ) : null}
+        {peek ? <G testID="avatar-hand-peek">{runsOf(PEEK_HANDS).map(draw)}</G> : null}
       </Svg>
     </View>
   );

@@ -3,7 +3,7 @@
 // as mesmas que o leitor de tela lê. Quando a navegação mudar, ajuste os passos aqui.
 //
 // Cada passo é um objeto com uma chave só:
-// - { login: true }           entra com a conta de demonstração do mock (Boas-vindas → Entrar → conta);
+// - { login: true }           entra com a conta de demonstração do mock (Boas-vindas → Já tenho conta → Entrar);
 // - { tap: 'label' }          toca no primeiro elemento visível cuja label começa com o texto;
 // - { fill: ['label', 'x'] }  escreve no campo da label;
 // - { wait: 'label' }         espera o elemento aparecer;
@@ -42,11 +42,12 @@ const wrongFirst = [{ tap: 'Alternativa A: Água com areia' }, confirm];
 export const RECIPES = {
   welcome: {
     prototype: 'BoasVindas',
-    steps: [{ wait: 'Ir para a tela de entrar' }],
+    // o personagem entra andando (2 s) e para de frente, como no primeiro quadro do protótipo
+    steps: [{ wait: 'Já tenho conta' }, { pause: 2600 }],
   },
   login: {
     prototype: 'Entrar',
-    steps: [{ tap: 'Ir para a tela de entrar' }, { wait: 'Entrar na conta' }],
+    steps: [{ tap: 'Já tenho conta' }, { wait: 'Entrar na conta' }],
   },
   avatar: {
     prototype: 'Avatar',

@@ -1155,6 +1155,35 @@ export const LAYERS: Record<CharacterLayer, Partial<Record<SpriteDirection, Spri
 };
 
 /**
+ * As mãos espiando (Entrar.dc.html, .hp): com a senha à mostra, a mão esquerda abre dois pixels
+ * e deixa o olho aparecer. '.' mantém o que já está no sprite.
+ */
+export const PEEK_HANDS: SpriteRows = [
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '...oooo..oooo...',
+  '..o...so.osssso.',
+  '..o...so.osssso.',
+  '..oossoo.oossoo.',
+  '...osso...osso..',
+  '...occo...occo..',
+  '...occo...occo..',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+];
+
+/**
  * O rosto triste do Streak perdido (StreakPerdido.dc.html), de frente, sobre as linhas 9 a 12 do
  * corpo: olhos fechados, a lágrima (t) e a boca para baixo. '.' mantém o que já está no sprite.
  */

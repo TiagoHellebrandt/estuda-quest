@@ -23,7 +23,7 @@ const type = (label: string, text: string) =>
 async function openLogin() {
   await render(<AppRoot services={createTestServices()} />);
   await press('Já tenho conta');
-  expect(await header('Entrar')).toBeOnTheScreen();
+  expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
 }
 
 async function logIn() {
@@ -44,7 +44,7 @@ describe('Criar conta pela entrada', () => {
     expect(await header(accountText.signUpTitle)).toBeOnTheScreen();
     expectEveryActionAccessible();
     await press(accountText.haveAccount);
-    expect(await header('Entrar')).toBeOnTheScreen();
+    expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
     expect(screen.queryByText(UNAVAILABLE)).toBeNull();
     await logIn();
   });
@@ -58,7 +58,7 @@ describe('Criar conta pela entrada', () => {
     await type(accountText.password, '12345678');
     await type(accountText.confirm, '12345678');
     await press(accountText.signUp);
-    expect(await header('Entrar')).toBeOnTheScreen();
+    expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
     expect(screen.getByText(UNAVAILABLE)).toBeOnTheScreen();
     await logIn();
   });
@@ -74,7 +74,7 @@ describe('Recuperar senha pela entrada', () => {
     await press(accountText.sendLink);
     expect(screen.getByRole('alert')).toHaveAccessibleName(accountText.linkSent);
     await press(accountText.back);
-    expect(await header('Entrar')).toBeOnTheScreen();
+    expect(await header('Que bom te ver de novo')).toBeOnTheScreen();
     await logIn();
   });
 });

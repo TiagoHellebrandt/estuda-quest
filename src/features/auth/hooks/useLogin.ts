@@ -16,26 +16,53 @@ export function useLogin() {
   const [formError, setFormError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
 
-  async function submit() {
-    const parsed = LoginRequest.safeParse({ email: email.trim(), password });
+  async function send(rawEmail: string, rawPassword: string) {
+    const parsed = LoginRequest.safeParse({ email: rawEmail.trim(), password: rawPassword });
+    setFormError(null);
     if (!parsed.success) {
       const paths = new Set(parsed.error.issues.map((issue) => issue.path[0]));
+      // Os textos do protótipo: vazio pede o campo; preenchido e inválido diz o que falta.
       setFieldErrors({
-        email: paths.has('email') ? texts.login.invalidEmail : undefined,
-        password: paths.has('password') ? texts.login.shortPassword : undefined,
+        email: paths.has('email')
+          ? rawEmail.trim()
+            ? texts.login.invalidEmail
+            : texts.login.emptyEmail
+          : undefined,
+        password: paths.has('password')
+          ? rawPassword
+            ? texts.login.shortPassword
+            : texts.login.emptyPassword
+          : undefined,
       });
       return;
     }
     setFieldErrors({});
-    setFormError(null);
     setSending(true);
     try {
       await auth.login(parsed.data.email, parsed.data.password);
     } catch (error) {
-      setFormError(errorText(error instanceof ApiError ? error.code : undefined));
+      const code = error instanceof ApiError ? error.code : undefined;
+      setFormError(code === 'INVALID_CREDENTIALS' ? texts.login.wrongCredentials : errorText(code));
       setSending(false);
     }
   }
 
-  return { email, setEmail, password, setPassword, fieldErrors, formError, sending, submit };
+  /** Os botões de exemplo do protótipo: preenchem os campos e já enviam. */
+  function sendExample(exampleEmail: string, examplePassword: string) {
+    setEmail(exampleEmail);
+    setPassword(examplePassword);
+    return send(exampleEmail, examplePassword);
+  }
+
+  return {
+    email,
+    setEmail,
+    password,
+    setPassword,
+    fieldErrors,
+    formError,
+    sending,
+    submit: () => send(email, password),
+    sendExample,
+  };
 }

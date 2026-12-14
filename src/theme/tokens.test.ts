@@ -185,6 +185,7 @@ describe('tokens', () => {
       pill: 'raio.pilula',
       tile: 'raio.icone',
       tag: 'raio.etiqueta',
+      sheet: 'raio.folha',
     } as const;
     for (const [key, path] of Object.entries(radius)) {
       expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
@@ -313,6 +314,46 @@ describe('tokens', () => {
       lostSheetBottom: 'medida.perdidoFolhaBaixo',
       lostTileGap: 'medida.perdidoQuadroGap',
       lostTilePaddingV: 'medida.perdidoQuadroVertical',
+      welcomeSky: 'medida.boasVindasCeu',
+      welcomeGrass: 'medida.boasVindasGrama',
+      welcomeGrassEdge: 'medida.boasVindasGramaBorda',
+      welcomeSheet: 'medida.boasVindasFolha',
+      welcomeSheetTop: 'medida.boasVindasFolhaTopo',
+      welcomeSheetSide: 'medida.boasVindasFolhaLado',
+      welcomeCloud1X: 'medida.boasVindasNuvem1X',
+      welcomeCloud1Y: 'medida.boasVindasNuvem1Y',
+      welcomeCloud1Pixel: 'medida.boasVindasNuvem1Pixel',
+      welcomeCloud2X: 'medida.boasVindasNuvem2X',
+      welcomeCloud2Y: 'medida.boasVindasNuvem2Y',
+      welcomeCloud2Pixel: 'medida.boasVindasNuvem2Pixel',
+      welcomeCharacter: 'medida.boasVindasPersonagem',
+      welcomeStageWidth: 'medida.boasVindasPalcoLargura',
+      welcomeStageHeight: 'medida.boasVindasPalcoAltura',
+      welcomeFriend: 'medida.boasVindasAmigo',
+      welcomeFloor: 'medida.boasVindasChao',
+      welcomeEnter: 'medida.boasVindasEntrada',
+      welcomeDayWidth: 'medida.boasVindasDiaLargura',
+      welcomeDayHeight: 'medida.boasVindasDiaAltura',
+      welcomeDays: 'medida.boasVindasDias',
+      welcomeNumber: 'medida.boasVindasNumero',
+      welcomeDot: 'medida.boasVindasPonto',
+      welcomeDotActive: 'medida.boasVindasPontoAtivo',
+      welcomeSkipInset: 'medida.boasVindasPularRecuo',
+      loginSky: 'medida.entrarCeu',
+      loginGrass: 'medida.entrarGrama',
+      loginGrassEdge: 'medida.entrarGramaBorda',
+      loginSheet: 'medida.entrarFolha',
+      loginCloudX: 'medida.entrarNuvemX',
+      loginCloudY: 'medida.entrarNuvemY',
+      loginCloudPixel: 'medida.entrarNuvemPixel',
+      loginCharacter: 'medida.entrarPersonagem',
+      loginCharacterX: 'medida.entrarPersonagemX',
+      loginCharacterY: 'medida.entrarPersonagemY',
+      loginTitleX: 'medida.entrarTituloX',
+      loginTitleY: 'medida.entrarTituloY',
+      loginField: 'medida.entrarCampo',
+      loginFieldEye: 'medida.entrarCampoOlho',
+      bob: 'medida.pulo',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -383,6 +424,9 @@ describe('tokens', () => {
       captionStrong: 'apoioForte',
       levelUpButton: 'botaoSubiu',
       lostNumber: 'perdidoNumero',
+      welcomeTitle: 'boasVindasTitulo',
+      welcomeNumber: 'boasVindasNumero',
+      loginTitle: 'entrarTitulo',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {
@@ -429,6 +473,8 @@ describe('tokens', () => {
     expect(tokens.motion.confetti).toBe(dimension('movimento.duracao.confete'));
     expect(tokens.motion.rain).toBe(dimension('movimento.duracao.chuva'));
     expect(tokens.motion.smoke).toBe(dimension('movimento.duracao.fumaca'));
+    expect(tokens.motion.walkIn).toBe(dimension('movimento.duracao.entrada'));
+    expect(tokens.motion.bob).toBe(dimension('movimento.duracao.pulo'));
     expect(tokens.motion.easing).toEqual(value('movimento.curva.padrao'));
   });
 });

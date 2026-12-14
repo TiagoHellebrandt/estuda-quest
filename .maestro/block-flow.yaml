@@ -9,7 +9,7 @@ name: Fluxo do bloco
 ---
 - launchApp:
     clearState: true
-- tapOn: 'Ir para a tela de entrar'
+- tapOn: 'Já tenho conta'
 - tapOn: 'Seu e-mail'
 - inputText: 'aluno@estudaquest.test'
 - tapOn: 'Sua senha'

@@ -167,8 +167,8 @@ describe('Entrar (S02) como Entrar.dc.html', () => {
 
   it('e-mail incompleto e senha curta avisam com os textos do protótipo', async () => {
     await openLogin();
-    fireEvent.changeText(screen.getByLabelText('Seu e-mail'), 'aluno');
-    fireEvent.changeText(screen.getByLabelText('Sua senha'), '123');
+    await fireEvent.changeText(screen.getByLabelText('Seu e-mail'), 'aluno');
+    await fireEvent.changeText(screen.getByLabelText('Sua senha'), '123');
     await press('Entrar na conta');
     expect(await screen.findByText('Esse e-mail parece incompleto.')).toBeOnTheScreen();
     expect(screen.getByText('A senha tem pelo menos 8 caracteres.')).toBeOnTheScreen();

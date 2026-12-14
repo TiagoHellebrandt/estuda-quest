@@ -6,7 +6,7 @@ import {
 import { useStore } from 'zustand';
 
 import { texts } from '@/content/pt-BR';
-import { LoginScreen } from '@/features/auth/screens/LoginScreen';
+import { LoginScreen, type DemoAccount } from '@/features/auth/screens/LoginScreen';
 import { RecoverPasswordScreen } from '@/features/auth/screens/RecoverPasswordScreen';
 import { SignUpScreen } from '@/features/auth/screens/SignUpScreen';
 import { WelcomeScreen } from '@/features/auth/screens/WelcomeScreen';
@@ -22,6 +22,7 @@ import { useServices } from '@/lib/services';
 import { useMe } from '@/lib/useMe';
 import { ScreenState } from '@/ui';
 
+import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { CreateAvatarRoute } from './CreateAvatarRoute';
 import { FaultsRoute } from './FaultsRoute';
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
@@ -50,6 +51,20 @@ export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block
       renderOpening={(request) => <ChestReveal {...request} avatar={avatar} />}
     />
   );
+}
+
+/**
+ * Os exemplos do protótipo Entrar ("Exemplo: entrar" e "Exemplo: senha errada") usam a conta de
+ * demonstração do mock, que é o servidor deste app de demonstração.
+ */
+const DEMO: DemoAccount = {
+  email: DEMO_EMAIL,
+  password: DEMO_PASSWORD,
+  wrongPassword: 'senhaerrada',
+};
+
+export function LoginRoute(props: NativeStackScreenProps<RootStackParams, 'Login'>) {
+  return <LoginScreen {...props} demo={DEMO} />;
 }
 
 /**
@@ -107,7 +122,7 @@ export function RootNavigator() {
   }
 
   const welcome = <Stack.Screen key="Welcome" name="Welcome" component={WelcomeScreen} />;
-  const login = <Stack.Screen key="Login" name="Login" component={LoginScreen} />;
+  const login = <Stack.Screen key="Login" name="Login" component={LoginRoute} />;
   const account = [
     <Stack.Screen key="SignUp" name="SignUp" component={SignUpRoute} />,
     <Stack.Screen key="RecoverPassword" name="RecoverPassword" component={RecoverPasswordRoute} />,

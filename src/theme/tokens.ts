@@ -58,6 +58,8 @@ export const palette = {
   'neutro.cinza200': '#E3E6EA',
   'neutro.cinza300': '#D6DADD',
   'neutro.cinza700': '#3D4B57',
+  'neutro.ponto': '#B8C2CC',
+  'neutro.brancoCeu': '#FFFFFF',
   'acessivel.azul': '#005C99',
   'acessivel.verde': '#00800F',
   'acessivel.vermelho': '#C9281C',
@@ -79,6 +81,11 @@ export const palette = {
   'avatar.roupa2': '#FF7240',
   'avatar.roupa3': '#C5FF40',
   'avatar.roupa4': '#F267D4',
+  'avatar.cabeloPadrao': '#3B2A4F',
+  'avatar.cabeloCastanhoEscuro': '#3B2416',
+  'avatar.peleMorena': '#C98D5E',
+  'avatar.cabeloCastanhoClaro': '#8A4B1F',
+  'avatar.peleClara': '#F1C6A0',
   'mapa.grama': '#A9D98F',
   'mapa.gramaXadrez': '#9FD185',
   'mapa.trilha': '#8A5A2B',
@@ -113,6 +120,8 @@ export const palette = {
   'pixel.chuva': '#5B8FD6',
   'pixel.nuvem': '#A9C4E0',
   'pixel.fumaca': '#B8C2CC',
+  'pixel.ceuStreak': '#FFEADF',
+  'pixel.grama': '#9BDC8A',
 } as const;
 
 const color = {
@@ -339,6 +348,32 @@ const lostScene = {
   smoke: palette['pixel.fumaca'],
 } as const;
 
+// Boas-vindas e Entrar (BoasVindas.dc.html e Entrar.dc.html): céu, grama, nuvens e os personagens
+// de exemplo. Só decorativo: o sentido está nos textos da folha branca.
+const welcome = {
+  // o céu de cada passo da apresentação
+  sky: [palette['suave.azul'], palette['pixel.ceuStreak'], palette['suave.lavanda']],
+  loginSky: palette['app.azul'],
+  grass: palette['pixel.grama'],
+  grassEdge: palette['mapa.arvoreClara'],
+  cloudEdge: palette['pixel.nuvem'],
+  cloud: palette['neutro.branco'],
+  dot: palette['neutro.ponto'],
+  dotActive: palette['marca.marinho'],
+  // o Pular e o Voltar sobre o céu: branco a 85% (neutro.brancoCeu)
+  onSky: 'rgba(255, 255, 255, 0.85)',
+  // o dia de domingo do passo 2: branco, com o fogo apagado
+  dayOff: palette['neutro.branco'],
+  // o personagem padrão do protótipo (--h) e os dois amigos do passo 3
+  hair: palette['avatar.cabeloPadrao'],
+  yellowShirt: palette['jogo.amarelo'],
+  pinkShirt: palette['jogo.rosa'],
+  friendHair: palette['avatar.cabeloCastanhoEscuro'],
+  friendSkin: palette['avatar.peleMorena'],
+  friend2Hair: palette['avatar.cabeloCastanhoClaro'],
+  friend2Skin: palette['avatar.peleClara'],
+} as const;
+
 export type FontWeight = 400 | 600 | 700 | 900;
 
 // No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
@@ -427,6 +462,11 @@ const typography = {
   captionStrong: textStyle(14, 700, 1.4),
   levelUpButton: textStyle(17, 900, 1.21),
   lostNumber: textStyle(24, 900, 1.21, true),
+  welcomeTitle: textStyle(30, 900, 1.1),
+  welcomeNumber: textStyle(64, 900, 1.21, true),
+  loginTitle: textStyle(26, 900, 1.21),
+  // Estuda Quest no céu do Entrar, na Pixelify Sans do protótipo (fonte.familia.pixel)
+  pixelTitle: { fontFamily: 'PixelifySans_700Bold', fontSize: 34, lineHeight: 34 },
 } as const;
 
 export const tokens = {
@@ -439,6 +479,7 @@ export const tokens = {
   confetti,
   pixel,
   lostScene,
+  welcome,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
   radius: {
@@ -451,6 +492,7 @@ export const tokens = {
     pill: 100,
     tile: 12,
     tag: 6,
+    sheet: 24,
   },
   size: {
     screenMargin: 20,
@@ -592,6 +634,46 @@ export const tokens = {
     lostSheetBottom: 26,
     lostTileGap: 10,
     lostTilePaddingV: 10,
+    welcomeSky: 470,
+    welcomeGrass: 90,
+    welcomeGrassEdge: 6,
+    welcomeSheet: 446,
+    welcomeSheetTop: 26,
+    welcomeSheetSide: 22,
+    welcomeCloud1X: 40,
+    welcomeCloud1Y: 70,
+    welcomeCloud1Pixel: 4,
+    welcomeCloud2X: 250,
+    welcomeCloud2Y: 130,
+    welcomeCloud2Pixel: 3,
+    welcomeCharacter: 112,
+    welcomeStageWidth: 120,
+    welcomeStageHeight: 165,
+    welcomeFriend: 80,
+    welcomeFloor: 70,
+    welcomeEnter: 120,
+    welcomeDayWidth: 40,
+    welcomeDayHeight: 52,
+    welcomeDays: 110,
+    welcomeNumber: 200,
+    welcomeDot: 10,
+    welcomeDotActive: 28,
+    welcomeSkipInset: 12,
+    loginSky: 250,
+    loginGrass: 40,
+    loginGrassEdge: 5,
+    loginSheet: 226,
+    loginCloudX: 230,
+    loginCloudY: 40,
+    loginCloudPixel: 3,
+    loginCharacter: 80,
+    loginCharacterX: 36,
+    loginCharacterY: 30,
+    loginTitleX: 140,
+    loginTitleY: 92,
+    loginField: 52,
+    loginFieldEye: 56,
+    bob: 3,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
@@ -621,6 +703,8 @@ export const tokens = {
     confetti: 2000,
     rain: 900,
     smoke: 2400,
+    walkIn: 2000,
+    bob: 550,
     easing: [0.25, 0.1, 0.25, 1] as const,
   },
   touchTarget: 48,

@@ -23,7 +23,10 @@ export type ButtonVariant =
   | 'stop'
   | 'levelUp'
   | 'streak'
-  | 'outlineOnDark';
+  | 'outlineOnDark'
+  | 'link'
+  | 'linkSmall'
+  | 'onSky';
 
 export type ButtonProps = {
   label: string;
@@ -37,6 +40,11 @@ export type ButtonProps = {
   gameIcon?: GameIconName;
   /** O botão de 52 dos protótipos do jogo. */
   tall?: boolean;
+  /**
+   * Altura desenhada menor que 48 dp (os links do protótipo Entrar): o toque chega a 48 dp pela
+   * folga (hitSlop), sem mudar o desenho.
+   */
+  hitHeight?: number;
 };
 
 const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
@@ -54,6 +62,9 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   levelUp: 'text',
   streak: 'onWarning',
   outlineOnDark: 'onDark',
+  link: 'link',
+  linkSmall: 'link',
+  onSky: 'text',
 };
 
 // Os botões da dica usam o texto do protótipo (15 e 14 em negrito), não o de 16.
@@ -64,7 +75,13 @@ const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
   levelUp: 'levelUpButton',
   streak: 'levelUpButton',
   outlineOnDark: 'rowTitle',
+  link: 'rowTitle',
+  linkSmall: 'fineBold',
+  onSky: 'rowTitle',
 };
+
+// Os links sublinhados do protótipo Entrar (.bl).
+const UNDERLINED: ReadonlySet<ButtonVariant> = new Set(['link', 'linkSmall']);
 
 export function Button({
   label,
@@ -76,6 +93,7 @@ export function Button({
   icon,
   gameIcon,
   tall = false,
+  hitHeight,
 }: ButtonProps) {
   const styles = useStyles();
   const theme = useTheme();
@@ -88,10 +106,12 @@ export function Button({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
+      hitSlop={hitHeight === undefined ? undefined : (theme.touchTarget - hitHeight) / 2}
       style={({ pressed }) => [
         styles.base,
         styles[variant],
         tall && styles.tall,
+        hitHeight !== undefined && { minHeight: hitHeight },
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
@@ -104,7 +124,7 @@ export function Button({
         <Text
           variant={LABEL[variant] ?? (tall ? 'itemTitle' : 'bodyStrong')}
           color={textColor}
-          style={styles.label}
+          style={[styles.label, UNDERLINED.has(variant) && styles.underline]}
         >
           {label}
         </Text>
@@ -124,6 +144,7 @@ const useStyles = makeStyles((t) => ({
   },
   content: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
   label: { flexShrink: 1, textAlign: 'center' },
+  underline: { textDecorationLine: 'underline' },
   primary: { backgroundColor: t.color.primary },
   // "Abrir o primeiro baú" (PerfilNovo.dc.html): o azul com contorno e sombra dura do jogo
   primaryGame: {
@@ -202,6 +223,24 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.color.darkBorder,
     borderWidth: t.size.alternativeBorder,
     minHeight: t.touchTarget,
+  },
+  // links sublinhados do Entrar (.bl): com hitHeight, o desenho do protótipo e o toque de 48
+  link: {
+    backgroundColor: 'transparent',
+    minHeight: t.touchTarget,
+    paddingHorizontal: t.space[4] + t.space[4] / 2,
+  },
+  linkSmall: {
+    backgroundColor: 'transparent',
+    minHeight: t.touchTarget,
+    paddingHorizontal: t.space[4] + t.space[4] / 2,
+  },
+  // "Pular" sobre o céu das Boas-vindas: pílula branca a 85%; 44 no protótipo, 48 pelo toque
+  onSky: {
+    backgroundColor: t.welcome.onSky,
+    borderRadius: t.radius.pill,
+    minHeight: t.touchTarget,
+    paddingHorizontal: t.space[16],
   },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },

@@ -28,7 +28,7 @@ const toggle = (name: string) => screen.getByRole('switch', { name });
 
 async function logIn(email: string) {
   await press('Já tenho conta');
-  await header('Entrar');
+  await header('Que bom te ver de novo');
   await type('Seu e-mail', email);
   await type('Sua senha', DEMO_PASSWORD);
   await press('Entrar na conta');
