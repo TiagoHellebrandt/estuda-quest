@@ -2160,3 +2160,9 @@ agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 - `src/app/map.test.tsx` › "tocar no baú liberado…" ganhou timeout de 15 s: com `--coverage` sob carga passou dos 5 s padrão (anda e abre o baú em tempo real).
 - Gates: verify --quick verde (typecheck, lint, unit, format); `npx jest --ci --coverage` 114 suites, 844 testes verdes, limite cumprido.
 - Aprendizado: o gate unit roda sem `--coverage`, então o limite só vale no CI e em `npx jest --coverage`. Domínio novo sem teste pode derrubar o CI no limite de 95%. Teste que espera animação em tempo real precisa de timeout próprio; com cobertura a margem cai.
+
+## 2026-12-14 - F14-T03 - segunda tentativa (srv2170663/w2), claimed
+
+- Reprovada só pelo histórico: o harness juntou teste e código no `wip` 7254aae. Revert do `wip` (`53a4e64`) + cherry-pick dos originais: `508d5fe` (teste, 3 falhas pelo motivo certo, conferido) → `882436a` (verde) → `21fce9a` (registros). Conteúdo igual ao do `wip` (só o `claimed` difere).
+- Nits: linha da F14-T03 no AI_LOG com as 4 colunas e hashes deste branch; `src/app/map.test.tsx` registrado nas notes da fila.
+- Gates: verify --quick verde (typecheck, lint, unit, format).
