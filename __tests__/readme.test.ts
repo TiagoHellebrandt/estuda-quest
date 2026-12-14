@@ -104,3 +104,50 @@ describe('README de entrega: Como demonstrar', () => {
     ].forEach((key) => expect(demoSection).toContain(key));
   });
 });
+
+/** Trecho da seção "Protótipo × app", até a próxima seção. */
+const gallerySection = (markdown: string): string =>
+  markdown.split('## Protótipo × app\n')[1]?.split('\n## ')[0] ?? '';
+
+/** Imagens da galeria, cada uma com a linha que vem logo depois dela. */
+const galleryImages = (section: string): { path: string; next: string }[] => {
+  const lines = section.split('\n');
+  return lines.flatMap((line, index) => {
+    const match = /^!\[[^\]]*\]\(([^)]+)\)$/.exec(line.trim());
+    if (!match) return [];
+    const next = lines.slice(index + 1).find((after) => after.trim() !== '') ?? '';
+    return [{ path: match[1] ?? '', next: next.trim() }];
+  });
+};
+
+const missingImages = (images: { path: string }[]): string[] =>
+  images.map(({ path }) => path).filter((path) => !existsSync(join(root, path)));
+
+describe('README de entrega: galeria protótipo × app', () => {
+  const images = galleryImages(gallerySection(readme));
+
+  it('mostra de 6 a 9 lados a lados de docs/prototype/app/', () => {
+    expect(images.length).toBeGreaterThanOrEqual(6);
+    expect(images.length).toBeLessThanOrEqual(9);
+    images.forEach(({ path }) =>
+      expect(path).toMatch(/^docs\/prototype\/app\/[a-z-]+-compare\.png$/),
+    );
+  });
+
+  it('toda imagem citada na galeria existe', () => {
+    expect(missingImages(images)).toEqual([]);
+  });
+
+  it('cada imagem tem uma linha do que difere de propósito', () => {
+    images.forEach(({ next }) => expect(next).toMatch(/^De propósito: \S/));
+  });
+
+  it('a conferência acusa uma imagem que não existe', () => {
+    const fake = galleryImages(
+      gallerySection(
+        '## Protótipo × app\n\n![x](docs/prototype/app/nada-compare.png)\n\nDe propósito: x\n',
+      ),
+    );
+    expect(missingImages(fake)).toEqual(['docs/prototype/app/nada-compare.png']);
+  });
+});
