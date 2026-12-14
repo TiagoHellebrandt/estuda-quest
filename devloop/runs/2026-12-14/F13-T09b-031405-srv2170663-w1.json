@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T09b",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "43fa3bc",
+  "at": "2026-12-14T03:14:05Z",
+  "wallSeconds": 834,
+  "agent": {
+    "turns": 92,
+    "costUsd": 5.316537,
+    "durationMs": 662284,
+    "inputTokens": 174,
+    "outputTokens": 57764,
+    "cacheReadTokens": 12675805,
+    "cacheWriteTokens": 203175,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 33,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: duas telas de tela cheia pixel-fi\u00e9is (cena de chuva, personagem), semana do streak derivada do servidor em America/Sao_Paulo, e crit\u00e9rios de aceite nulos)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1024,
+        "cpuSec": 16.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5724,
+        "cpuSec": 286.0,
+        "seconds": 666,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 710,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 767,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 5392,
+        "cpuSec": 87.0,
+        "seconds": 36,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 1989,
+        "cpuSec": 3.0,
+        "seconds": 76,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5724,
+    "cpuSec": 404.0,
+    "sampleSeconds": 803,
+    "pressureAtStart": {
+      "memAvailMb": 9189,
+      "swapUsedMb": 0,
+      "load1": 3.36,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 6.16,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4149,
+      "swapUsedMb": 0,
+      "load1": 5.37,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 34.69
+    }
+  }
+}
