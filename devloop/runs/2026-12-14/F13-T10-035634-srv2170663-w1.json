@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T10",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "a0e4cf2",
+  "at": "2026-12-14T03:56:34Z",
+  "wallSeconds": 1621,
+  "agent": {
+    "turns": 139,
+    "costUsd": 9.156451599999997,
+    "durationMs": 1468384,
+    "inputTokens": 258,
+    "outputTokens": 97673,
+    "cacheReadTokens": 24831598,
+    "cacheWriteTokens": 279455,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 41,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: duas telas de fidelidade pixel a pixel em duas \u00e1reas, com estados animados do personagem, e sem crit\u00e9rios de aceite (`acceptance: null`))"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 891,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 6077,
+        "cpuSec": 461.0,
+        "seconds": 1471,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 378,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 549,
+        "cpuSec": 2.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 5682,
+        "cpuSec": 104.0,
+        "seconds": 41,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 417,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 1969,
+        "cpuSec": 3.0,
+        "seconds": 61,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 6077,
+    "cpuSec": 581.0,
+    "sampleSeconds": 1594,
+    "pressureAtStart": {
+      "memAvailMb": 9230,
+      "swapUsedMb": 0,
+      "load1": 4.16,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 26.19,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4141,
+      "swapUsedMb": 0,
+      "load1": 5.24,
+      "psiMemSome10": 0.72,
+      "psiCpuSome10": 47.87
+    }
+  }
+}
