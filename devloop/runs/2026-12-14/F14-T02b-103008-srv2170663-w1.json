@@ -1,0 +1,114 @@
+{
+  "feature": "app",
+  "story": "F14-T02b",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "08445e2",
+  "at": "2026-12-14T10:30:08Z",
+  "wallSeconds": 174,
+  "agent": {},
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 12
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 81,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 5
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "simple",
+    "why": "simple (rated: documentation-only edit to ADR.md, adding three limits already listed in the repo's conference notes; no app code or UI gates apply.); 2 red(s) before: opus; last attempt, but fable already built 3 in 24 h (models.topPerDay)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 981,
+        "cpuSec": 10.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 21,
+        "cpuSec": 0.0,
+        "seconds": 15,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 734,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 808,
+        "cpuSec": 9.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 4906,
+        "cpuSec": 154.0,
+        "seconds": 83,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 86,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 194,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 4906,
+    "cpuSec": 180.0,
+    "sampleSeconds": 154,
+    "pressureAtStart": {
+      "memAvailMb": 10085,
+      "swapUsedMb": 0,
+      "load1": 3.79,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 12.49,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4790,
+      "swapUsedMb": 0,
+      "load1": 7.65,
+      "psiMemSome10": 1.32,
+      "psiCpuSome10": 52.89
+    }
+  }
+}

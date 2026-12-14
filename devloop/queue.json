@@ -2751,7 +2751,9 @@
         "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:30:07Z"
     }
   ]
 }
