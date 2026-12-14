@@ -2285,3 +2285,8 @@ REVIEW: FAIL
 - `src/app/welcomeLogin.test.tsx` (F13-T10) tocava "Já tem conta?"; passou a `accountText.loginA11y`.
 - Gates: verify --quick GREEN (typecheck, lint, unit 898, format). `npm run screens -- signup recover` ok.
 - Aprendizado: para mesclar `design-system/tokens.json` em conflito, aplique a diferença pai→filho do commit sobre o JSON da base (json.load/dump com indent 2 e ensure_ascii=False reproduz o arquivo byte a byte) em vez de resolver marcador por marcador.
+## 2026-12-14 - F14-T06 - claimed (srv2170663/w2)
+- Feito: `ailog-hashes.mjs` troca também o hash de assunto único no ramo (teste vermelho `cb10f46` antes). AI_LOG: resumo no topo, 1ª pessoa, "Erros do processo" com seis wips, linhas repetidas da F11-T03 e da F13-T06b juntadas; README cita as tags `evidence/*`.
+- Arquivos: `AI_LOG.md`, `README.md`, `scripts/ailog-hashes.{mjs,test.ts}`, `devloop/queue.json`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format). Hashes: 217 citados = 209 ancestrais + 8 alvos de tag.
+- Aprendizado (F14-T07): leia as frases que citam hash antes de rodar `npm run ailog:hashes`; pelo assunto, dois hashes diferentes podem virar o mesmo. No AI_LOG não cite o hash dos seus próprios commits.
