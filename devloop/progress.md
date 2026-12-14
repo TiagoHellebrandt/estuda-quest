@@ -1680,3 +1680,11 @@ REVIEW: PASS
 QA: SKIPPED (QA disabled)
 ```
 - Next attempt: continues from the green work; it resolves the conflict on the new base.
+## 2026-12-14 - F13-T06 - Resultado do bloco (S10), 4ª tentativa (srv2170663/w1)
+- Partiu da base nova (ca98f3c). O código da tentativa de 13/12 (`211c569`, limpo) foi aplicado com `git apply --3way` e os conflitos com F13-T04/T04b/T05/T09/T10 resolvidos à mão; o `fa53cea` (wip de 02:56) tem marcadores de conflito gravados e NÃO deve ser reaproveitado.
+- Histórico: `a665fa2` só testes (vermelho, 28 falhas conferidas numa worktree temporária) → `fe2ffa2` código e prints. Nada de wip juntando teste e código.
+- Bloqueio da revisão anterior corrigido: `blockDeliveryOf` (src/domain/queue.ts) decide a linha do servidor pelos `answerIds` do bloco (rota Result) e pelos `outcomes` da fila: confirmado só com todas confirmadas; recusada (drop 409/422) avisa com ícone `warning` e texto; sem notícia, "Enviando". Nits: produtos em `pointsBreakdown` (correctPoints, fastPoints); `useNextBlockSaved` uma vez só.
+- Divisão de novo: S11 (aba Conquistas) em F13-T06b no fim da fila (a sessão confirma).
+- Fonte pixel: a base já tinha `fonte.familia.pixel` (F13-T10, 700); um token só, `pixelFontFamily(500|700)`, `appFonts` carrega as duas.
+- Gates: verify --quick GREEN (typecheck, lint, unit 807/807, format). `npm run screens -- result` ok; a receita acerta C, D, B, B, D, fecha a conquista ("Continuar jogando") e toca "Ver resultado do bloco".
+- Arquivos: src/features/block/{screens/ResultScreen*,screens/BlockScreen*,hooks/useBlock,hooks/useBlockRun}, src/domain/{blockRun,queue}*, src/lib/navigation.ts, src/ui/{Button,PixelStar,index}, src/theme/*, src/content/pt-BR.ts, design-system/*, scripts/screens.recipes.mjs, .maestro/block-flow.yaml, __tests__/maestro.test.ts, docs/prototype/app/result*.png.
