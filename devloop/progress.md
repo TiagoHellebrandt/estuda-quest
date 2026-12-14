@@ -2627,3 +2627,10 @@ REVIEW: FAIL
 - AI_LOG: 249 linhas (o parágrafo dos hashes em "Erros do processo" ficou uma linha menor para caber a linha nova); "Erros do processo" diz que a F14-T07 caiu em `wip` três vezes; 233 hashes = 225 no ramo + 8 alvos de tag.
 - Gates: testes de `scripts/` 104/104; `verify --quick` verde (typecheck, lint, unit, format).
 - Aprendizado: a folga do limite de 250 linhas acabou (249). Se outra linha entrar antes da integração, passe um bloco para o anexo (por exemplo, a tabela de erros 18 a 21 da VPS ou "Decisões da IA que aprovei").
+
+## 2026-12-14 - F14-T08 - AI_LOG conferido de ponta a ponta (srv2170663 w1), claimed
+
+- Feito: teste em `scripts/ailog-hashes.test.ts` (todo hash citado no AI_LOG e no anexo é ancestral de `HEAD` ou alvo de tag `evidence/*`; tabela M1–M8 sem linha em branco) e `ailog:hashes` rodado (3 trocados, os da F14-T07). "Erros do processo" e README com os 13 `wip` em grupos; ADR decisão 1 e "Como trabalhei" em 1ª pessoa; linha "Social" nos extras.
+- Fora do `touches`: `.github/workflows/ci.yml` ganhou `fetch-depth: 0` (o teste novo lê o histórico e as tags; com clone raso o CI ficaria vermelho), com teste em `__tests__/ci.test.ts`.
+- Gates: `verify --quick` verde (typecheck, lint, 958 testes, prettier). Commits `3883395` (vermelho) e `1d6ed2a`.
+- Aprendizado: não citar no AI_LOG o hash dos commits da própria tarefa ("commit de teste (vermelho) → commit seguinte"): a integração refaz o commit e o teste novo fica vermelho. `npm run ailog:hashes` só mexe no `AI_LOG.md`, não no anexo. O AI_LOG está com 249 linhas, o máximo que o teste aceita: a próxima linha pede enxugar outra.
