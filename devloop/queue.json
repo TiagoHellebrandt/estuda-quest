@@ -2911,6 +2911,21 @@
           "prototype": "docs/prototype/screens/Configuracoes.png"
         }
       ]
+    },
+    {
+      "id": "QC-06",
+      "title": "Quality cleanup: open review nits",
+      "feature": "QC",
+      "spec": "devloop/nits.jsonl",
+      "dependsOn": [],
+      "areas": [],
+      "priority": 0,
+      "notes": "",
+      "acceptance": [
+        "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
+        "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
+        "Behavior changes come with tests; nothing the specs do not ask for."
+      ]
     }
   ]
 }
