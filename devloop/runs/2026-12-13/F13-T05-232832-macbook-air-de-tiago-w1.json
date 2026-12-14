@@ -1,0 +1,60 @@
+{
+  "feature": "app",
+  "story": "F13-T05",
+  "outcome": "quota",
+  "why": "agent usage limit",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "18a3f14",
+  "at": "2026-12-13T23:28:32Z",
+  "wallSeconds": 33,
+  "agent": {
+    "turns": 1,
+    "costUsd": 0,
+    "durationMs": 904,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "models": []
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (heuristic)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1061,
+        "cpuSec": 35.1,
+        "seconds": 16,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1061,
+    "cpuSec": 35.1,
+    "sampleSeconds": 16,
+    "pressureAtStart": {
+      "memAvailMb": 5570,
+      "swapUsedMb": 1088,
+      "load1": 3.46,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5570,
+      "swapUsedMb": 1088,
+      "load1": 4.2
+    }
+  }
+}
