@@ -130,7 +130,6 @@ export function useBlockRun(
     delivery,
     bonus,
     remainingMs: countdown.remainingMs,
-    leftApp,
     answer,
     next,
   };

@@ -10,6 +10,8 @@ import { formatNumber, GameIcon, Text } from '@/ui';
 export type RankingHeaderProps = {
   /** Os três primeiros da semana, na ordem do servidor. */
   top: readonly RankingItem[];
+  /** O aluno: no pódio ele aparece como "Você", como na lista. */
+  meId: string;
   onSearch: () => void;
   onTieRule: () => void;
 };
@@ -17,7 +19,7 @@ export type RankingHeaderProps = {
 type Place = { height: number; color: ColorToken; variant: TypographyToken };
 
 /** Ranking.dc.html: o topo roxo com a busca, o prazo da semana, o desempate e o pódio. */
-export function RankingHeader({ top, onSearch, onTieRule }: RankingHeaderProps) {
+export function RankingHeader({ top, meId, onSearch, onTieRule }: RankingHeaderProps) {
   const styles = useStyles();
   const t = useTheme();
   const places: Place[] = [
@@ -75,11 +77,12 @@ export function RankingHeader({ top, onSearch, onTieRule }: RankingHeaderProps) 
       <View accessibilityLabel={texts.ranking.podiumA11y} style={styles.podium}>
         {podium.map(({ item, place }) => {
           const points = formatNumber(item.weekPoints);
+          const name = item.userId === meId ? texts.ranking.you : item.displayName;
           return (
             <View
               key={item.userId}
               accessible
-              accessibilityLabel={texts.ranking.rowA11y(item.position, item.displayName, points)}
+              accessibilityLabel={texts.ranking.rowA11y(item.position, name, points)}
               style={styles.step}
             >
               <Text
@@ -88,7 +91,7 @@ export function RankingHeader({ top, onSearch, onTieRule }: RankingHeaderProps) 
                 numberOfLines={1}
                 style={styles.center}
               >
-                {item.displayName}
+                {name}
               </Text>
               <Text variant="footnote" color="onCelebration" style={styles.center}>
                 {points}

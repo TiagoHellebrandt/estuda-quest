@@ -31,3 +31,6 @@ export function minutesToSpMidnight(utcMs: number): number {
   const elapsed = (((utcMs + SP_OFFSET_MS) % DAY_MS) + DAY_MS) % DAY_MS;
   return Math.ceil((DAY_MS - elapsed) / 60_000);
 }
+
+/** O dia e o mês de um dia AAAA-MM-DD, para "DD/MM" nos textos. */
+export const dayMonth = (day: string): [string, string] => [day.slice(8), day.slice(5, 7)];

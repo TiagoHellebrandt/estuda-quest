@@ -109,6 +109,7 @@ export function ScrollUnroll({ onDone }: ScrollUnrollProps) {
   if (reduceMotion) return null;
 
   return (
+    // o voltar do Android (onRequestClose) só pula a animação, como o "Pular animação"; não sai do bloco
     <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={finish}>
       <View style={styles.root}>
         <View style={styles.scrim} />

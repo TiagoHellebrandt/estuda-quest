@@ -13,12 +13,7 @@ export type AwayNoticeProps = { seconds: number; onClose: () => void };
 export function AwayNotice({ seconds, onClose }: AwayNoticeProps) {
   const styles = useStyles();
   return (
-    <View
-      testID="away-notice"
-      accessibilityLiveRegion="polite"
-      accessibilityRole="alert"
-      style={styles.box}
-    >
+    <View testID="away-notice" accessibilityLiveRegion="polite" style={styles.box}>
       <View style={styles.icon}>
         <GameIcon name="clock" size={22} strokeWidth={2.2} testID="away-notice-icon" />
       </View>
@@ -45,7 +40,7 @@ const useStyles = makeStyles((t) => ({
     paddingVertical: t.size.listGap,
     paddingHorizontal: t.space[12],
   },
-  icon: { paddingTop: t.size.cardBorder },
+  icon: { paddingTop: t.size.awayIconTop },
   text: { flex: 1 },
   close: {
     marginVertical: -t.size.listGap,

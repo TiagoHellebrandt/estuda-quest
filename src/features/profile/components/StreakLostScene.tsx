@@ -106,11 +106,13 @@ export function StreakLostScene({
             {texts.streak.lostScene.message}
           </Text>
           {fireBadgeDays !== null ? (
-            <View style={styles.tile}>
-              <Text variant="footnote" color="textSecondary">
-                {texts.streak.lostScene.fireBadge}
-              </Text>
-              <Text variant="lostNumber">{texts.streak.short(fireBadgeDays)}</Text>
+            <View style={styles.tiles}>
+              <View style={styles.tile}>
+                <Text variant="footnote" color="textSecondary">
+                  {texts.streak.lostScene.fireBadge}
+                </Text>
+                <Text variant="lostNumber">{texts.streak.short(fireBadgeDays)}</Text>
+              </View>
             </View>
           ) : null}
           <Text variant="fine" color="textSecondary">
@@ -144,7 +146,9 @@ function RainDrop({ index, still }: { index: number; still: boolean }) {
     fall.value = withTiming(
       1,
       { duration: duration * (1 - fall.value), easing: Easing.linear },
-      () => {
+      (finished) => {
+        // fechada antes da primeira queda: nada de repetir num valor que ninguém mais usa
+        if (!finished) return;
         fall.value = 0;
         fall.value = withRepeat(withTiming(1, { duration, easing: Easing.linear }), -1);
       },
@@ -245,7 +249,10 @@ const useStyles = makeStyles((t) => ({
     paddingHorizontal: t.size.screenMargin,
     gap: t.space[12],
   },
+  // a fileira de quadros do protótipo (display:flex; gap:10px)
+  tiles: { flexDirection: 'row', gap: t.size.lostTileGap },
   tile: {
+    flex: 1,
     backgroundColor: t.color.background,
     borderRadius: t.radius.alternative,
     paddingVertical: t.size.lostTilePaddingV,

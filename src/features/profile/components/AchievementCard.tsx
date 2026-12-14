@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
 import type { AchievementCode } from '@/domain/schemas';
+import { dayMonth } from '@/domain/time';
 import { makeStyles, useTheme } from '@/theme';
 import type { ColorToken } from '@/theme';
 import { Card, GameIcon, Text, type GameIconName } from '@/ui';
@@ -14,9 +15,6 @@ export const ACHIEVEMENT_LOOK: Record<AchievementCode, { icon: GameIconName; ton
   STREAK_7: { icon: 'flag', tone: 'streak' },
   QUESTIONS_100: { icon: 'doc', tone: 'questionsBadge' },
 };
-
-/** "11/12" do dia AAAA-MM-DD (São Paulo). */
-export const dayMonth = (day: string): [string, string] => [day.slice(8), day.slice(5, 7)];
 
 export type AchievementCardProps = { card: Card_; onPress: () => void };
 

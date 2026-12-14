@@ -17,8 +17,20 @@ type HasteMapClass = new (options: Record<string, unknown>) => HasteMapInstance;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const ProjectHasteMap = require('./jest-haste-map.js') as HasteMapClass;
 
+// as pastas temporárias de cada teste (projeto e cache), apagadas no fim
+const temporary: string[] = [];
+const tempDir = (prefix: string): string => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  temporary.push(dir);
+  return dir;
+};
+
+afterEach(() => {
+  temporary.splice(0).forEach((dir) => fs.rmSync(dir, { recursive: true, force: true }));
+});
+
 function projectInsideGitDir(): string {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'haste-'));
+  const base = tempDir('haste-');
   const rootDir = path.join(base, '.git', 'devloop', 'app', 'periodic-wt');
   fs.mkdirSync(path.join(rootDir, 'src'), { recursive: true });
   fs.mkdirSync(path.join(rootDir, '.git', 'objects'), { recursive: true });
@@ -37,7 +49,7 @@ async function filesFound(rootDir: string): Promise<string[]> {
     maxWorkers: 1,
     useWatchman: false,
     resetCache: true,
-    cacheDirectory: fs.mkdtempSync(path.join(os.tmpdir(), 'haste-cache-')),
+    cacheDirectory: tempDir('haste-cache-'),
   });
   const { hasteFS } = await map.build();
   return hasteFS.getAllFiles().map((file) => path.relative(rootDir, file));

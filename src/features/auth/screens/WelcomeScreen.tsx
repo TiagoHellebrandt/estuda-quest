@@ -77,8 +77,8 @@ export function WelcomeScreen({ navigation }: Props) {
           {step === 2 ? <Friends /> : null}
         </SkyScene>
         <View style={[styles.sheet, { paddingBottom: size.welcomeSheetTop + insets.bottom }]}>
+          {/* sem accessible: no iOS ele juntaria as abas filhas num item só */}
           <View
-            accessible
             accessibilityRole="tablist"
             accessibilityLabel={texts.welcome.stepsA11y}
             style={styles.dots}

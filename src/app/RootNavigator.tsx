@@ -22,7 +22,7 @@ import { useServices } from '@/lib/services';
 import { useMe } from '@/lib/useMe';
 import { ScreenState } from '@/ui';
 
-import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
+import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_WRONG_PASSWORD } from '../../mock/core/db';
 import { CreateAvatarRoute } from './CreateAvatarRoute';
 import { FaultsRoute } from './FaultsRoute';
 import { GamificationUnavailableScreen } from './GamificationUnavailableScreen';
@@ -60,7 +60,7 @@ export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block
 const DEMO: DemoAccount = {
   email: DEMO_EMAIL,
   password: DEMO_PASSWORD,
-  wrongPassword: 'senhaerrada',
+  wrongPassword: DEMO_WRONG_PASSWORD,
 };
 
 export function LoginRoute(props: NativeStackScreenProps<RootStackParams, 'Login'>) {

@@ -403,6 +403,7 @@ describe('tokens', () => {
       infoDot: 'medida.bolinhaInfo',
       tieStep: 'medida.passoDesempate',
       podiumOverlap: 'medida.podioSobreposto',
+      awayIconTop: 'medida.avisoSaidaIconeTopo',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));

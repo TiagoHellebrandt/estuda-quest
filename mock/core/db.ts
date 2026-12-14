@@ -46,6 +46,8 @@ export type Db = {
 export const DEMO_EMAIL = 'aluno@estudaquest.test';
 export const DEMO_PREMIUM_EMAIL = 'premium@estudaquest.test';
 export const DEMO_PASSWORD = 'estuda123';
+/** A senha do "Exemplo: senha errada" do Entrar: qualquer uma diferente da DEMO_PASSWORD. */
+export const DEMO_WRONG_PASSWORD = 'senhaerrada';
 
 const FIRST_NAMES = [
   'Ana',

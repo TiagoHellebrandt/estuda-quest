@@ -1,11 +1,12 @@
 import { View } from 'react-native';
 
 import { texts } from '@/content/pt-BR';
+import { dayMonth } from '@/domain/time';
 import { makeStyles, useTheme } from '@/theme';
 import { Button, GameIcon, Sheet, Text } from '@/ui';
 
 import type { AchievementCard } from '../hooks/useAchievements';
-import { ACHIEVEMENT_LOOK, dayMonth } from './AchievementCard';
+import { ACHIEVEMENT_LOOK } from './AchievementCard';
 
 export type AchievementDetailsProps = { card: AchievementCard | null; onClose: () => void };
 

@@ -1,6 +1,6 @@
-import { achievementProgress } from '@/domain/achievements';
+import { fireBadgeDaysLeft } from '@/domain/achievements';
 import { levelProgress, OUTFITS } from '@/domain/level';
-import type { AchievementCode, Avatar, MeResponse } from '@/domain/schemas';
+import type { AchievementCode, Avatar } from '@/domain/schemas';
 import { streakView, type StreakView } from '@/domain/streakView';
 import { streakWeek, type WeekDay } from '@/domain/streakWeek';
 import { toSpDay } from '@/domain/time';
@@ -54,21 +54,14 @@ export function useProfile() {
         view: streakView(progress.streak, progress.questionsAnswered),
         multiplier: progress.streak.activeForMultiplier,
         week: streakWeek(progress.streak, toSpDay(serverTime)),
-        fireBadgeDays: fireBadgeDays(progress),
+        fireBadgeDays: fireBadgeDaysLeft(
+          progress.achievements.map((a) => a.code),
+          progress.streak.current,
+        ),
       },
       achievements: new Map(progress.achievements.map((a) => [a.code, toSpDay(a.unlockedAt)])),
       outfits: OUTFITS.map((item) => ({ ...item, unlocked: unlocked.has(item.id) })),
       today: toSpDay(serverTime),
     };
   });
-}
-
-function fireBadgeDays(progress: MeResponse['progress']): number | null {
-  if (progress.achievements.some((a) => a.code === 'STREAK_7')) return null;
-  const { current, target } = achievementProgress('STREAK_7', {
-    perfectBlocks: 0,
-    streakCurrent: progress.streak.current,
-    questionsAnswered: progress.questionsAnswered,
-  });
-  return target - current;
 }

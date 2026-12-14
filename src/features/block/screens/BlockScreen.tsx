@@ -58,7 +58,7 @@ export function BlockScreen({ route, navigation, renderHint, renderOpening }: Pr
   const seals = useGameSeals();
   const [leaving, setLeaving] = useState(false);
   const [answered, setAnswered] = useState(0);
-  const [stage, setStage] = useState<Stage>('question');
+  const [stage, setStage] = useState<Stage>(renderOpening ? 'chest' : 'question');
   const block = query.data;
   const status = block ? 'ready' : query.isError ? 'error' : 'loading';
   // Antes de o bloco chegar não há o que perder: a seta volta direto.

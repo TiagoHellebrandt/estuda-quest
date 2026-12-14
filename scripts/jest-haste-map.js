@@ -5,6 +5,8 @@
 // ("No tests found"). Aqui o filtro das pastas de versão vale para o caminho relativo à pasta do projeto: a
 // `.git` de dentro do projeto continua ignorada, e a pasta onde o projeto mora não conta. O padrão do usuário
 // (`modulePathIgnorePatterns`, com caminho absoluto) e o `node_modules` seguem no caminho absoluto, como antes.
+// Fica de fora o modo watch (`watch()`): o watcher recebe o `ignorePattern` de fábrica, então num projeto
+// dentro de `.git` o `jest --watch` não vê mudanças. Os gates rodam `jest --ci`, sem watch.
 const path = require('node:path');
 const HasteMap = require('jest-haste-map').default;
 

@@ -42,6 +42,7 @@ export function RankingScreen({ navigation }: Props) {
         header={
           <RankingHeader
             top={data.items.slice(0, PODIUM)}
+            meId={me.userId}
             onSearch={openSearch}
             onTieRule={() => setTieOpen(true)}
           />

@@ -53,3 +53,17 @@ export const toCelebrate = (
   received: readonly AchievementCode[],
   celebrated: readonly AchievementCode[],
 ): AchievementCode[] => [...new Set(received)].filter((code) => !celebrated.includes(code));
+
+/** Dias que faltam para o selo de fogo (STREAK_7) pelo streak atual; null se ele já saiu. */
+export function fireBadgeDaysLeft(
+  unlocked: readonly AchievementCode[],
+  streakCurrent: number,
+): number | null {
+  if (unlocked.includes('STREAK_7')) return null;
+  const { current, target } = achievementProgress('STREAK_7', {
+    perfectBlocks: 0,
+    streakCurrent,
+    questionsAnswered: 0,
+  });
+  return target - current;
+}

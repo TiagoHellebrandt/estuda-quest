@@ -773,6 +773,7 @@ export const tokens = {
     infoDot: 24,
     tieStep: 28,
     podiumOverlap: 56,
+    awayIconTop: 1,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
