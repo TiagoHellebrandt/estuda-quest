@@ -2743,14 +2743,15 @@
         "ADR.md"
       ],
       "priority": 6,
-      "notes": "A F14-T02 já fechou; a conferência do PDF (14/12) achou três limites que não estão no ADR.",
+      "notes": "A F14-T02 já fechou; a conferência do PDF (14/12) achou três limites que não estão no ADR. Feito em b018aff: três limites no ADR (72 linhas), cada um conferido no código; typecheck, lint e prettier verdes; jest verde fora da carga.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Nos limites conhecidos do ADR, se ainda não estiverem: o fluxo do Maestro (.maestro/block-flow.yaml) nunca rodou num aparelho; src/api/hintStream.ts importa o mock (plano B registrado); useAnimatedNumber atualiza o número pelo JS, sem medida de 60 fps. Conferir cada um no código antes de escrever.",
         "O ADR continua com no máximo uma página.",
         "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
         "Done when: lint, typecheck, prettier e testes verdes."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
