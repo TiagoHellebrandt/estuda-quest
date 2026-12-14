@@ -1,0 +1,92 @@
+import { citedHashes, pairHashes, replaceHashes } from './ailog-hashes.mjs';
+
+// O merge do devloop refaz os commits da tarefa sobre a base nova: o hash muda, o assunto e a data de
+// autor ficam. É por esses dois que o script acha o commit do ramo que corresponde a um hash citado.
+
+const onBranch = (hash: string, subject: string, authorDate: string) => ({
+  hash,
+  full: `${hash}${'0'.repeat(40 - hash.length)}`,
+  subject,
+  authorDate,
+});
+
+const BRANCH = [
+  onBranch('aaaaaaa', 'test: [F01-T01] - prova a regra (vermelho)', '1797000000'),
+  onBranch('bbbbbbb', 'feat: [F01-T01] - regra', '1797000100'),
+  onBranch('ccccccc', 'chore: registros', '1797000200'),
+  onBranch('ddddddd', 'chore: registros', '1797000200'),
+];
+
+describe('pairHashes', () => {
+  it('troca o hash fora do ramo pelo do commit com o mesmo assunto e a mesma data de autor', () => {
+    const cited = [
+      {
+        hash: '1111111',
+        subject: 'test: [F01-T01] - prova a regra (vermelho)',
+        authorDate: '1797000000',
+      },
+    ];
+
+    expect(pairHashes(cited, BRANCH)).toEqual({
+      replacements: { '1111111': 'aaaaaaa' },
+      unpaired: [],
+    });
+  });
+
+  it('não mexe em hash que já está no ramo nem em hash das tags evidence/*', () => {
+    const cited = [
+      { hash: 'bbbbbbb', subject: 'feat: [F01-T01] - regra', authorDate: '1797000100' },
+      // mesmo assunto e data de um commit do ramo, mas guardado numa tag: fica como está
+      {
+        hash: '2222222',
+        subject: 'test: [F01-T01] - prova a regra (vermelho)',
+        authorDate: '1797000000',
+        tagged: true,
+      },
+    ];
+
+    expect(pairHashes(cited, BRANCH)).toEqual({ replacements: {}, unpaired: [] });
+  });
+
+  it('lista, sem trocar, o hash sem par: assunto igual com outra data, data igual com outro assunto', () => {
+    const cited = [
+      { hash: '3333333', subject: 'feat: [F01-T01] - regra', authorDate: '1797009999' },
+      { hash: '4444444', subject: 'feat: outra coisa', authorDate: '1797000100' },
+    ];
+
+    expect(pairHashes(cited, BRANCH)).toEqual({
+      replacements: {},
+      unpaired: ['3333333', '4444444'],
+    });
+  });
+
+  it('lista o hash de um commit que não está no repositório (sem assunto nem data)', () => {
+    expect(pairHashes([{ hash: '5555555' }], BRANCH)).toEqual({
+      replacements: {},
+      unpaired: ['5555555'],
+    });
+  });
+
+  it('não escolhe no chute quando dois commits do ramo servem de par', () => {
+    const cited = [{ hash: '6666666', subject: 'chore: registros', authorDate: '1797000200' }];
+
+    expect(pairHashes(cited, BRANCH)).toEqual({ replacements: {}, unpaired: ['6666666'] });
+  });
+});
+
+describe('citedHashes e replaceHashes', () => {
+  const text = [
+    '| `1111111` (vermelho) → `2222222` (verde) | de novo `1111111`, só de dígitos `7072100` |',
+    'tag evidence/F01-T01-red, uuid 123e4567-e89b-12d3-a456-426614174000, `decada`, `#1111111`',
+  ].join('\n');
+
+  it('acha cada hash citado entre crases uma vez só', () => {
+    expect(citedHashes(text)).toEqual(['1111111', '2222222', '7072100']);
+  });
+
+  it('troca todas as citações do hash e deixa o resto do texto igual', () => {
+    expect(replaceHashes(text, { '1111111': 'aaaaaaa' })).toBe(
+      text.replaceAll('`1111111`', '`aaaaaaa`'),
+    );
+  });
+});
