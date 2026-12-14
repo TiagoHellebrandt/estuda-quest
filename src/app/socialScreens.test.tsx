@@ -20,6 +20,7 @@ const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 
 const button = (name: string) => screen.findByRole('button', { name });
 const header = (name: string) => screen.findByRole('header', { name });
+const tab = async (name: RegExp) => fireEvent.press(await screen.findByRole('tab', { name }));
 const press = async (name: string) => fireEvent.press(await button(name));
 const type = (label: string, text: string) =>
   fireEvent.changeText(screen.getByLabelText(label), text);
@@ -65,7 +66,8 @@ describe('Pesquisar alunos (S18)', () => {
   it('busca sem resultado mostra o estado vazio, e volta ao ranking', async () => {
     await openProfile();
     await search('xyzxyz');
-    expect(await header(socialText.noResults)).toBeOnTheScreen();
+    expect(await header('Ninguém com “xyzxyz”')).toBeOnTheScreen();
+    expect(screen.getByText('0 alunos')).toBeOnTheScreen();
     expectEveryActionAccessible();
     await press(socialText.back);
     expect(await header(texts.ranking.title)).toBeOnTheScreen();
@@ -114,8 +116,29 @@ describe('Perfil de outro aluno e seguidores (S19, S20)', () => {
     expect(screen.queryByRole('button', { name: socialText.follow('Você') })).toBeNull();
     await press(socialText.back);
 
-    await press(socialText.followingTab);
+    await tab(/^Seguindo · /);
     expect(await header(socialText.noFollowing)).toBeOnTheScreen();
+  });
+
+  it('a busca já segue pelo botão da linha, como no protótipo Pesquisar', async () => {
+    const user = zuleica();
+    await openProfile();
+    await search('zulei');
+    await press('Seguir Zuleica');
+    expect(await button('Deixar de seguir Zuleica')).toBeOnTheScreen();
+    await waitFor(() => expect(me().following.has(user.id)).toBe(true));
+  });
+
+  it('o perfil de outro aluno mostra o streak e a posição dele no ranking da semana', async () => {
+    const user = zuleica();
+    user.activeDays = new Set(['2026-12-10', '2026-12-11', '2026-12-12']);
+    user.weekPoints = 99_999; // o primeiro da semana
+    await openProfile();
+    await search('zulei');
+    await press(rowOf(user));
+    expect(await header('Zuleica')).toBeOnTheScreen();
+    expect(await screen.findByText('3 dias')).toBeOnTheScreen();
+    expect(await screen.findByText('1º')).toBeOnTheScreen();
   });
 
   it('a minha lista abre pelo perfil; deixar de seguir tira o aluno de "Seguindo"', async () => {
@@ -123,14 +146,25 @@ describe('Perfil de outro aluno e seguidores (S19, S20)', () => {
     me().following.add(user.id);
     await openProfile();
     await press('Ver os seus 0 seguidores');
-    expect(await header(socialText.noFollowers)).toBeOnTheScreen();
+    expect(await header('Seus amigos')).toBeOnTheScreen();
+    expect(await header('Ninguém segue você ainda')).toBeOnTheScreen();
 
-    await press(socialText.followingTab);
+    await tab(/^Seguindo · 1/);
     await press(socialText.unfollow('Zuleica'));
-    expect(await header(socialText.noFollowing)).toBeOnTheScreen();
+    expect(await header('Você ainda não segue ninguém')).toBeOnTheScreen();
     expect(me().following.has(user.id)).toBe(false);
     await press(socialText.back);
     expect(await header(PROFILE)).toBeOnTheScreen();
+  });
+
+  it('"Buscar colegas" e a lupa de "Seus amigos" abrem a pesquisa', async () => {
+    await openProfile();
+    await press('Ver os seus 0 seguidores');
+    await press('Buscar colegas');
+    expect(await header(socialText.searchTitle)).toBeOnTheScreen();
+    await press(socialText.back);
+    await press(socialText.searchTitle);
+    expect(await header(socialText.searchTitle)).toBeOnTheScreen();
   });
 
   it('se o servidor recusa, o botão volta e um aviso aparece', async () => {
