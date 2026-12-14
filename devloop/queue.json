@@ -2494,7 +2494,8 @@
         "scripts/screens.recipes.mjs"
       ],
       "priority": 7,
-      "notes": "Parte b da F13-T06 (dividida em 13/12). Hoje a aba mostra os selos do perfil num cartão. O protótipo: cartão de contagem (1/3 ou 0/3 com texto), três cartões com o selo redondo (estrela, bandeira, documento), nome, data ou progresso e barra; bloqueados com cadeado e texto da meta; com nenhuma, o botão \"Abrir o primeiro baú\".",
+      "notes": "Parte b da F13-T06 (dividida em 13/12). Hoje a aba mostra os selos do perfil num cartão. O protótipo: cartão de contagem (1/3 ou 0/3 com texto), três cartões com o selo redondo (estrela, bandeira, documento), nome, data ou progresso e barra; bloqueados com cadeado e texto da meta; com nenhuma, o botão \"Abrir o primeiro baú\". | 14/12: 8ed4011 (vermelho) → 3130c36 (verde); 93f5d87 → 87d89b8 (selo começado em cinza neutro); f41cea7 e 359dbd5 → f314170 (sem \"Faltam 0\", ícone da recompensa em token). Commits reais das tentativas anteriores reaplicados um a um, sem wip. verify --quick GREEN (typecheck, lint, unit 822, format); npm run screens -- achievements e achievements-some ok, lado a lado conferido. Fora do touches: scripts/screens.test.ts (duas linhas na lista de receitas).",
+      "claimed": true,
       "acceptanceCriteria": [
         "Aba Conquistas igual a Conquistas.png e ConquistasNovo.png, com os valores reais do servidor; a conquista nova anima uma vez só, como hoje.",
         "Referência: docs/prototype/screens/Conquistas.png e ConquistasNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html. Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
