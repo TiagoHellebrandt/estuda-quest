@@ -1,0 +1,108 @@
+{
+  "feature": "app",
+  "story": "F14-T03",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "1d3a52f",
+  "at": "2026-12-14T10:16:19Z",
+  "wallSeconds": 156,
+  "agent": {},
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 76,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: jest coverage flag, a threshold for src/domain, and one CI step; only a low current domain coverage would make it standard)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 896,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 101,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 795,
+        "cpuSec": 9.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 4787,
+        "cpuSec": 146.0,
+        "seconds": 71,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 87,
+        "cpuSec": 0.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 196,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 4787,
+    "cpuSec": 165.0,
+    "sampleSeconds": 128,
+    "pressureAtStart": {
+      "memAvailMb": 10345,
+      "swapUsedMb": 0,
+      "load1": 2.16,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 1.46,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5474,
+      "swapUsedMb": 0,
+      "load1": 5.89,
+      "psiMemSome10": 0.14,
+      "psiCpuSome10": 63.33
+    }
+  }
+}

@@ -2059,3 +2059,34 @@ REVIEW: FAIL
 - Gates: `verify --quick` GREEN. Sem teste novo (documento).
 - Aprendizado: o Expo injeta `ReadableStream` no pacote nativo (`expo/virtual/streams.js`). O comentário de `createMockLines` em `src/api/hintStream.ts` ainda diz que o Hermes não tem; fora do `touches` desta tarefa.
 - Atenção: se a F13-T10b ou a F13-T12 passarem, a linha "Protótipo" do ADR precisa sair ou encolher.
+
+## 2026-12-14T10:16:19Z - F14-T03 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, the submission stays on devloop/app/F14-T03)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 0s)
+PASS  lint              6s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit             76s  npx jest --ci  (queued 0s)
+PASS  format            4s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+
+Attested elsewhere for code tree aa4e3c4ab466:
+O branch não tem o commit de teste antes do commit da regra. Essa é a única falha que bloqueia. A mudança em si cumpre o que a F14-T03 pede.
+
+**O que está certo**
+- O CI roda `npm test -- --ci --coverage` e continua com lint, typecheck e prettier. O relatório de texto do Jest sai no log.
+- O `jest.config.js` tem `coverageThreshold` para `./src/domain/` em 95% nas quatro métricas. O valor medido foi 99,66 / 98,38 / 100 / 100, então 95 fica abaixo do medido e acima de 80, como o critério pede.
+- `__tests__/ci.test.ts` confere o `--coverage` no passo de testes e o limite de `src/domain`. Esse teste falha se a mudança for desfeita.
+- O teste do mapa só ganhou mais tempo (15 s). Nada foi pulado nem baixado. O caso está explicado no AI_LOG.
+
+**O que bloqueia**
+- O critério da F14-T03 e o CLAUDE.md pedem o commit vermelho antes do verde, com histórico real e sem squash. Entre `dc53852` e `HEAD` existe só um commit, `ac36676 wip: F14-T03 - previous work`, com teste e código juntos.
+- O commit vermelho `94bfcdc` e o verde `4b2f648` existem, mas só em `origin/devloop/app/F14-T03`. O AI_LOG e as notas da fila citam o `94bfcdc`, que não está no histórico deste branch.
+- Já houve um caso igual, na QC-RED-1, e a revisão barrou do mesmo jeito.
+
+**Nits (não bloqueiam)**
+- A linha nova da F14-T03 no AI_LOG tem 3 colunas, e a tabela tem 4. Falta a coluna "Recusado" com "Nada", como nas outras linhas.
+- `src/app/map.test.tsx` não está nos `touches` da tarefa. A mudança tem motivo, mas vale pôr o arquivo nos `touches` ou registrar nas notas.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 443, "rule": "CLAUDE.md Regras: teste primeiro, o commit do teste vem antes do commit da regra, histórico real sem squash; critério da F14-T03: commit vermelho antes", "problem": "O diff dc53852..HEAD tem um commit só (ac36676 'wip: F14-T03 - previous work'), com teste, código e docs juntos. O commit vermelho 94bfcdc e o verde 4b2f648 estão só em origin/devloop/app/F14-T03. O AI_LOG e as notas da fila citam o 94bfcdc, que não está no histórico deste branch.", "fix": "Refazer o branch a partir de dc53852 com o 94bfcdc (vermelho) e o 4b2f648 (verde) via cherry-pick, ou separar o wip em um commit de teste e um de código, nessa ordem. Depois conferir que os hashes no AI_LOG e na fila estão no branch."}], "nits": [{"file": "AI_LOG.md", "line": 443, "rule": "A tabela tem 4 colunas (Tarefa | Teste primeiro | O que a IA errou | Recusado)", "fix": "Pôr a quarta coluna '| Nada |' na linha da F14-T03, como nas outras linhas."}, {"file": "src/app/map.test.tsx", "line": 67, "rule": "touches da tarefa", "fix": "Pôr src/app/map.test.tsx nos touches da F14-T03 ou registrar nas notas que ele foi tocado."}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from the submission on the story branch. Fix exactly what failed; do not weaken tests or gates.
