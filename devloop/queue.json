@@ -3020,7 +3020,9 @@
         "A check (lint rule or test) proves it fails on the mistake and passes on the fix, where the rule has one.",
         "Change only what the rule needs; existing code that breaks the new check is fixed in this story."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T11:48:25Z"
     }
   ]
 }

@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "RULE-rebase-restores-stale-ailog",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "aaf03c0",
+  "at": "2026-12-14T11:48:25Z",
+  "wallSeconds": 314,
+  "agent": {
+    "turns": 17,
+    "costUsd": 0.8728498,
+    "durationMs": 169586,
+    "inputTokens": 32,
+    "outputTokens": 8808,
+    "cacheReadTokens": 988449,
+    "cacheWriteTokens": 62359,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 56,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: git merge-driver and rebase behavior, plus a failure pattern from an earlier red story (F14-T07).)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1014,
+        "cpuSec": 14.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2236,
+        "cpuSec": 122.0,
+        "seconds": 172,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 776,
+        "cpuSec": 7.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 763,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1666,
+        "cpuSec": 79.0,
+        "seconds": 56,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 40,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 196,
+        "cpuSec": 1.0,
+        "seconds": 36,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2236,
+    "cpuSec": 229.0,
+    "sampleSeconds": 289,
+    "pressureAtStart": {
+      "memAvailMb": 10187,
+      "swapUsedMb": 0,
+      "load1": 1.84,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 3.83,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8721,
+      "swapUsedMb": 0,
+      "load1": 4.38,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 21.81
+    }
+  }
+}
