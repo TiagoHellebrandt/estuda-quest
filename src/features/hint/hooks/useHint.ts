@@ -7,15 +7,21 @@ import { useServices } from '@/lib/services';
 
 import { awaitOutOfQueue, isQueued } from './awaitOutOfQueue';
 
-/** O que a tela mostra da dica. `fallback` = a dica padrão; `stopped` = o aluno tocou em Parar. */
+/** Por que entrou a dica padrão: sem internet ou a IA falhou (erro, atraso, texto quebrado). */
+export type FallbackReason = 'offline' | 'failed';
+
+/**
+ * O que a tela mostra da dica. `fallback` = a dica padrão; `stopped` = o aluno tocou em Parar
+ * (`counted`: o pedido já tinha chegado ao servidor, que conta a dica no começo).
+ */
 export type HintView =
   | { status: 'idle' }
   | { status: 'waiting' } // a resposta ainda está na fila: a dica espera o servidor confirmar
   | { status: 'streaming'; text: string }
   | { status: 'done'; text: string }
-  | { status: 'fallback' }
+  | { status: 'fallback'; reason: FallbackReason }
   | { status: 'limit' } // 429: a cota do dia acabou
-  | { status: 'stopped' };
+  | { status: 'stopped'; counted: boolean };
 
 /**
  * Pede a dica pela porta HintSource e acompanha o texto em streaming (S08). Parar cancela o pedido
@@ -42,12 +48,12 @@ export function useHint(request: HintRequest) {
     if (controllerRef.current) return;
     const controller = new AbortController();
     controllerRef.current = controller;
-    if (!network.isOnline()) return setView({ status: 'fallback' });
+    if (!network.isOnline()) return setView({ status: 'fallback', reason: 'offline' });
     // só mostra a espera se a resposta ainda está na fila: confirmada, vai direto ao texto
     if (isQueued(queue, request.answerId)) setView({ status: 'waiting' });
     const wait = await awaitOutOfQueue(queue, network, request.answerId, controller.signal);
     if (wait === 'stopped') return;
-    if (wait === 'offline') return setView({ status: 'fallback' });
+    if (wait === 'offline') return setView({ status: 'fallback', reason: 'offline' });
     setView({ status: 'streaming', text: '' });
     const outcome = await hints.stream(request, {
       signal: controller.signal,
@@ -58,14 +64,15 @@ export function useHint(request: HintRequest) {
     });
     void queryClient.invalidateQueries({ queryKey: ME_KEY });
     if (outcome.kind === 'done') setView({ status: 'done', text: outcome.text });
-    else if (outcome.kind === 'stopped') setView({ status: 'stopped' });
+    else if (outcome.kind === 'stopped') setView({ status: 'stopped', counted: true });
     else if (outcome.code === 'HINT_LIMIT_REACHED') setView({ status: 'limit' });
-    else setView({ status: 'fallback' });
+    else setView({ status: 'fallback', reason: 'failed' });
   };
 
   const stop = () => {
     controllerRef.current?.abort();
-    setView({ status: 'stopped' }); // na hora, sem esperar a porta: nada pela metade
+    // na hora, sem esperar a porta: nada pela metade. Na espera da fila o pedido nem saiu.
+    setView((v) => ({ status: 'stopped', counted: v.status !== 'waiting' }));
   };
 
   return { view, ask: () => void ask(), stop };

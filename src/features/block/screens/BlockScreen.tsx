@@ -13,10 +13,12 @@ import { Button, ConfirmSheet, FieldBackdrop, GameHeader, Screen, ScreenState, T
 
 import { AlternativeButton, type AlternativeState } from '../components/AlternativeButton';
 import { AnswerFeedback } from '../components/AnswerFeedback';
+import { AwayNotice } from '../components/AwayNotice';
 import { BlockSkeleton } from '../components/BlockSkeleton';
 import { ParchmentCard } from '../components/ParchmentCard';
 import { ScrollUnroll } from '../components/ScrollUnroll';
 import { useBlock } from '../hooks/useBlock';
+import { useAwayNotice } from '../hooks/useAwayNotice';
 import { useBlockRun } from '../hooks/useBlockRun';
 
 /** Encaixe da dica (S08): o src/app passa o painel da feature hint, que o bloco não importa. */
@@ -181,6 +183,8 @@ function OpenedBlock({
   // A escolha antes do Confirmar (PerguntaEscolhida); cada questão começa sem escolha.
   const [pick, setPick] = useState<{ index: number; id: string } | null>(null);
   const answeredCount = run.index + (run.given ? 1 : 0);
+  // S09: o aviso de quanto tempo o aluno ficou fora, só com a questão aberta
+  const away = useAwayNotice(`${block.id}:${run.index}`, run.phase === 'question' && !run.given);
   useEffect(() => onAnsweredChange(answeredCount), [answeredCount, onAnsweredChange]);
   useEffect(() => onStageChange(stage), [stage, onStageChange]);
 
@@ -244,10 +248,8 @@ function OpenedBlock({
       answered={Boolean(given)}
       footer={footer}
     >
-      {run.leftApp && !given ? (
-        <Text variant="caption" color="textSecondary" accessibilityLiveRegion="polite">
-          {texts.block.leftApp}
-        </Text>
+      {away.seconds !== null && !given ? (
+        <AwayNotice seconds={away.seconds} onClose={away.close} />
       ) : null}
       <Text variant="statement" accessibilityRole="header">
         {question.statement}

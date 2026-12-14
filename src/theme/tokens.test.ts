@@ -106,6 +106,9 @@ describe('tokens', () => {
       field: 'semantico.fundo.campo',
       onAnswer: 'semantico.texto.sobreResposta',
       pipPending: 'semantico.icone.tracoPendente',
+      away: 'semantico.fundo.aviso',
+      awayBorder: 'semantico.borda.aviso',
+      hintCursor: 'semantico.quest.cursorDica',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -257,6 +260,7 @@ describe('tokens', () => {
       alternativeMin: 'medida.alternativaMinima',
       alternativeBorder: 'medida.bordaAlternativa',
       chosenBorder: 'medida.bordaEscolhida',
+      stopPaddingH: 'medida.pararMargem',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -321,6 +325,7 @@ describe('tokens', () => {
       miniBlack: 'miniNegrito',
       sheetText: 'apoioFolha',
       chestTag: 'seloBau',
+      hintBody: 'textoDica',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

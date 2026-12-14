@@ -243,7 +243,10 @@ export const texts = {
     saved: 'Confirmado pelo servidor.',
     rejected: 'O servidor não aceitou esta resposta. Os pontos dela não contam.',
     queued: 'Sem internet: a resposta ficou na fila. Os pontos valem quando o servidor confirmar.',
-    leftApp: 'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
+    // PerguntaSaiuDoApp: o aviso neutro, com os segundos fora do app
+    leftApp: (seconds: number) =>
+      `Você saiu do app por ${seconds} s. O tempo continuou correndo, e o bônus de rapidez não vale nesta questão.`,
+    closeAway: 'Fechar aviso',
     next: 'Pegar o próximo pergaminho',
     toResult: 'Ver resultado do bloco',
     leaveTitle: 'Sair do baú agora?',
@@ -272,21 +275,37 @@ export const texts = {
     take: (n: number) => `Pegar o pergaminho ${n}`,
   },
   hint: {
-    ask: 'Ver dica',
-    askA11y: 'Ver uma dica para esta questão',
-    title: 'Dica da IA',
+    // Protótipos PerguntaErrou, PerguntaDica, PerguntaDicaPadrao e PerguntaSemDicas
+    ask: 'Entender o erro com a IA',
+    askLeft: (left: number, limit: number) =>
+      `Entender o erro com a IA · restam ${left} de ${limit} hoje`,
+    title: 'DICA DA IA',
+    cursor: '▌',
     writing: 'Escrevendo…',
     waiting: 'Esperando a sua resposta chegar…',
     stop: 'Parar',
     stopA11y: 'Parar a dica',
-    stopped: 'Você parou a dica.',
-    fallbackTitle: 'Dica',
-    // dica padrão: entra quando a da IA falha, atrasa ou chega quebrada; não depende da questão
-    fallback:
-      'Releia o enunciado com calma e descarte primeiro as alternativas que contradizem o que ele diz.',
-    counter: (used: number, limit: number) => `${used} de ${limit} dicas hoje`,
-    limit: 'Você já usou as dicas de hoje.',
-    plan: 'Ver o Plano',
+    // o pedido já chegou ao servidor, que conta a dica no começo
+    stopped: 'Dica parada. Ela conta no limite de hoje.',
+    // parou antes de pedir (a resposta ainda estava na fila): não conta
+    stoppedEarly: 'Você parou a dica.',
+    left: (left: number, limit: number) => `Restam ${left} de ${limit} dicas hoje`,
+    // dica padrão: entra quando a da IA falha, atrasa ou chega quebrada, ou sem internet
+    fallbackTitle: {
+      failed: 'DICA PADRÃO · A IA NÃO RESPONDEU',
+      offline: 'DICA PADRÃO · SEM INTERNET',
+    },
+    fallback: {
+      failed:
+        'Releia o enunciado e corte as alternativas que você tem certeza que estão erradas. Esta dica não gasta o seu limite de hoje.',
+      offline:
+        'Releia o enunciado e corte as alternativas que você tem certeza que estão erradas. A dica da IA volta quando a internet voltar e não gasta o seu limite.',
+    },
+    // sem o /me (429 antes de a cota chegar), sem o número
+    outTitle: (limit: number | null) =>
+      limit === null ? 'Acabaram as dicas de hoje' : `Acabaram as ${limit} dicas de hoje`,
+    outBody: 'Elas voltam à meia-noite, horário de Brasília. No Premium as dicas não têm limite.',
+    plan: 'Ver o Premium',
   },
   plan: {
     // Protótipo Plano (docs/prototype/source/Plano.dc.html)

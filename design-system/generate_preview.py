@@ -96,6 +96,11 @@ PARES = [
     ("Letra da certa", "semantico.texto.sobreResposta", "semantico.resposta.certaTexto"),
     ("Letra da errada", "semantico.texto.sobreResposta", "semantico.resposta.erradaTexto"),
     ("Confirmar resposta", "semantico.texto.principal", "semantico.quest.ranking"),
+    ("DICA DA IA", "semantico.texto.destaqueRoxo", "semantico.fundo.cartao"),
+    ("Texto da dica", "semantico.texto.principal", "semantico.fundo.cartao"),
+    ("Escrevendo… e Restam N de 3", "semantico.texto.secundario", "semantico.fundo.cartao"),
+    ("Entender o erro com a IA", "semantico.texto.principal", "semantico.quest.dicaIa"),
+    ("Aviso de saída do app", "semantico.texto.principal", "semantico.fundo.aviso"),
     # Texto grande (28/900): mínimo 3, também pelo WCAG 1.4.3.
     ("Destaque no roxo (grande)", "cor.jogo.amarelo", "semantico.fundo.festa", 3.0),
 ]
@@ -119,6 +124,9 @@ PARES_UI = [
     ("Contorno do pergaminho sobre o chão", "semantico.borda.jogo", "semantico.fundo.campo"),
     ("Cronômetro com bônus", "semantico.quest.conquista", "semantico.fundo.pergaminho"),
     ("Cronômetro sem bônus", "semantico.texto.secundario", "semantico.fundo.pergaminho"),
+    ("Cursor da dica da IA", "semantico.quest.cursorDica", "semantico.fundo.cartao"),
+    ("Contorno do Parar", "semantico.texto.secundario", "semantico.fundo.cartao"),
+    ("Ícone do aviso de saída", "semantico.texto.principal", "semantico.fundo.aviso"),
 ]
 
 

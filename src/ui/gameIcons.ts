@@ -20,6 +20,11 @@ export const GAME_ICONS = {
   star: ['M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z'],
   check: ['M5 12l5 5L20 7'],
   cross: ['M6 6l12 12M18 6L6 18'],
+  // a lâmpada do botão da dica e o relógio do aviso de saída (PerguntaErrou, PerguntaSaiuDoApp)
+  hint: [
+    'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z',
+  ],
+  clock: ['M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z', 'M12 9v4l2 2M9 2h6'],
   bulb: ['M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'],
   warning: [
     'M12 8v5M12 16.5h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',

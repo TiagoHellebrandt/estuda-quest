@@ -21,6 +21,7 @@ export const palette = {
   'jogo.roxo': '#8C3FFF',
   'jogo.roxoEscuro': '#7B3FE4',
   'jogo.amarelo': '#FFE140',
+  'jogo.ambar': '#FFB800',
   'jogo.laranja': '#FF7240',
   'jogo.lima': '#C5FF40',
   'jogo.menta': '#40FFD7',
@@ -44,6 +45,7 @@ export const palette = {
   'suave.lavanda': '#EFE4FF',
   'suave.gelo': '#B9D7EA',
   'suave.pergaminho': '#FFFDF5',
+  'suave.aviso': '#FFF4D6',
   'neutro.branco': '#FFFFFF',
   'neutro.brancoTrilho': '#FFFFFF',
   'neutro.brancoBarra': '#FFFFFF',
@@ -164,6 +166,9 @@ const color = {
   field: palette['mapa.campo'], // chão atrás do pergaminho
   onAnswer: palette['neutro.branco'], // letra no quadrado da certa (5,13) e da errada (5,52)
   pipPending: palette['neutro.cinza300'], // traço das questões que faltam: decorativo
+  away: palette['suave.aviso'], // aviso de saída do app (PerguntaSaiuDoApp)
+  awayBorder: palette['jogo.ambar'], // contorno decorativo: o texto e o ícone levam o sentido
+  hintCursor: palette['jogo.roxo'], // cursor ▌ da dica enquanto a IA escreve
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -376,6 +381,7 @@ const typography = {
   miniBlack: textStyle(12, 900, 1.21),
   sheetText: textStyle(15, 400, 1.45),
   chestTag: textStyle(13, 900, 1.21, true),
+  hintBody: textStyle(15, 400, 1.5),
 } as const;
 
 export const tokens = {
@@ -489,6 +495,7 @@ export const tokens = {
     alternativeMin: 58,
     alternativeBorder: 2,
     chosenBorder: 3,
+    stopPaddingH: 14,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

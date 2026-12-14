@@ -73,11 +73,26 @@ export const RECIPES = {
   },
   hint: {
     prototype: 'PerguntaDica',
+    // Como no protótipo: pergaminho 3 de 5, errado, com a IA ainda escrevendo (Parar na tela).
+    // Acerta as duas primeiras (C e D no mock) e erra a terceira (pH 1).
     steps: [
       ...toQuestion,
-      ...wrongFirst,
-      { tap: 'Ver uma dica para esta questão' },
-      { pause: 3000 },
+      { tap: 'Alternativa C' },
+      confirm,
+      { tap: 'Pegar o próximo pergaminho' },
+      { wait: 'Alternativa D' },
+      { tap: 'Alternativa D' },
+      confirm,
+      { tap: 'Pegar o próximo pergaminho' },
+      { wait: 'Alternativa A: pH 1' },
+      { tap: 'Alternativa A: pH 1' },
+      confirm,
+      { wait: 'Entender o erro com a IA' },
+      { tap: 'Entender o erro com a IA' },
+      // O mock manda uma palavra a cada 60 a 180 ms: o print sai com a dica pela metade, com o cursor
+      // e o Parar, antes de a IA terminar (1000 ms aqui já pegava a dica inteira).
+      { wait: 'Parar a dica' },
+      { pause: 600 },
     ],
   },
   result: {

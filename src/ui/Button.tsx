@@ -1,14 +1,26 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
 
-import type { ColorToken } from '../theme/tokens';
+import type { ColorToken, TypographyToken } from '../theme/tokens';
 import { makeStyles } from '../theme/makeStyles';
 import { useTheme } from '../theme/useTheme';
+import { GameIcon } from './GameIcon';
+import type { GameIconName } from './gameIcons';
 import type { IconName } from './icons';
 import { Text } from './Text';
 
 export type ButtonVariant =
-  'primary' | 'primaryGame' | 'secondary' | 'outline' | 'ghost' | 'game' | 'claim' | 'celebration';
+  | 'primary'
+  | 'primaryGame'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'game'
+  | 'claim'
+  | 'celebration'
+  | 'hint'
+  | 'hintSoft'
+  | 'stop';
 
 export type ButtonProps = {
   label: string;
@@ -18,6 +30,8 @@ export type ButtonProps = {
   variant?: ButtonVariant;
   disabled?: boolean;
   icon?: IconName;
+  /** Ícone de traço dos protótipos (GameIcon), no lugar do Ionicons. */
+  gameIcon?: GameIconName;
   /** O botão de 52 dos protótipos do jogo. */
   tall?: boolean;
 };
@@ -31,6 +45,16 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   game: 'text',
   claim: 'text',
   celebration: 'onCelebration',
+  hint: 'text',
+  hintSoft: 'text',
+  stop: 'text',
+};
+
+// Os botões da dica usam o texto do protótipo (15 e 14 em negrito), não o de 16.
+const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
+  hint: 'rowTitle',
+  hintSoft: 'label',
+  stop: 'label',
 };
 
 export function Button({
@@ -41,6 +65,7 @@ export function Button({
   variant = 'primary',
   disabled = false,
   icon,
+  gameIcon,
   tall = false,
 }: ButtonProps) {
   const styles = useStyles();
@@ -66,7 +91,12 @@ export function Button({
         {icon ? (
           <Ionicons name={icon} size={20} color={theme.color[textColor]} accessible={false} />
         ) : null}
-        <Text variant={tall ? 'itemTitle' : 'bodyStrong'} color={textColor}>
+        {gameIcon ? <GameIcon name={gameIcon} size={20} color={textColor} /> : null}
+        <Text
+          variant={LABEL[variant] ?? (tall ? 'itemTitle' : 'bodyStrong')}
+          color={textColor}
+          style={styles.label}
+        >
           {label}
         </Text>
       </View>
@@ -84,6 +114,7 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
   },
   content: { flexDirection: 'row', alignItems: 'center', gap: t.space[8] },
+  label: { flexShrink: 1, textAlign: 'center' },
   primary: { backgroundColor: t.color.primary },
   // "Abrir o primeiro baú" (PerfilNovo.dc.html): o azul com contorno e sombra dura do jogo
   primaryGame: {
@@ -121,6 +152,25 @@ const useStyles = makeStyles((t) => ({
   tall: { minHeight: t.size.tallButton },
   // roxo do protótipo Plano (Quero o Premium): branco a 4,92
   celebration: { backgroundColor: t.color.celebration, minHeight: t.size.planButton },
+  // "Entender o erro com a IA" (PerguntaErrou): roxo suave com o contorno e a sombra dura do jogo
+  hint: {
+    backgroundColor: t.color.hint,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+    minHeight: t.touchTarget,
+    paddingHorizontal: t.space[12],
+  },
+  // "Ver o Premium" (PerguntaSemDicas): roxo suave sem contorno; 44 no protótipo, 48 pelo toque
+  hintSoft: { backgroundColor: t.color.hint, minHeight: t.touchTarget },
+  // "Parar" (PerguntaDica): branco com contorno ardósia de 1; 44 no protótipo, 48 pelo toque
+  stop: {
+    backgroundColor: t.color.surface,
+    borderColor: t.color.textSecondary,
+    borderWidth: t.size.cardBorder,
+    minHeight: t.touchTarget,
+    paddingHorizontal: t.size.stopPaddingH,
+  },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 }));
