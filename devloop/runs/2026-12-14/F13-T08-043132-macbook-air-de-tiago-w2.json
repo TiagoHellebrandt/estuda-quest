@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T08",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: unit lint typecheck",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "7911e47",
+  "at": "2026-12-14T04:31:33Z",
+  "wallSeconds": 377,
+  "agent": {
+    "turns": 27,
+    "costUsd": 1.0880052,
+    "durationMs": 279832,
+    "inputTokens": 52,
+    "outputTokens": 8758,
+    "cacheReadTokens": 1788266,
+    "cacheWriteTokens": 69373,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one screen restyle with a new empty-state card, search header and pinned own row; data already exists via F13-T01/T02, no hard cross-cutting or auth work.); trying sonnet to learn this area; 1 red(s) before: opus"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1045,
+        "cpuSec": 27.1,
+        "seconds": 16,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3339,
+        "cpuSec": 426.6,
+        "seconds": 279,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 17,
+        "cpuSec": 0.1,
+        "seconds": 6,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 1963,
+        "cpuSec": 13.8,
+        "seconds": 53,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3339,
+    "cpuSec": 467.6,
+    "sampleSeconds": 354,
+    "pressureAtStart": {
+      "memAvailMb": 6225,
+      "swapUsedMb": 1448,
+      "load1": 7.74,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": false,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2539,
+      "swapUsedMb": 3268,
+      "load1": 10.21
+    }
+  }
+}
