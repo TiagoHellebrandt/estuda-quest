@@ -2534,6 +2534,21 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-14T07:45:57Z"
+    },
+    {
+      "id": "QC-05",
+      "title": "Quality cleanup: open review nits",
+      "feature": "QC",
+      "spec": "devloop/nits.jsonl",
+      "dependsOn": [],
+      "areas": [],
+      "priority": 0,
+      "notes": "",
+      "acceptance": [
+        "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
+        "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
+        "Behavior changes come with tests; nothing the specs do not ask for."
+      ]
     }
   ]
 }
