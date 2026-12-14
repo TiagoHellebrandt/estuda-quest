@@ -2166,3 +2166,8 @@ agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 - Reprovada só pelo histórico: o harness juntou teste e código no `wip` 7254aae. Revert do `wip` (`53a4e64`) + cherry-pick dos originais: `508d5fe` (teste, 3 falhas pelo motivo certo, conferido) → `882436a` (verde) → `21fce9a` (registros). Conteúdo igual ao do `wip` (só o `claimed` difere).
 - Nits: linha da F14-T03 no AI_LOG com as 4 colunas e hashes deste branch; `src/app/map.test.tsx` registrado nas notes da fila.
 - Gates: verify --quick verde (typecheck, lint, unit, format).
+## F14-T05 (2026-12-14)
+
+- Feito: `scripts/ailog-hashes.mjs` (`npm run ailog:hashes`, funções puras `citedHashes`, `pairHashes`, `replaceHashes`) e teste; "Erros do processo" e linha no AI_LOG. Trocou 3 de 223 hashes; 8 estão em tags; 54 sem par (lista na nota da tarefa).
+- Gates: `verify --quick` verde (848 testes). Na primeira rodada, `map.test` e `chestReveal.test` estouraram os 5 s com a máquina carregada (load 8); sozinhos passam em 2,5 s e 4,1 s. O diff não toca `src/`.
+- Aprendizado: depois de trocar hashes, reler as frases do AI_LOG que falam de commit "fora da branch". Hash de commit da própria tarefa muda no merge: não citar no AI_LOG.
