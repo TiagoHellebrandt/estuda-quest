@@ -23,6 +23,8 @@ const INITIAL = [
   ['level-up-max', 'SubiuNivelMax'],
   ['profile-streak', 'Perfil'],
   ['streak-lost', 'StreakPerdido'],
+  ['achievements', 'ConquistasNovo'],
+  ['achievements-some', 'Conquistas'],
 ] as const;
 
 describe('receitas do npm run screens', () => {

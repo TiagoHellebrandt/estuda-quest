@@ -86,10 +86,11 @@ describe('Barra de abas (F13-T01)', () => {
 
     await openTab('Conquistas');
     expect(await header(texts.achievements.title)).toBeOnTheScreen();
+    // o aluno de demonstração tem 2 dias de streak: a conquista começada é um cartão com detalhes
     expect(
-      await screen.findByLabelText(
-        texts.achievements.lockedA11y(texts.achievements.names.STREAK_7),
-      ),
+      await screen.findByRole('button', {
+        name: `${texts.achievements.lockedA11y(texts.achievements.names.STREAK_7)}. 2 de 7 dias. Falta 5.`,
+      }),
     ).toBeOnTheScreen();
     expectEveryActionAccessible();
 
