@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F14-T05",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: unit lint typecheck",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w2",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "63b887f",
+  "at": "2026-12-14T10:21:24Z",
+  "wallSeconds": 571,
+  "agent": {
+    "turns": 38,
+    "costUsd": 0.9699716000000003,
+    "durationMs": 501964,
+    "inputTokens": 62,
+    "outputTokens": 23668,
+    "cacheReadTokens": 2632476,
+    "cacheWriteTokens": 117480,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: one AI_LOG text edit plus a recorded hash mapping; no app code, no test-first gates.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1009,
+        "cpuSec": 20.8,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3761,
+        "cpuSec": 712.1,
+        "seconds": 503,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 17,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 248,
+        "cpuSec": 1.3,
+        "seconds": 32,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3761,
+    "cpuSec": 734.2,
+    "sampleSeconds": 550,
+    "pressureAtStart": {
+      "memAvailMb": 6062,
+      "swapUsedMb": 1621,
+      "load1": 5.23,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2539,
+      "swapUsedMb": 2453,
+      "load1": 10.21
+    }
+  }
+}
