@@ -1973,7 +1973,8 @@
         }
       ],
       "claimed": true,
-      "passes": false
+      "passes": true,
+      "verifiedAt": "2026-12-14T04:08:23Z"
     },
     {
       "id": "F13-T07",
