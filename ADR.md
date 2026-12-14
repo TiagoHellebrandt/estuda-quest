@@ -50,12 +50,12 @@ envelope, porque o conteúdo é revisado no lote.
 - **Fuso:** São Paulo fixo em UTC−3; se o horário de verão voltar, muda uma função.
 - **Erros:** o reporter só escreve no console em desenvolvimento. O Sentry nativo pediria build próprio. No iOS, um erro
   que se repete no bloco ou no resultado só sai reabrindo o app.
-- **Aparelho:** o app abriu no Expo Go em 13/12, mas o E2E com Maestro nunca rodou. Os prints ao lado do protótipo saem
-  do navegador, não do celular.
+- **Aparelho:** o app abriu no Expo Go em 13/12; o E2E com Maestro nunca rodou. Os prints do protótipo × app são do
+  navegador.
 - **Protótipo:** falta acertar Criar avatar, criar conta, recuperar senha, pesquisa, seguidores, configurações e
   notificações (F13-T10b e F13-T12, na [fila](devloop/queue.json)).
-- **Só tela:** o contrato não tem rota de cadastro, senha nem avisos. Criar conta e recuperar senha não enviam nada,
-  Notificações abre vazia, e as chaves de Configurações só guardam a escolha (sem push nem som).
+- **Só tela:** sem rota no contrato, cadastro e senha não enviam nada e Notificações abre vazia. Configurações só
+  guardam a escolha (sem push nem som).
 - **Primeiro login:** o contrato não diz se é o primeiro acesso; o aparelho guarda quem já criou o personagem. O Criar
   avatar só abre depois do login digitado, nunca ao reabrir o app com a sessão salva.
 - **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.
