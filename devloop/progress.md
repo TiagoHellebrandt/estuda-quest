@@ -2052,3 +2052,10 @@ REVIEW: FAIL
 - `devloop/nits.jsonl`: 46 status por `QC-05` (25 done, 13 wontfix, 8 ask). Arquivos: `RankingHeader.tsx`/`RankingScreen.tsx` (`meId`), `WelcomeScreen.tsx`, `AwayNotice.tsx`, `StreakLostScene.tsx`, `BlockScreen.tsx` (stage inicial), `ScrollUnroll.tsx`, `useBlockRun.ts`, `PixelStar.tsx`, `src/domain/achievements.ts` e `time.ts`, `useProfile.ts`, `AchievementCard/Details.tsx`, `mock/core/db.ts` (`DEMO_WRONG_PASSWORD`), `scripts/jest-haste-map*`, token `medida.avisoSaidaIconeTopo` (tokens.json, tokens.ts, tokens.test.ts, preview gerado), AI_LOG.
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Aprendizados: o aluno de demonstração do mock se chama "Você"; teste que confere "Você" no ranking precisa dar outro `displayName` a ele, senão passa sem código. Para espiar uma função do Reanimated num teste, `jest.mock('react-native-reanimated', …)` com `...actual`, `__esModule: true` e `default: actual.default` (sem o `default` o `Animated.View` vira undefined). `resetQueries` no TanStack não desenha o estado vazio entre o reset e a nova busca, mesmo segurando a resposta. Os 27 `strokeWidth` e 29 `size` de ícone literais e as opacidades soltas são padrão do app todo: ficaram como pergunta (N0159, N0143), não dá para fechar um por vez.
+
+## 2026-12-14 - F14-T02 - ADR em dia (srv2170663/w2)
+
+- `ADR.md`: limites conferidos no código. Saíram "telas ainda não são fiéis", "falta abrir no celular" e "o Hermes não tem ReadableStream"; entraram as telas que faltam (F13-T10b, F13-T12) e o que é só tela. `AI_LOG.md` com a linha da tarefa.
+- Gates: `verify --quick` GREEN. Sem teste novo (documento).
+- Aprendizado: o Expo injeta `ReadableStream` no pacote nativo (`expo/virtual/streams.js`). O comentário de `createMockLines` em `src/api/hintStream.ts` ainda diz que o Hermes não tem; fora do `touches` desta tarefa.
+- Atenção: se a F13-T10b ou a F13-T12 passarem, a linha "Protótipo" do ADR precisa sair ou encolher.
