@@ -197,6 +197,18 @@ com `revert` e refeitos na ordem. Em seis tarefas, teste e código ficaram num c
 vermelhos originais estão nas tags `evidence/*`. O registro dos prompts, dos erros da IA e do que foi recusado está no
 [AI_LOG](AI_LOG.md).
 
+## Cobertura dos testes
+
+Medida em 14/12/2026, no commit `ee2345b`, com `npx jest --ci --coverage`: 900 testes, todos verdes.
+
+| Escopo | Linhas | Ramos | Funções |
+|---|---|---|---|
+| Regras de negócio (`src/domain`) | 100% (234/234) | 98,38% (122/124) | 100% (102/102) |
+| Total (`src/`) | 97,97% (2907/2967) | 91,72% (1862/2030) | 96,14% (1171/1218) |
+
+O CI barra `src/domain` abaixo de 95% (linhas, ramos, funções e instruções). O total não tem limite. O número do total
+só conta `src/`; os testes do `mock/` rodam, mas a pasta não entra na medida.
+
 ## Plano de qualidade com SonarQube
 
 Ainda não está ligado: é o próximo passo depois da entrega. Hoje o CI roda lint, typecheck, Prettier e testes.
