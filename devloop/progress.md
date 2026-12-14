@@ -1594,3 +1594,9 @@ Estrutura, ordem, cores, contornos, sombras, raios, carimbo "5/5", estrela pixel
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-14 - F13-T05 - claimed (srv2170663/w1, 2ª tentativa)
+- A 1ª tentativa caiu só na revisão visual: o print pegou a dica já terminada. O código e os testes dela (ref 033e0f8) foram reaproveitados: `2029d64` teste vermelho (20 falhas pelos textos e o `away.ts` faltando), depois o feat.
+- Correções da revisão: `scripts/screens.recipes.mjs` pausa 600 ms depois do "Parar a dica" (era 1000; o mock manda uma palavra a cada 60–180 ms e terminava a dica); nota do AI_LOG corrigida, com o PNG `PerguntaDica.png` registrado como quadro quebrado (`{leaveText}`/`{offText}`). Nits: `AWAY_TEXT` acima do docblock do cronômetro; `accessibilityLabel={text || undefined}` no texto da dica.
+- Arquivos: src/features/hint/*, src/features/block/{components/AwayNotice,hooks/useAwayNotice,screens/BlockScreen}, src/domain/away.ts, src/ui/{Button,gameIcons}, src/theme/tokens*, design-system/*, src/content/pt-BR.ts, scripts/screens.recipes.mjs, docs/prototype/app/hint*.png.
+- Gates: quick verde (typecheck, lint, unit, format).
+- Aprendizado: para print de estado transitório (stream), conferir a imagem gerada antes de escrever a nota; a pausa depois do `wait` precisa ser menor que o tempo do stream do mock.
