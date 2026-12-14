@@ -2040,7 +2040,7 @@
         "src/theme/"
       ],
       "priority": 9,
-      "notes": "Hoje: lista de linhas brancas com avatar redondo e uma faixa lima 'Você ainda não pontuou nesta semana'. O protótipo: cabeçalho 'Ranking da semana' com busca; antes do 1º baú, o cartão com o personagem, 'Você ainda não está no ranking', o texto e 'Abrir o primeiro baú', e 'Quem está no topo agora'; com pontos, o ranking de Ranking.png com a minha linha fixa.",
+      "notes": "Hoje: lista de linhas brancas com avatar redondo e uma faixa lima 'Você ainda não pontuou nesta semana'. O protótipo: cabeçalho 'Ranking da semana' com busca; antes do 1º baú, o cartão com o personagem, 'Você ainda não está no ranking', o texto e 'Abrir o primeiro baú', e 'Quem está no topo agora'; com pontos, o ranking de Ranking.png com a minha linha fixa. | Evidência (fix-forward do histórico): branch refeita sobre a base em teste vermelho e589b53 (10 falhas pelo motivo certo) → código f05105f; AI_LOG com os hashes reais (46d49cd); verify --quick GREEN (tsc, eslint, jest, prettier).",
       "acceptanceCriteria": [
         "Os dois estados do protótipo com os dados reais (useInfiniteQuery, aluno repetido uma vez só, como hoje).",
         "Referência: docs/prototype/screens/Ranking.png, docs/prototype/screens/RankingNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
@@ -2049,13 +2049,14 @@
         "Print: npm run screens -- ranking gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para ranking; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "ranking",
           "prototype": "docs/prototype/screens/RankingNovo.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T10",
