@@ -1495,3 +1495,20 @@ agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
 - Correção de aprendizado anterior (F13-T00): o Jest **lê** o `babel.config.js` da raiz; o `jest-expo/jest-preset.js` o resolve e passa ao `babel-jest`.
 - Aprendizado: no Jest (plataforma iOS) o `BackHandler` é vazio; para testar o voltar do Android, `jest.spyOn(BackHandler, 'addEventListener')` guardando o handler e chamando o último. Handler de voltar numa tela precisa conferir `navigation.isFocused()`, senão age com outra tela por cima.
+## 2026-12-14 - F13-T04b - Baú e pergaminho abrindo iguais ao protótipo (srv2170663/w2)
+
+- Vermelho `31d4e2b`, verde `0ccac66`. Quick gates verdes: typecheck, lint, unit (729), format.
+- Arquivos: `src/features/map/components/ChestReveal.tsx` (reescrito) e `chestScene.ts` (posições de `Carta.dc.html`),
+  `src/features/block/components/ScrollUnroll.tsx` (novo), `BlockScreen.tsx` (estágios baú → desenrolando → questão),
+  `useBlockRun.ts` (parâmetro `opened`: o timer e o anti-cola só correm com o pergaminho aberto), `RootNavigator.tsx`
+  (passa o avatar do /me ao baú), textos `texts.chest.*`, `texts.block.unrolling/skipAnimation`, tokens novos
+  (`parchment.paper/rod/ink/line/field/chestGlow`, `typography.chestTag`, `shadow.sheetUp`,
+  `motion.scrollUnroll/scrollSwap/heroArrive`), receitas `chest` e `chest-open` do `npm run screens`, Maestro.
+- O encaixe `renderOpening` mudou: recebe `{ blockIndex, total, taken, subjectName, onTake? }`. Sem `onTake`, o baú é
+  só fundo (atrás do pergaminho que desenrola).
+- Testes de tela que passam pelo baú usam `takeFirstScroll()` de `test/utils.tsx`; o "Pegar o próximo pergaminho" agora
+  pede "Pular animação" depois.
+- Learnings: o `render` do RNTL 14 é assíncrono; helper de teste que chama `render` tem de ser `async` e esperar.
+  Teste que espera a animação em tempo real (mapa + 1,5 s do pergaminho) precisa de timeout próprio (15 s).
+  Nome de receita do `npm run screens` só em minúsculas e hífen (`chest-open`).
+- Fica de fora: retomar o bloco no meio (CartaContinuar com o app) depende do servidor; o componente já desenha o estado.
