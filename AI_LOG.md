@@ -1,23 +1,20 @@
 # AI_LOG
 
 - **Ferramentas:** Claude Code (modelo Claude Opus 5.5), com acesso ao Chrome, e Claude Design para os protótipos.
-- **Pedidos:** 14 principais, o do trabalho no Mac e as tarefas do devloop (94 linhas na tabela).
+- **Pedidos:** 14 principais, o do trabalho no Mac e as tarefas do devloop (96 linhas na tabela).
 - **Erros e recusas:** 21 erros numerados, 8 do Mac (M1 a M8) e os de cada tarefa. As recusas estão abaixo.
 - **Grave 1:** as telas saíram fora do protótipo ([erro 21](#erros-e-invenções-da-ia)).
 - **Grave 2:** a IA propôs mostrar a dica antes de o aluno errar, contra o PDF ([erro 15](#erros-e-invenções-da-ia)).
 - **Grave 3:** o app dizia "Confirmado pelo servidor" para resposta recusada ([F13-T04](#implementação-pelo-devloop)).
 - **Recusei** cortar os recursos sociais e gerar a dica em tempo real ([por quê](#o-que-foi-recusado-e-por-quê)).
 - **A IA recusou** ampliar o `touches` de dentro do loop, usar `--passWithNoTests` e mexer em tarefas fechadas na fila.
-- **Histórico:** em sete tarefas, um commit `wip` juntou teste e código. Os vermelhos estão nas tags `evidence/*` ou,
-  na F14-T07, refeitos no ramo ([Erros do processo](#erros-do-processo)).
+- **Histórico:** o ramo tem 13 commits `wip`; o que houve com cada um está em [Erros do processo](#erros-do-processo).
 
 Registro escrito pela IA durante o trabalho e revisado por mim, Tiago.
 
 O texto inteiro de cada prompt e de cada tarefa está no anexo [docs/ai-log-details.md](docs/ai-log-details.md).
 
 ## Prompts principais
-
-O texto de cada pedido, com os trechos reais enviados à IA e o resultado, está no anexo.
 
 | # | Quando | O que pedi |
 |---|---|---|
@@ -68,18 +65,20 @@ pela revisão isolada do prompt 10, que também pedi. Do 15 ao 17, pela segunda 
 
 ## Erros do processo
 
-Seis tarefas (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05 e F09-T01) entraram no ramo com teste e código num commit só,
-`wip: <tarefa> - previous work`: ao retomar uma tarefa, o harness juntava o trabalho anterior. O vermelho original de
-cada uma está na tag `evidence/<tarefa>-red` (e `-red-2` onde houve dois); na F09-T01, o `wip` é o `6311b1f` e o
-vermelho, o `af86e16`. Segundo a fila da F14-T05, o devloop 0.20.2 passou a refazer cada commit em vez de juntar; no
-Mac, em 14/12, a instalada e a publicada eram a 0.20.1. A F14-T07 foi a sétima, na 0.20.2, três vezes (cada
-resgate saiu do ramo na volta à base): o `wip` `5679e36` foi desfeito e refeito no ramo, com o vermelho antes.
+Ao retomar uma tarefa, o harness juntava o trabalho anterior num commit `wip:`. Em 14/12, o `git log --grep '^wip:'`
+mostra 13 no ramo, um por tarefa (outros `wip` citados no anexo saíram do ramo):
 
-Nem todo commit que este log já citou está no histórico. Em 14/12, o `npm run ailog:hashes` passou a trocar também o
-hash que só tem o assunto igual ao de um único commit do ramo, mesmo com outra data de autor; o par pelo assunto é o
-commit que ficou na entrega, e o conteúdo pode não ser idêntico. Nesta passada, o script trocou 52 hashes; oito não
-tinham par nem tag e viraram "commit não publicado". Na F14-T07 saíram linhas repetidas e os hashes da F13-T12a
-foram trocados pelo par no ramo. Hoje, com o anexo, são 233 hashes citados: 225 no ramo e 8 alvo de tag `evidence/*`.
+- **Vermelho numa tag `evidence/*`; o `wip`, com teste e código, ficou:** F08-T02, F08-T05, F09-T01, F13-T02, F13-T04 e
+  F13-T11.
+- **Desfeitos por um commit que os reverte, com o vermelho sozinho no ramo depois:** F06-T05, F10-T01, F10-T06, F11-T02, F14-T03 e
+  F14-T07 (esta caiu em `wip` três vezes, já no devloop 0.20.2, que segundo a fila da F14-T05 não juntaria mais).
+- **F13-T12c:** os vermelhos já estavam no ramo; o `wip` juntou o verde e a correção das linhas de 72, com o teste dela.
+
+Nem todo commit que este log já citou está no histórico. O `npm run ailog:hashes` troca o hash pelo do commit do ramo
+com o mesmo assunto; o conteúdo pode não ser idêntico. Na F14-T06, oito sem par nem tag viraram "commit não publicado".
+Em 14/12, são 233 hashes citados aqui e no anexo: 225 no ramo e 8 alvo de tag `evidence/*`. Desde a F14-T08, um teste
+falha se um hash citado não for ancestral de `HEAD` nem alvo dessas tags. Ele não confere se o commit é o certo para a
+frase.
 
 O `.gitattributes` aplicava `merge=union` ao `AI_LOG.md`. O union guarda as linhas dos dois lados, e o rebase da
 F14-T07 devolveu a tabela velha junto com a nova, sem conflito (reports 114 e 117); a QC-06 caiu do mesmo jeito
@@ -246,4 +245,5 @@ Commits que ficaram fora do histórico: ver "Erros do processo".
 | [QC-06](docs/ai-log-details.md#qc-06) Limpeza dos 31 nits abertos da revisão | `568f388` (vermelho) → `72e9c8c` (código) | A tentativa anterior foi descartada porque um merge enxertou trechos velhos no AI_LOG; a nova só acrescentou a linha da tarefa. |
 | [RULE-rebase-restores-stale-ailog](docs/ai-log-details.md#rule-rebase-restores-stale-ailog) Tirar o `merge=union` do AI_LOG | `deabe0d` (vermelho) → `39f7659` (verde) | Nada inventado. O teste pegou também o cabeçalho da tabela de erros do Mac, igual ao da VPS; passou a `# (Mac)`. |
 | [F13-T12c](docs/ai-log-details.md#f13-t12c) Configurações e notificações iguais ao protótipo (S21, S22) | `1312ff6` e `67f16cf` (vermelho) → `6e74d27` (`wip`, verde) | As linhas saíram todas com 56 de altura, lendo errado o HTML (as em `<div>`/`<a>` dão 72); a revisão achou. O filtro em pílula saiu esmagado (`flex: 0` nas abas), achado no lado a lado. |
-| F14-T07 AI_LOG enxuto, com o detalhe em [docs/ai-log-details.md](docs/ai-log-details.md) | `5679e36` (`wip`); refeito: `f4cd870` (desfaz) → `b48298a` (vermelho) → commit seguinte (verde) | Num resumo, a IA escreveu "16 px mais baixas", conta que o texto original não traz; tirada ao reler. Nas voltas à base nova, a união trouxe a tabela antiga; tirada, e M1 a M8 foram para o anexo. |
+| F14-T07 AI_LOG enxuto, com o detalhe em [docs/ai-log-details.md](docs/ai-log-details.md) | `1b98b4a` (`wip`); refeito: `434b666` (desfaz) → `d50c33d` (vermelho) → commit seguinte (verde) | Num resumo, a IA escreveu "16 px mais baixas", conta que o texto original não traz; tirada ao reler. Nas voltas à base nova, a união trouxe a tabela antiga; tirada, e M1 a M8 foram para o anexo. |
+| [F14-T08](docs/ai-log-details.md#f14-t08) AI_LOG conferido de ponta a ponta | commit de teste (vermelho) → commit seguinte | A primeira versão do texto levou o AI_LOG a 254 linhas, acima do limite de 250 que o teste confere; encurtado antes do commit. |

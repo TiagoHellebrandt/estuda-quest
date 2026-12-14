@@ -4,7 +4,7 @@ Decisões de 11 e 12/12/2026; limites conferidos no código em 14/12. As de 1 a 
 
 ## 1. Expo SDK 54 (RN 0.81) em vez do CLI puro
 
-O Tiago sempre usou o React Native CLI (base do app da Estuda.com); o Expo é escolha consciente.
+Usei o Expo por escolha consciente, embora sempre tenha usado o React Native CLI (base do app da Estuda.com).
 
 - **Motivos:** `npx expo prebuild` gera `android/` e `ios/` quando precisar; atualização OTA pelo EAS Update; teste na
   hora pelo Expo Go; a [documentação do React Native](https://reactnative.dev/docs/environment-setup) recomenda um
@@ -72,6 +72,7 @@ envelope, porque o conteúdo é revisado no lote.
 
 ## Extras, fora da entrega obrigatória
 
+- **Social:** seguir, pesquisar alunos e ver o perfil de outro aluno; as reações prontas ainda não foram feitas.
 - **Anti-cola:** sair do app na questão tira o bônus de rapidez, com aviso neutro e registro no servidor.
 - **Nível e roupas:** 7 roupas, dos níveis 2 a 8; (N + 1) × 100 de XP por nível, separado dos pontos do ranking.
 - **Mapa em grade,** visto de cima, para andar em 4 direções.

@@ -159,7 +159,7 @@ o Premium não está à venda, porque o app não cobra.
 O MVP cobre tudo o que o case pede, listado em [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). Ele é a entrega obrigatória e
 vem primeiro.
 
-Os extras abaixo foram escolha do Tiago para deixar o produto melhor. Ficam separados do núcleo e fora da entrega
+Escolhi os extras abaixo para deixar o produto melhor. Ficam separados do núcleo e fora da entrega
 obrigatória:
 
 - **Social (seguir, ver o perfil de outro aluno, pesquisar):** estudar com companhia motiva mais. O ranking já é um
@@ -176,9 +176,9 @@ em "Extras".
 
 ## Como trabalhei
 
-O Tiago coordenou o trabalho pelo Claude Duet, no celular, ligado a uma sessão do Claude Code numa VPS. A IA executa e
-ele decide: cada etapa (design system, protótipos, spec) só avançou com a aprovação dele. Na fase do código, ele revisa o
-que saiu de tempos em tempos.
+Coordenei o trabalho pelo Claude Duet, no celular, ligado a uma sessão do Claude Code numa VPS. A IA executa e eu
+decido: cada etapa (design system, protótipos, spec) só avançou com a minha aprovação. Na fase do código, reviso o que
+saiu de tempos em tempos.
 
 1. **Antes do código:** design system, protótipos no Claude Design e [spec](docs/SDD.md), com duas revisões por
    subagentes que não tinham participado do trabalho.
@@ -187,15 +187,19 @@ que saiu de tempos em tempos.
    código. Depois rodam lint, typecheck, Prettier e testes, e um revisor independente lê o diff. A tarefa só passa com
    tudo verde.
 3. **Em paralelo:** a VPS e um Mac trabalharam em tarefas diferentes, cada uma no seu branch.
-4. **Conferência no celular:** o Tiago abriu o app no Expo Go e viu que as telas não seguiam o protótipo. Testes e
+4. **Conferência no celular:** abri o app no Expo Go e vi que as telas não seguiam o protótipo. Testes e
    revisor tinham passado, porque conferiam as regras e não o visual. A spec passou a exigir a fidelidade, com o print
    do app ao lado do protótipo, e entrou uma fase só para isso (F13).
 
-Nem tudo saiu em linha reta. A junção dos PRs do Mac e o conserto do CI foram feitos na sessão, fora do loop. Em algumas
-tarefas, um commit `wip:` juntou o que devia estar separado; quando isso misturou teste e código, houve casos desfeitos
-com `revert` e refeitos na ordem. Em seis tarefas, teste e código ficaram num commit `wip` na entrega; os commits
-vermelhos originais estão nas tags `evidence/*`. O registro dos prompts, dos erros da IA e do que foi recusado está no
-[AI_LOG](AI_LOG.md).
+Nem tudo saiu em linha reta. A junção dos PRs do Mac e o conserto do CI foram feitos na sessão, fora do loop. Ao
+retomar uma tarefa, o devloop juntou trabalho num commit `wip:`, e o ramo tem 13 deles (contagem de 14/12):
+
+- 6 juntaram teste e código e ficaram; o commit vermelho original está numa tag `evidence/*`;
+- 6 foram desfeitos por um commit que os reverte, e o teste voltou sozinho, antes do código;
+- 1 veio depois do vermelho, com o verde e uma correção que trazia o próprio teste.
+
+As tarefas de cada grupo estão no [AI_LOG](AI_LOG.md#erros-do-processo), junto com os prompts, os erros da IA e o que
+foi recusado.
 
 ## Cobertura dos testes
 
