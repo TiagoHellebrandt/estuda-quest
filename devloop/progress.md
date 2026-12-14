@@ -1609,3 +1609,11 @@ REVIEW: FAIL
 - Commits: `ade0466` (vermelho), `9c9c8bd` (código).
 - Gates: `verify --quick` GREEN (typecheck, lint, unit, format). `npm run screens -- level-up level-up-max` ok; o lado a lado bate, fora a fonte pixel do título, o personagem do demo e o momento do confete.
 - Aprendizados: RNTL 14 não acha por `testID` o que está fora do leitor de tela (`accessibilityElementsHidden`); use `{ includeHiddenElements: true }`, senão um `queryAll…toHaveLength(0)` passa à toa. Cor com alpha não entra no mapa `semantico` do `tokens.test.ts` (ele compara hex): a paleta guarda o hex e o `tokens.color` usa o `rgba(...)` com comentário.
+
+## 2026-12-14 - F13-T09c - Streak perdido (S16) e a semana do streak (srv2170663/w1)
+
+- Feito: `src/domain/streakWeek.ts` (semana atual a partir do streak e do dia do servidor). `StreakWeek` no cartão aceso do perfil, com a regra do dia. `StreakLostScene` em tela cheia (`Takeover tone="rain"`), aberta pelo `ProfileScreen` quando a vista é `lost`, uma vez por montagem; botão laranja (`Button variant="streak"`) leva ao Mapa. `PixelCharacter sad` (rosto do HTML por cima, só de frente e parado), `CLOUD_ROWS`, ícone `shield`. `fireBadgeDays` no `useProfile` via `achievementProgress`.
+- Print: `mock/native.ts` expõe `globalThis.estudaDemoStreak('lit' | 'lost')` só em `__DEV__` (relógio do mock na sexta 11/12 12h SP); passo `{ streak }` nas receitas; receitas `profile-streak` (Perfil) e `streak-lost` (StreakPerdido).
+- Commits: `275e3dd` (vermelho), `c58c93d` (código).
+- Gates: `verify --quick` GREEN. `npm run screens -- profile profile-streak streak-lost` ok.
+- Aprendizados: no web (RN-web), `position: 'absolute'` com `alignSelf: 'center'` e sem left/right ignora top/bottom e fica com altura 0: use uma camada `absoluteFill` com `alignItems: 'center'` e o filho de largura fixa. O `expo start` com `CI=1` não observa arquivos: para depurar no navegador depois de editar, reinicie o servidor. Não use `pkill -f "expo start..."` no mesmo comando do shell: o padrão casa com o próprio shell e o derruba.
