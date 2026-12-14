@@ -1369,10 +1369,11 @@
       "acceptanceCriteria": [
         "Ensaio no celular feito pelo Tiago: o loop só escreve o roteiro depois que ele marcar o ensaio"
       ],
-      "notes": "",
+      "notes": "Fora da entrega (14/12/2026, decisão do Tiago): a entrega é responder o e-mail com o link do repositório, sem apresentação ao vivo. Fica bloqueada no ensaio e não segura nada.",
       "blockedOn": [
         "F12-T03-ensaio"
-      ]
+      ],
+      "outOfDelivery": true
     },
     {
       "id": "F09-T01",

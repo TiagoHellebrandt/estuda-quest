@@ -309,7 +309,7 @@ rodar o app. Nada muda nas regras nem nas telas.
 | --- | --- | --- |
 | F12-T01 README com "Como trabalhei" e plano do SonarQube | Não se aplica | P0 |
 | F12-T02 ADR final em uma página, com os limites conhecidos, e AI_LOG | Não se aplica | P0 |
-| F12-T03 Roteiro da defesa: modo avião e falha da IA pelo painel | Ensaio completo no celular, com modo avião e painel de falhas | P0 |
+| F12-T03 Roteiro da defesa: modo avião e falha da IA pelo painel (fora da entrega desde 14/12: a entrega é o link do repositório, sem apresentação) | Ensaio completo no celular, com modo avião e painel de falhas | P0 |
 
 **Defesa no Expo Go:** com o modo avião, o Expo Go perde a conexão com o Metro, mas o app já carregado continua rodando. O ensaio confere isso antes de segunda; se algo travar, a chave "Simular sem internet" do painel mostra a mesma fila sem depender do Metro.
 
