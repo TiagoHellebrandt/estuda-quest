@@ -1,7 +1,7 @@
 import { citedHashes, pairHashes, replaceHashes } from './ailog-hashes.mjs';
 
-// O merge do devloop refaz os commits da tarefa sobre a base nova: o hash muda, o assunto e a data de
-// autor ficam. É por esses dois que o script acha o commit do ramo que corresponde a um hash citado.
+// O merge do devloop refaz os commits da tarefa sobre a base nova: o hash muda e o assunto fica. O script acha
+// o commit do ramo pelo assunto e pela data de autor; se a data também mudou, basta o assunto ser único no ramo.
 
 const onBranch = (hash: string, subject: string, authorDate: string) => ({
   hash,
@@ -48,16 +48,27 @@ describe('pairHashes', () => {
     expect(pairHashes(cited, BRANCH)).toEqual({ replacements: {}, unpaired: [] });
   });
 
-  it('lista, sem trocar, o hash sem par: assunto igual com outra data, data igual com outro assunto', () => {
+  it('troca o hash com outra data de autor quando o assunto é único no ramo', () => {
     const cited = [
       { hash: '3333333', subject: 'feat: [F01-T01] - regra', authorDate: '1797009999' },
-      { hash: '4444444', subject: 'feat: outra coisa', authorDate: '1797000100' },
     ];
 
     expect(pairHashes(cited, BRANCH)).toEqual({
-      replacements: {},
-      unpaired: ['3333333', '4444444'],
+      replacements: { '3333333': 'bbbbbbb' },
+      unpaired: [],
     });
+  });
+
+  it('lista, sem trocar, o hash com outra data e assunto repetido no ramo', () => {
+    const cited = [{ hash: '7777777', subject: 'chore: registros', authorDate: '1797009999' }];
+
+    expect(pairHashes(cited, BRANCH)).toEqual({ replacements: {}, unpaired: ['7777777'] });
+  });
+
+  it('lista, sem trocar, o hash com a mesma data e outro assunto', () => {
+    const cited = [{ hash: '4444444', subject: 'feat: outra coisa', authorDate: '1797000100' }];
+
+    expect(pairHashes(cited, BRANCH)).toEqual({ replacements: {}, unpaired: ['4444444'] });
   });
 
   it('lista o hash de um commit que não está no repositório (sem assunto nem data)', () => {
