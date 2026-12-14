@@ -1,6 +1,6 @@
 # ADR: decisões do Estuda Quest
 
-Decisões de 11 e 12/12/2026; limites conferidos no código em 13/12. As de 1 a 7 são o núcleo do case.
+Decisões de 11 e 12/12/2026; limites conferidos no código em 14/12. As de 1 a 7 são o núcleo do case.
 
 ## 1. Expo SDK 54 (RN 0.81) em vez do CLI puro
 
@@ -34,8 +34,7 @@ MSW dentro do app, com os mesmos handlers do Jest e as falhas do PDF. Um comando
 
 Uma por alternativa errada, para ser gerada em lote e revisada antes do ar: mais barata e confiável que em tempo real.
 Só aparece depois do erro, em streaming, com Parar, timeout e dica padrão; 3 por dia no Freemium. O caminho com
-`expo/fetch` está testado, mas com o mock o app chama o gerador direto: o `expo/fetch` não passa pelo MSW e o Hermes
-não tem `ReadableStream`.
+`expo/fetch` está testado, mas com o mock o app chama o gerador direto, porque o `expo/fetch` não passa pelo MSW.
 
 ## 7. Zod
 
@@ -45,16 +44,18 @@ envelope, porque o conteúdo é revisado no lote.
 ## Limites conhecidos
 
 - **Mock em memória:** ao reabrir o app com rede, ele pede login e o progresso volta ao começo.
-- **Offline:** só o bloco atual, o próximo e a flag ficam salvos; reaberto sem rede, o Mapa mostra erro.
+- **Offline:** além da fila, só o bloco atual, o próximo e a flag ficam salvos; reaberto sem rede, o Mapa mostra erro.
 - **Trapaça:** o gabarito vai no bloco (resposta na hora, sem rede), e um aparelho adulterado pode mentir o tempo
   dentro do limite da questão.
 - **Fuso:** São Paulo fixo em UTC−3; se o horário de verão voltar, muda uma função.
 - **Erros:** o reporter só escreve no console em desenvolvimento. O Sentry nativo pediria build próprio. No iOS, um erro
   que se repete no bloco ou no resultado só sai reabrindo o app.
-- **Aparelho:** o E2E com Maestro nunca rodou. Os substitutos que o mock pede no Expo Go passam no `npx expo export`,
-  mas ainda falta abrir no celular.
-- **Visual e extras (13/12):** as telas ainda não são fiéis ao protótipo (F13). Configurações só guardam a escolha (sem
-  push nem som) e Notificações abre vazia: o contrato não tem rota de avisos.
+- **Aparelho:** o app abriu no Expo Go em 13/12, mas o E2E com Maestro nunca rodou. Os prints ao lado do protótipo saem
+  do navegador, não do celular.
+- **Protótipo:** falta acertar Criar avatar, criar conta, recuperar senha, pesquisa, seguidores, configurações e
+  notificações (F13-T10b e F13-T12, na [fila](devloop/queue.json)).
+- **Só tela:** o contrato não tem rota de cadastro, senha nem avisos. Criar conta e recuperar senha não enviam nada,
+  Notificações abre vazia, e as chaves de Configurações só guardam a escolha (sem push nem som).
 - **Primeiro login:** o contrato não diz se é o primeiro acesso; o aparelho guarda quem já criou o personagem. O Criar
   avatar só abre depois do login digitado, nunca ao reabrir o app com a sessão salva.
 - **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.
