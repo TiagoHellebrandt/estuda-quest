@@ -2695,7 +2695,9 @@
         "Não reescrever histórico nem mexer em tags.",
         "Done when: lint, typecheck, prettier e testes verdes; o script roda sem erro e a conferência do item 3 passa."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:26:35Z"
     },
     {
       "id": "F14-T00",
