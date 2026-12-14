@@ -2570,7 +2570,7 @@
         "__tests__/readme.test.ts"
       ],
       "priority": 5,
-      "notes": "Revisão isolada de 14/12: o README ainda diz que a implementação segue pelo devloop.",
+      "notes": "Revisão isolada de 14/12: o README ainda diz que a implementação segue pelo devloop. | Feito: README com etapa atual, tabela de 15 requisitos (caminhos conferidos por __tests__/readme.test.ts) e Como demonstrar com o painel no título do passo das boas-vindas e no \"Mapa de hoje\"; verify --quick verde.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts lê o README, acha a tabela de requisitos e falha se algum caminho de arquivo citado nela não existir no repositório.",
@@ -2579,7 +2579,8 @@
         "Seção 'Como demonstrar': como rodar (npm ci, npx expo start), a conta de demonstração do mock, o toque longo no título que abre o painel de falhas e o que cada chave mostra (erro 500 depois de gravar, 401 na 3ª resposta, missões inválidas, dica que para, JSON quebrado, sem internet).",
         "Corrigir no README onde abre o painel de falhas: o toque longo é no título do passo das boas-vindas (WelcomeScreen.tsx), não no título 'Estuda Quest'; conferir no código antes de escrever.",
         "Done when: lint, typecheck, prettier e testes verdes; o teste novo passa e falharia com um caminho inexistente."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F14-T02",
