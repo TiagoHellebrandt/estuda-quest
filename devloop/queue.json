@@ -2509,7 +2509,9 @@
           "name": "achievements",
           "prototype": "docs/prototype/screens/ConquistasNovo.png"
         }
-      ]
+      ],
+      "passes": true,
+      "verifiedAt": "2026-12-14T04:40:40Z"
     }
   ]
 }

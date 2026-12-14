@@ -1,0 +1,70 @@
+{
+  "feature": "app",
+  "story": "F13-T08",
+  "outcome": "quota",
+  "why": "agent usage limit",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "08de18b",
+  "at": "2026-12-14T04:40:18Z",
+  "wallSeconds": 33,
+  "agent": {
+    "turns": 2,
+    "costUsd": 0.613865,
+    "durationMs": 5113,
+    "inputTokens": 2,
+    "outputTokens": 270,
+    "cacheReadTokens": 15325,
+    "cacheWriteTokens": 37499,
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-fable-5-2",
+    "review": "claude-fable-5-2",
+    "qa": "claude-opus-5-5",
+    "tier": 2,
+    "size": "hard",
+    "why": "hard (rated: visual fidelity to the prototype across two states, pixel art, and no acceptance criteria`); last attempt before parking: fable (1 used in 24 h)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 949,
+        "cpuSec": 9.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 176,
+        "cpuSec": 1.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 949,
+    "cpuSec": 10.0,
+    "sampleSeconds": 15,
+    "pressureAtStart": {
+      "memAvailMb": 9849,
+      "swapUsedMb": 0,
+      "load1": 1.86,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.68,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8977,
+      "swapUsedMb": 0,
+      "load1": 1.88,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 6.18
+    }
+  }
+}
