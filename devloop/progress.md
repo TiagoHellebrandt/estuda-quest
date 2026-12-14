@@ -1857,3 +1857,51 @@ Review done. The verdict is FAIL. The code is right; the branch history is the p
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-14T04:39:39Z - F13-T08 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, the submission stays on devloop/app/F13-T08)
+```
+All gates attested for code tree 9b5774f3de74 by:
+format PASS macbook-air-de-tiago 38ab71ea78b719c1 3s 2026-12-14T04:12:00Z
+typecheck PASS srv2170663 6f2e321ffaa4ffe1 5s 2026-12-14T04:17:31Z
+lint PASS srv2170663 6f2e321ffaa4ffe1 6s 2026-12-14T04:17:31Z
+unit PASS srv2170663 6f2e321ffaa4ffe1 41s 2026-12-14T04:17:31Z
+format PASS srv2170663 6f2e321ffaa4ffe1 3s 2026-12-14T04:17:31Z
+typecheck PASS srv2170663 6f2e321ffaa4ffe1 5s 2026-12-14T04:20:16Z
+lint PASS srv2170663 6f2e321ffaa4ffe1 7s 2026-12-14T04:20:16Z
+unit PASS srv2170663 6f2e321ffaa4ffe1 39s 2026-12-14T04:20:16Z
+format PASS srv2170663 6f2e321ffaa4ffe1 3s 2026-12-14T04:20:16Z
+typecheck PASS srv2170663 6f2e321ffaa4ffe1 6s 2026-12-14T04:23:01Z
+lint PASS srv2170663 6f2e321ffaa4ffe1 9s 2026-12-14T04:23:01Z
+unit PASS srv2170663 6f2e321ffaa4ffe1 46s 2026-12-14T04:23:01Z
+format PASS srv2170663 6f2e321ffaa4ffe1 4s 2026-12-14T04:23:01Z
+format PASS macbook-air-de-tiago 38ab71ea78b719c1 2s 2026-12-14T04:25:07Z
+typecheck PASS srv2170663 6f2e321ffaa4ffe1 5s 2026-12-14T04:27:28Z
+lint PASS srv2170663 6f2e321ffaa4ffe1 7s 2026-12-14T04:27:28Z
+unit PASS srv2170663 6f2e321ffaa4ffe1 36s 2026-12-14T04:27:28Z
+format PASS srv2170663 6f2e321ffaa4ffe1 4s 2026-12-14T04:27:28Z
+format PASS macbook-air-de-tiago 38ab71ea78b719c1 2s 2026-12-14T04:30:17Z
+Não aprovei o F13-T08. A tela do ranking ficou certa, mas o histórico do Git quebra a regra de teste primeiro.
+
+**Comparação com o protótipo (ranking × `RankingNovo`).** Estrutura, ordem, textos, cores, contornos, sombras e raios batem com o protótipo:
+- cabeçalho "Ranking da semana" com a busca;
+- cartão com o personagem, "Você ainda não está no ranking", o texto e o botão azul "Abrir o primeiro baú", com sombra dura e sem contorno;
+- "Quem está no topo agora" com 1º, 2º e 3º, avatar redondo, linhas divisórias e a opacidade de 75%.
+
+O que muda são os dados reais: o personagem vem do `/me`, e os nomes e pontos vêm do ranking. A tarefa pede isso.
+
+O estado com pontos (`ranking-points` × `Ranking`) também está fiel. As diferenças estão anotadas no AI_LOG: acertos, selos de empate e "subiu 4", que a API não manda.
+
+**Código.**
+- **Camadas e textos:** a tela só usa componentes de `src/ui` e tokens do theme. Os textos estão em `pt-BR.ts` e nenhuma feature importa o interior de outra.
+- **Toque:** o aviso de desempate tem 48 dp de altura, com a diferença do protótipo (44) explicada no código, e todo toque tem label.
+- **Ranking:** a regra de juntar páginas do `useInfiniteQuery` não mudou.
+- **Testes:** cobrem os dois estados, a ida ao Mapa, a folha de desempate, o pódio, a lista do 4º em diante e a minha linha fixa.
+
+**Motivo da recusa.** O trecho revisado (`26d46c5..HEAD`) tem um commit só, `911acbb wip: F13-T08 - previous work`, com os testes e o código juntos. O AI_LOG diz "`35a1609` (vermelho) → commit seguinte (verde)", mas `35a1609` não está no histórico da branch (`git merge-base --is-ancestor` dá falso). Isso fere o CLAUDE.md ("o commit do teste vem antes do commit da regra") e o critério da tarefa ("commit vermelho antes"). O AI_LOG ainda cita um commit que não está no histórico. A F13-T06 já foi recusada pelo mesmo motivo.
+
+**Para corrigir:** refazer a branch em dois commits, primeiro só os testes (vermelho) e depois o código (verde), e pôr no AI_LOG os hashes reais.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 437, "rule": "CLAUDE.md: Teste primeiro, o commit do teste vem antes do commit da regra, histórico real sem squash; critério da tarefa: 'Teste primeiro (commit vermelho antes)'", "problem": "O trecho revisado tem um commit só (911acbb 'wip: F13-T08 - previous work') com os testes RNTL e o código juntos. O commit vermelho 35a1609 que o AI_LOG cita não está no histórico da branch (git merge-base --is-ancestor 35a1609 HEAD dá falso). O histórico não prova o teste primeiro, e o AI_LOG cita um commit que não está nele.", "fix": "Refazer a branch em dois commits sobre a base: primeiro só os testes (RankingScreen.test.tsx, Avatar.test.tsx, Button.test.tsx, tokens.test.ts, a11y.test.tsx), vermelho; depois o código, verde. Trocar o wip e pôr no AI_LOG os hashes reais."}], "nits": [{"file": "package.json", "line": 71, "rule": "escopo e touches da tarefa", "fix": "O maxWorkers 50% do Jest e o tempo limite de 15 s em src/app/a11y.test.tsx ficam fora dos touches (src/features/ranking, src/ui, theme, pt-BR). Melhor uma tarefa própria de infraestrutura de testes, ou ao menos citar no ADR ou nas notas."}, {"file": "src/features/ranking/components/RankingHeader.tsx", "line": 159, "rule": "consistência com a linha 'Você'", "fix": "Quando o aluno está entre os três primeiros, o pódio mostra o nome dele, e não 'Você' como a lista. Vale decidir e testar esse caso."}, {"file": "src/features/ranking/screens/RankingScreen.tsx", "line": 847, "rule": "falta teste", "fix": "Falta um teste para o aluno no pódio (minha posição 1 a 3) e para uma lista com 3 itens ou menos, em que a FlatList fica vazia."}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from the submission on the story branch. Fix exactly what failed; do not weaken tests or gates.
