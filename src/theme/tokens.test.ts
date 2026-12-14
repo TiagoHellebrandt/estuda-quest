@@ -265,6 +265,7 @@ describe('tokens', () => {
       achievementChevron: 'medida.conquistaSeta',
       achievementSheetBadge: 'medida.conquistaDetalhe',
       achievementSheetIcon: 'medida.conquistaDetalheIcone',
+      achievementRewardIcon: 'medida.conquistaRecompensaIcone',
       outfitArt: 'medida.roupaArte',
       outfitBorder: 'medida.bordaRoupa',
       dropPixel: 'medida.pixelGota',

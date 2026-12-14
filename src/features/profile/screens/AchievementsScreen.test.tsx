@@ -164,6 +164,20 @@ describe('Aba Conquistas com progresso, como em Conquistas.dc.html (S11)', () =>
     expect(screen.queryByTestId('achievement-lock-FIRST_PERFECT_BLOCK')).toBeNull();
   });
 
+  it('com 7 dias de streak e a conquista ainda não liberada pelo servidor, não diz "Faltam 0"', async () => {
+    setSomeProgress();
+    const user = getMock().db.findUserByEmail(DEMO_EMAIL)!;
+    user.activeDays = new Set(
+      ['06', '07', '08', '09', '10', '11', '12'].map((d) => `2026-12-${d}`),
+    );
+    await open();
+    const streak = await screen.findByRole('button', {
+      name: 'Conquista bloqueada: 7 dias de streak. 7 de 7 dias.',
+    });
+    expect(within(streak).getByText('7 de 7 dias.')).toBeOnTheScreen();
+    expect(screen.queryByText(/Faltam 0/)).toBeNull();
+  });
+
   it('as começadas têm o selo cinza com contorno, o que falta e a barra roxa', async () => {
     setSomeProgress();
     await open();
