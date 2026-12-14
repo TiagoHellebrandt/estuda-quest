@@ -2917,7 +2917,9 @@
           "name": "settings",
           "prototype": "docs/prototype/screens/Configuracoes.png"
         }
-      ]
+      ],
+      "passes": true,
+      "verifiedAt": "2026-12-14T11:54:47Z"
     },
     {
       "id": "QC-06",
