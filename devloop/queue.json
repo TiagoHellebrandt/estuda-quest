@@ -2851,7 +2851,7 @@
         "docs/prototype/app/"
       ],
       "priority": 13,
-      "notes": "P2, parte b da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte).",
+      "notes": "P2, parte b da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte). Evidência: 577b2ce (vermelho) → 6c80ce1 (verde); verify --quick verde (typecheck, lint, unit, format); npm run screens -- search search-list student friends ok.",
       "acceptanceCriteria": [
         "Cada tela e estado vazio do protótipo.",
         "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
@@ -2866,7 +2866,8 @@
           "name": "search",
           "prototype": "docs/prototype/screens/PesquisarVazio.png"
         }
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F13-T12c",
