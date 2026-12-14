@@ -1,7 +1,6 @@
 import { Pressable } from 'react-native';
 
-import { makeStyles } from '../../../theme/makeStyles';
-import { useTheme } from '../../../theme/useTheme';
+import { makeStyles, useTheme } from '@/theme';
 
 type Props = {
   color: string;

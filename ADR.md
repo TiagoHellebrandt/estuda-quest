@@ -64,6 +64,8 @@ envelope, porque o conteúdo é revisado no lote.
 - **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.
 - **Criar avatar:** cor da roupa e parte de baixo mudam só a prévia, porque o contrato `Avatar` não as guarda. O selo do
   visual leva contorno preto e sombra dura como no protótipo, exceção à regra de usar isso só na gamificação.
+  Pele, cabelo e cor do cabelo salvos acima da 5ª opção abrem na última (`withinPrototype`) e são gravados assim
+  em "Começar a trilha"; isso só acontece no primeiro login.
 
 ## Extras, fora da entrega obrigatória
 
