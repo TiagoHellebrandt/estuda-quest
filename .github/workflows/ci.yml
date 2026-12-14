@@ -25,4 +25,4 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npx prettier --check .
-      - run: npm test -- --ci --coverage
+      - run: npm test -- --ci

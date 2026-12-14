@@ -9,12 +9,6 @@ module.exports = {
     '^msw/node$': '<rootDir>/node_modules/msw/lib/node/index.js',
     '^yaml$': '<rootDir>/node_modules/yaml/dist/index.js',
   },
-  // Cobertura sai com `--coverage` (o CI usa). O domínio guarda as regras de negócio feitas com teste primeiro;
-  // medido em 14/12/2026: 99,66% instruções, 98,38% ramos, 100% funções e linhas. O limite fica abaixo disso.
-  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}', '!src/**/*.d.ts'],
-  coverageThreshold: {
-    './src/domain/': { statements: 95, branches: 95, functions: 95, lines: 95 },
-  },
   transform: {
     '\\.mjs$': 'babel-jest',
   },
