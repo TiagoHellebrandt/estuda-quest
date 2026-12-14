@@ -2926,12 +2926,13 @@
       "dependsOn": [],
       "areas": [],
       "priority": 0,
-      "notes": "",
+      "notes": "Feito: 31 nits com status (23 done, 7 wontfix, 1 ask); teste vermelho eecf9d1 antes do código 07d2d34; verify --quick verde.",
       "acceptance": [
         "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
         "Behavior changes come with tests; nothing the specs do not ask for."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F14-T08",
