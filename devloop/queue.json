@@ -2543,12 +2543,13 @@
       "dependsOn": [],
       "areas": [],
       "priority": 0,
-      "notes": "",
+      "notes": "46 nits: 25 done, 13 wontfix, 8 ask (devloop/nits.jsonl, by QC-05); testes 3542764/c570f1c/47e936d antes do código 7a72c52; verify --quick verde.",
       "acceptance": [
         "Done when: the open nits in devloop/nits.jsonl are resolved oldest first, as many as fit in one green attempt.",
         "Every nit handled gets a status line appended: done, wontfix with a reason, or ask with a question.",
         "Behavior changes come with tests; nothing the specs do not ask for."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
