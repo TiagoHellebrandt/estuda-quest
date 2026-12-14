@@ -27,8 +27,36 @@ describe('CI no GitHub Actions', () => {
         'npm run lint',
         'npm run typecheck',
         'npx prettier --check .',
-        'npm test -- --ci',
       ]),
     );
+  });
+
+  it('roda os testes com cobertura, para o relatório sair no log', () => {
+    const testStep = runs.find((run) => run.startsWith('npm test'));
+    expect(testStep).toBeDefined();
+    expect(testStep?.split(' ')).toEqual(expect.arrayContaining(['--ci', '--coverage']));
+  });
+});
+
+type Thresholds = Record<
+  string,
+  { statements?: number; branches?: number; functions?: number; lines?: number }
+>;
+
+describe('Limite de cobertura no jest.config.js', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const config = require('../jest.config.js') as { coverageThreshold?: Thresholds };
+  const domain = Object.entries(config.coverageThreshold ?? {}).find(
+    ([path]) => path.replace(/^\.\//, '').replace(/\/$/, '') === 'src/domain',
+  )?.[1];
+
+  it('tem coverageThreshold para src/domain', () => {
+    expect(domain).toBeDefined();
+  });
+
+  it('cada métrica de src/domain pede pelo menos 80%', () => {
+    for (const key of ['statements', 'branches', 'functions', 'lines'] as const) {
+      expect(domain?.[key]).toBeGreaterThanOrEqual(80);
+    }
   });
 });
