@@ -2209,3 +2209,11 @@ REVIEW: FAIL
 - Arquivos: `ADR.md`, `AI_LOG.md`, `devloop/queue.json`.
 - Gates rápidos: typecheck, lint e format verdes. Unit: 839/841; `socialScreens` e `settingsScreens` estouraram 5 s com load 6,5 (outros workers rodando); sozinhos passam em 6 s. Mesma causa da MACHINE RED anotada antes.
 - Aprendizado: as duas tentativas anteriores caíram sem commit; em história de documento, commite o texto cedo, antes de rodar o suite inteiro.
+
+## F14-T00 (2026-12-14)
+
+- Feito: `__tests__/ci.test.ts` confere `workerIdleMemoryLimit` no `jest.config.js` e `--maxWorkers` (1 ou 2) e `--max-old-space-size` no passo de testes do CI (vermelho `30e1334`). Conserto em `3ecf179`: `workerIdleMemoryLimit: '512MB'`; `ci.yml` com `npm test -- --ci --coverage --maxWorkers=2` e `NODE_OPTIONS=--max-old-space-size=4096` no `env` do passo.
+- Arquivos: `__tests__/ci.test.ts`, `jest.config.js`, `.github/workflows/ci.yml`, `AI_LOG.md`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format). O comando do CI rodado aqui: 114 arquivos, 848 testes, pico de 1,3 GB, exit 0.
+- Aprendizado: o hook de Bash aponta para `$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py`, que está no .gitignore e não vem no worktree; sem ele, todo comando de shell é bloqueado. Copiar o `guard.py` do checkout principal para o worktree (fica fora do git) resolve.
+- Falta: depois do merge, conferir com `gh run list` que o run do devloop/app/main ficou verde.
