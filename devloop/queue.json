@@ -2512,6 +2512,21 @@
       ],
       "passes": true,
       "verifiedAt": "2026-12-14T04:40:40Z"
+    },
+    {
+      "id": "QC-RED-1",
+      "title": "Repair the integration branch: unit red in the full run",
+      "feature": "QC",
+      "spec": "devloop/progress.md",
+      "dependsOn": [],
+      "areas": [],
+      "priority": -1,
+      "notes": "",
+      "acceptance": [
+        "Done when: every gate (unit) passes in full on the integration branch; the latest PERIODIC GATES RED entry in devloop/progress.md has the failures.",
+        "Fix the cause at its root, in the code or the test that is wrong; never weaken, skip or retry a test.",
+        "If the failure comes from two stories that each passed alone, keep both intents."
+      ]
     }
   ]
 }
