@@ -2725,7 +2725,9 @@
         "Não mexer em regra do app nem nos testes existentes.",
         "Done when: lint, typecheck, prettier e testes verdes localmente. Depois do merge, o run do GitHub Actions do devloop/app/main fica verde (a sessão confere com gh run list)."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:34:11Z"
     },
     {
       "id": "F14-T02b",

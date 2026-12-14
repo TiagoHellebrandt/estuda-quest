@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F14-T00",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w3",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "356c8a2",
+  "at": "2026-12-14T10:34:11Z",
+  "wallSeconds": 113,
+  "agent": {
+    "turns": 19,
+    "costUsd": 0.9417298,
+    "durationMs": 274616,
+    "inputTokens": 38,
+    "outputTokens": 10651,
+    "cacheReadTokens": 1140069,
+    "cacheWriteTokens": 62568,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 43
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 53,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 5
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: repairs a red CI run with an unknown root cause (OOM under CI), and the acceptance criteria are null.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 942,
+        "cpuSec": 12.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2034,
+        "cpuSec": 237.0,
+        "seconds": 278,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 13,
+        "cpuSec": 0.0,
+        "seconds": 41,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 145,
+        "cpuSec": 0.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 599,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1540,
+        "cpuSec": 64.0,
+        "seconds": 62,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 38,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 192,
+        "cpuSec": 0.0,
+        "seconds": 15,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2034,
+    "cpuSec": 317.0,
+    "sampleSeconds": 426,
+    "pressureAtStart": {
+      "memAvailMb": 6203,
+      "swapUsedMb": 0,
+      "load1": 3.29,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 15.5,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4680,
+      "swapUsedMb": 0,
+      "load1": 7.65,
+      "psiMemSome10": 1.17,
+      "psiCpuSome10": 52.91
+    }
+  }
+}
