@@ -1,0 +1,59 @@
+{
+  "feature": "app",
+  "story": "F14-T09",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "ab7fc2a",
+  "at": "2026-12-14T11:21:53Z",
+  "wallSeconds": 53,
+  "agent": {},
+  "gates": [],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: docs-only README edit; the numbers come from one existing coverage run, with no app code or new gates to build.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1006,
+        "cpuSec": 14.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 198,
+        "cpuSec": 1.0,
+        "seconds": 20,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 1006,
+    "cpuSec": 15.0,
+    "sampleSeconds": 30,
+    "pressureAtStart": {
+      "memAvailMb": 9999,
+      "swapUsedMb": 0,
+      "load1": 3.81,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 11.64,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8382,
+      "swapUsedMb": 0,
+      "load1": 3.93,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 23.49
+    }
+  }
+}

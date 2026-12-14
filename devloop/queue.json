@@ -2990,7 +2990,9 @@
         "A seção do Sonar continua como plano, sem mudar.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T11:21:53Z"
     }
   ]
 }
