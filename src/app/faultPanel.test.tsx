@@ -24,9 +24,9 @@ beforeEach(() => {
 });
 
 describe('Painel de falhas (S24)', () => {
-  it('o toque longo do logo nas boas-vindas abre o painel, e cada chave liga a falha no mock', async () => {
+  it('o toque longo do título nas boas-vindas abre o painel, e cada chave liga a falha no mock', async () => {
     await render(<AppRoot services={createTestServices()} />);
-    await longPress(texts.appName);
+    await longPress(texts.welcome.steps[0].title);
     expect(await header(faultsText.title)).toBeOnTheScreen();
     expectEveryActionAccessible();
 
@@ -40,13 +40,13 @@ describe('Painel de falhas (S24)', () => {
     }
 
     await press(faultsText.close);
-    expect(await header(texts.appName)).toBeOnTheScreen();
+    expect(await header(texts.welcome.steps[0].title)).toBeOnTheScreen();
   });
 
   it('mostra o modo atual do mock e segue o mock trocado depois de abrir', async () => {
     getMock().faults.set('answers500', 'on');
     await render(<AppRoot services={createTestServices()} />);
-    await longPress(texts.appName);
+    await longPress(texts.welcome.steps[0].title);
     expect(await button(faultsText.option('answers500', 'on'))).toBeSelected();
 
     // O app e os testes podem trocar o mock (resetMock); o painel sempre fala com o atual.
@@ -57,7 +57,7 @@ describe('Painel de falhas (S24)', () => {
 
   it('com a sessão aberta, o toque longo no título do mapa abre o painel', async () => {
     await render(<AppRoot services={createTestServices()} />);
-    await press(texts.welcome.startA11y);
+    await press(texts.welcome.haveAccount);
     fireEvent.changeText(screen.getByLabelText('Seu e-mail'), DEMO_EMAIL);
     fireEvent.changeText(screen.getByLabelText('Sua senha'), DEMO_PASSWORD);
     await press('Entrar na conta');

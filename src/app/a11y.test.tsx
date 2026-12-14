@@ -87,13 +87,13 @@ describe('A auditoria pega o toque fora da regra', () => {
 describe('Toda ação tem label e 48 dp (R13)', () => {
   it('Boas-vindas e Entrar, inclusive com erro de login', async () => {
     await openApp();
-    await fireEvent.press(await button('Ir para a tela de entrar'));
-    expect(await screen.findByRole('header', { name: 'Entrar' })).toBeOnTheScreen();
+    await fireEvent.press(await button('Já tenho conta'));
+    expect(await screen.findByRole('header', { name: 'Que bom te ver de novo' })).toBeOnTheScreen();
     expectEveryActionAccessible();
     await fireEvent.changeText(screen.getByLabelText('Seu e-mail'), 'sem-arroba');
     await fireEvent.changeText(screen.getByLabelText('Sua senha'), 'curta');
     await fireEvent.press(screen.getByRole('button', { name: 'Entrar na conta' }));
-    expect(await screen.findByText('Digite um e-mail válido')).toBeOnTheScreen();
+    expect(await screen.findByText('Esse e-mail parece incompleto.')).toBeOnTheScreen();
     expectEveryActionAccessible();
   });
 

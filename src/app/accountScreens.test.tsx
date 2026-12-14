@@ -22,7 +22,7 @@ const type = (label: string, text: string) =>
 
 async function openLogin() {
   await render(<AppRoot services={createTestServices()} />);
-  await press('Ir para a tela de entrar');
+  await press('Já tenho conta');
   expect(await header('Entrar')).toBeOnTheScreen();
 }
 

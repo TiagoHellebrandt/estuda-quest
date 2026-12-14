@@ -38,7 +38,7 @@ const rowOf = (user: { displayName: string; xp: number }) =>
 
 async function openProfile() {
   await render(<AppRoot services={createTestServices()} />);
-  await press('Ir para a tela de entrar');
+  await press('Já tenho conta');
   await header('Entrar');
   await type('Seu e-mail', DEMO_EMAIL);
   await type('Sua senha', DEMO_PASSWORD);

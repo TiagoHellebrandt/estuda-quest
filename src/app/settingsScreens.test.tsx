@@ -27,7 +27,7 @@ const type = (label: string, text: string) =>
 const toggle = (name: string) => screen.getByRole('switch', { name });
 
 async function logIn(email: string) {
-  await press('Ir para a tela de entrar');
+  await press('Já tenho conta');
   await header('Entrar');
   await type('Seu e-mail', email);
   await type('Sua senha', DEMO_PASSWORD);
@@ -105,7 +105,7 @@ describe('Configurações pelo perfil (S21)', () => {
     services.queryClient.setQueryData(['block', 'current'], { of: 'quem saiu' });
 
     await press(settingsText.logout);
-    expect(await button('Ir para a tela de entrar')).toBeOnTheScreen();
+    expect(await button('Já tenho conta')).toBeOnTheScreen();
     expect(calls).toContain('POST /auth/logout');
     expect(services.queryClient.getQueryData(['block', 'current'])).toBeUndefined();
     expect(services.queryClient.getQueryData(ME_KEY)).toBeUndefined();

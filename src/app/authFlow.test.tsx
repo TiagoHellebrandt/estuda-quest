@@ -26,8 +26,8 @@ async function renderApp() {
 }
 
 async function goToLogin() {
-  await fireEvent.press(await screen.findByRole('button', { name: 'Ir para a tela de entrar' }));
-  expect(await screen.findByRole('header', { name: 'Entrar' })).toBeOnTheScreen();
+  await fireEvent.press(await screen.findByRole('button', { name: 'Já tenho conta' }));
+  expect(await screen.findByRole('header', { name: 'Que bom te ver de novo' })).toBeOnTheScreen();
 }
 
 async function fillAndSubmit(email: string, password: string) {
@@ -44,7 +44,7 @@ describe('Boas-vindas e Entrar', () => {
   it('sem sessão salva, abre nas Boas-vindas e vai para Entrar', async () => {
     await renderApp();
     expect(
-      await screen.findByText('Responda questões, ganhe pontos e suba no ranking.'),
+      await screen.findByText('Ande pelo mapa, abra os baús e responda. Acertou, ganhou pontos.'),
     ).toBeOnTheScreen();
     await goToLogin();
   });
@@ -60,8 +60,10 @@ describe('Boas-vindas e Entrar', () => {
     await renderApp();
     await goToLogin();
     await fillAndSubmit(DEMO_EMAIL, 'senha-errada');
-    expect(await screen.findByText('E-mail ou senha incorretos')).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Entrar' })).toBeOnTheScreen();
+    expect(
+      await screen.findByText('E-mail ou senha não conferem. Confira e tente de novo.'),
+    ).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Que bom te ver de novo' })).toBeOnTheScreen();
   });
 
   it('e-mail inválido e senha curta avisam sem chamar o servidor', async () => {
@@ -69,8 +71,8 @@ describe('Boas-vindas e Entrar', () => {
     const spy = jest.spyOn(services.auth, 'login');
     await goToLogin();
     await fillAndSubmit('aluno', '123');
-    expect(await screen.findByText('Digite um e-mail válido')).toBeOnTheScreen();
-    expect(screen.getByText('A senha tem pelo menos 8 caracteres')).toBeOnTheScreen();
+    expect(await screen.findByText('Esse e-mail parece incompleto.')).toBeOnTheScreen();
+    expect(screen.getByText('A senha tem pelo menos 8 caracteres.')).toBeOnTheScreen();
     expect(spy).not.toHaveBeenCalled();
   });
 
@@ -89,6 +91,6 @@ describe('Boas-vindas e Entrar', () => {
     });
     expect(failure).toMatchObject({ code: 'SESSION_EXPIRED' });
     expect(await screen.findByText('Sua sessão expirou. Entre de novo.')).toBeOnTheScreen();
-    expect(screen.getByRole('header', { name: 'Entrar' })).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: 'Que bom te ver de novo' })).toBeOnTheScreen();
   });
 });

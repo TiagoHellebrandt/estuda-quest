@@ -16,7 +16,7 @@ const BANNER = 'Sem internet. Suas respostas ficam guardadas aqui.';
 
 async function signIn(services: TestServices) {
   const view = await render(<AppRoot services={services} />);
-  await fireEvent.press(await screen.findByRole('button', { name: 'Ir para a tela de entrar' }));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Já tenho conta' }));
   await fireEvent.changeText(screen.getByLabelText('Seu e-mail'), DEMO_EMAIL);
   await fireEvent.changeText(screen.getByLabelText('Sua senha'), DEMO_PASSWORD);
   await fireEvent.press(screen.getByRole('button', { name: 'Entrar na conta' }));
