@@ -2362,7 +2362,9 @@
           "prototype": "docs/prototype/screens/Carta.png"
         }
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T02:49:11Z"
     },
     {
       "id": "QC-04",

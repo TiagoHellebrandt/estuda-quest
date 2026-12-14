@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F13-T04b",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "55eea2a",
+  "at": "2026-12-14T02:49:11Z",
+  "wallSeconds": 69,
+  "agent": {
+    "turns": 94,
+    "costUsd": 5.9217244,
+    "durationMs": 883286,
+    "inputTokens": 180,
+    "outputTokens": 67899,
+    "cacheReadTokens": 14359562,
+    "cacheWriteTokens": 211389,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 5
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 32,
+      "queuedSeconds": 8
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 32
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: pixel-art fidelity to the prototype across several states, animation with reduced-motion fallback, and a visual gate that needs the side-by-side check)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1014,
+        "cpuSec": 15.0,
+        "seconds": 15,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5679,
+        "cpuSec": 452.0,
+        "seconds": 884,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 679,
+        "cpuSec": 5.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 737,
+        "cpuSec": 7.0,
+        "seconds": 15,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 5162,
+        "cpuSec": 94.0,
+        "seconds": 56,
+        "peakDockerMb": 0
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 39,
+        "cpuSec": 0.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 2149,
+        "cpuSec": 6.0,
+        "seconds": 96,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5679,
+    "cpuSec": 579.0,
+    "sampleSeconds": 1088,
+    "pressureAtStart": {
+      "memAvailMb": 9636,
+      "swapUsedMb": 0,
+      "load1": 3.56,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 9.04,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 1946,
+      "swapUsedMb": 0,
+      "load1": 5.81,
+      "psiMemSome10": 7.97,
+      "psiCpuSome10": 69.29
+    }
+  }
+}
