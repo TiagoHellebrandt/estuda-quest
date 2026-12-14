@@ -79,6 +79,8 @@ PARES = [
     ("Dica de IA", "semantico.texto.principal", "semantico.quest.dicaIa"),
     ("Texto no marinho (Plano, Sem internet)", "semantico.texto.sobreEscuro", "semantico.fundo.escuro"),
     ("Apoio no marinho (Plano)", "semantico.texto.sobreEscuroApoio", "semantico.fundo.escuro"),
+    ("Subiu de nível no marinho", "semantico.texto.sobreEscuroDestaque", "semantico.fundo.escuro"),
+    ("Texto no marinho (Subiu de nível)", "semantico.texto.sobreEscuro", "semantico.fundo.escuro"),
     ("Aba inativa (texto)", "semantico.texto.secundario", "semantico.fundo.cartao"),
     ("Aba ativa (texto)", "semantico.texto.link", "semantico.fundo.cartao"),
     ("Missões da IA na tela", "semantico.texto.destaqueRoxo", "semantico.fundo.tela"),
@@ -107,6 +109,7 @@ PARES = [
 
 # Elementos de interface: mínimo 3 (WCAG 1.4.11).
 PARES_UI = [
+    ("Contorno do Voltar às missões", "semantico.borda.sobreEscuro", "semantico.fundo.escuro"),
     ("Contorno da alternativa", "semantico.borda.controle", "semantico.fundo.questao"),
     ("Contorno da selecionada", "semantico.texto.link", "semantico.resposta.selecionada"),
     ("Contorno da certa", "semantico.resposta.certaTexto", "semantico.resposta.certaFundo"),

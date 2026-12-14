@@ -19,6 +19,8 @@ const INITIAL = [
   ['ranking', 'RankingNovo'],
   ['profile', 'PerfilNovo'],
   ['plan', 'Plano'],
+  ['level-up', 'SubiuNivel'],
+  ['level-up-max', 'SubiuNivelMax'],
 ] as const;
 
 describe('receitas do npm run screens', () => {

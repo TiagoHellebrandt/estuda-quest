@@ -39,3 +39,28 @@ export function levelProgress(xp: number): LevelProgress {
   }
   return { level, current: rest, needed: xpToNext(level) };
 }
+
+/** XP total para chegar ao nível (o nível 1 começa no 0). */
+export const xpForLevel = (level: number): number => {
+  let total = 0;
+  for (let n = 1; n < level; n += 1) total += xpToNext(n);
+  return total;
+};
+
+/** Quanto XP ainda falta, do XP de agora, para chegar ao nível; nunca negativo. */
+export const xpUntil = (xp: number, level: number): number => Math.max(0, xpForLevel(level) - xp);
+
+/** A próxima roupa acima do nível, ou null quando a coleção acabou. */
+export const nextItem = (level: number, catalog: readonly CatalogItem[]): CatalogItem | null =>
+  catalog.find((item) => item.level > level) ?? null;
+
+/** Quantas roupas do catálogo o servidor já liberou. */
+export const ownedCount = (
+  unlockedIds: readonly string[],
+  catalog: readonly CatalogItem[],
+): number => catalog.filter((item) => unlockedIds.includes(item.id)).length;
+
+/** As roupas vestidas mais as novas, sem repetir. */
+export const withEquipped = (equipped: readonly string[], items: readonly string[]): string[] => [
+  ...new Set([...equipped, ...items]),
+];

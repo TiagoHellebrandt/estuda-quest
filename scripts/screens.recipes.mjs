@@ -8,10 +8,11 @@
 // - { fill: ['label', 'x'] }  escreve no campo da label;
 // - { wait: 'label' }         espera o elemento aparecer;
 // - { gone: 'label' }         espera o elemento sumir;
-// - { pause: 500 }            espera um tempo fixo, em ms (animação).
+// - { pause: 500 }            espera um tempo fixo, em ms (animação);
+// - { xp: 1400 }              muda o XP do aluno de demonstração no mock (só em desenvolvimento).
 
 /** Tipos de passo que o scripts/screens.mjs sabe rodar. */
-export const STEP_KINDS = ['login', 'tap', 'fill', 'wait', 'gone', 'pause'];
+export const STEP_KINDS = ['login', 'tap', 'fill', 'wait', 'gone', 'pause', 'xp'];
 
 const login = { login: true };
 
@@ -124,6 +125,16 @@ export const RECIPES = {
   profile: {
     prototype: 'PerfilNovo',
     steps: [...toMap, { tap: 'Perfil' }, { wait: 'Abrir as configurações' }],
+  },
+  // S13: o aluno entra num nível e o servidor confirma o seguinte; abrir o Perfil busca o /me de novo.
+  // XP total: nível 4 = 900, 5 = 1400 (faltam 600 para o 6, como no protótipo), 8 = 3500, 9 = 4400.
+  'level-up': {
+    prototype: 'SubiuNivel',
+    steps: [{ xp: 900 }, ...toMap, { xp: 1400 }, { tap: 'Perfil' }, { wait: 'Vestir agora' }],
+  },
+  'level-up-max': {
+    prototype: 'SubiuNivelMax',
+    steps: [{ xp: 3500 }, ...toMap, { xp: 4400 }, { tap: 'Perfil' }, { wait: 'Vestir agora' }],
   },
   plan: {
     prototype: 'Plano',

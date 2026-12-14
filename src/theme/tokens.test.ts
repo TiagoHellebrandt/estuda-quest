@@ -109,6 +109,9 @@ describe('tokens', () => {
       away: 'semantico.fundo.aviso',
       awayBorder: 'semantico.borda.aviso',
       hintCursor: 'semantico.quest.cursorDica',
+      onDarkAccent: 'semantico.texto.sobreEscuroDestaque',
+      darkBorder: 'semantico.borda.sobreEscuro',
+      nextOutfit: 'semantico.fundo.roupaProxima',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -261,6 +264,23 @@ describe('tokens', () => {
       alternativeBorder: 'medida.bordaAlternativa',
       chosenBorder: 'medida.bordaEscolhida',
       stopPaddingH: 'medida.pararMargem',
+      levelUpTop: 'medida.subiuTopo',
+      levelUpGap: 'medida.subiuGap',
+      levelTagPaddingV: 'medida.subiuSeloVertical',
+      levelTagPaddingH: 'medida.subiuSeloHorizontal',
+      levelUpCharacter: 'medida.subiuPersonagem',
+      levelUpStage: 'medida.subiuPalco',
+      levelUpRays: 'medida.subiuRaios',
+      levelUpRaysTop: 'medida.subiuRaiosTopo',
+      levelUpButton: 'medida.subiuBotao',
+      levelUpCardPaddingV: 'medida.subiuCartaoVertical',
+      nextOutfitWidth: 'medida.subiuRoupaLargura',
+      nextOutfitHeight: 'medida.subiuRoupaAltura',
+      collectionWidth: 'medida.colecaoLargura',
+      collectionHeight: 'medida.colecaoAltura',
+      collectionGap: 'medida.colecaoGap',
+      confetti: 'medida.confete',
+      confettiFall: 'medida.confeteQueda',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -326,6 +346,10 @@ describe('tokens', () => {
       sheetText: 'apoioFolha',
       chestTag: 'seloBau',
       hintBody: 'textoDica',
+      levelUpKicker: 'subiuChamada',
+      levelUpTitle: 'subiuTitulo',
+      captionStrong: 'apoioForte',
+      levelUpButton: 'botaoSubiu',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {
@@ -368,6 +392,8 @@ describe('tokens', () => {
     expect(tokens.motion.scrollUnroll).toBe(dimension('movimento.duracao.pergaminho'));
     expect(tokens.motion.scrollSwap).toBe(dimension('movimento.duracao.pergaminhoTroca'));
     expect(tokens.motion.heroArrive).toBe(dimension('movimento.duracao.chegada'));
+    expect(tokens.motion.rays).toBe(dimension('movimento.duracao.raios'));
+    expect(tokens.motion.confetti).toBe(dimension('movimento.duracao.confete'));
     expect(tokens.motion.easing).toEqual(value('movimento.curva.padrao'));
   });
 });

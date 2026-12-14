@@ -1,3 +1,4 @@
+import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import {
   createNativeStackNavigator,
   type NativeStackScreenProps,
@@ -79,6 +80,8 @@ export function RecoverPasswordRoute({
  */
 export function RootNavigator() {
   const { session, avatarSetup, avatarOnFirstLogin } = useServices();
+  // Fora de uma tela, o useNavigation devolve o navegador raiz (S13: Voltar às missões).
+  const navigation = useNavigation<NavigationProp<RootStackParams>>();
   const status = useStore(session, (s) => s.status);
   // Só o login digitado traz o aluno; ao reabrir o app (restore), a sessão vem sem ele.
   const loggedUserId = useStore(session, (s) => s.user?.id ?? null);
@@ -169,7 +172,11 @@ export function RootNavigator() {
       </Stack.Navigator>
       {/* S11 e S13: conquista e nível novo por cima de qualquer tela, só com a gamificação ligada. */}
       {gameOn ? <AchievementCelebration /> : null}
-      {gameOn ? <LevelUpCelebration /> : null}
+      {gameOn ? (
+        <LevelUpCelebration
+          onMissions={() => navigation.navigate('Tabs', { screen: 'Missions' })}
+        />
+      ) : null}
     </>
   );
 }

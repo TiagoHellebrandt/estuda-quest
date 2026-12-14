@@ -77,6 +77,9 @@ describe('Subiu de nível (S13, SubiuNivel.dc.html)', () => {
     expect(screen.getByTestId('outfit-art-6')).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Vestir agora' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Voltar às missões' })).toBeOnTheScreen();
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByTestId('level-up-rays', hidden)).toBeOnTheScreen();
+    expect(screen.getAllByTestId('level-up-confetti', hidden)).toHaveLength(14);
   });
 
   it('o XP que falta sai do XP que o servidor mandou', async () => {
@@ -115,13 +118,24 @@ describe('Subiu de nível (S13, SubiuNivel.dc.html)', () => {
     expect(me?.user.avatar.equippedItemIds).toEqual(['outfit-1']);
   });
 
+  it('se o servidor recusa a roupa, avisa e a tela continua aberta', async () => {
+    const services = await open();
+    await reachLevel(services, 2);
+    demo().xp = 0; // no servidor, a roupa ainda está bloqueada: PUT /me/avatar devolve 422
+    await fireEvent.press(await screen.findByRole('button', { name: 'Vestir agora' }));
+    expect(await screen.findByText('Não deu para vestir agora. Tente de novo.')).toBeOnTheScreen();
+    expect(screen.getByText(TITLE)).toBeOnTheScreen();
+    expect(demo().avatar.equippedItemIds).toEqual([]);
+  });
+
   it('com reduzir movimento, sem raios girando nem confete', async () => {
     jest.spyOn(motion, 'useReduceMotion').mockReturnValue(true);
     const services = await open();
     await reachLevel(services, 2);
     expect(await screen.findByText(TITLE)).toBeOnTheScreen();
-    expect(screen.getByTestId('level-up-rays')).toBeOnTheScreen();
-    expect(screen.queryAllByTestId('level-up-confetti')).toHaveLength(0);
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByTestId('level-up-rays', hidden)).toBeOnTheScreen();
+    expect(screen.queryAllByTestId('level-up-confetti', hidden)).toHaveLength(0);
   });
 });
 

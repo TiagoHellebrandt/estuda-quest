@@ -38,6 +38,7 @@ export const palette = {
   'jogo.pergaminhoLinha': '#E2CD97',
   'jogo.pergaminhoCampo': '#FFF8E4',
   'jogo.brilhoBau': '#FFF6C2',
+  'jogo.raio': '#FFE140',
   'suave.azul': '#E1F0FF',
   'suave.verde': '#EAFFF2',
   'suave.vermelho': '#FFEAEA',
@@ -49,6 +50,9 @@ export const palette = {
   'neutro.branco': '#FFFFFF',
   'neutro.brancoTrilho': '#FFFFFF',
   'neutro.brancoBarra': '#FFFFFF',
+  'neutro.brancoVidro': '#FFFFFF',
+  'neutro.brancoVidroBorda': '#FFFFFF',
+  'neutro.cinza150': '#E9EDF3',
   'neutro.cinza50': '#F6F6FA',
   'neutro.cinza100': '#F4F4F4',
   'neutro.cinza200': '#E3E6EA',
@@ -169,6 +173,13 @@ const color = {
   away: palette['suave.aviso'], // aviso de saída do app (PerguntaSaiuDoApp)
   awayBorder: palette['jogo.ambar'], // contorno decorativo: o texto e o ícone levam o sentido
   hintCursor: palette['jogo.roxo'], // cursor ▌ da dica enquanto a IA escreve
+  // Subiu de nível (SubiuNivel e SubiuNivelMax): tudo sobre o marinho
+  onDarkAccent: palette['jogo.lima'], // 12,74 sobre o marinho
+  darkBorder: palette['neutro.branco'], // contorno do Voltar às missões, 15,07
+  glass: 'rgba(255, 255, 255, 0.08)', // neutro.brancoVidro
+  glassBorder: 'rgba(255, 255, 255, 0.2)', // neutro.brancoVidroBorda: decorativo
+  nextOutfit: palette['neutro.cinza150'],
+  rays: 'rgba(255, 225, 64, 0.18)', // jogo.raio: #ffe140 a 18%, só decorativo
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -287,6 +298,17 @@ const parchment = {
   chestGlow: palette['jogo.brilhoBau'],
 } as const;
 
+// O confete do Subiu de nível, na ordem do protótipo (14 peças, uma cor por vez).
+const confetti = [
+  palette['jogo.amarelo'],
+  palette['jogo.laranja'],
+  palette['jogo.lima'],
+  palette['jogo.rosa'],
+  palette['jogo.menta'],
+  palette['app.azul'],
+  palette['jogo.roxo'],
+] as const;
+
 // Pixel art dos ícones do jogo (o fogo do streak), das cores do protótipo.
 const pixel = {
   outline: palette['pixel.contorno'],
@@ -382,6 +404,10 @@ const typography = {
   sheetText: textStyle(15, 400, 1.45),
   chestTag: textStyle(13, 900, 1.21, true),
   hintBody: textStyle(15, 400, 1.5),
+  levelUpKicker: textStyle(16, 700, 1.21),
+  levelUpTitle: textStyle(26, 700, 1.21),
+  captionStrong: textStyle(14, 700, 1.4),
+  levelUpButton: textStyle(17, 900, 1.21),
 } as const;
 
 export const tokens = {
@@ -391,6 +417,7 @@ export const tokens = {
   character,
   map,
   parchment,
+  confetti,
   pixel,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
@@ -496,6 +523,23 @@ export const tokens = {
     alternativeBorder: 2,
     chosenBorder: 3,
     stopPaddingH: 14,
+    levelUpTop: 28,
+    levelUpGap: 10,
+    levelTagPaddingV: 4,
+    levelTagPaddingH: 18,
+    levelUpCharacter: 128,
+    levelUpStage: 190,
+    levelUpRays: 300,
+    levelUpRaysTop: 96,
+    levelUpButton: 54,
+    levelUpCardPaddingV: 10,
+    nextOutfitWidth: 60,
+    nextOutfitHeight: 52,
+    collectionWidth: 42,
+    collectionHeight: 40,
+    collectionGap: 6,
+    confetti: 10,
+    confettiFall: 560,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {
@@ -521,6 +565,8 @@ export const tokens = {
     scrollUnroll: 1600,
     scrollSwap: 1500,
     heroArrive: 2100,
+    rays: 10000,
+    confetti: 2000,
     easing: [0.25, 0.1, 0.25, 1] as const,
   },
   touchTarget: 48,

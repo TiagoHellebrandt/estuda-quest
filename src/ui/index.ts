@@ -16,6 +16,7 @@ export { GameHeader, type GameHeaderProps } from './GameHeader';
 export { GameIcon, type GameIconProps } from './GameIcon';
 export type { GameIconName } from './gameIcons';
 export { Icon, type IconProps } from './Icon';
+export { LevelUpBackdrop } from './LevelUpBackdrop';
 export { IconButton, type IconButtonProps } from './IconButton';
 export type { IconName } from './icons';
 export { OutfitArt, type OutfitArtProps } from './OutfitArt';
@@ -31,6 +32,7 @@ export { ScreenState, type ScreenStateProps, type ScreenStatus } from './ScreenS
 export { Sheet, type SheetProps } from './Sheet';
 export { Skeleton, type SkeletonProps } from './Skeleton';
 export { TabBar, type TabItem } from './TabBar';
+export { Takeover, type TakeoverProps } from './Takeover';
 export { Text, type TextProps } from './Text';
 export { TextField, type TextFieldProps } from './TextField';
 export { Timer, type TimerProps } from './Timer';

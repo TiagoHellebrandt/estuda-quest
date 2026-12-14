@@ -127,6 +127,13 @@ async function runStep(page, step, account) {
     case 'pause':
       await page.waitForTimeout(value);
       return;
+    case 'xp':
+      // mock/native.ts expõe a função só em desenvolvimento; espera o bundle carregar
+      await page.waitForFunction(() => typeof globalThis.estudaDemoXp === 'function', null, {
+        timeout: BUNDLE_TIMEOUT_MS,
+      });
+      await page.evaluate((xp) => globalThis.estudaDemoXp(xp), value);
+      return;
     default:
       throw new Error(`passo desconhecido: ${kind}`);
   }

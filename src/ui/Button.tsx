@@ -20,7 +20,9 @@ export type ButtonVariant =
   | 'celebration'
   | 'hint'
   | 'hintSoft'
-  | 'stop';
+  | 'stop'
+  | 'levelUp'
+  | 'outlineOnDark';
 
 export type ButtonProps = {
   label: string;
@@ -48,6 +50,8 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   hint: 'text',
   hintSoft: 'text',
   stop: 'text',
+  levelUp: 'text',
+  outlineOnDark: 'onDark',
 };
 
 // Os botões da dica usam o texto do protótipo (15 e 14 em negrito), não o de 16.
@@ -55,6 +59,8 @@ const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
   hint: 'rowTitle',
   hintSoft: 'label',
   stop: 'label',
+  levelUp: 'levelUpButton',
+  outlineOnDark: 'rowTitle',
 };
 
 export function Button({
@@ -170,6 +176,21 @@ const useStyles = makeStyles((t) => ({
     borderWidth: t.size.cardBorder,
     minHeight: t.touchTarget,
     paddingHorizontal: t.size.stopPaddingH,
+  },
+  // "Vestir agora" (SubiuNivel.dc.html): lima de 54 com o contorno e a sombra dura do jogo
+  levelUp: {
+    backgroundColor: t.color.xp,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+    minHeight: t.size.levelUpButton,
+  },
+  // "Voltar às missões" (SubiuNivel.dc.html): contorno branco de 2 sobre o marinho
+  outlineOnDark: {
+    backgroundColor: 'transparent',
+    borderColor: t.color.darkBorder,
+    borderWidth: t.size.alternativeBorder,
+    minHeight: t.touchTarget,
   },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
