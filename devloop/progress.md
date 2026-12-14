@@ -2398,3 +2398,8 @@ QA: SKIPPED (QA disabled)
 - Gates: verify --quick GREEN. `npm run screens -- search search-list student friends` ok.
 - Aprendizado: no `Screen density="game"` o `gap` do conteúdo soma com as margens dos blocos; para bater a medida do protótipo, desconte o gap (o "0 ALUNOS" saiu 8 px abaixo). `expectEveryActionAccessible` mede a largura também: `minWidth: 0` num Pressable vira "largura de toque 0".
 - Aprendizado: a receita `wait` procura `aria-label`; um texto sem label (ex.: título do vazio) não serve, use `pause` ou um botão.
+## 2026-12-14 - QC-06 - claimed (srv2170663/w1)
+- Feito: as 31 nits abertas (N0186–N0216) com status: 23 done, 7 wontfix, 1 ask (N0202, conferir o painel no Expo Go). Teste vermelho `eecf9d1` (baú sem quadro escuro ao chegar o bloco; `sharedPairs` do `ailog:hashes`) antes do código `07d2d34`.
+- Arquivos: `scripts/ailog-hashes.mjs`, `src/features/avatar/logic/{editor,look}.ts`, `src/ui/TextLink.tsx`, `src/api/hintStream.ts` (comentário), tokens (`design-system/tokens.json`, `src/theme/tokens.ts`), testes (`BlockScreen`, `ProfileScreen`, `achievements`, `createAvatar`, `__tests__/ci`, `__tests__/readme`), `ADR.md`, `README.md`, `AI_LOG.md` (só a linha da QC-06), `devloop/nits.jsonl`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: o AI_LOG está sendo mexido pela F14-T07/F14-T08; numa limpeza de nits, só acrescentar a linha da tarefa e deixar as nits do AI_LOG para elas (a tentativa anterior caiu por um merge que enxertou trechos velhos). Para provar "sem piscar" no BlockScreen, `jest.mock('@/ui')` com um `FieldBackdrop` que registra o `dimFrom` de cada quadro e `holdApiReads('/blocks/next')` para separar os quadros de carregando dos do bloco.
