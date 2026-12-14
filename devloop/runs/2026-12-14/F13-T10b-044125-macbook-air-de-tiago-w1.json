@@ -1,0 +1,66 @@
+{
+  "feature": "app",
+  "story": "F13-T10b",
+  "outcome": "quota",
+  "why": "agent usage limit",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "e92b28d",
+  "at": "2026-12-14T04:41:25Z",
+  "wallSeconds": 31,
+  "agent": {
+    "turns": 1,
+    "costUsd": 0,
+    "durationMs": 899,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "models": []
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: UI-fidelity screen (avatar builder) with multiple options; prototype match, lado a lado gate, one area, dependsOn F13-T10 already done.); rescue: opus fixes the latest failure"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 998,
+        "cpuSec": 20.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 212,
+        "cpuSec": 0.5,
+        "seconds": 5,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 998,
+    "cpuSec": 20.5,
+    "sampleSeconds": 15,
+    "pressureAtStart": {
+      "memAvailMb": 5652,
+      "swapUsedMb": 1453,
+      "load1": 6.42,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 93,
+      "onAc": false,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5652,
+      "swapUsedMb": 1453,
+      "load1": 6.52
+    }
+  }
+}

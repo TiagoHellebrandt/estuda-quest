@@ -2010,3 +2010,39 @@ REVIEW: FAIL
   `<git-common-dir>/devloop/app/...`: `jest --listTests` acha 113 arquivos (antes: "No tests found").
 - Aprendizado: para provar o conserto do gate periódico, criar um `git worktree add` dentro do `.git` comum, com
   link para o `node_modules`, e rodar o Jest lá; remover o worktree no fim.
+
+## 2026-12-14T07:47:37Z - F13-T10b - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, work kept on devloop/app/F13-T10b for a fix-forward)
+```
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**Revisão F13-T10b: REVIEW FAIL.** Um único problema barra a tarefa: o ícone do dado (Sortear visual) não bate com o protótipo.
+
+O resto do lado a lado bate: céu, nuvens, grama `#5cc16b` com a linha `#2f9e44`, Fechar, "Seu personagem", personagem grande e pequeno, selo "VISUAL BÁSICO" com contorno e sombra, folha branca e títulos na ordem. Também batem as bolinhas de 48 com o anel marinho na escolhida, os botões de texto marinho e lavanda e o rodapé "Começar a trilha". Três diferenças estão explicadas e ficam aceitas:
+- O anel da bolinha não escolhida saiu em `#858585` no lugar de `#d6dadd`, pela regra de contraste de 3.
+- Os botões de texto têm 48 dp de altura, pela regra de toque.
+- As pernas do personagem pequeno estão abertas porque ele está andando (é só um quadro da animação).
+
+**O que barra:**
+- **Pontos do dado menores que no protótipo.** No HTML (`Avatar.dc.html`, linha 26) os pontos são círculos cheios de raio 1,2 com traço 2, uns 4,4 de diâmetro. No app (`src/ui/gameIcons.ts:31`) são traços de 0,5 com ponta redonda, uns 2,5. No print os pontos do app aparecem bem menores e mais fracos.
+- **O AI_LOG descreve errado o protótipo.** A nota diz que "no HTML os pontos são traços de 0,01", mas o HTML usa círculos. Isso quebra a regra de registrar só o que de fato aconteceu.
+- **Correção:** desenhar cada ponto como círculo em path, por exemplo `M7.8 9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0`, e o mesmo nos outros três; corrigir a nota no AI_LOG e no comentário; gerar o print de novo.
+
+**O código está correto:**
+- A regra nova (`pickInGroup`, `badgeOf`, `withinPrototype`, `randomLook`) é pura, fica em `features/avatar/logic/look.ts` e tem testes.
+- O commit de teste vem antes do de código nos dois pares.
+- O PUT `/me/avatar` segue igual.
+- Cores e medidas passam todas pelos tokens.
+- Os toques têm label e 48 dp.
+
+**Nits (não barram):**
+1. Três decisões de produto estão só no AI_LOG; pela regra do CLAUDE.md, decisão de produto vai no ADR:
+   - Fechar marca o personagem como criado sem salvar.
+   - O boné do nível 2 (`outfit-1`) sumiu do editor, então a roupa do nível 2 não tem onde ser vestida.
+   - O teste do app passou do nível 2 para o 3.
+2. O aviso da roupa bloqueada só usa `accessibilityLiveRegion`, que o iOS ignora; o HTML usa `role="status"`. Dá para chamar `AccessibilityInfo.announceForAccessibility` quando o aviso mudar.
+3. O campo `touches` da tarefa cita `src/content/pt-BR.ts`, mas os textos foram para `pt-BR.extras.ts`, onde os textos do avatar já estavam. Vale acertar o `touches`.
+
+{"blocking": [{"file": "src/ui/gameIcons.ts", "line": 31, "rule": "VISUAL CHECK: ícones fiéis ao protótipo; AI_LOG só o que de fato aconteceu", "problem": "Os pontos do dado do Sortear visual são traços de 0,5 (uns 2,5 de diâmetro); no Avatar.dc.html são círculos r=1,2 cheios com traço 2 (uns 4,4). No lado a lado os pontos do app saem bem menores. O comentário e o AI_LOG dizem que o HTML usa traços de 0,01, o que não é verdade.", "fix": "Desenhar cada ponto como círculo em path (ex.: 'M7.8 9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0', e o mesmo em 15,9 / 9,15 / 15,15), corrigir o comentário e a nota do AI_LOG e rodar de novo npm run screens -- avatar."}], "nits": [{"file": "ADR.md", "line": 61, "rule": "Decisões de produto vão no ADR, não no AI_LOG", "fix": "Levar ao ADR: Fechar marca o personagem como criado sem salvar; o boné do nível 2 (outfit-1) não aparece no editor, então a roupa do nível 2 não tem onde ser vestida."}, {"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 1295, "rule": "acessibilidade", "fix": "accessibilityLiveRegion só funciona no Android; anunciar o aviso da roupa bloqueada com AccessibilityInfo.announceForAccessibility para o VoiceOver, como o role=status do HTML."}, {"file": "devloop/queue.json", "line": 2451, "rule": "touches", "fix": "O touches cita src/content/pt-BR.ts, mas os textos mudaram em src/content/pt-BR.extras.ts; acertar o touches."}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
