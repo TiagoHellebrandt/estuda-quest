@@ -151,3 +151,26 @@ describe('README de entrega: galeria protótipo × app', () => {
     expect(missingImages(fake)).toEqual(['docs/prototype/app/nada-compare.png']);
   });
 });
+
+/** Seção da cobertura, até a próxima seção. */
+const coverageSection = readme.split('## Cobertura dos testes\n')[1]?.split('\n## ')[0] ?? '';
+
+describe('README de entrega: cobertura dos testes', () => {
+  const jestConfig = jest.requireActual<{
+    coverageThreshold: Record<string, Record<string, number>>;
+  }>('../jest.config.js');
+  const limits = Object.values(jestConfig.coverageThreshold['./src/domain/'] ?? {});
+
+  it('mostra a cobertura de src/domain e a total, com data e commit medido', () => {
+    expect(coverageSection).toContain('src/domain');
+    expect(coverageSection).toContain('Total');
+    expect(coverageSection).toMatch(/\d{2}\/\d{2}\/\d{4}/);
+    expect(coverageSection).toMatch(/commit `[0-9a-f]{7}`/);
+  });
+
+  it('cita o mesmo limite de src/domain que o jest.config.js cobra no CI', () => {
+    const [limit] = limits;
+    expect(limits).toEqual([limit, limit, limit, limit]);
+    expect(coverageSection).toContain(`O CI barra \`src/domain\` abaixo de ${limit}%`);
+  });
+});
