@@ -1600,3 +1600,12 @@ REVIEW: FAIL
 - Arquivos: src/features/hint/*, src/features/block/{components/AwayNotice,hooks/useAwayNotice,screens/BlockScreen}, src/domain/away.ts, src/ui/{Button,gameIcons}, src/theme/tokens*, design-system/*, src/content/pt-BR.ts, scripts/screens.recipes.mjs, docs/prototype/app/hint*.png.
 - Gates: quick verde (typecheck, lint, unit, format).
 - Aprendizado: para print de estado transitório (stream), conferir a imagem gerada antes de escrever a nota; a pausa depois do `wait` precisa ser menor que o tempo do stream do mock.
+
+## 2026-12-14 - F13-T09b - Subiu de nível e coleção completa (S13) (srv2170663/w1)
+
+- Split: a F13-T09b ficou com o S13 (SubiuNivel, SubiuNivelMax, claimed); StreakPerdido (S16) e a semana do streak foram para a F13-T09c, na fila.
+- Feito: `LevelUpCelebration` virou tela cheia marinha (`Takeover` e `LevelUpBackdrop` novos em `src/ui`: raios do HTML girando, 14 confetes caindo uma vez; reduzir movimento para os raios e tira o confete). `useLevelUp` monta a vista do `/me` (roupas ganhas, coleção N de 7, próxima roupa e XP que falta, roupa para vestir) e grava o Vestir agora pelo `PUT /me/avatar`. `onMissions` vem do `RootNavigator` (`useNavigation` fora de tela devolve o navegador raiz). `OutfitArt compact` (grade da coleção, sem corpo, `compactWidth` no sprite). Botões `levelUp` e `outlineOnDark`. Domínio: `xpForLevel`, `xpUntil`, `nextItem`, `ownedCount`, `withEquipped`.
+- Print: `mock/native.ts` expõe `globalThis.estudaDemoXp` só em `__DEV__`; passo `{ xp: N }` nas receitas (antes do login fixa o nível visto; depois, abrir o Perfil busca o `/me` e dispara a subida). Receitas `level-up` (900 → 1400) e `level-up-max` (3500 → 4400).
+- Commits: `ade0466` (vermelho), `9c9c8bd` (código).
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format). `npm run screens -- level-up level-up-max` ok; o lado a lado bate, fora a fonte pixel do título, o personagem do demo e o momento do confete.
+- Aprendizados: RNTL 14 não acha por `testID` o que está fora do leitor de tela (`accessibilityElementsHidden`); use `{ includeHiddenElements: true }`, senão um `queryAll…toHaveLength(0)` passa à toa. Cor com alpha não entra no mapa `semantico` do `tokens.test.ts` (ele compara hex): a paleta guarda o hex e o `tokens.color` usa o `rgba(...)` com comentário.
