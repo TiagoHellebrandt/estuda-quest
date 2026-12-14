@@ -2046,3 +2046,9 @@ O resto do lado a lado bate: céu, nuvens, grama `#5cc16b` com a linha `#2f9e44`
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## 2026-12-14 - QC-05 - limpeza dos 46 nits abertos (srv2170663/w1)
+
+- Commits: `3542764` (teste vermelho: Você no pódio, abas da Apresentação sem `accessible`, aviso de saída sem `role` de alerta; mais testes que faltavam) → `c570f1c` (tira o teste do nível com o `/me` sumindo, que não reproduzia o caso) → `47e936d` (vermelho do domínio: `fireBadgeDaysLeft`, `dayMonth`) → `7a72c52` (código).
+- `devloop/nits.jsonl`: 46 status por `QC-05` (25 done, 13 wontfix, 8 ask). Arquivos: `RankingHeader.tsx`/`RankingScreen.tsx` (`meId`), `WelcomeScreen.tsx`, `AwayNotice.tsx`, `StreakLostScene.tsx`, `BlockScreen.tsx` (stage inicial), `ScrollUnroll.tsx`, `useBlockRun.ts`, `PixelStar.tsx`, `src/domain/achievements.ts` e `time.ts`, `useProfile.ts`, `AchievementCard/Details.tsx`, `mock/core/db.ts` (`DEMO_WRONG_PASSWORD`), `scripts/jest-haste-map*`, token `medida.avisoSaidaIconeTopo` (tokens.json, tokens.ts, tokens.test.ts, preview gerado), AI_LOG.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Aprendizados: o aluno de demonstração do mock se chama "Você"; teste que confere "Você" no ranking precisa dar outro `displayName` a ele, senão passa sem código. Para espiar uma função do Reanimated num teste, `jest.mock('react-native-reanimated', …)` com `...actual`, `__esModule: true` e `default: actual.default` (sem o `default` o `Animated.View` vira undefined). `resetQueries` no TanStack não desenha o estado vazio entre o reset e a nova busca, mesmo segurando a resposta. Os 27 `strokeWidth` e 29 `size` de ícone literais e as opacidades soltas são padrão do app todo: ficaram como pergunta (N0159, N0143), não dá para fechar um por vez.
