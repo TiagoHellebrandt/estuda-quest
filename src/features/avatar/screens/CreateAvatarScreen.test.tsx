@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -30,6 +30,7 @@ type Options = {
   onSave?: jest.Mock;
   onDone?: jest.Mock;
   random?: () => number;
+  start?: AvatarDraft;
 };
 
 // Como no protótipo: nível 4 faltando 40 XP para o 5 (1400 pelo domínio), bolsa e óculos liberados.
@@ -37,13 +38,14 @@ function setup({
   onSave = jest.fn().mockResolvedValue(undefined),
   onDone = jest.fn(),
   random,
+  start = initial,
 }: Options = {}) {
   return {
     onSave,
     onDone,
     view: renderIn(
       <CreateAvatarScreen
-        initial={initial}
+        initial={start}
         catalog={CATALOG}
         unlockedItemIds={['outfit-1', 'outfit-2', 'outfit-3']}
         level={4}
@@ -141,6 +143,18 @@ describe('CreateAvatarScreen (Avatar.dc.html)', () => {
     expect(radio('Pele média clara')).not.toBeChecked();
     expect(radio('Ruivo')).toBeChecked();
     expect(radio('Rosa')).toBeChecked();
+  });
+
+  it('personagem salvo fora das 5 opções (pele 5, cabelo 7, cor 5) abre com uma opção marcada em cada grupo', async () => {
+    await setup({ start: { skinTone: 5, hairStyle: 7, hairColor: 5, equippedItemIds: [] } }).view;
+    for (const group of ['Pele', 'Cabelo', 'Cor do cabelo']) {
+      const inGroup = within(screen.getByLabelText(group));
+      expect(inGroup.getAllByRole('radio', { checked: true })).toHaveLength(1);
+    }
+    expect(radio('Pele escura')).toBeChecked();
+    expect(radio('Boné')).toBeChecked();
+    const hairColors = within(screen.getByLabelText('Cor do cabelo'));
+    expect(hairColors.getByRole('radio', { name: 'Roxo' })).toBeChecked();
   });
 
   it('roupa especial: Nenhuma, Explorador e o jaleco bloqueado com o nível; o selo segue a roupa', async () => {

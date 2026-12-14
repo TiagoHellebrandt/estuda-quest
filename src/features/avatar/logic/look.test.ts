@@ -8,6 +8,7 @@ import {
   nextLevelItem,
   pickInGroup,
   randomLook,
+  withinPrototype,
 } from './look';
 
 const draft: AvatarDraft = { skinTone: 1, hairStyle: 0, hairColor: 1, equippedItemIds: [] };
@@ -87,5 +88,26 @@ describe('randomLook', () => {
       hairStyle: 4,
       bottom: 'saia',
     });
+  });
+});
+
+describe('withinPrototype', () => {
+  it('leva pele, cabelo e cor do cabelo de fora das 5 opções para a última opção', () => {
+    const saved: AvatarDraft = {
+      skinTone: 5,
+      hairStyle: 7,
+      hairColor: 5,
+      equippedItemIds: ['outfit-2'],
+    };
+    expect(withinPrototype(saved)).toEqual({
+      skinTone: PROTOTYPE_CHOICES - 1,
+      hairStyle: PROTOTYPE_CHOICES - 1,
+      hairColor: PROTOTYPE_CHOICES - 1,
+      equippedItemIds: ['outfit-2'],
+    });
+  });
+
+  it('o que já está entre as opções fica igual', () => {
+    expect(withinPrototype(draft)).toEqual(draft);
   });
 });
