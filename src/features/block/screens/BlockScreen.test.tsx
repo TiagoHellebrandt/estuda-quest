@@ -24,6 +24,20 @@ import {
 import { BlockScreen } from './BlockScreen';
 import { ResultScreen } from './ResultScreen';
 
+/** O dimFrom de cada quadro do chão, para ver se o escuro do pergaminho pisca atrás do baú. */
+const mockDimFrames: (number | undefined)[] = [];
+jest.mock('@/ui', () => {
+  const actual: typeof import('@/ui') = jest.requireActual('@/ui');
+  const { FieldBackdrop } = actual;
+  return {
+    ...actual,
+    FieldBackdrop: (props: Parameters<typeof FieldBackdrop>[0]) => {
+      mockDimFrames.push(props.dimFrom);
+      return <FieldBackdrop {...props} />;
+    },
+  };
+});
+
 const NOW = Date.parse('2026-12-12T15:00:00.000Z');
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const Stack = createNativeStackNavigator<RootStackParams>();
@@ -589,6 +603,33 @@ describe('Baú e pergaminho abrindo (Carta, S07, F13-T04b)', () => {
     await screen.findByRole('button', { name: 'baú 1: 0 de 5, Química' });
     return getMock().data.blocks.find((b) => b.index === 1)!;
   }
+
+  it('quando o bloco chega, o chão atrás do baú não escurece em nenhum quadro', async () => {
+    const release = holdApiReads('/blocks/next');
+    const services = createTestServices();
+    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+    await renderWithServices(
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerShown: false }}>
+          <Stack.Screen
+            name="Block"
+            component={BlockWithChest}
+            initialParams={{ afterBlockId: null }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>,
+      services,
+    );
+    expectSkeletonNotSpinner('block-skeleton');
+    // carregando, o chão escurece abaixo do cabeçalho; daqui em diante só contam os quadros do bloco
+    expect(mockDimFrames.at(-1)).toBeDefined();
+    mockDimFrames.length = 0;
+
+    release();
+    await screen.findByRole('button', { name: 'baú 1: 0 de 5, Química' });
+    expect(mockDimFrames.length).toBeGreaterThan(0);
+    expect(mockDimFrames.filter((dimFrom) => dimFrom !== undefined)).toEqual([]);
+  });
 
   it('o baú vem antes da questão, e o timer só começa quando o pergaminho abre', async () => {
     let now = NOW;

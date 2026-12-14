@@ -1,4 +1,4 @@
-import { citedHashes, pairHashes, replaceHashes } from './ailog-hashes.mjs';
+import { citedHashes, pairHashes, replaceHashes, sharedPairs } from './ailog-hashes.mjs';
 
 // O merge do devloop refaz os commits da tarefa sobre a base nova: o hash muda e o assunto fica. O script acha
 // o commit do ramo pelo assunto e pela data de autor; se a data também mudou, basta o assunto ser único no ramo.
@@ -82,6 +82,18 @@ describe('pairHashes', () => {
     const cited = [{ hash: '6666666', subject: 'chore: registros', authorDate: '1797000200' }];
 
     expect(pairHashes(cited, BRANCH)).toEqual({ replacements: {}, unpaired: ['6666666'] });
+  });
+});
+
+describe('sharedPairs', () => {
+  it('lista os hashes citados diferentes que viram o mesmo hash do ramo, para alguém conferir', () => {
+    const replacements = { '1111111': 'aaaaaaa', '8888888': 'aaaaaaa', '3333333': 'bbbbbbb' };
+
+    expect(sharedPairs(replacements)).toEqual([{ hash: 'aaaaaaa', cited: ['1111111', '8888888'] }]);
+  });
+
+  it('não lista nada quando cada hash do ramo vem de um citado só', () => {
+    expect(sharedPairs({ '1111111': 'aaaaaaa', '3333333': 'bbbbbbb' })).toEqual([]);
   });
 });
 
