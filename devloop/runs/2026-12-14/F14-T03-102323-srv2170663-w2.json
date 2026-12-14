@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F14-T03",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "3e8c622",
+  "at": "2026-12-14T10:23:23Z",
+  "wallSeconds": 87,
+  "agent": {
+    "turns": 12,
+    "costUsd": 0.6753794000000001,
+    "durationMs": 103924,
+    "inputTokens": 24,
+    "outputTokens": 3269,
+    "cacheReadTokens": 712837,
+    "cacheWriteTokens": 58417,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 43
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 54,
+      "queuedSeconds": 47
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "simple",
+    "why": "simple (rated: jest coverage flag, a threshold for src/domain, and one CI step; only a low current domain coverage would make it standard); 1 red(s) before: opus"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1001,
+        "cpuSec": 13.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 4695,
+        "cpuSec": 109.0,
+        "seconds": 106,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 477,
+        "cpuSec": 5.0,
+        "seconds": 20,
+        "peakDockerMb": 0
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 57,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 327,
+        "cpuSec": 1.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 591,
+        "cpuSec": 3.0,
+        "seconds": 26,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 4670,
+        "cpuSec": 109.0,
+        "seconds": 52,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 197,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 4695,
+    "cpuSec": 241.0,
+    "sampleSeconds": 306,
+    "pressureAtStart": {
+      "memAvailMb": 8791,
+      "swapUsedMb": 0,
+      "load1": 4.59,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 12.33,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4540,
+      "swapUsedMb": 0,
+      "load1": 6.12,
+      "psiMemSome10": 5.36,
+      "psiCpuSome10": 59.2
+    }
+  }
+}

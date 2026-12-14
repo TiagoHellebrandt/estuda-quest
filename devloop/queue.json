@@ -2635,7 +2635,9 @@
         "O CI continua rodando lint, typecheck, prettier e testes; o relatório de cobertura sai no log do CI.",
         "Done when: lint, typecheck, prettier e testes verdes, com a cobertura acima do limite."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:23:23Z"
     },
     {
       "id": "F14-T04",
