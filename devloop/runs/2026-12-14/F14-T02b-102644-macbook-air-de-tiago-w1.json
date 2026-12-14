@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F14-T02b",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: unit lint typecheck",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "9772908",
+  "at": "2026-12-14T10:26:44Z",
+  "wallSeconds": 245,
+  "agent": {
+    "turns": 18,
+    "costUsd": 0.8053123999999999,
+    "durationMs": 179333,
+    "inputTokens": 36,
+    "outputTokens": 5561,
+    "cacheReadTokens": 1089902,
+    "cacheWriteTokens": 59496,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "simple",
+    "why": "simple (rated: docs-only ADR edit: add three known limits to an existing file, no code or tests beyond the doc.); 2 red(s) before: opus; last attempt, but fable already built 3 in 24 h (models.topPerDay)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1072,
+        "cpuSec": 21.9,
+        "seconds": 16,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2835,
+        "cpuSec": 367.0,
+        "seconds": 180,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 17,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 245,
+        "cpuSec": 1.3,
+        "seconds": 21,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2835,
+    "cpuSec": 390.2,
+    "sampleSeconds": 222,
+    "pressureAtStart": {
+      "memAvailMb": 6307,
+      "swapUsedMb": 1514,
+      "load1": 3.24,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2457,
+      "swapUsedMb": 2548,
+      "load1": 7.57
+    }
+  }
+}
