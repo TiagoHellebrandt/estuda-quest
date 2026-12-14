@@ -1,6 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { citedHashes, pairHashes, replaceHashes, sharedPairs } from './ailog-hashes.mjs';
 
 // O merge do devloop refaz os commits da tarefa sobre a base nova: o hash muda e o assunto fica. O script acha
@@ -114,62 +111,5 @@ describe('citedHashes e replaceHashes', () => {
     expect(replaceHashes(text, { '1111111': 'aaaaaaa' })).toBe(
       text.replaceAll('`1111111`', '`aaaaaaa`'),
     );
-  });
-});
-
-// A tabela do devloop fica curta: uma ou duas frases por célula e o detalhe em docs/ai-log-details.md.
-describe('AI_LOG.md enxuto, com o detalhe no anexo', () => {
-  const ROOT = join(__dirname, '..');
-  const DETAILS = join(ROOT, 'docs', 'ai-log-details.md');
-  const aiLog = readFileSync(join(ROOT, 'AI_LOG.md'), 'utf8');
-
-  /** Âncora como o GitHub gera do título: minúsculas, sem pontuação, espaço vira hífen. */
-  const slug = (heading: string) =>
-    heading
-      .trim()
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N} _-]/gu, '')
-      .replace(/ /g, '-');
-
-  const devloopRows = () => {
-    const section = aiLog.split(/^## Implementação pelo devloop$/m)[1] ?? '';
-    const body = section.split(/^## /m)[0];
-    return body
-      .split('\n')
-      .filter((line) => line.startsWith('|') && !/^\|[-| ]+\|$/.test(line))
-      .map((line) => line.slice(1, -1).split(/(?<!\\)\|/));
-  };
-
-  it('tem a tabela do devloop', () => {
-    expect(devloopRows().length).toBeGreaterThan(50);
-  });
-
-  it('nenhuma célula da tabela do devloop passa de 300 caracteres', () => {
-    const long = devloopRows()
-      .flat()
-      .map((cell) => cell.trim())
-      .filter((cell) => cell.length > 300)
-      .map((cell) => `${cell.length}: ${cell.slice(0, 60)}`);
-
-    expect(long).toEqual([]);
-  });
-
-  it('todo link para docs/ai-log-details.md aponta para uma âncora que existe lá', () => {
-    const links = [...aiLog.matchAll(/\(docs\/ai-log-details\.md#([^)\s]+)\)/g)].map((m) => m[1]);
-    expect(links.length).toBeGreaterThan(50);
-    expect(existsSync(DETAILS)).toBe(true);
-
-    const anchors = new Set(
-      [...readFileSync(DETAILS, 'utf8').matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1])),
-    );
-    expect(links.filter((anchor) => !anchors.has(decodeURIComponent(anchor)))).toEqual([]);
-  });
-
-  it('a tabela não tem a coluna Recusado', () => {
-    expect(devloopRows()[0].map((cell) => cell.trim())).not.toContain('Recusado');
-  });
-
-  it('o AI_LOG fica abaixo de 250 linhas', () => {
-    expect(aiLog.trimEnd().split('\n').length).toBeLessThan(250);
   });
 });

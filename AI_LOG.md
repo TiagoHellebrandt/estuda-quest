@@ -1,40 +1,246 @@
 # AI_LOG
 
 - **Ferramentas:** Claude Code (modelo Claude Opus 5.5), com acesso ao Chrome, e Claude Design para os protótipos.
-- **Pedidos:** 14 principais, o do trabalho no Mac e as tarefas do devloop (94 linhas na tabela).
+- **Pedidos:** 14 principais, o do trabalho no Mac e as tarefas do devloop (92 linhas na tabela).
 - **Erros e recusas:** 21 erros numerados, 8 do Mac (M1 a M8) e os de cada tarefa. As recusas estão abaixo.
 - **Grave 1:** as telas saíram fora do protótipo ([erro 21](#erros-e-invenções-da-ia)).
 - **Grave 2:** a IA propôs mostrar a dica antes de o aluno errar, contra o PDF ([erro 15](#erros-e-invenções-da-ia)).
 - **Grave 3:** o app dizia "Confirmado pelo servidor" para resposta recusada ([F13-T04](#implementação-pelo-devloop)).
 - **Recusei** cortar os recursos sociais e gerar a dica em tempo real ([por quê](#o-que-foi-recusado-e-por-quê)).
-- **A IA recusou** ampliar o `touches` de dentro do loop, usar `--passWithNoTests` e mexer em tarefas fechadas na fila.
-- **Histórico:** em sete tarefas, um commit `wip` juntou teste e código. Os vermelhos estão nas tags `evidence/*` ou,
-  na F14-T07, refeitos no ramo ([Erros do processo](#erros-do-processo)).
+- **A IA recusou** ampliar o `touches` de dentro do loop e usar `--passWithNoTests`.
+- **Histórico:** em seis tarefas, um commit `wip` juntou teste e código. Os vermelhos estão nas tags `evidence/*`
+  ([Erros do processo](#erros-do-processo)).
 
 Registro escrito pela IA durante o trabalho e revisado por mim, Tiago.
 
-O texto inteiro de cada prompt e de cada tarefa está no anexo [docs/ai-log-details.md](docs/ai-log-details.md).
+Editei os prompts 1 a 3 para ficarem claros e curtos: não são transcrições literais, mas o pedido é o mesmo. Nos
+prompts 4 a 9, dos protótipos, fiz o pedido por voz, e ele está resumido em uma frase; o prompt enviado à IA é
+trecho real, encurtado com "...". No prompt 6, o corte tirou também uma menção ao prazo. Nos prompts 10 e 11, os
+trechos também são reais.
 
 ## Prompts principais
 
-O texto de cada pedido, com os trechos reais enviados à IA e o resultado, está no anexo.
+### 1. Extrair o design system (11/12/2026)
 
-| # | Quando | O que pedi |
-|---|---|---|
-| [1](docs/ai-log-details.md#prompt-1) | 11/12/2026 | Ler o PDF do case, extrair do site e da Play Store o design system em tokens JSON, criar o repositório e começar este registro. |
-| [2](docs/ai-log-details.md#prompt-2) | 11/12/2026 | Conferir de novo o design system, sem contornar o bloqueio antirrobô do app.estuda.com, criar o `CLAUDE.md` e mostrar o design system de forma visual. |
-| [3](docs/ai-log-details.md#prompt-3) | 11/12/2026 | Escrever a spec completa, esperar a minha aprovação de cada etapa, preparar as tarefas do devloop com o teste antes da regra e usar o Expo SDK que traz o React Native 0.81. |
-| [4](docs/ai-log-details.md#prompt-4) | 11/12/2026, Claude Design | Protótipos: telas de alto nível, com várias opções de personagem e animação, o personagem andando até a fase e as questões em cartas que abrem como modal. |
-| [5](docs/ai-log-details.md#prompt-5) | 11/12/2026, Claude Design | Protótipos: ajustes, porque a caminhada parecia de lado, o termo devia ser o do PDF e faltavam telas. |
-| [6](docs/ai-log-details.md#prompt-6) | 11/12/2026, Claude Design | Protótipos: trocar as caixas de correio por um mapa lo-fi visto de cima com baús e pergaminhos. |
-| [7](docs/ai-log-details.md#prompt-7) | 11/12/2026, Claude Design | Protótipos: o personagem tampa os olhos quando o aluno digita a senha. |
-| [8](docs/ai-log-details.md#prompt-8) | 11/12/2026, Claude Design | Protótipos: revisar contra o PDF como designer de produto e simular usuários reais para achar travas. Resultado: 6 travas corrigidas. |
-| [9](docs/ai-log-details.md#prompt-9) | 11/12/2026, Claude Design | Protótipos: mostrar as telas da pergunta e tratar quem sai do app para colar. |
-| [10](docs/ai-log-details.md#prompt-10) | 11/12/2026, Claude Code | Antes do push, uma avaliação crítica por um subagente novo, sem o contexto da conversa, no papel de avaliador técnico da Estuda. Resultado: nota 6 de 10. |
-| [11](docs/ai-log-details.md#prompt-11) | 12/12/2026, Claude Code | Repetir a revisão com um subagente novo, com o texto completo do PDF como critério. Resultado: nota 6,5 de 10 e nove ajustes aprovados. |
-| [12](docs/ai-log-details.md#prompt-12) | 12/12/2026, Claude Code | Dar push, passar os nomes de arquivo para o inglês, salvar o SDD e o contrato aprovados e começar o devloop pela F01, com teste primeiro. |
-| [13](docs/ai-log-details.md#prompt-13) | 13/12/2026, Claude Code, fora do devloop | Integrar os PRs #2 a #4 do Mac, resolver os conflitos e o CI vermelho e corrigir o teste que fazia o CI passar dos 15 minutos. |
-| [14](docs/ai-log-details.md#prompt-14) | 13/12/2026, Claude Code, fora do devloop | Por voz, ao ver no Expo Go que as telas não seguiam o protótipo: ajustar as telas e o SDD. Resultado: a fase F13 (erro 21). |
+**Pedi à IA:**
+
+1. Ler o PDF do case e levantar todos os requisitos.
+2. Abrir no Chrome o site da Estuda.com e a página do app na Play Store e extrair fontes, cores, espaçamentos, raios,
+   sombras e componentes. Salvar em um arquivo de design tokens em JSON, com um resumo em Markdown.
+3. Criar o repositório do case e subir o design system como primeiro commit.
+4. Registrar desde o início, no `AI_LOG.md`, os prompts, os erros da IA e o que foi recusado.
+
+**Para quê:** ter uma base visual fiel à Estuda.com e revisá-la antes de qualquer protótipo de tela ou código.
+
+### 2. Revisar o design system (11/12/2026)
+
+**Pedi à IA:**
+
+1. Conferir de novo o design system contra o site e a página do app na Play Store e corrigir o que estiver errado.
+   O app.estuda.com tem bloqueio antirrobô: não contornar, só registrar.
+2. Criar o `CLAUDE.md` com as regras do case.
+3. Registrar no `AI_LOG.md` o que a IA errou e o que foi corrigido.
+4. Mostrar o design system de forma visual.
+
+**Para quê:** corrigir os erros da primeira extração e decidir a aprovação vendo o resultado, ainda antes de protótipos
+e código.
+
+### 3. Planejar o case (11/12/2026)
+
+**Pedi à IA:**
+
+1. Depois do design system, escrever a especificação completa (Spec Driven Development): funcional, técnica,
+   arquitetura, telas, critérios de aceite testáveis e tarefas pequenas, em arquivos no repositório.
+2. Esperar a minha aprovação do design system, dos protótipos e da spec antes de implementar.
+3. Preparar as tarefas para o devloop, um ciclo de agentes guiado por spec, com o commit do teste antes do commit da
+   regra.
+4. Usar Expo com TypeScript strict e confirmar a versão exata do SDK que traz o React Native 0.81, exigido pelo case.
+
+**Para quê:** só escrever código com escopo e critérios já aprovados, manter o teste primeiro visível no histórico e
+poder testar o app no celular pelo Expo Go.
+
+### 4. Protótipos: primeira versão (11/12/2026, Claude Design)
+
+**Pedi:** telas de alto nível, com várias opções de personagem e animação, o personagem andando até a fase e
+as questões em cartas que abrem como modal.
+
+**Prompt enviado à IA:**
+
+> Cubra todas as telas e estados que as especificações do PDF exigem, e diga qual requisito cada tela atende; misture o
+> design system da Estuda.com com o estilo de jogo (personagem editável, trilha, coletar cartas)... texto do botão azul
+> em azul-marinho (contraste 2,88 < 4,5); fonte Inter; contorno com sombra dura só em elementos de jogo; transição base
+> 300 ms; cores de disciplina fora das alternativas.
+
+**Para quê:** ver todas as telas e estados exigidos pelo case, cada uma ligada ao seu requisito, já com o design system
+e a camada de jogo, antes de escrever a spec.
+
+### 5. Protótipos: caminhada, termos e telas que faltavam (11/12/2026, Claude Design)
+
+**Pedi:** ajustes, porque a caminhada parecia de lado, o termo devia ser o do PDF e faltavam telas.
+
+**Prompt enviado à IA:**
+
+> refazer a caminhada (ciclo de passos de frente/3/4); trocar 'ofensiva' pelo termo do PDF, 'sequência diária
+> (streak)'; faltam login, criar conta, recuperar senha, configurações, onboarding, conquistas, missões do dia...
+> confira o PDF para não faltar tela; perfil de outro usuário ao tocar no ranking, sem dados sensíveis; pesquisar e
+> seguir usuários.
+
+**Para quê:** corrigir a animação, usar o vocabulário do case e completar as telas que faltavam.
+
+### 6. Protótipos: mapa visto de cima com baús (11/12/2026, Claude Design)
+
+**Pedi:** trocar as caixas de correio, porque pegar cartas dos outros soa estranho, por um mapa lo-fi visto de
+cima com baús e pergaminhos.
+
+**Prompt enviado à IA:**
+
+> mapa top-down, jogo aconchegante lo-fi, tocar no ponto para andar (sem joystick...); caminhada em 4
+> direções conforme o movimento; cada fase é um baú: o personagem para, o baú abre, o pergaminho sobe e vira o cartão da
+> questão; baús bloqueados trancados.
+
+**Para quê:** trocar uma metáfora que soava estranha por uma que combina com o mapa e com a questão aberta como cartão.
+
+### 7. Protótipos: personagem tapa os olhos na senha (11/12/2026, Claude Design)
+
+**Pedi:** que o personagem tampasse os olhos quando o aluno digita a senha.
+
+**Prompt enviado à IA:**
+
+> quando o campo de senha ganhar foco, o personagem tampa os olhos com as mãos; ao sair, abaixa; em 'mostrar senha',
+> espia entre os dedos; respeitar Reduzir movimento.
+
+**Para quê:** dar ao personagem uma reação no login que mostra que a senha é privada, sem atrapalhar quem desliga as
+animações.
+
+### 8. Protótipos: revisão de UX com usuários simulados (11/12/2026, Claude Design)
+
+**Pedi:** revisar o protótipo contra o PDF como designer de produto e simular usuários reais para achar
+travas.
+
+**Prompt enviado à IA:**
+
+> revisão como designer de produto sênior das 22 telas: becos sem saída, falta de voltar/cancelar, estados vazios,
+> textos confusos, onboarding, conflitos com o PDF; rode pelo menos 2 subagentes simulando usuários (aluno de 15 anos
+> sem tutorial; aluno Freemium que fica offline e perde a sessão no meio do bloco); corrija o que for erro e traga o que
+> for escolha de produto.
+
+**Para quê:** achar travas de uso e conflitos com o case antes da spec, separando erro, que a IA corrige, de escolha de
+produto, que fica comigo.
+
+**Resultado:** 6 travas corrigidas.
+
+### 9. Protótipos: estados da pergunta e anti-cola (11/12/2026, Claude Design)
+
+**Pedi:** mostrar as telas da pergunta e tratar quem sai do app para colar.
+
+**Prompt enviado à IA:**
+
+> seção Pergunta com estados lado a lado: cronômetro cheio e 5 alternativas, selecionada, acertou rápido (+15), errou
+> com a correta marcada, dica em streaming com parar e 'Restam X de 3', dica padrão, dicas acabaram, tempo esgotado,
+> última questão; anti-cola sem acusar: cronômetro segue, perde o bônus de rapidez, aviso neutro, servidor registra o
+> evento.
+
+**Para quê:** ver todos os estados da questão sem precisar jogar e definir o anti-cola ([ADR](ADR.md), em "Extras").
+
+### 10. Revisão crítica isolada (11/12/2026, Claude Code)
+
+**Pedi:** antes do push, uma avaliação crítica feita por um subagente novo, sem o contexto da conversa, no
+papel de avaliador técnico da Estuda.
+
+**Prompt enviado à IA:**
+
+> Você é o avaliador técnico da Estuda.com. Recebeu um repositório como entrega parcial de um case para a vaga de
+> Desenvolvedor(a) Mobile... Não penalize o que falta (código, testes, CI, ADR, spec). Julgue com rigor o que já foi
+> feito... Somente leitura... Cite arquivo e linha, ou hash do commit, em cada crítica.
+
+**Para quê:** ver o repositório como um avaliador veria, sem o viés de quem fez, e corrigir antes de publicar.
+
+**Resultado:** nota 6 de 10 e cinco problemas graves. Pedi sete ajustes a partir dela, aplicados nos commits
+seguintes: este registro revisado, o [ADR](ADR.md), o escopo no [README](README.md) e as correções do design system.
+
+### 11. Segunda revisão isolada, com o PDF inteiro (12/12/2026, Claude Code)
+
+**Pedi:** repetir a revisão com um subagente novo, agora usando o texto completo do PDF do case como
+critério, e abrir o relatório com a nota comparada à anterior.
+
+**Para quê:** conferir se os ajustes da primeira revisão resolveram os problemas e achar o que ainda contraria o case.
+
+**Resultado:** nota 6,5 de 10. Aprovei nove ajustes, cada um com o seu porquê:
+
+- **Dica só depois de errar:** o PDF pede "Dica ao errar"; antes de responder, a dica deixaria o aluno comparar
+  alternativas até achar a certa.
+- **ADR com as decisões centrais primeiro:** o avaliador procura ali o que o PDF exige (fila offline, mock, dica em
+  streaming, desempate, pontos); os extras foram para o fim.
+- **Pontos 18 com streak:** a folha mostrava 15 e contrariava o multiplicador 1,2 aprovado.
+- **Motivo do Expo nas minhas palavras:** o PDF pede o CLI, então a troca precisa ser uma escolha explicada.
+- **Este registro com os porquês:** sem eles, uma correção parece só obediência, e não decisão.
+- **O `.pyc` fora do repositório:** trazia um caminho local da máquina.
+- **Prints dos protótipos:** os protótipos estavam só fora do repositório, e quem avalia não teria como vê-los.
+- **Seção "Como trabalhei" no README:** mostrar o processo (aprovação por etapa e devloop) sem precisar ler o log.
+- **Decisões de pontos, XP e roupas:** fechar os números antes do código, para os testes terem um valor certo.
+
+### 12. Começar a implementação pelo devloop (12/12/2026, Claude Code)
+
+**Pedi:** dar push dos commits, passar os nomes de arquivo para o inglês, salvar o SDD e o contrato de dados
+e API aprovados, prazo às 11h, toque de 48 dp, e começar o devloop pela F01, com teste primeiro, AI_LOG a cada tarefa
+e push ao fim de cada fase.
+
+**Para quê:** sair da spec aprovada para o código, com o teste antes da regra visível no histórico.
+
+### 13. Integrar os PRs do Mac e destravar o CI (13/12/2026, Claude Code, fora do devloop)
+
+**Pedi:** fazer o merge do PR #2 na `devloop/app/main`, resolver os conflitos dos PRs #3 e #4 e o CI
+vermelho do #4, integrar os dois, liberar as tarefas que esperavam cada PR e corrigir o teste que fazia o CI passar
+dos 15 minutos.
+
+**Como foi feito:** pelo Claude Code nesta sessão, fora do loop do devloop, porque é trabalho de integração entre
+branches e de CI, não uma tarefa da fila. Merge sem squash, com o CI verde antes de cada um.
+
+**Resultado:**
+
+- **PR #2 (F09):** sem conflito; merge em `45c56a6` e tarefas da F09 liberadas em `15493b8`.
+- **PR #4 (F10):** conflito só no índice de `src/ui`, que passou a exportar `ErrorBoundary` e `Icon` (`8e893f6`). O CI
+  vermelho vinha de testes de `blockRun` e `BlockScreen` que estavam na branch sem os módulos; com a
+  `devloop/app/main` junta, os módulos existem. Merge em `b979f02`; F10 e F12 liberadas em `c6f9569`.
+- **CI de 15 minutos (`35775e6`):** os testes passavam em cerca de um minuto, mas o Jest não saía. O TanStack agenda a
+  coleta de cada consulta sem tela para uma semana depois (o `gcTime` do app), e esse timer segurava o processo até o
+  GitHub cancelar o job. No setup do Jest, os timers do TanStack deixaram de segurar o processo; o app não mudou. Com
+  `--runInBand`, 16 arquivos travavam sozinhos; depois, a suíte inteira saiu em 26 s e o CI em cerca de 2 minutos.
+- **PR #3 (F11):** os dois lados tinham criado o `TextField`. A primeira junção uniu os dois (`0d6b4f7`); depois do
+  merge do #4, que já trazia a sua própria união, ficou a dele (`113b685`). Merge em `45fb37d`; F11 liberada em
+  `f25a46d`.
+
+### 14. Telas fora do protótipo (13/12/2026, Claude Code, fora do devloop)
+
+**Vi no Expo Go:** ao abrir o app no celular, a tela "Mapa do dia" estava muito diferente do protótipo. Pedi, por
+voz: "Então, comparando o protótipo, não está sendo fiel. Então, tem que ajustar isso. Ajusta o SDD se for preciso,
+porque o SDD tem que ficar extremamente fiel ao protótipo."
+
+**O que a sessão achou:** o app foi aberto no Chrome da VPS, numa cópia descartável, e cada tela principal foi posta
+ao lado do seu protótipo (`docs/prototype/divergences-2026-12-13/`). Nenhuma segue o protótipo:
+
+- **Mapa:** grade de blocos chapados, personagem num círculo e três botões empilhados ("Ver meu perfil", "Ver
+  ranking", "Missões do dia"), mais uma lista de baús embaixo. O protótipo é um mapa em pixel art, visto de cima, com
+  caminho de areia, árvores, baús com selos, o personagem em sprite e a barra de abas.
+- **Em todas as telas:** falta a barra de cinco abas, o cabeçalho com os selos de streak e de pontos e o personagem em
+  pixel art; as telas terminam com um botão "Voltar" que o protótipo não tem.
+- **Questão, resultado, missões, ranking, perfil, boas-vindas e Criar avatar:** cartões brancos genéricos no lugar do
+  baú e do pergaminho, do resultado roxo com a tabela de pontos, das missões com XP e resgate, do ranking com o
+  personagem, do perfil com o cabeçalho azul e do céu com o personagem.
+
+**Por que aconteceu:** o critério de pronto de cada tarefa só pedia testes de funcionamento. Nenhuma tarefa nem as
+instruções do agente citavam o protótipo, e o repositório só tinha 9 prints dele, sem a fonte; o agente que construía
+cada tela não tinha como ver o visual pedido. As telas feitas no Mac (PRs #2 a #4) seguiram o mesmo caminho. Os
+testes e o revisor passaram tudo, porque conferiam as regras e não o visual (erro 21).
+
+**O que foi feito:**
+
+- Os 42 protótipos entraram em `docs/prototype/`, com o print e a fonte de cada um e uma tabela que liga cada tela do
+  app aos seus protótipos.
+- O SDD e o `CLAUDE.md` passaram a exigir fidelidade ao protótipo e o print do app ao lado dele para fechar uma tarefa
+  de tela. As abas seguem o protótipo: Missões, Ranking, Mapa, Conquistas e Perfil.
+- Nova fase F13 na fila, antes do que falta: o print das telas pelo navegador (F13-T00), o cabeçalho e as abas, o
+  personagem em pixel art, o mapa e, depois, cada tela. As regras e os dados não mudam.
 
 ## Erros e invenções da IA
 
@@ -69,18 +275,17 @@ pela revisão isolada do prompt 10, que também pedi. Do 15 ao 17, pela segunda 
 ## Erros do processo
 
 Seis tarefas (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05 e F09-T01) entraram no ramo com teste e código num commit só,
-`wip: <tarefa> - previous work`: ao retomar uma tarefa, o harness juntava o trabalho anterior. O vermelho original de
-cada uma está na tag `evidence/<tarefa>-red` (e `-red-2` onde houve dois); na F09-T01, o `wip` é o `6311b1f` e o
-vermelho, o `af86e16`. Segundo a fila da F14-T05, o devloop 0.20.2 passou a refazer cada commit em vez de juntar; no
-Mac, em 14/12, a instalada e a publicada eram a 0.20.1. A F14-T07 foi a sétima, na 0.20.2, e duas vezes (o primeiro
-resgate saiu do ramo na volta à base): o `wip` `53f8d82` foi desfeito e refeito no ramo, com o vermelho antes.
+`wip: <tarefa> - previous work`. O motivo: ao retomar uma tarefa, o harness juntava o trabalho anterior. O commit
+vermelho original de cada uma está na tag `evidence/<tarefa>-red` (e `-red-2` onde houve dois). A F09-T01 foi a sexta:
+o `wip` é o `6311b1f`, e o vermelho original é o `af86e16`, na tag `evidence/F09-T01-red`. Segundo a fila da tarefa
+F14-T05, o devloop 0.20.2 passou a refazer cada commit em vez de juntar; no Mac, em 14/12, a versão instalada e a
+publicada ainda eram a 0.20.1.
 
 Nem todo commit que este log já citou está no histórico. Em 14/12, o `npm run ailog:hashes` passou a trocar também o
-hash que só tem o assunto igual ao de um único commit do ramo, mesmo com outra data de autor; o par pelo assunto é o
-commit que ficou na entrega, e o conteúdo pode não ser idêntico. Nesta passada, o script trocou 52 hashes; oito não
-tinham par nem tag e viraram "commit não publicado". Na F14-T07 saíram três linhas repetidas (F13-T06b, F13-T10b e
-F14-T04) e os hashes da F13-T12a foram trocados pelo par no ramo. Hoje, com o anexo, são 230 hashes citados: 222
-no ramo e 8 alvo de tag `evidence/*`.
+hash que só tem o assunto igual ao de um único commit do ramo, mesmo com outra data de autor. O par pelo assunto é o
+commit que ficou na entrega, e o conteúdo pode não ser idêntico ao do original. Nesta passada, o script trocou 52
+hashes. Oito não tinham par nem tag e viraram "commit não publicado", com o assunto curto. Hoje são 217 hashes citados:
+209 estão no ramo e 8 são alvo de uma tag `evidence/*`.
 
 O `.gitattributes` aplicava `merge=union` ao `AI_LOG.md`. O union guarda as linhas dos dois lados, e o rebase da
 F14-T07 devolveu a tabela velha junto com a nova, sem conflito (reports 114 e 117); a QC-06 caiu do mesmo jeito
@@ -107,13 +312,6 @@ Antes disso, não recusei sugestões inteiras, mas pedi ajustes:
   criar conta, recuperar senha, configurações, notificações, plano, conquistas, missões do dia, perfil de outro aluno,
   pesquisar, seguir/seguidores e estados vazios.
 
-No devloop, a IA recusou:
-
-- **Ampliar o `touches` da tarefa de dentro do loop** (F07-T01): a revisão anterior pediu que isso venha da sessão.
-- **`--passWithNoTests` e mexer no `loop.sh` do harness** (QC-RED-1): fora do repositório e fora da tarefa.
-- **Mexer em notas e `touches` de tarefas fechadas na fila** (QC-06): é ajuste da sessão.
-- **Mexer no `devloop/agent.md`** (RULE-rebase-restores-stale-ailog): tem checksum, e a linha vem do autor.
-
 ## Decisões da IA que aprovei (11/12/2026)
 
 - Expo SDK 54 (React Native 0.81.5, React 19.1.0). O motivo está no [ADR](ADR.md), decisão 1.
@@ -136,11 +334,47 @@ teste em commit próprio antes do código, push a cada etapa, sem squash e sem m
 
 **Para quê:** deixar a interface base pronta para as telas da VPS usarem, com cor, fonte e medida saindo só do theme.
 
-As etapas, cada uma com o teste vermelho e o verde, e onde ficou a lógica da F09 estão no
-[anexo](docs/ai-log-details.md#trabalho-no-mac).
+| Etapa | Teste primeiro | O que a IA errou ou inventou | Recusado |
+|---|---|---|---|
+| `src/theme/tokens.ts` | `c46fb59` (vermelho) → `fb3f615` (verde); o teste lê o `tokens.json` e compara | Erro M1 | Nada |
+| Theme, provider, `useTheme`, `makeStyles` e fontes | `8fd7551` (vermelho) → `01b41cd` (verde) | Erro M2 | Nada |
+| Cores do personagem (`cor.avatar`, derivadas) | `103b765` (vermelho) → `4c2ab7e` (verde) | Nada | Nada |
+| 17 componentes de `src/ui` | Um par por componente, de `23702bf` a `2451eaa` | Erros M3 e M4 | Nada |
+| F09-T02 Mapa com toque para andar em 4 direções | `9e39ebe` → `9fa9061` (caminho), `cad1325` → `8e98693` (cores do mapa), `a101f13` → `aa41fdd` (Avatar virado), `6e2c536` → `acc802d` (mapa do dia), `c6f64db` → `6914309` (useWalker), `be91ed0` → `84cc499` (tela) | Nada | Nada |
+| F09-T03 Baú abre e o pergaminho vira a questão | `c051b90` → `9090ccb` | Nada | Nada |
+| F09-T01 Criar avatar (S05) | `1d19635` → `20c9d46` (regras), `05405fb` → `84353e8` (tela) | Erros M5 e M6 | Nada |
+| F11-T01 Criar conta e Recuperar senha (S03, S04) | `2779ccb` → `ea999d8` (TextField), `c4e16fd` → `f6796e7` (validação), `01ba766` → `db1b2e2` (personagem tapa os olhos), `76140c5` → `70d2517` (telas) | Erros M7 e M8 | Nada |
+| F11-T02 Pesquisar, perfil de outro aluno, seguir e seguidores (S18 a S20) | `ea007e8` → `1e207f9` | Nada | Nada |
+| F11-T03 Configurações e Notificações (S21, S22) | `0613f53` → `2d3a084` | Nada | Nada |
+| F10-T04 Painel de falhas (S24) | `145882c` → `994f936` | Nada | Nada |
+| F10-T01 ErrorBoundary por tela (parte de `src/ui`) | `b57af81` → `0ece320` | Nada | Nada |
 
-Os erros M1 a M8 (prefixo M, de Mac, para não colidir com a numeração da VPS) estão no
-[anexo](docs/ai-log-details.md#erros-m1-a-m8).
+| # (Mac) | O que aconteceu | Como foi percebido | Correção |
+|---|---|---|---|
+| M1 | O `ARCHITECTURE.md` fala em Inter nos pesos 400, 500, 600 e 700, mas o design system aprovado usa 400, 700 e 900, com itálico no placar, no destaque e no selo. | A IA, ao comparar os dois documentos. | Valeu o design system, como o próprio `ARCHITECTURE.md` manda ("os valores finais vêm do design system"). |
+| M2 | O `@expo/vector-icons` não carregava no Jest: o `expo-font` pede o `expo-asset`, que a IA não instalou junto. | Teste de prova antes do primeiro componente. | `expo-asset` instalado num commit próprio (`79caff0`). |
+| M3 | O teste do Skeleton buscava um elemento escondido do leitor de tela sem `includeHiddenElements` e usava `UNSAFE_queryByType`, que o RNTL 14 não tem mais. | Os testes falharam no commit do código. | Busca com `includeHiddenElements` e falta de spinner conferida pela role `progressbar`. |
+| M4 | O script de gates da IA não parava quando um teste falhava, e o commit do Skeleton saiu vermelho. | A IA, ao ler a saída depois do commit. | O commit ainda não tinha ido para o GitHub: foi corrigido com `--amend` antes do push, e o script passou a falhar junto com o teste. |
+
+| M5 | O teste vermelho de `toggleItem` esperava trocar o chapéu sem receber o catálogo, que é o único jeito de saber o lugar da roupa já vestida. A primeira tentativa de código escondia um mapa global para compensar. | A IA, ao ver o teste falhar e o atalho ficar frágil. | O catálogo virou argumento obrigatório, e o teste foi ajustado no commit do código (`20c9d46`), como diz a mensagem dele. |
+| M6 | O `onPress` de salvar devolvia a promessa do `onSave`, e o `fireEvent.press` do RNTL 14 esperava por ela: o teste de "botão desabilitado enquanto salva" travou até o tempo limite. | O teste estourou 5 s. | O toque dispara o salvamento sem devolver a promessa (`void save()`). |
+| M7 | A IA escreveu `as` para calar o TypeScript duas vezes (nas cores do personagem e na validação dos formulários), contra o `ARCHITECTURE.md`. | A IA, ao revisar o próprio diff antes do commit. | Os dois trocados por código sem cast antes de commitar. |
+| M8 | No teste de "tapar os olhos", a IA escreveu uma asserção sem efeito (`toBeNull` sem os parênteses, que nunca falha). | A IA, ao reler o teste antes do commit vermelho. | Linha trocada por uma conferência real: as mãos têm a cor da pele. |
+
+**Onde ficou a lógica da F09:** o `ARCHITECTURE.md` pede regra pura em `src/domain`, mas `src/domain` é da VPS. As
+regras puras do mapa e do editor ficaram em `src/features/map/logic` e `src/features/avatar/logic`, sem React e com
+teste próprio, e podem ir para o domínio na junção. O tipo `AvatarDraft` repete a forma do schema `Avatar` até o
+domínio publicar o `z.infer`. Os textos estão em `src/content/pt-BR.extras.ts`, para não colidir com o `pt-BR.ts`. Na F11 vale o
+mesmo: validação em `src/features/auth/logic` e tipos sociais em `src/features/social/types.ts`, porque o contrato
+lista as 4 rotas sociais sem schema de resposta.
+
+**F10 no Mac (12/12, à noite):** pedi, pela VPS, que o Mac não ficasse parado esperando o CI e pegasse
+uma parte adiante sem colidir. A F07 e a F08 são da VPS, então o Mac pegou o painel de falhas e o `ErrorBoundary`; ligar
+os dois em cada rota, no `reporter` e no toque longo do logo fica com a VPS. Na junção com a `devloop/app/main`, os dois
+`TextField` (o da VPS, para o Entrar, e o do Mac, para Criar conta) viraram um só, com as duas intenções e os dois
+testes.
+
+Os erros M1 a M8 levam o prefixo M (Mac) para não colidir com a numeração da VPS, e a junção manteve o prefixo.
 
 ## Implementação pelo devloop
 
@@ -151,7 +385,6 @@ registros do meio), e os primeiros registros das F06-T02 e F06-T03 citavam hashe
 no histórico; foram trocados pelos hashes integrados em 13/12/2026, na revisão dos pontos da segunda revisão isolada.
 Commits que ficaram fora do histórico: ver "Erros do processo".
 
-<<<<<<< HEAD
 | Tarefa | Teste primeiro | O que a IA errou ou inventou | Recusado |
 |---|---|---|---|
 | F01-T01 Projeto Expo SDK 54, TypeScript strict, ESLint sem any, Prettier | `3cd8ae9` (vermelho) → `4afab42` (verde) | Erro 18: pacotes fora do SDK 54 e ferramentas nas dependências do app. | Nada |
@@ -256,101 +489,3 @@ Commits que ficaram fora do histórico: ver "Erros do processo".
 | QC-06 Limpeza dos 31 nits abertos da revisão | `eecf9d1` (vermelho) → `07d2d34` (código) | Prompt: resolver os nits abertos de `devloop/nits.jsonl`, do mais antigo ao mais novo, com teste antes do que muda comportamento. Testes novos: nenhum quadro do chão escurece atrás do baú quando o bloco chega (conferido que falha com o estágio inicial antigo) e o `ailog:hashes` lista os citados diferentes que viram o mesmo hash do ramo. Com código: sai o `toggleItem` sem uso; `randomLook` ganha tipo; o `TextLink` tira a altura do `makeStyles`; saem os tokens `medida.campoAltura` e `medida.campoRecuo` (o preview gerado de novo não mudou); testes do CI e do README mais precisos; ADR e README em dia. Erro da IA: a tentativa anterior foi descartada porque um merge enxertou trechos velhos no AI_LOG; desta vez o AI_LOG só ganhou esta linha, e as nits dele ficaram para a F14-T07 e a F14-T08. | Mexer em notas e `touches` de tarefas fechadas na fila, que é ajuste da sessão. |
 | RULE-rebase-restores-stale-ailog Tirar o `merge=union` do AI_LOG | `016ee60` (vermelho) → commit seguinte (verde) | Prompt: seguir a regra aprovada em `devloop/rules/rebase-restores-stale-ailog.md`. O teste novo barra `merge=union` no `AI_LOG.md` e no `docs/ai-log-details.md`, mais de um cabeçalho da tabela de tarefas e linha de tabela repetida igual. Ficou vermelho pelo union e por um cabeçalho repetido (o da tabela de erros do Mac, igual ao da VPS), que passou a ser `# (Mac)`. O `CLAUDE.md` ganhou a frase da regra. Nada inventado. | Mexer no `devloop/agent.md` (item MERGE CONFLICT): tem checksum, e a própria regra diz que essa linha vem do autor. |
 | F13-T12c Configurações e notificações iguais ao protótipo (S21, S22) | `963e42c` e `62be34a` (vermelho) → commit seguinte (verde; a tentativa anterior, refeita sobre a base nova, juntou o verde e a correção das linhas de 72 num commit só) | Prompt: deixar as duas telas fiéis a `Configuracoes` e `Notificacoes`, com teste antes e o lado a lado de `npm run screens -- settings`. Feito: cartão do aluno com "Editar" (abre o Criar avatar e volta), seções Conta, Preferências, Plano, Privacidade e Sobre, "Sair da conta" com a folha de confirmação, "Excluir conta", a chave do protótipo (`ToggleSwitch`), "Reduzir movimento" ligado aos componentes animados; nas Notificações, engrenagem, filtro Todas/Não lidas, grupos por dia, ícones por tipo e o "Tudo em dia". Ainda difere, de propósito: a API não tem `@apelido` nem e-mail no `/me`, então o cartão mostra só o nível e a linha do e-mail não tem subtítulo; o que não tem rota (nome, e-mail, senha, privacidade, bloqueados, ajuda, termos, excluir conta) avisa "Ainda não disponível nesta versão" e não finge que mudou; a chave desligada é `#8F8F90` no lugar de `#B8C2CC` (contraste); o contrato não tem avisos, então o app abre em "Tudo em dia" (a lista cheia foi conferida no navegador com avisos temporários, fora do commit); os ícones dos avisos seguem o contorno preto do protótipo, embora o CLAUDE.md não cite notificações; erro da IA, achado na revisão: as linhas tinham todas 56, lendo errado o HTML; lá `.row` tem `min-height:56px; padding:8px 0` sem `box-sizing`, então só as linhas em `<button>` dão 56, e as em `<div>`/`<a>` (chaves, Notificações, Plano, Versão) dão 72, como o PNG. Corrigido com o token derivado `medida.linhaBlocoAltura` e o print refeito. A chave "Missões do dia" saiu, porque o protótipo não a tem. Erro da IA achado no lado a lado: o filtro em pílula saiu esmagado, com `flex: 0` nas abas. Não foi visto no Expo Go | Nada |
-=======
-| Tarefa | Teste primeiro | O que a IA errou ou inventou |
-|---|---|---|
-| F01-T01 Projeto Expo SDK 54, TypeScript strict, ESLint sem any, Prettier | `3cd8ae9` (vermelho) → `4afab42` (verde) | Erro 18: pacotes fora do SDK 54 e ferramentas nas dependências do app. |
-| F01-T02 Jest, RNTL e MSW | `4b9cd2e` (vermelho) → `c47b188` (verde) | Erro 19: MSW 3 só-ESM e tentativa de transformar dependências. |
-| F01-T03 CI no GitHub Actions | `2e3c685` (vermelho) → `eb5ae27` (verde); CI verde no GitHub | Erro 20: teste vermelho pelo motivo errado. |
-| F01 ajuste: padrões de [ARCHITECTURE.md](docs/ARCHITECTURE.md) no lint | Conferido com arquivos temporários que violavam cada regra (8 erros esperados, `src/theme` e `src/app` livres) e apagados depois | Nada |
-| F02-T01 Schemas Zod do contrato | `fa70d25` (vermelho) → `73b264c` (verde) | O par schema e tipo com o mesmo nome deu 35 avisos de `no-redeclare` no lint; a regra saiu dos `.ts`, porque o TypeScript já barra redeclaração |
-| F02-T02 calculatePoints e clampElapsedMs | `f098da5` (vermelho) → `97bf26b` (verde) | Nada |
-| F02-T03 toSpDay, computeStreak e resolveAnswerInstant | `1a29d9e` (vermelho) → `5f6dfd7` (verde) | Nada |
-| F02-T04 newAchievements | `2032078` (vermelho) → `bdaa9a0` (verde) | Nada |
-| F02-T05 compareRanking, mergeRankingPages e weekStart | `7c24328` (vermelho) → `793f066` (verde) | Nada |
-| F02-T06 pickMissions e missionProgress | `e7c84b6` (vermelho) → `019b8d3` (verde) | Nada |
-| F02-T07 xpToNext, levelFromXp e roupas liberadas | `23d53a0` (vermelho) → `a00cfb5` (verde) | Nada |
-| F02-T08 canRequestHint | `4169f00` (vermelho) → `545b3ed` (verde) | Nada |
-| F02-T09 queueReducer e nextRetryDelayMs | `5ca6868` (vermelho) → `bf15ebd` (verde) | Nada |
-| F02-T10 Total exibido e isNewerTotals | `9c79d1f` (vermelho) → `8b4845d` (verde) | Nada |
-| F03-T01 mock/core com banco, relógio e falhas | `e93cc50` (vermelho) → `458e302` (verde) | Nada |
-| F03-T02 Handlers MSW das 12 rotas e das 4 sociais | `22dcf12` (vermelho) → `deadf3b` (verde) | Nada |
-| F03-T03 Falhas do PDF no mock | `22ad546` (vermelho) → `d05e7fa` (verde) | Nada |
-| F03-T04 Gerador hintLines em NDJSON | `fa558c6` (vermelho) → `d2d9ef8` (verde) | Nada |
-| F03-T05 MSW no app e offline pelo NetInfo | `406757f` (vermelho) → `16c19e2` (verde) | A primeira versão pôs um handler genérico de offline (http.all), que fez o MSW tratar rota sem handler como conhecida; o teste da F01-T02 pegou, e virou uma guarda em cada rota |
-| F03-T06 Dados do mock | `c21aaeb` (vermelho) → `9e87e0c` (verde) | Nada |
-| F04-T01 Cliente HTTP com Zod em toda resposta | `b163ba3` (vermelho) → `7a86a09` (verde) | Nada |
-| F04-T02 Access token em memória, refresh no SecureStore e refreshOnce | `ca9fc24` (vermelho) → `f7b3cba` (verde) | O expo install gravou o plugin no app.json fora do Prettier; corrigido no próprio commit, antes de publicar |
-| F04-T03 Telas Entrar (S02) e Boas-vindas (S01) | `fd3f99c` (vermelho) → `8223f79` (verde) | Duas: as telas importaram src/app (o lint de camadas barrou, e o useServices foi para src/lib); e trocar o navegador inteiro na saída fez o React Navigation ignorar o initialRouteName (virou um navegador só, com telas condicionais) |
-| F05-T01 Fila em Zustand salva no AsyncStorage | `374db6d` (vermelho) → `91a7c1a` (verde) | Nada |
-| F05-T02 Envio da fila em ordem | `73ba7bc` (vermelho) → `390915b` (verde) | Nada |
-| F05-T03 Totais confirmados mais pendentes, com número animado | `294a52c` (vermelho) → `25ea8b8` (verde) | Nada |
-| F05-T04 Faixa Sem internet e sessão salva ao abrir sem rede | `3d9366a` (vermelho) → `5e0fdbc` (verde) | Nada |
-| F06-T01 Busca do bloco e pré-carga do próximo, salvos para offline | `f69fd3e` (vermelho) → `a561303` (verde) | O wrapper do teste vermelho era uma arrow sem nome e o lint barrou (react/display-name); corrigido no verde, sem mudar o que o teste prova |
-| [F06-T02](docs/ai-log-details.md#f06-t02) Questão com timer por dificuldade e resposta na hora (S07) | `29c81c8` (vermelho) → `944780b` e `e057c23` (verde); `9f0137f` (vermelho) → `d62ee43` (verde) | O mock do jest-expo devolvia `undefined` no `randomUUID`; o uuid v4 passou a sair do Node. A revisão barrou um `wip` e um ícone importado direto na feature. |
-| [F06-T03](docs/ai-log-details.md#f06-t03) Timer zerado: errada, gabarito e dica liberada | `f58cf94` (vermelho) → `8d5a643` (verde) | O `jest.useFakeTimers` não movia o timer já criado pela tela; o relógio virou um `clock` injetado nos serviços. |
-| [F06-T04](docs/ai-log-details.md#f06-t04) Resultado do bloco (S10) | `88823ad` (vermelho) → `17fa5cf` (verde) | A primeira versão abria o resultado por `useEffect` com regra do lint desligada; antes do commit, virou o aviso `onFinished` do `useBlockRun`. |
-| [F10-T05](docs/ai-log-details.md#f10-t05) E2E com Maestro de um fluxo | `ea06a40` (vermelho) → `fd4f31c` (verde) | Sem baú no Mapa, a IA criou o link `estudaquest://block` para o fluxo chegar ao bloco. O fluxo não rodou num aparelho: nesta máquina não há Maestro nem emulador. |
-| [F06-T06](docs/ai-log-details.md#f06-t06) Anti-cola com aviso neutro (S09) | `c520bac` (vermelho) → `c8cb20b` (ajuste do teste) → `1644bfb` (verde) | O teste vermelho conferia a fila depois do envio, mas online ela já tinha esvaziado; corrigido num commit só de teste. |
-| [F07-T01](docs/ai-log-details.md#f07-t01) Porta da dica (hintStream) | `d27df7d` (vermelho) → `7d1925b` (ajuste do teste) → `316ee9c` (verde) → `0595bfa` e `bfb0277` (comentários) | O primeiro teste montava a cota com o campo errado. A revisão barrou duas tentativas pelo histórico (`wip`); os commits originais voltaram por cherry-pick. |
-| [F07-T02](docs/ai-log-details.md#f07-t02) Dica só depois de errar, com Parar (S08) | `a312134` (vermelho) → `f4330c0` (verde) | A primeira versão definia o `getAccessToken` depois do cliente HTTP que o usa; corrigido antes do commit. |
-| [F07-T03](docs/ai-log-details.md#f07-t03) Contador, limite, 429 e caminho para o Plano (S17) | `b3e2864` (vermelho) → `96b3070` (verde) | Nenhum erro nos gates. Mexeu fora do `touches` (`src/api`, `src/app`, navegação e `pt-BR.ts`). |
-| [F08-T01](docs/ai-log-details.md#f08-t01) Feature flag e porta do módulo (S23) | `cd9780d` (vermelho) → `3590b12` (verde) | A tela S23 buscava a flag de novo depois do erro e entrava em laço; o estado de erro passou a ficar até chegar valor. A revisão barrou um `wip`. |
-| [F07-T04](docs/ai-log-details.md#f07-t04) Dica offline padrão e espera da resposta confirmada | `352a32d` (vermelho) → `5b4611a` (verde) → `09d3453` (ajuste) | A IA chamou o `act` do RNTL 14 sem `await`, e três casos do teste vermelho falhavam pelo motivo errado; corrigido antes do commit. |
-| [QC-01](docs/ai-log-details.md#qc-01) Limpeza dos 38 nits abertos da revisão | `af33b92` (vermelho) → `d818cc3` (verde) | 20 nits resolvidos, 10 wontfix e 8 perguntas. A IA escreveu um motivo que ninguém decidiu e um horário inventado (02:00); os dois foram corrigidos. |
-| [QC-02](docs/ai-log-details.md#qc-02) Limpeza dos 39 nits abertos da revisão | `29e7433` (vermelho) → `d634ead` (verde) | 21 nits resolvidos, 10 wontfix e 8 perguntas. A IA escreveu um ramo do `useLevelUp` sem teste no vermelho e o tirou na revisão. |
-| [F08-T03](docs/ai-log-details.md#f08-t03) Conquista animada uma vez (S11) e selos no perfil (S15) | `724fdf8` (vermelho) → `cb0923d` (verde) | Pela leitura literal do DATA-API, a conquista nunca animaria depois de um 500 com retry; a regra `toCelebrate` anima o que ainda não foi celebrado. |
-| [F08-T04](docs/ai-log-details.md#f08-t04) Ranking com useInfiniteQuery, minha linha fixa e vazio (S14) | `a49803f` (vermelho) → `c8c6913` (verde) | O teste do aluno repetido passaria mesmo sem a falha do mock; depois do verde, a IA acrescentou a conta das linhas, que prova a repetida. |
-| [F08-T05](docs/ai-log-details.md#f08-t05) Missões do dia com padrão silencioso e resgate de XP (S12) | `1aaa4eb` (vermelho) → ajuste do teste (tag `evidence/F08-T05-red-2`) → `d7e1665` (vermelho) → commit não publicado (verde) | A primeira versão oferecia "Resgatar" nas missões padrão, que o servidor não conhece (404 sempre); virou teste vermelho e a padrão mostra "Concluída". |
-| [F06-T05](docs/ai-log-details.md#f06-t05) Lista de baús do Mapa (S06, versão P0) | `4d98ae9` (vermelho) → `33a2cbe` (verde) | O primeiro código não conferia se o bloco pré-carregado também já estava feito; a revisão do próprio diff pegou antes do commit. |
-| [F08-T06](docs/ai-log-details.md#f08-t06) Nível e roupas no perfil e subiu de nível (S13, S15) | `5694385` (vermelho) → `4a8746b` (verde); correção: `2941cdb` (vermelho) → `c9900be` (verde) | `act` sem `await` no teste vermelho do aviso (o mesmo erro da F07-T04). A revisão barrou a roupa bloqueada com contraste 4,29:1; o fundo virou `background` (5,27). |
-| [F10-T02](docs/ai-log-details.md#f10-t02) Skeletons nas telas que carregam (R13) | `f1ad546` (vermelho) → `fc9008e` (verde) | O teste buscava o skeleton sem `includeHiddenElements`, e o "sumiu" passaria sempre; corrigido antes do verde. |
-| [F10-T03](docs/ai-log-details.md#f10-t03) Labels, área de toque de 48 dp e reduzir movimento (R13) | `bf07780` e `715a1c4` (vermelho) → commit seguinte (verde) | A primeira auditoria começava em `screen.root` e ignorava irmãos; trocada por `screen.container`. De novo, `render` sem `await` no teste do hook. |
-| [F09-T02](docs/ai-log-details.md#f09-t02) (fila da VPS) Ligar o mapa do PR #2 no lugar da lista de baús | `e22039c` (vermelho) → commit seguinte (verde) | Nada. A ligação ficou em `src/app` (`renderMap`), e a feature map só separou o `DayMap` do `MapScreen`. |
-| [F08-T02](docs/ai-log-details.md#f08-t02) Streak na tela e streak perdido (S16) | `27ca2e7` (vermelho) → dois ajustes do teste → verde (os três em commits não publicados) | O teste do ×1,2 errou duas vezes (MSW confirmou a resposta; depois esperou o cache e não o render) e saía 15 em vez de 18; corrigido buscando o `/me` antes. |
-| [F10-T01](docs/ai-log-details.md#f10-t01) Error Boundary por rota, ligado ao reporter (R13) | `fe411bd` e `ad36688` (vermelho) → commit seguinte (verde) | O teste voltava ao mapa com `BackHandler.mockPressBack`, que não existe neste Jest; trocado por um toque no atalho do mapa, num commit de teste próprio. |
-| [F09-T01](docs/ai-log-details.md#f09-t01) Criar avatar ligado ao primeiro login (S05) | `af86e16` (vermelho, tag `evidence/F09-T01-red`); no ramo, o `wip` `6311b1f` → `19eec6e` (conflito) | O contrato não tem "primeiro login"; a IA decidiu guardar no aparelho quem já salvou o personagem. Dois testes do `authFlow` quebraram e o Criar avatar foi desligado neles. |
-| [F09-T03](docs/ai-log-details.md#f09-t03) Baú que vira questão na abertura do bloco (S07) | `06d0e95` (vermelho) → commit seguinte (verde) | Três testes antigos chegavam à questão perto do limite de 1000 ms do `findBy`; a IA deu a eles uma espera explícita pelo baú. |
-| [F11-T01](docs/ai-log-details.md#f11-t01) Criar conta e Recuperar senha ligados à entrada (S03, S04) | `cd4044e` (vermelho) → commit seguinte (verde) | O contrato não tem rota de cadastro nem de senha; a IA não inventou rota, e o Criar conta volta ao Entrar com aviso. |
-| [F10-T04](docs/ai-log-details.md#f10-t04) Painel de falhas ligado ao app (S24, R12) | `382c4ce` (vermelho) → commit seguinte (verde) | Nenhum protótipo tem logo: o toque longo ficou no título "Estuda Quest" das boas-vindas e no "Mapa do dia". |
-| [F12-T01](docs/ai-log-details.md#f12-t01) README com "Como trabalhei" e plano do SonarQube | Não se aplica (documento) | No rascunho, a IA citou `npm run screens` como se já existisse; tirou ao conferir o `package.json`. |
-| [F12-T02](docs/ai-log-details.md#f12-t02) ADR final em uma página, com os limites conhecidos, e AI_LOG | Não se aplica (documento) | O ADR antigo dizia que a dica chega em streaming pelo `expo/fetch`; com o mock, ela vem direto do gerador. Corrigido. |
-| [F11-T02](docs/ai-log-details.md#f11-t02) Pesquisar, perfil de outro aluno e seguidores ligados às rotas sociais (S18 a S20) | `9515737` (vermelho) → commit seguinte (verde) | A IA acrescentou campos e três rotas de lista no mock e no DATA-API, que as telas do Mac pediam: decisão para eu conferir. |
-| [F10-T06](docs/ai-log-details.md#f10-t06) App abre no Expo Go: polyfills antes do MSW | `795d908` (vermelho) → commit seguinte (verde) | Várias tentativas acabaram num `wip`; a cada vez, revert e cherry-pick, com os 4 vermelhos antes do código. A IA trocou um campo `#privado` por `WeakSet`. |
-| [F11-T03](docs/ai-log-details.md#f11-t03) Configurações e Notificações ligadas ao perfil (S21, S22) | `a3bf9cd` (vermelho) → commit seguinte (verde) | Ao ligar o "Sair", a IA viu que fila, totais e cache passariam ao próximo aluno; sair agora limpa os três. |
-| [QC-03](docs/ai-log-details.md#qc-03) Limpeza dos 28 nits abertos da revisão | `64a660e` (vermelho) → `d75180a` (verde) | 19 nits resolvidos. A tipagem do `screenLayout` não compilou, e a IA escreveu um motivo inventado no `MISSIONS_KEY`; os dois corrigidos. |
-| [F13-T00](docs/ai-log-details.md#f13-t00) Print das telas pelo navegador (`npm run screens`), com o lado a lado do protótipo | `09d8896` (vermelho) → `89981f6` (verde) | A receita de "errou" tocava na "Alternativa E", mas as questões do mock têm 4 alternativas; trocada pela A da primeira questão. |
-| [F13-T01](docs/ai-log-details.md#f13-t01) Cabeçalho do jogo e barra de cinco abas | `8a554bd` e `ed1bb96` (vermelhos) → commit seguinte (verde) | A IA desenhou o botão do Mapa com 56 e a seta com 44, mas no HTML o contorno soma por fora (62 e 46); o lado a lado mostrou. Os pontos ficariam em zero até a 1ª resposta (`seedTotals`). |
-| [F13-T07](docs/ai-log-details.md#f13-t07) Missões do dia iguais ao protótipo (S12) | `dec883d` (vermelho) → commit seguinte (verde) | O teste esperava um só "2 de 2", mas duas missões do dia têm a mesma meta; corrigido no commit do código. |
-| [F13-T11](docs/ai-log-details.md#f13-t11) Plano, carregando, erro e sem internet (S17 e estados) | `27ce72b` (vermelho) → commit seguinte (verde) | Nada. Dois lados criaram `fonte.estilo.nota` e `typography.cardTitle` com valores diferentes; o das Missões ficou e os do Plano ganharam outro nome. |
-| [F13-T02](docs/ai-log-details.md#f13-t02) Personagem em pixel art, com 4 direções e passo | `e9ecd8c` e `978ca9a` (vermelhos) → commits seguintes (verdes) | O teste de cor lia `fill` como texto, mas o `react-native-svg` entrega `{ payload }`; o teste passou a converter, sem mudar o que confere. |
-| [F13-T03](docs/ai-log-details.md#f13-t03) Mapa do dia em pixel art, com toque para andar (S06) | `2994292` (vermelho) → commit seguinte (verde) | Nada. O contorno da trilha mudou de propósito para passar 3:1 na grama. |
-| [F13-T09a](docs/ai-log-details.md#f13-t09a) Perfil igual ao protótipo (S15) | `4e5f494` (vermelho) → commit seguinte (verde) | Um teste procurava um "Nível 3" único, que também está na etiqueta da roupa; e o `unlockedOn` recebia a data inteira. Os dois corrigidos no commit do código. |
-| [F13-T04](docs/ai-log-details.md#f13-t04) Pergaminho da questão e folha de sair do baú (S07, parte a) | `7a45e8c` (vermelho) → commit seguinte (verde); nova tentativa: `83f2c2d` (vermelho) → commit seguinte (verde) | O app dizia "Confirmado pelo servidor." também quando o servidor recusava (409 ou 422); a revisão barrou, e `deliveryOf` passou a decidir. |
-| [QC-04](docs/ai-log-details.md#qc-04) Limpeza dos 34 nits abertos da revisão | `e0aaf97` (vermelho) → `5de6229` (verde) | O primeiro handler do voltar do Android agia mesmo com outra tela por cima; visto ao revisar o próprio diff. 16 done, 9 wontfix, 9 ask. |
-| [F13-T04b](docs/ai-log-details.md#f13-t04b) Baú e pergaminho abrindo iguais ao protótipo (S07, parte b) | `220057d` (vermelho) → commit seguinte (verde) | O primeiro teste do baú não esperava o `render` assíncrono do RNTL 14 e falhou por isso; corrigido antes do verde. |
-| [F13-T05](docs/ai-log-details.md#f13-t05) Dica e saída do app dentro da questão (S08, S09) | `88ee3d7` (vermelho) → commit seguinte (verde) | O primeiro print caiu na dica padrão (o mock sorteia `hintBrokenJson`). Na 2ª tentativa, a revisão barrou o print, que saiu com a dica inteira e sem cursor. |
-| [F13-T09b](docs/ai-log-details.md#f13-t09b) Subiu de nível e coleção completa em tela cheia (S13) | `2bcd1f7` (vermelho) → commit seguinte (verde) | O teste de reduzir movimento não incluía elementos escondidos, e "0 confetes" passaria sempre; corrigido. O teste do erro do "Vestir agora" entrou junto com o código, não antes. |
-| [F13-T09c](docs/ai-log-details.md#f13-t09c) Streak perdido em tela cheia (S16) e a semana do streak no perfil | `0701903` (vermelho) → commit seguinte (verde) | O palco da cena saiu com altura 0 no navegador, e o print mostrava só a folha; corrigido antes do commit do código. |
-| [F13-T10](docs/ai-log-details.md#f13-t10) Boas-vindas e Entrar iguais ao protótipo (S01, S02) | `e37f190` (vermelho) → commit seguinte (verde) | O passo parado usava `setInterval` do React, que pendurava o Jest; virou animação do Reanimated. A grama e o personagem saíram mais baixos; o lado a lado mostrou. |
-| [F13-T06](docs/ai-log-details.md#f13-t06) Resultado do bloco igual ao protótipo (S10) | `8af9c47` (vermelho) → `9b44fc2` (verde) | Quarta tentativa. Um `wip` antigo tinha marcadores de conflito em dez arquivos e foi deixado de lado; no conflito, um token saiu duplicado no JSON. |
-| [F13-T06b](docs/ai-log-details.md#f13-t06b) Aba Conquistas igual ao protótipo (S11) | `a98928d` (vermelho) → `42a1a3b` (verde); depois `f1e3fb1` → `29aaf6b` e `cca9e19`, `d5e78d5` → `9da14d8` | A IA ignorou o `grayscale` do selo não liberado; a revisão barrou. Depois, a revisão barrou o histórico (`wip`) e os commits voltaram por cherry-pick. |
-| [F13-T08](docs/ai-log-details.md#f13-t08) Ranking igual ao protótipo (S14) | `0d44860` (vermelho) → `32789a9` (verde); dois conflitos de merge resolvidos dentro deles | O botão azul saiu com contorno preto, mas no CSS o `.bp` zera a borda; no conflito, o Ranking herdou o contorno do perfil. A revisão barrou um `wip`. |
-| [QC-RED-1](docs/ai-log-details.md#qc-red-1) Gate unit vermelho no ramo de integração ("No tests found") | `fedbeb6` (vermelho) → commit seguinte (verde) | O Jest não achava testes no worktree dentro de `.git`. A primeira ideia da IA, `<rootDir>` no `hasteMapModulePath`, não funciona nessa chave. A revisão barrou um `wip`. |
-| [QC-05](docs/ai-log-details.md#qc-05) Limpeza dos 46 nits abertos da revisão | `c17d871`, `5736475` e `c3b4ac6` (testes) → `b167f43` (código) | O primeiro teste do pódio passou sem código, porque o aluno de demonstração se chama "Você" no mock; o teste passou a dar outro nome. 25 done, 13 wontfix, 8 ask. |
-| [F14-T02](docs/ai-log-details.md#f14-t02) ADR em dia, em até uma página | sem teste (documento) → `6b5da67` e o ajuste seguinte | Saíram do ADR três afirmações velhas, entre elas "o Hermes não tem `ReadableStream`": o Expo injeta um polyfill. Nada testado num aparelho. |
-| [F14-T03](docs/ai-log-details.md#f14-t03) Cobertura no CI, com limite em src/domain | `38a732d` (vermelho) → `687f5e1` (verde) | Nada pulado nem baixado. Sob carga, o teste do mapa passou dos 5 s e ganhou timeout próprio de 15 s. A primeira tentativa virou `wip`. |
-| [F14-T05](docs/ai-log-details.md#f14-t05) Hashes do AI_LOG no ramo de entrega | teste em commit próprio (vermelho), antes do script | A tarefa esperava acertar os 65 hashes; só 3 tinham par. A frase sobre o devloop 0.20.2 não pôde ser conferida no Mac. |
-| [F14-T02b](docs/ai-log-details.md#f14-t02b) ADR: três limites achados na conferência do PDF | sem teste (documento) → commit seguinte | Nada mudou no código. Dois testes estouraram os 5 s com a máquina carregada; sozinhos passam em 6 s. |
-| [F14-T00](docs/ai-log-details.md#f14-t00) CI sem estouro de memória no npm test | `48f0202` (vermelho) → `8e69345` (verde) | No teste, a IA mexeu sem necessidade no tipo da config de cobertura; desfeito antes do commit. Que o run do GitHub fica verde só dá para ver depois do merge. |
-| [F14-T01](docs/ai-log-details.md#f14-t01) README de entrega | teste vermelho → README (commit seguinte) | O rascunho mandava ligar a chave do token, que faz o reenvio levar 401 de novo; e a 1ª tentativa apagou da fila um critério. A revisão barrou. |
-| [F13-T12a](docs/ai-log-details.md#f13-t12a) Criar conta e Recuperar senha iguais ao protótipo (S03, S04) | `c94fe1e` (vermelho) → `eb0fb38` (verde); nits: `da7e994` (vermelho) → `adc629e` (verde) | A nota do apelido saiu com altura de linha 1,45 e o link dos termos sem negrito; o lado a lado mostrou. O contador do reenviar usava `setTimeout` por segundo. |
-| [F14-T04](docs/ai-log-details.md#f14-t04) Galeria protótipo × app no README | `1007323` (vermelho) → commit seguinte (verde) | A linha da dica, tirada da nota, falava do X e do texto parcial, mas o lado do protótipo é a folha de sair por cima; corrigida ao olhar as imagens. |
-| [F13-T10b](docs/ai-log-details.md#f13-t10b) Criar avatar igual ao protótipo (S05) | `cc54270` (vermelho) → `6a064d2` (verde); `eee647e` (vermelho) → `da3dacc` (verde) | O fixture dava 460 XP para "faltam 40", número do protótipo que não bate com o domínio. A revisão barrou o grupo sem opção marcada e, depois, um `wip`. |
-| [F14-T06](docs/ai-log-details.md#f14-t06) AI_LOG legível e verdadeiro | commit de teste (vermelho) → commit seguinte | A troca automática deixaria frases erradas (o mesmo hash como o da tentativa e o do histórico); corrigidas à mão. Um hash ficou escrito duas vezes. |
-| [F14-T09](docs/ai-log-details.md#f14-t09) README com a cobertura real dos testes | commit de teste (vermelho) → commit seguinte | A primeira versão do teste lia o `jest.config.js` com `require()`; o lint barrou antes do commit, e passou a `jest.requireActual`. |
-| [F13-T12b](docs/ai-log-details.md#f13-t12b) Pesquisa, perfil de outro aluno e seguidores iguais ao protótipo (S18, S19, S20) | `7b7f8d7` (vermelho) → `90fd37d` (verde) | O "0 ALUNOS" saiu 8 px abaixo (espaço entre blocos somado à margem do título); o lado a lado mostrou. O teste de acessibilidade pegou toques com largura 0. |
-| [QC-06](docs/ai-log-details.md#qc-06) Limpeza dos 31 nits abertos da revisão | `568f388` (vermelho) → `72e9c8c` (código) | A tentativa anterior foi descartada porque um merge enxertou trechos velhos no AI_LOG; a nova só acrescentou a linha da tarefa. |
-| [RULE-rebase-restores-stale-ailog](docs/ai-log-details.md#rule-rebase-restores-stale-ailog) Tirar o `merge=union` do AI_LOG | `deabe0d` (vermelho) → `39f7659` (verde) | Nada inventado. O teste pegou também o cabeçalho da tabela de erros do Mac, igual ao da VPS; passou a `# (Mac)`. |
-| F14-T07 AI_LOG enxuto, com o detalhe em [docs/ai-log-details.md](docs/ai-log-details.md) | `53f8d82` (`wip`); refeito: `ebeb203` (desfaz) → `092c1c6` (vermelho) → commit seguinte (verde) | Num resumo, a IA escreveu "16 px mais baixas", conta que o texto original não traz; tirada ao reler. Nas voltas à base nova, a união trouxe a tabela antiga; tirada, e M1 a M8 foram para o anexo. |
->>>>>>> 922b354 (wip: F14-T07 - previous work)
