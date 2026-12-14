@@ -8,6 +8,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import type { RootStackParams } from '@/lib/navigation';
 import { tokens } from '@/theme';
 import { Text } from '@/ui';
+import * as motion from '@/ui/useReduceMotion';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../../../mock/core/db';
 import { getMock, resetMock } from '../../../../mock/msw';
@@ -267,5 +268,104 @@ describe('Streak perdido (S16)', () => {
     expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
     expect(screen.getByText('Responda um baú hoje para acender o fogo.')).toBeOnTheScreen();
     expect(screen.queryByText('Streak perdido')).toBeNull();
+  });
+});
+
+describe('Semana do streak (Perfil.dc.html)', () => {
+  it('mostra a semana atual, de segunda a domingo, com o que o servidor contou', async () => {
+    setUser(['2026-12-09', '2026-12-10', '2026-12-11'], 15);
+    await open();
+    expect(await screen.findByText('3 dias')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Semana atual')).toBeOnTheScreen();
+    for (const label of [
+      'Seg 7, sem bloco',
+      'Ter 8, sem bloco',
+      'Qua 9, feito',
+      'Qui 10, feito',
+      'Sex 11, feito',
+      'Sáb 12, hoje, ainda não',
+      'Dom 13, domingo não quebra o streak',
+    ]) {
+      expect(screen.getByLabelText(label)).toBeOnTheScreen();
+    }
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getAllByText('S', hidden)).toHaveLength(3);
+    expect(screen.getAllByText('Q', hidden)).toHaveLength(2);
+    expect(screen.getByText('T', hidden)).toBeOnTheScreen();
+    expect(screen.getByText('D', hidden)).toBeOnTheScreen();
+    expect(screen.getAllByTestId('week-flame', hidden)).toHaveLength(3);
+    expect(
+      screen.getByText(
+        'O streak conta de segunda a sábado. Domingo não quebra. O dia vira à meia-noite de Brasília, pelo relógio do servidor.',
+      ),
+    ).toBeOnTheScreen();
+  });
+
+  it('com o dia de hoje contado, o sábado aparece como feito hoje', async () => {
+    setUser(['2026-12-10', '2026-12-11', '2026-12-12'], 15);
+    await open();
+    expect(await screen.findByLabelText('Sáb 12, feito hoje')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Qua 9, sem bloco')).toBeOnTheScreen();
+  });
+
+  it('sem streak aceso, a semana não aparece', async () => {
+    setUser([], 0);
+    await open();
+    expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('Semana atual')).toBeNull();
+  });
+});
+
+describe('Tela do streak perdido (StreakPerdido.dc.html)', () => {
+  it('abre por cima do perfil com o aviso, o selo de fogo e o botão que leva ao mapa', async () => {
+    setUser(['2026-12-01', '2026-12-02'], 10);
+    await open();
+    expect(await screen.findByRole('header', { name: 'Seu streak acabou' })).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'Um dia ficou sem nenhum bloco respondido. O streak conta de segunda a sábado e o domingo não quebra.',
+      ),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Para o selo de fogo')).toBeOnTheScreen();
+    expect(screen.getByText('7 dias')).toBeOnTheScreen();
+    expect(
+      screen.getByText(
+        'A conta é feita pelo servidor no horário de Brasília. Mudar o relógio do celular não cria nem salva streak.',
+      ),
+    ).toBeOnTheScreen();
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByTestId('lost-cloud', hidden)).toBeOnTheScreen();
+    expect(screen.getAllByTestId('rain-drop', hidden)).toHaveLength(7);
+    expect(screen.getByTestId('character-sad', hidden)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Começar um novo streak hoje' }));
+    expect(await screen.findByText('Tela do mapa')).toBeOnTheScreen();
+  });
+
+  it('com o selo de fogo já ganho, não mostra quantos dias faltam para ele', async () => {
+    setUser(['2026-12-01', '2026-12-02'], 10);
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.achievements = [
+      { code: 'STREAK_7', unlockedAt: '2026-11-20T15:00:00.000Z' },
+    ];
+    await open();
+    expect(await screen.findByRole('header', { name: 'Seu streak acabou' })).toBeOnTheScreen();
+    expect(screen.queryByText('Para o selo de fogo')).toBeNull();
+  });
+
+  it('com reduzir movimento, a chuva fica parada e a fumaça some (como no .rm do protótipo)', async () => {
+    jest.spyOn(motion, 'useReduceMotion').mockReturnValue(true);
+    setUser(['2026-12-01', '2026-12-02'], 10);
+    await open();
+    expect(await screen.findByRole('header', { name: 'Seu streak acabou' })).toBeOnTheScreen();
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getAllByTestId('rain-drop', hidden)).toHaveLength(7);
+    expect(screen.queryAllByTestId('lost-smoke', hidden)).toHaveLength(0);
+    jest.restoreAllMocks();
+  });
+
+  it('não abre com o streak aceso nem para quem nunca respondeu', async () => {
+    setUser([], 0);
+    await open();
+    expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
+    expect(screen.queryByText('Seu streak acabou')).toBeNull();
   });
 });
