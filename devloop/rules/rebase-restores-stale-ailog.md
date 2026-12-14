@@ -6,8 +6,9 @@ level: check,instruction
 targets: .gitattributes, scripts/ailog-merge.test.ts, devloop/agent.md, CLAUDE.md
 decidedBy: owner
 decidedAt: 2026-12-14T11:42:57Z
-status: building
 story: RULE-rebase-restores-stale-ailog
+status: applied
+appliedAt: 2026-12-14T11:48:28Z
 ---
 # Tire o `merge=union` do `AI_LOG.md` e trave isso com um teste, para que reescrever o AI_LOG gere conflito em vez de uma mistura silenciosa.
 
