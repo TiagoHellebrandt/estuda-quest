@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T10b",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "9d3fc9e",
+  "at": "2026-12-14T04:18:51Z",
+  "wallSeconds": 781,
+  "agent": {
+    "turns": 68,
+    "costUsd": 4.444640400000002,
+    "durationMs": 615110,
+    "inputTokens": 128,
+    "outputTokens": 56928,
+    "cacheReadTokens": 9071322,
+    "cacheWriteTokens": 186413,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 41,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: one screen with a pattern to copy from F13-T10, but pixel-level prototype fidelity and several option groups need careful visual checks.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 990,
+        "cpuSec": 15.0,
+        "seconds": 15,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5988,
+        "cpuSec": 183.0,
+        "seconds": 616,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 527,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 648,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 5760,
+        "cpuSec": 95.0,
+        "seconds": 41,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 437,
+        "cpuSec": 3.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 377,
+        "cpuSec": 1.0,
+        "seconds": 70,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5988,
+    "cpuSec": 302.0,
+    "sampleSeconds": 758,
+    "pressureAtStart": {
+      "memAvailMb": 5732,
+      "swapUsedMb": 0,
+      "load1": 3.15,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 16.51,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2857,
+      "swapUsedMb": 0,
+      "load1": 5.73,
+      "psiMemSome10": 0.52,
+      "psiCpuSome10": 66.39
+    }
+  }
+}

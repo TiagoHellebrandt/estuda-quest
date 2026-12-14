@@ -1688,3 +1688,36 @@ QA: SKIPPED (QA disabled)
 - Fonte pixel: a base já tinha `fonte.familia.pixel` (F13-T10, 700); um token só, `pixelFontFamily(500|700)`, `appFonts` carrega as duas.
 - Gates: verify --quick GREEN (typecheck, lint, unit 807/807, format). `npm run screens -- result` ok; a receita acerta C, D, B, B, D, fecha a conquista ("Continuar jogando") e toca "Ver resultado do bloco".
 - Arquivos: src/features/block/{screens/ResultScreen*,screens/BlockScreen*,hooks/useBlock,hooks/useBlockRun}, src/domain/{blockRun,queue}*, src/lib/navigation.ts, src/ui/{Button,PixelStar,index}, src/theme/*, src/content/pt-BR.ts, design-system/*, scripts/screens.recipes.mjs, .maestro/block-flow.yaml, __tests__/maestro.test.ts, docs/prototype/app/result*.png.
+
+## 2026-12-14T04:18:51Z - F13-T10b - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red, work kept on devloop/app/F13-T10b for a fix-forward)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 0s)
+PASS  lint              6s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit             41s  npx jest --ci  (queued 0s)
+PASS  format            3s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**Parecer da F13-T10b: FAIL, por um problema que bloqueia.**
+
+No lado a lado, a estrutura, a ordem, os textos, as cores e o pixel art batem com `Avatar.png`: o céu com Fechar e Sortear visual, os personagens grande e pequeno, o selo "VISUAL BÁSICO", Pele, Cabelo, Cor do cabelo, Cor da roupa, Parte de baixo e "Começar a trilha". O anel cinza mais escuro e o toque de 48 dp são diferenças de propósito, anotadas no AI_LOG por causa das regras de contraste e de toque.
+
+**O que bloqueia: a tela não marca a escolha atual quando o personagem salvo está fora das 5 opções.**
+- **O que se vê:** no print do app, nenhuma bolinha de Pele e nenhuma de Cor do cabelo aparece marcada. O personagem é desenhado com uma pele e uma cor de cabelo que não estão entre as bolinhas.
+- **Por quê:** o contrato aceita `skinTone` de 0 a 5, `hairColor` de 0 a 5 e `hairStyle` de 0 a 7 (`src/domain/schemas.ts`). A função `sanitize` só corta nesses mesmos limites (`src/features/avatar/logic/editor.ts`). A tela mostra 5 opções por grupo (`PROTOTYPE_CHOICES`).
+- **Quem é afetado:** o mock sorteia esses valores para cada aluno (`mock/core/db.ts:82`). Cerca de 1 em 6 alunos fica sem pele marcada, 1 em 6 sem cor de cabelo e 3 em 8 sem nenhum cabelo marcado.
+- **Por que conta:**
+  - o grupo de escolha única (`radiogroup`) fica sem nenhuma opção marcada, o que é uma regressão de acessibilidade;
+  - o personagem mostra uma cor que o aluno não acha na lista;
+  - a tela se afasta do protótipo, que sempre tem uma opção marcada por grupo.
+- O AI_LOG cita o caso, mas como diferença do aluno de demonstração. É um defeito da tela, não do dado.
+
+**Correção sugerida:** na tela, trazer o rascunho inicial para dentro das 5 opções do protótipo, com uma função pura em `logic/look.ts` e teste antes. Somar um teste de tela com `skinTone: 5`, `hairColor: 5` e `hairStyle: 7` que confira que cada grupo tem uma opção marcada.
+
+**Detalhes que não bloqueiam:**
+- O selo leva contorno preto e sombra dura, que o CLAUDE.md reserva a pontos, streak, missões, conquistas e ranking. Segue o protótipo e está anotado no AI_LOG; a decisão vai para o ADR.
+- Fechar segue para a trilha sem salvar. Está de acordo com o HTML, mas no primeiro login a tela volta a abrir no próximo acesso.
+- O desenho do Coque saiu como um cone. Ele não mudou nesta tarefa, mas vale conferir com `Avatar.dc.html`.
+
+{"blocking": [{"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 67, "rule": "Fiel ao protótipo, um item marcado por grupo e acessibilidade", "problem": "O rascunho passa por sanitize, que aceita skinTone e hairColor até 5 e hairStyle até 7. A tela só oferece 5 opções (PROTOTYPE_CHOICES). Para personagens salvos com índice 5 ou mais, que o mock gera (mock/core/db.ts:82), os grupos Pele, Cor do cabelo e Cabelo ficam sem nenhuma opção marcada, e a prévia mostra uma cor que não está na lista. Isso aparece em docs/prototype/app/avatar.png: nenhuma bolinha de Pele nem de Cor do cabelo marcada, ao contrário de Avatar.png.", "fix": "Trazer os índices do rascunho inicial para dentro das 5 opções do protótipo, com uma função pura em logic/look.ts e teste antes, e somar um teste de tela com skinTone 5, hairColor 5 e hairStyle 7 que confira uma opção marcada em cada grupo."}], "nits": [{"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 330, "rule": "Contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking", "fix": "Registrar no ADR a exceção do selo do visual, que segue o protótipo"}, {"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 183, "rule": "Fluxo do primeiro login", "fix": "Fechar segue sem salvar: no primeiro login a tela volta a abrir. Confirmar com o autor se é o esperado"}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
