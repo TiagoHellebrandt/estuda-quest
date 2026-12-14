@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T05",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "282a6ba",
+  "at": "2026-12-14T03:00:01Z",
+  "wallSeconds": 357,
+  "agent": {
+    "turns": 29,
+    "costUsd": 1.1524800000000002,
+    "durationMs": 191419,
+    "inputTokens": 56,
+    "outputTokens": 9550,
+    "cacheReadTokens": 1934000,
+    "cacheWriteTokens": 71807,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 34,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: quatro estados de dica mais a sa\u00edda do app, cobrem seis hist\u00f3rias de tr\u00eas features, sem crit\u00e9rios de aceite (`acceptance: null`), e exigem o lado a lado com o p)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 975,
+        "cpuSec": 14.0,
+        "seconds": 16,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5451,
+        "cpuSec": 167.0,
+        "seconds": 191,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 655,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 684,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 5329,
+        "cpuSec": 84.0,
+        "seconds": 36,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 2068,
+        "cpuSec": 6.0,
+        "seconds": 76,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5451,
+    "cpuSec": 280.0,
+    "sampleSeconds": 334,
+    "pressureAtStart": {
+      "memAvailMb": 4948,
+      "swapUsedMb": 0,
+      "load1": 5.31,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 26.48,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 3534,
+      "swapUsedMb": 0,
+      "load1": 6.65,
+      "psiMemSome10": 0.32,
+      "psiCpuSome10": 54.47
+    }
+  }
+}
