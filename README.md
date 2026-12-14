@@ -2,18 +2,50 @@
 
 Módulo de gamificação do app do aluno, feito para o case de Desenvolvedor(a) Mobile da Estuda.com.
 
-**Etapa atual:** design system, protótipos e spec aprovados; a implementação segue pelo devloop, na ordem do
-[SDD](docs/SDD.md). O que falta está na fila, em [devloop/queue.json](devloop/queue.json).
+**Etapa atual:** o MVP dos [requisitos](docs/REQUIREMENTS.md) está implementado e coberto por testes automáticos. A API
+é simulada dentro do app.
+
+Ficou de fora:
+
+- **Extras:** não há reações prontas no social, push nem som. Configurações só guardam a escolha e Notificações abre
+  vazia.
+- **Visual:** a tela de criar avatar e as telas P2 (conta, pesquisa, seguidores, configurações e notificações) ainda
+  não passaram na conferência com o protótipo.
+- **Qualidade:** o E2E com Maestro está escrito, mas nunca rodou. O Sentry e o SonarQube não estão ligados.
+
+O que está aberto fica na [fila](devloop/queue.json).
 
 - [Design system](design-system/README.md)
 - [Requisitos do case](docs/REQUIREMENTS.md)
+- [Requisito → onde está → teste](#requisito--onde-está--teste)
+- [Como demonstrar](#como-demonstrar)
 - [Spec (SDD)](docs/SDD.md) e [dados e API simulada](docs/DATA-API.md)
 - [Decisões (ADR)](ADR.md)
 - [Registro do uso de IA](AI_LOG.md)
 - [Protótipos](#protótipos)
 - [Regras para a IA](CLAUDE.md)
 
-## Como rodar
+## Requisito → onde está → teste
+
+| Requisito | Onde está | Teste |
+|---|---|---|
+| Bloco de 5 questões, timer e próximo bloco | `src/features/block/screens/BlockScreen.tsx`, `src/features/block/hooks/useBlock.ts` | `src/features/block/screens/BlockScreen.test.tsx`, `src/features/block/hooks/useBlock.test.tsx` |
+| Pontos | `src/domain/points.ts`, `src/domain/totals.ts` | `src/domain/points.test.ts`, `src/domain/totals.test.ts` |
+| Streak | `src/domain/streak.ts` | `src/domain/streak.test.ts` |
+| Conquistas | `src/domain/achievements.ts`, `src/store/celebrated.ts` | `src/domain/achievements.test.ts`, `src/store/celebrated.test.ts` |
+| Missões | `src/domain/missions.ts`, `src/features/missions/hooks/useMissions.ts` | `src/domain/missions.test.ts`, `src/features/missions/screens/MissionsScreen.test.tsx` |
+| Ranking | `src/domain/ranking.ts`, `src/features/ranking/hooks/useRanking.ts` | `src/domain/ranking.test.ts`, `src/features/ranking/hooks/useRanking.test.tsx` |
+| Dica ao errar | `src/features/hint/hooks/useHint.ts`, `src/api/hintStream.ts` | `src/app/hint.test.tsx`, `src/api/hintStream.test.ts` |
+| Limite de dicas por plano | `src/domain/hints.ts` | `src/domain/hints.test.ts`, `mock/core/hint.test.ts` |
+| Offline com idempotência | `src/domain/queue.ts`, `src/store/queueSender.ts` | `src/domain/queue.test.ts`, `src/store/queueSender.test.ts` |
+| Token e refresh | `src/api/auth.ts`, `src/lib/expoSecureStorage.ts` | `src/api/auth.test.ts` |
+| Zod | `src/domain/schemas.ts`, `src/api/httpClient.ts` | `src/domain/schemas.test.ts`, `src/api/httpClient.test.ts` |
+| Feature flag | `src/app/useGamificationFlag.ts` | `src/app/gamificationGate.test.tsx` |
+| Acessibilidade | `src/ui/IconButton.tsx`, `src/ui/useReduceMotion.ts` | `src/app/a11y.test.tsx` |
+| Error Boundary | `src/ui/ErrorBoundary.tsx`, `src/app/useScreenErrorLayout.tsx` | `src/app/errorBoundary.test.tsx` |
+| Skeleton | `src/ui/Skeleton.tsx` | `src/ui/Skeleton.test.tsx`, `src/features/ranking/screens/RankingScreen.test.tsx` |
+
+## Como demonstrar
 
 Com Node 24 (o mesmo do CI) e o app Expo Go no celular:
 
@@ -22,9 +54,25 @@ npm ci
 npx expo start
 ```
 
-A API é simulada dentro do app, e a conta de demonstração só existe nesse mock: `aluno@estudaquest.test`
-(ou `premium@estudaquest.test`), senha `estuda123`. O painel de falhas abre com um toque longo no título "Estuda Quest" (boas-vindas) ou "Mapa de hoje".
 `npm test` roda os testes.
+
+**Conta de demonstração**, que só existe no mock dentro do app: `aluno@estudaquest.test` (Freemium, 3 dicas por dia) ou
+`premium@estudaquest.test` (sem limite). Senha: `estuda123`.
+
+**Painel de falhas:** toque longo no título do passo das boas-vindas (o primeiro é
+"Cada pergunta vem num pergaminho") ou no título "Mapa de hoje", no alto do mapa. Cada chave tem três posições:
+"Automático" (a falha acontece por sorteio ou uma vez), "Ligada" e "Desligada". Para ver uma falha na hora, escolha
+"Ligada"; a exceção é o token, abaixo. Depois, volte para "Automático".
+
+| Chave no painel | O que fazer | O que aparece |
+|---|---|---|
+| Erro 500 depois de gravar | Responder uma questão | A resposta é gravada, o servidor devolve 500 e o app reenvia com o mesmo `answerId`. Os pontos não somam duas vezes. |
+| Token vence na 3ª resposta | Deixar em "Automático" e responder três questões do bloco | Um 401 no meio do bloco. O app renova o token e segue, sem pedir login. Acontece uma vez só por abertura do app. |
+| Missões inválidas da IA | Ligar nas boas-vindas, antes de entrar | Entram as missões padrão, sem erro na tela. |
+| Dica para no meio | Errar uma questão e pedir a dica | Depois de 5 s sem texto, entra a dica padrão. |
+| Dica com JSON quebrado | Errar uma questão e pedir a dica | O texto parcial é descartado e entra a dica padrão. |
+| Simular sem internet | Abrir um baú, voltar ao mapa, ligar a chave e abrir o baú de novo | Dá para responder. A resposta fica na fila. Ao desligar a chave, ela é enviada em até 30 s. |
+| Troca de posição no ranking | Com ao menos um acerto na semana, rolar o ranking até a página seguinte | Um aluno muda de página e aparece uma vez só. |
 
 ## Protótipos
 
@@ -60,8 +108,9 @@ obrigatória:
 - **Animações do personagem**, como tapar os olhos quando o aluno digita a senha.
 
 Privacidade no social: como há alunos menores de idade, o social é seguro pelo desenho. O aluno aparece só com apelido
-e personagem, sem foto, e em vez de chat aberto há só reações prontas. Verificar a idade com uma API foi descartado,
-porque cortaria o público jovem e tem custo. Detalhes no [ADR](ADR.md), em "Extras".
+e personagem, sem foto e sem chat aberto. As reações prontas, pensadas para o lugar do chat, ainda não foram feitas.
+Verificar a idade com uma API foi descartado, porque cortaria o público jovem e tem custo. Detalhes no [ADR](ADR.md),
+em "Extras".
 
 ## Como trabalhei
 
@@ -78,7 +127,7 @@ que saiu de tempos em tempos.
 3. **Em paralelo:** a VPS e um Mac trabalharam em tarefas diferentes, cada uma no seu branch.
 4. **Conferência no celular:** o Tiago abriu o app no Expo Go e viu que as telas não seguiam o protótipo. Testes e
    revisor tinham passado, porque conferiam as regras e não o visual. A spec passou a exigir a fidelidade, com o print
-   do app ao lado do protótipo, e entrou uma fase só para isso (F13, na fila).
+   do app ao lado do protótipo, e entrou uma fase só para isso (F13).
 
 Nem tudo saiu em linha reta. A junção dos PRs do Mac e o conserto do CI foram feitos na sessão, fora do loop. Em algumas
 tarefas, um commit `wip:` juntou o que devia estar separado; quando isso misturou teste e código, houve casos desfeitos
