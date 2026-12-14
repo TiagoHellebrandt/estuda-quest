@@ -117,6 +117,8 @@ describe('tokens', () => {
       resultAccent: 'semantico.quest.resultado',
       questionsBadge: 'semantico.quest.seloQuestoes',
       achievementLockedIcon: 'semantico.icone.conquistaBloqueada',
+      achievementIdleBadge: 'semantico.fundo.seloInativo',
+      achievementIdleIcon: 'semantico.icone.seloInativo',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];

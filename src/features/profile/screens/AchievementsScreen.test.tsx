@@ -1,7 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { processColor, StyleSheet } from 'react-native';
 
 import type { AchievementCode } from '@/domain/schemas';
 import type { RootStackParams } from '@/lib/navigation';
@@ -48,6 +48,13 @@ function setSomeProgress() {
   user.questionsAnswered = 78;
   user.achievements = [{ code: 'FIRST_PERFECT_BLOCK', unlockedAt: '2026-12-11T18:42:00.000Z' }];
 }
+
+// o react-native-svg guarda a cor já processada
+const svgColor = (hex: string) => ({ type: 0, payload: processColor(hex) });
+const iconStroke = (testID: string): unknown =>
+  screen
+    .getByTestId(testID, { includeHiddenElements: true })
+    .findAll((node) => node.props.stroke !== undefined)[0]?.props.stroke;
 
 function flat(testID: string) {
   return StyleSheet.flatten(screen.getByTestId(testID).props.style);
@@ -162,10 +169,15 @@ describe('Aba Conquistas com progresso, como em Conquistas.dc.html (S11)', () =>
       width: '86%',
       backgroundColor: tokens.color.achievement,
     });
+    // o protótipo passa o selo começado por grayscale(1): fundo e ícone em cinza neutro
     expect(flat(badge('STREAK_7'))).toMatchObject({
-      backgroundColor: tokens.color.background,
+      backgroundColor: tokens.color.achievementIdleBadge,
       borderColor: tokens.color.gameOutline,
     });
+    expect(iconStroke('achievement-icon-STREAK_7')).toEqual(
+      svgColor(tokens.color.achievementIdleIcon),
+    );
+    expect(flat(badge('QUESTIONS_100')).backgroundColor).toBe(tokens.color.achievementIdleBadge);
 
     const questions = screen.getByRole('button', {
       name: 'Conquista bloqueada: 100 questões. 78 de 100',
@@ -192,6 +204,10 @@ describe('Aba Conquistas com progresso, como em Conquistas.dc.html (S11)', () =>
       fireEvent.press(screen.getByRole('button', { name: /^Conquista bloqueada: 7 dias/ })),
     );
     expect(await screen.findByText('Progresso: 6 de 7.')).toBeOnTheScreen();
+    expect(flat('achievement-sheet-badge').backgroundColor).toBe(tokens.color.achievementIdleBadge);
+    expect(iconStroke('achievement-sheet-icon')).toEqual(
+      svgColor(tokens.color.achievementIdleIcon),
+    );
     expect(screen.getByText('Selo de fogo no perfil')).toBeOnTheScreen();
   });
 });
