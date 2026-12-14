@@ -2627,14 +2627,15 @@
         "__tests__/ci.test.ts"
       ],
       "priority": 7,
-      "notes": "O CI roda jest sem --coverage; o TDD não aparece em número.",
+      "notes": "O CI roda jest sem --coverage; o TDD não aparece em número. | Feito: 508d5fe (vermelho) → 882436a (verde), após revert do wip 7254aae; também tocou src/app/map.test.tsx (timeout de 15 s no teste do baú, lento com --coverage); CI com --ci --coverage, limite 95% em src/domain (medido 99,66/98,38/100/100); jest --coverage 844/844 verde; verify --quick verde.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Teste primeiro (commit vermelho antes): __tests__/ci.test.ts confere que o passo de testes do .github/workflows/ci.yml roda com --coverage e que o jest.config.js tem coverageThreshold para src/domain.",
         "Limite de src/domain no valor que a cobertura de hoje já passa (medir antes; no máximo o valor medido arredondado para baixo, e não menos de 80%). Não baixar nem pular testes para caber.",
         "O CI continua rodando lint, typecheck, prettier e testes; o relatório de cobertura sai no log do CI.",
         "Done when: lint, typecheck, prettier e testes verdes, com a cobertura acima do limite."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F14-T04",
