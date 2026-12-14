@@ -2760,6 +2760,40 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-14T10:30:07Z"
+    },
+    {
+      "id": "F14-T06",
+      "title": "AI_LOG legível e verdadeiro: hashes casados pelo assunto, resumo no topo, 1ª pessoa e o 6º wip (F09-T01)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F12-T02"
+      ],
+      "dependsOn": [
+        "F14-T05"
+      ],
+      "areas": [
+        "ai-log",
+        "readme"
+      ],
+      "touches": [
+        "AI_LOG.md",
+        "README.md",
+        "scripts/ailog-hashes.mjs",
+        "scripts/ailog-hashes.test.ts"
+      ],
+      "priority": 3,
+      "notes": "Revisão isolada do AI_LOG (14/12, nota 6): 60 dos 228 hashes citados não estão no ramo (7 estão nas tags evidence/*); 50 deles têm no ramo um commit com o mesmo assunto, mas o script só casava assunto e data de autor. Texto em 3ª pessoa, sem resumo no topo, 461 linhas. Houve um 6º wip: F09-T01 (6311b1f), com o vermelho original af86e16 fora do ramo. O README (linhas 132-135) não cita os wip nem as tags.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais. Só o que de fato aconteceu; não reescrever histórico nem mexer em tags.",
+        "Teste primeiro (commit vermelho antes): scripts/ailog-hashes.test.ts ganha o caso em que a data de autor difere mas o assunto é único no ramo: o hash é trocado; assunto repetido no ramo não é trocado e é listado.",
+        "Rodar npm run ailog:hashes e conferir o diff. Hash que continuar fora do ramo e de toda tag evidence/* sai do texto e vira 'commit não publicado (<assunto curto>)'. Atualizar os números citados em 'Erros do processo' para os reais de agora.",
+        "Resumo de 8 a 10 linhas logo depois do título: ferramentas, número de pedidos, erros e recusas, os 3 erros mais graves com link para a seção, as recusas e uma frase sobre os commits wip e as tags evidence/*.",
+        "1ª pessoa na abertura, nos pedidos e nas recusas ('Pedi...', 'Recusei... porque...', 'Vi no Expo Go...'); 'a IA' continua sujeito dos erros dela. Não mudar fatos.",
+        "Em 'Erros do processo': incluir a F09-T01 (wip 6311b1f, vermelho original af86e16) e passar de cinco para seis; citar a tag evidence/F09-T01-red só se git tag -l a mostrar; senão dizer que o commit vermelho ficou fora do ramo.",
+        "Juntar as linhas duplicadas de F11-T03 e QC-03 na tabela do devloop.",
+        "README: onde fala dos casos desfeitos com revert, dizer que em seis tarefas teste e código ficaram num commit wip e que os vermelhos originais estão nas tags evidence/* (ver AI_LOG).",
+        "Done when: lint, typecheck, prettier e testes verdes; todo hash citado no AI_LOG é ancestral de HEAD ou alvo de tag evidence/*."
+      ]
     }
   ]
 }
