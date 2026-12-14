@@ -2318,3 +2318,8 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-14 - F14-T09 - claimed (macbook-air-de-tiago/w1)
+- Feito: seção "Cobertura dos testes" no README, medida em `ee2345b` (900 testes); teste em `__tests__/readme.test.ts` compara o limite citado com o `coverageThreshold`.
+- Arquivos: `README.md`, `__tests__/readme.test.ts`, `AI_LOG.md`, `devloop/queue.json`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format). `coverage/` já está no `.gitignore`.
+- Aprendizado: `--coverageReporters=json-summary` gera `coverage/coverage-summary.json` por arquivo; some os de `src/domain` para ter o número da pasta. Só `src/` entra na cobertura.
