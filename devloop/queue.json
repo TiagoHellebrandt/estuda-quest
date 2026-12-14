@@ -2764,7 +2764,9 @@
         "Todo hash que sair do AI_LOG para o anexo continua ancestral de HEAD ou alvo de tag evidence/*.",
         "Done when: lint, typecheck, prettier e testes verdes; o AI_LOG fica abaixo de 250 linhas."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T12:06:49Z"
     },
     {
       "id": "F13-T12a",

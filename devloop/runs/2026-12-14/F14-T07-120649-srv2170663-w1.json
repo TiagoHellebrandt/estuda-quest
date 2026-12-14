@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F14-T07",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "cbeb2fa",
+  "at": "2026-12-14T12:06:49Z",
+  "wallSeconds": 405,
+  "agent": {
+    "turns": 22,
+    "costUsd": 1.1475136,
+    "durationMs": 177328,
+    "inputTokens": 42,
+    "outputTokens": 10146,
+    "cacheReadTokens": 1594568,
+    "cacheWriteTokens": 78189,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 9,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 64,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: tabela gerada pelo `ailog:hashes` com testes amarrados ao formato, e o detalhe precisa ir para um anexo sem quebrar o gerador.); last attempt, but fable already built 3 in 24 h (models.topPerDay)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1011,
+        "cpuSec": 28.0,
+        "seconds": 15,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2899,
+        "cpuSec": 114.0,
+        "seconds": 181,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 784,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 745,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2604,
+        "cpuSec": 103.0,
+        "seconds": 67,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 487,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 212,
+        "cpuSec": 2.0,
+        "seconds": 101,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2899,
+    "cpuSec": 265.0,
+    "sampleSeconds": 379,
+    "pressureAtStart": {
+      "memAvailMb": 10804,
+      "swapUsedMb": 0,
+      "load1": 0.67,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 2.9,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8179,
+      "swapUsedMb": 0,
+      "load1": 2.46,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 11.77
+    }
+  }
+}
