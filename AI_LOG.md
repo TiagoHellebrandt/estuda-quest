@@ -73,7 +73,7 @@ Seis tarefas (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05 e F09-T01) entraram no
 cada uma está na tag `evidence/<tarefa>-red` (e `-red-2` onde houve dois); na F09-T01, o `wip` é o `6311b1f` e o
 vermelho, o `af86e16`. Segundo a fila da F14-T05, o devloop 0.20.2 passou a refazer cada commit em vez de juntar; no
 Mac, em 14/12, a instalada e a publicada eram a 0.20.1. A F14-T07 foi a sétima, na 0.20.2, três vezes (cada
-resgate saiu do ramo na volta à base): o `wip` `1b98b4a` foi desfeito e refeito no ramo, com o vermelho antes.
+resgate saiu do ramo na volta à base): o `wip` `5679e36` foi desfeito e refeito no ramo, com o vermelho antes.
 
 Nem todo commit que este log já citou está no histórico. Em 14/12, o `npm run ailog:hashes` passou a trocar também o
 hash que só tem o assunto igual ao de um único commit do ramo, mesmo com outra data de autor; o par pelo assunto é o
@@ -246,4 +246,4 @@ Commits que ficaram fora do histórico: ver "Erros do processo".
 | [QC-06](docs/ai-log-details.md#qc-06) Limpeza dos 31 nits abertos da revisão | `568f388` (vermelho) → `72e9c8c` (código) | A tentativa anterior foi descartada porque um merge enxertou trechos velhos no AI_LOG; a nova só acrescentou a linha da tarefa. |
 | [RULE-rebase-restores-stale-ailog](docs/ai-log-details.md#rule-rebase-restores-stale-ailog) Tirar o `merge=union` do AI_LOG | `deabe0d` (vermelho) → `39f7659` (verde) | Nada inventado. O teste pegou também o cabeçalho da tabela de erros do Mac, igual ao da VPS; passou a `# (Mac)`. |
 | [F13-T12c](docs/ai-log-details.md#f13-t12c) Configurações e notificações iguais ao protótipo (S21, S22) | `1312ff6` e `67f16cf` (vermelho) → `6e74d27` (`wip`, verde) | As linhas saíram todas com 56 de altura, lendo errado o HTML (as em `<div>`/`<a>` dão 72); a revisão achou. O filtro em pílula saiu esmagado (`flex: 0` nas abas), achado no lado a lado. |
-| F14-T07 AI_LOG enxuto, com o detalhe em [docs/ai-log-details.md](docs/ai-log-details.md) | `1b98b4a` (`wip`); refeito: `434b666` (desfaz) → `d50c33d` (vermelho) → commit seguinte (verde) | Num resumo, a IA escreveu "16 px mais baixas", conta que o texto original não traz; tirada ao reler. Nas voltas à base nova, a união trouxe a tabela antiga; tirada, e M1 a M8 foram para o anexo. |
+| F14-T07 AI_LOG enxuto, com o detalhe em [docs/ai-log-details.md](docs/ai-log-details.md) | `5679e36` (`wip`); refeito: `f4cd870` (desfaz) → `b48298a` (vermelho) → commit seguinte (verde) | Num resumo, a IA escreveu "16 px mais baixas", conta que o texto original não traz; tirada ao reler. Nas voltas à base nova, a união trouxe a tabela antiga; tirada, e M1 a M8 foram para o anexo. |

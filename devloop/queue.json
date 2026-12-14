@@ -2755,7 +2755,7 @@
         "scripts/ailog-hashes.test.ts"
       ],
       "priority": 2,
-      "notes": "Revisão isolada do AI_LOG (14/12): a tabela do devloop tem ~70 linhas com parágrafos inteiros por célula (até 3.600 caracteres); o avaliador pula.",
+      "notes": "Revisão isolada do AI_LOG (14/12): a tabela do devloop tem ~70 linhas com parágrafos inteiros por célula (até 3.600 caracteres); o avaliador pula. | Feito: AI_LOG 248 linhas, tabela do devloop com 90 linhas e células até 300 caracteres, 61 seções com âncora em docs/ai-log-details.md; teste vermelho antes (3301539, fora do ramo); 221 hashes = 213 no ramo + 8 alvos de tag; verify --quick verde. | Fix-forward: a junção por união na base nova trouxe de volta a tabela antiga (347 linhas, coluna Recusado); AI_LOG refeito da versão enxuta + linha da F14-T09, 249 linhas, 91 linhas na tabela; teste do AI_LOG 14/14 e verify --quick verdes. | Conflito de merge (14/12): teste de hashes com os dois lados (sharedPairs da QC-06 + testes do AI_LOG); a união trouxe de novo a tabela antiga (351 linhas), tirada; F13-T12b e QC-06 em linha curta com hashes do ramo (7b7f8d7→90fd37d, 568f388→72e9c8c); M1–M8 no anexo; AI_LOG 242 linhas, 93 na tabela; 225 hashes = 217 no ramo + 8 em tag; teste 16/16 e verify --quick verdes. | Resgate (14/12): o wip ece926a juntou teste e código; conteúdo desfeito em 27603aa e refeito com o vermelho 8ce4dbf antes do verde 700f57e; AI_LOG conta a F14-T07 como sétimo wip; 229 hashes = 221 no ramo + 8 em tag; teste 16/16 e verify --quick verdes. | Conflito de merge 2 (14/12): o wip 53f8d82 juntou de novo teste e código e o AI_LOG tinha conflito; desfeito em ebeb203, vermelho 092c1c6 (4 falham, 12 passam), código no commit seguinte; entraram a linha da RULE-rebase-restores-stale-ailog e o # (Mac) da base; AI_LOG 249 linhas, 94 na tabela; 230 hashes = 222 no ramo + 8 em tag; testes de scripts 100/100 e verify --quick verdes. | Conflito de merge 3 (14/12): o wip 5679e36 juntou de novo teste e código e o AI_LOG tinha conflito (linha da F13-T12c da base); desfeito em f4cd870, vermelho b48298a (4 falham, 12 passam), código 7ea6787; F13-T12c em linha curta com seção no anexo; AI_LOG 249 linhas; 233 hashes = 225 no ramo + 8 em tag; testes de scripts 104/104 e verify --quick verdes.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais. Só o que de fato aconteceu; não inventar erro, pedido ou recusa; não reescrever histórico nem mexer em tags.",
         "Teste primeiro (commit vermelho antes): um teste lê o AI_LOG.md e falha se alguma célula da tabela do devloop passar de 300 caracteres, e se algum link para docs/ai-log-details.md apontar para uma âncora que não existe lá.",
@@ -2763,7 +2763,8 @@
         "Tirar a coluna 'Recusado' quando ela só disser 'Nada'; as recusas reais ficam na seção de recusas.",
         "Todo hash que sair do AI_LOG para o anexo continua ancestral de HEAD ou alvo de tag evidence/*.",
         "Done when: lint, typecheck, prettier e testes verdes; o AI_LOG fica abaixo de 250 linhas."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F13-T12a",
