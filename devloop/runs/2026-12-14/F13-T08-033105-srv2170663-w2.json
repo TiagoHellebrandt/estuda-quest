@@ -1,0 +1,100 @@
+{
+  "feature": "app",
+  "story": "F13-T08",
+  "outcome": "conflict-limit",
+  "why": "merge conflict",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "201e147",
+  "at": "2026-12-14T03:31:05Z",
+  "wallSeconds": 253,
+  "agent": {
+    "turns": 14,
+    "costUsd": 0.6788985999999999,
+    "durationMs": 101307,
+    "inputTokens": 26,
+    "outputTokens": 4332,
+    "cacheReadTokens": 765293,
+    "cacheWriteTokens": 54887,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: visual fidelity to the prototype across two states, pixel art, and no acceptance criteria`)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 986,
+        "cpuSec": 11.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5536,
+        "cpuSec": 133.0,
+        "seconds": 106,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 643,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 575,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 5308,
+        "cpuSec": 95.0,
+        "seconds": 36,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 45,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 1880,
+        "cpuSec": 4.0,
+        "seconds": 66,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5536,
+    "cpuSec": 250.0,
+    "sampleSeconds": 233,
+    "pressureAtStart": {
+      "memAvailMb": 8687,
+      "swapUsedMb": 0,
+      "load1": 1.63,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 5.39,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4183,
+      "swapUsedMb": 0,
+      "load1": 4.71,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 41.63
+    }
+  }
+}

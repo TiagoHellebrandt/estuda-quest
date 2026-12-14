@@ -1617,3 +1617,34 @@ REVIEW: FAIL
 - Commits: `275e3dd` (vermelho), `c58c93d` (código).
 - Gates: `verify --quick` GREEN. `npm run screens -- profile profile-streak streak-lost` ok.
 - Aprendizados: no web (RN-web), `position: 'absolute'` com `alignSelf: 'center'` e sem left/right ignora top/bottom e fica com altura 0: use uma camada `absoluteFill` com `alignItems: 'center'` e o filho de largura fixa. O `expo start` com `CI=1` não observa arquivos: para depurar no navegador depois de editar, reinicie o servidor. Não use `pkill -f "expo start..."` no mesmo comando do shell: o padrão casa com o próprio shell e o derruba.
+
+## 2026-12-14T03:31:05Z - F13-T08 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, merge conflict, green work kept on devloop/app/F13-T08)
+```
+conflict: merge conflict 3 times
+O F13-T08 passa na revisão. Não encontrei nenhum problema que bloqueie a entrega; há só observações menores, listadas abaixo.
+
+**Comparação lado a lado do `ranking` (`RankingNovo`):** a estrutura bate com o protótipo. Batem a ordem, os textos, o botão azul com sombra dura e sem contorno, o rótulo "QUEM ESTÁ NO TOPO AGORA", as linhas com divisória e o cabeçalho com a busca. Mudam só os dados da tela. O personagem do convite é o do aluno logado (vem do `GET /me`), e os três do topo têm outros nomes, pontos e personagens. Isso é esperado, porque a tela mostra dados reais.
+
+**Estado com pontos (`ranking-points`, comparado com `Ranking.png`):** este estado não estava na lista do visual check. As diferenças estão anotadas no AI_LOG e têm motivo:
+- Faltam "41 acertos", os selos de empate e "subiu 4". O schema `RankingItem` da API realmente não traz esses campos.
+- O círculo colorido virou o personagem de cada aluno, como no `RankingNovo`.
+- O aviso de desempate ficou com 48 dp de altura por causa da regra de toque (44 no protótipo).
+
+**Código:**
+- O convite usa o personagem do `GET /me`, e "Abrir o primeiro baú" leva ao Mapa. A rota `Map` existe na navegação.
+- No estado com pontos, os três primeiros vão para o pódio na ordem 2º, 1º, 3º, e a lista continua a partir do 4º lugar com o `useInfiniteQuery`, sem mudar a regra de juntar páginas.
+- A minha linha fica fixa embaixo e aparece em lima também dentro da lista.
+- Os textos estão em `pt-BR.ts` e cada valor novo veio como token, com a origem indicada.
+- Os testes do RNTL conferem o convite, a ida ao Mapa, os três do topo, o vazio, a folha do desempate, o pódio com a lista a partir do 4º e a minha linha fixa. As variantes novas de `Avatar` e `Button` também têm teste.
+
+**Observações menores:**
+1. **Histórico do teste primeiro:** o teste vermelho citado no AI_LOG (`35a1609`) não está no histórico desta branch. O commit `b76cbda` ("wip: F13-T08 - previous work") juntou teste e código num commit só. É o jeito padrão do devloop de recomeçar uma história (outras sete histórias têm o mesmo commit), mas o histórico publicado perde a prova de que o teste veio antes.
+2. **Minha linha dentro da lista:** nenhum teste confere que ela fica em lima e diz "Você" quando aparece dentro da lista (`mine={item.userId === meId}` em `RankingList.tsx`).
+3. **Valores soltos:** `RankingHeader.tsx` tem o ícone de busca com tamanho 22 e traço 2.1 escritos direto no código, e `TopOfWeek.tsx` tem a opacidade 0,75. O resto da tela usa tokens; esses três poderiam virar tokens também.
+4. **Botão "Entendi" da folha de desempate:** usa a variante `secondary`. Vale conferir com `Ranking.dc.html` se o protótipo usa o mesmo botão.
+
+{"blocking": [], "nits": [{"file": "src/features/ranking/components/RankingList.tsx", "line": 36, "rule": "Teste primeiro / cobertura", "fix": "Testar que a minha linha dentro da lista aparece lima e diz 'Você'."}, {"file": "devloop/queue.json", "line": 2017, "rule": "Teste primeiro: commit do teste antes, histórico sem squash", "fix": "O wip b76cbda junta teste e código; o vermelho 35a1609 ficou fora do histórico. Preservar o commit vermelho ao recomeçar uma história."}, {"file": "src/features/ranking/components/RankingHeader.tsx", "line": 48, "rule": "Medidas pelos tokens", "fix": "Ícone de busca com size 22 e strokeWidth 2.1 soltos; usar token (como no GameHeader)."}, {"file": "src/features/ranking/components/TopOfWeek.tsx", "line": 69, "rule": "Medidas pelos tokens", "fix": "opacity 0.75 solta; virar token com a origem no protótipo."}, {"file": "src/features/ranking/components/TieSheet.tsx", "line": 36, "rule": "Fidelidade ao protótipo", "fix": "Conferir com Ranking.dc.html se 'Entendi' usa a variante secondary."}]}
+REVIEW: PASS
+QA: SKIPPED (QA disabled)
+```
+- Next attempt: continues from the green work; it resolves the conflict on the new base.
