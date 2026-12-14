@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F13-T12b",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w3",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "c30f02e",
+  "at": "2026-12-14T11:28:32Z",
+  "wallSeconds": 206,
+  "agent": {
+    "turns": 109,
+    "costUsd": 6.7670150000000024,
+    "durationMs": 926884,
+    "inputTokens": 202,
+    "outputTokens": 73031,
+    "cacheReadTokens": 17007575,
+    "cacheWriteTokens": 238009,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 12
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 3
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 57,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 5
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: three screens must match the prototype pixel-for-pixel (visual gate), it spans social and ui-kit, and its sibling part T12a already needed a reapply.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1019,
+        "cpuSec": 12.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2553,
+        "cpuSec": 249.0,
+        "seconds": 928,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 75,
+        "cpuSec": 0.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 648,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 2368,
+        "cpuSec": 66.0,
+        "seconds": 61,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 95,
+        "cpuSec": 0.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 1873,
+        "cpuSec": 3.0,
+        "seconds": 71,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2553,
+    "cpuSec": 334.0,
+    "sampleSeconds": 1106,
+    "pressureAtStart": {
+      "memAvailMb": 9382,
+      "swapUsedMb": 0,
+      "load1": 2.95,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 21.0,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6947,
+      "swapUsedMb": 0,
+      "load1": 5.47,
+      "psiMemSome10": 0.14,
+      "psiCpuSome10": 42.76
+    }
+  }
+}

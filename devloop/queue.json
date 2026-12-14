@@ -2867,7 +2867,9 @@
           "prototype": "docs/prototype/screens/PesquisarVazio.png"
         }
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T11:28:31Z"
     },
     {
       "id": "F13-T12c",
