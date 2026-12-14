@@ -2787,7 +2787,7 @@
         "scripts/ailog-hashes.mjs",
         "scripts/ailog-hashes.test.ts"
       ],
-      "priority": 3,
+      "priority": 1,
       "notes": "Revisão isolada do AI_LOG (14/12, nota 6): 60 dos 228 hashes citados não estão no ramo (7 estão nas tags evidence/*); 50 deles têm no ramo um commit com o mesmo assunto, mas o script só casava assunto e data de autor. Texto em 3ª pessoa, sem resumo no topo, 461 linhas. Houve um 6º wip: F09-T01 (6311b1f), com o vermelho original af86e16 fora do ramo. O README (linhas 132-135) não cita os wip nem as tags.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais. Só o que de fato aconteceu; não reescrever histórico nem mexer em tags.",
@@ -2799,6 +2799,35 @@
         "Juntar as linhas duplicadas de F11-T03 e QC-03 na tabela do devloop.",
         "README: onde fala dos casos desfeitos com revert, dizer que em seis tarefas teste e código ficaram num commit wip e que os vermelhos originais estão nas tags evidence/* (ver AI_LOG).",
         "Done when: lint, typecheck, prettier e testes verdes; todo hash citado no AI_LOG é ancestral de HEAD ou alvo de tag evidence/*."
+      ]
+    },
+    {
+      "id": "F14-T07",
+      "title": "AI_LOG: tabela do devloop enxuta, com o detalhe num anexo",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F12-T02"
+      ],
+      "dependsOn": [
+        "F14-T06"
+      ],
+      "areas": [
+        "ai-log"
+      ],
+      "touches": [
+        "AI_LOG.md",
+        "docs/ai-log-details.md",
+        "scripts/ailog-hashes.test.ts"
+      ],
+      "priority": 2,
+      "notes": "Revisão isolada do AI_LOG (14/12): a tabela do devloop tem ~70 linhas com parágrafos inteiros por célula (até 3.600 caracteres); o avaliador pula.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais. Só o que de fato aconteceu; não inventar erro, pedido ou recusa; não reescrever histórico nem mexer em tags.",
+        "Teste primeiro (commit vermelho antes): um teste lê o AI_LOG.md e falha se alguma célula da tabela do devloop passar de 300 caracteres, e se algum link para docs/ai-log-details.md apontar para uma âncora que não existe lá.",
+        "Mover o texto longo de cada linha, sem mudar nenhum fato nem hash, para docs/ai-log-details.md, numa seção por tarefa com âncora; no AI_LOG fica uma ou duas frases por célula (tarefa, vermelho → verde, o erro da IA mais importante) e o link para o detalhe.",
+        "Tirar a coluna 'Recusado' quando ela só disser 'Nada'; as recusas reais ficam na seção de recusas.",
+        "Todo hash que sair do AI_LOG para o anexo continua ancestral de HEAD ou alvo de tag evidence/*.",
+        "Done when: lint, typecheck, prettier e testes verdes; o AI_LOG fica abaixo de 250 linhas."
       ]
     }
   ]

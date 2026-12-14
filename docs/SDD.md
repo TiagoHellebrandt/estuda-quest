@@ -304,6 +304,7 @@ rodar o app. Nada muda nas regras nem nas telas.
 | F14-T04 Galeria protótipo × app no README | Toda imagem da galeria existe | P1 |
 | F14-T05 AI_LOG com os hashes do ramo de entrega e o registro das 5 tarefas com teste e código num commit `wip:` | O par de cada hash sai pela mensagem e pela data | P0 |
 | F14-T06 AI_LOG legível e verdadeiro: hashes pelo assunto, resumo no topo, 1ª pessoa e o 6º commit `wip:` | Hash com assunto único no ramo é trocado mesmo com outra data | P0 |
+| F14-T07 AI_LOG: tabela do devloop enxuta, com o detalhe em `docs/ai-log-details.md` | Nenhuma célula da tabela passa de 300 caracteres | P1 |
 
 ### F12 Entrega
 
