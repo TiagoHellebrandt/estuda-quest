@@ -92,3 +92,4 @@
 - [092 QC-RED-1 — FAILED: red (work discarded)](092-QC-RED-1.md)
 - [093 QC-RED-1 — PASSED](093-QC-RED-1.md)
 - [094 F13-T10b — FAILED: red (work kept on devloop/app/F13-T10b for a fix-forward)](094-F13-T10b.md)
+- [095 QC-05 — PASSED](095-QC-05.md)
