@@ -2153,3 +2153,10 @@ agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## F14-T03 (2026-12-14)
+
+- Feito: `.github/workflows/ci.yml` roda `npm test -- --ci --coverage`; `jest.config.js` ganhou `collectCoverageFrom` (src sem testes) e `coverageThreshold` de 95% nas quatro métricas para `./src/domain/`. Teste em `__tests__/ci.test.ts` (94bfcdc vermelho → 4b2f648 verde).
+- Medido antes: src/domain com 99,66% instruções, 98,38% ramos, 100% funções e linhas.
+- `src/app/map.test.tsx` › "tocar no baú liberado…" ganhou timeout de 15 s: com `--coverage` sob carga passou dos 5 s padrão (anda e abre o baú em tempo real).
+- Gates: verify --quick verde (typecheck, lint, unit, format); `npx jest --ci --coverage` 114 suites, 844 testes verdes, limite cumprido.
+- Aprendizado: o gate unit roda sem `--coverage`, então o limite só vale no CI e em `npx jest --coverage`. Domínio novo sem teste pode derrubar o CI no limite de 95%. Teste que espera animação em tempo real precisa de timeout próprio; com cobertura a margem cai.
