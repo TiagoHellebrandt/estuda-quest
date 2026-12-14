@@ -1960,3 +1960,10 @@ Pattern:  - 0 matches
 PASS  format            3s  npx prettier --check .  (queued 0s)
 ```
 - For a human: per-story runs skip these gates unless their paths change.
+
+## 2026-12-14 - F13-T08 - FIX-FORWARD do histórico (srv2170663/w2), claimed
+- O que barrou: só o histórico. Testes e código estavam num commit `wip` só, e o vermelho citado no AI_LOG (`35a1609`) não era ancestral do HEAD. A tela já estava aprovada no lado a lado.
+- O que fiz: voltei a branch à base `5c09b55` e refiz em dois commits com o conteúdo do wip `0dda9b5`: `e589b53` só com os testes (RankingScreen, Avatar, Button, tokens, a11y), conferido vermelho (10 falhas: falta a tela, o `round`/`outlined` do Avatar, o `primaryShadow` e os tokens); `f05105f` com o código, tokens, receitas, prints e o `maxWorkers`. AI_LOG com os hashes reais (`46d49cd`) e sem a linha duplicada da F13-T02 que o wip trazia.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format).
+- Avisos da revisão não tratados (não bloqueiam): pódio com o nome do aluno em vez de "Você"; teste do aluno no pódio e da lista com até 3; `maxWorkers` e o limite de 15 s do a11y fora dos touches.
+- Aprendizado: quando o loop junta tudo num `wip`, separar por arquivo (`git checkout <wip> -- <testes>`, commit vermelho, conferir a falha, depois `git checkout <wip> -- <resto>`) dá o teste antes do código sem resolver conflito de cherry-pick.
