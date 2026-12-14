@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F14-T02",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "097f881",
+  "at": "2026-12-14T10:13:36Z",
+  "wallSeconds": 75,
+  "agent": {
+    "turns": 25,
+    "costUsd": 0.8322674000000001,
+    "durationMs": 302527,
+    "inputTokens": 32,
+    "outputTokens": 14358,
+    "cacheReadTokens": 1706794,
+    "cacheWriteTokens": 129486,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 46,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: a one-line correction in ADR.md:56 (docs only, no app code, no new behavior to test).)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 902,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5004,
+        "cpuSec": 292.0,
+        "seconds": 307,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 712,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 711,
+        "cpuSec": 6.0,
+        "seconds": 6,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 4305,
+        "cpuSec": 98.0,
+        "seconds": 46,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 410,
+        "cpuSec": 2.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 200,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5004,
+    "cpuSec": 412.0,
+    "sampleSeconds": 404,
+    "pressureAtStart": {
+      "memAvailMb": 10083,
+      "swapUsedMb": 0,
+      "load1": 1.19,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 9.2,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5906,
+      "swapUsedMb": 0,
+      "load1": 4.8,
+      "psiMemSome10": 0.14,
+      "psiCpuSome10": 40.66
+    }
+  }
+}

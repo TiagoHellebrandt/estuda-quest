@@ -2603,7 +2603,9 @@
         "Continua com no máximo uma página, com o motivo do Expo.",
         "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
         "Done when: lint, typecheck, prettier e testes verdes."
-      ]
+      ],
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:13:36Z"
     },
     {
       "id": "F14-T03",
