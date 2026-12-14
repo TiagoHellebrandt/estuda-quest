@@ -18,7 +18,7 @@ export const STEP_KINDS = ['login', 'tap', 'fill', 'wait', 'gone', 'pause', 'xp'
 const login = { login: true };
 
 /** Do login ao Mapa: o primeiro login abre o Criar avatar, que é salvo como veio. */
-const toMap = [login, { tap: 'Salvar personagem' }, { wait: 'Baú 1' }];
+const toMap = [login, { tap: 'Começar a trilha' }, { wait: 'Baú 1' }];
 
 /** Do Mapa ao baú 1, com o personagem já parado na frente dele (Carta, F13-T04b). */
 const toChest = [...toMap, { tap: 'Baú 1' }, { wait: 'Abrir o baú' }, { pause: 2500 }];
@@ -51,7 +51,7 @@ export const RECIPES = {
   },
   avatar: {
     prototype: 'Avatar',
-    steps: [login, { wait: 'Salvar personagem' }],
+    steps: [login, { wait: 'Começar a trilha' }, { pause: 800 }],
   },
   map: {
     prototype: 'Trilha',

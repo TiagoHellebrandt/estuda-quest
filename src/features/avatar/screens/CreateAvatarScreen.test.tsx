@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { tokens } from '@/theme/tokens';
+
 import type { AvatarDraft, OutfitItem } from '../logic/editor';
 import { CreateAvatarScreen } from './CreateAvatarScreen';
 
@@ -30,7 +32,7 @@ type Options = {
   random?: () => number;
 };
 
-// Como no protótipo: nível 4 com 460 XP (faltam 40 para o 5), bolsa e óculos liberados.
+// Como no protótipo: nível 4 faltando 40 XP para o 5 (1400 pelo domínio), bolsa e óculos liberados.
 function setup({
   onSave = jest.fn().mockResolvedValue(undefined),
   onDone = jest.fn(),
@@ -45,7 +47,7 @@ function setup({
         catalog={CATALOG}
         unlockedItemIds={['outfit-1', 'outfit-2', 'outfit-3']}
         level={4}
-        xp={460}
+        xp={1360}
         onSave={onSave}
         onDone={onDone}
         random={random}
@@ -63,7 +65,14 @@ describe('CreateAvatarScreen (Avatar.dc.html)', () => {
     expect(screen.getByRole('button', { name: 'Fechar' })).toBeOnTheScreen();
     expect(screen.getByRole('button', { name: 'Sortear visual' })).toBeOnTheScreen();
     expect(screen.getByTestId('avatar-sky')).toBeOnTheScreen();
-    expect(screen.getByTestId('avatar-grass', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByTestId('avatar-sky')).toHaveStyle({
+      backgroundColor: tokens.avatarEditor.sky,
+    });
+    // a grama do Criar avatar é mais escura que a das Boas-vindas (#5cc16b com a linha #2f9e44)
+    expect(screen.getByTestId('avatar-grass', { includeHiddenElements: true })).toHaveStyle({
+      backgroundColor: tokens.avatarEditor.grass,
+      borderTopColor: tokens.avatarEditor.grassEdge,
+    });
   });
 
   it('o personagem grande (144 × 198), o pequeno andando ao lado e o selo VISUAL BÁSICO', async () => {

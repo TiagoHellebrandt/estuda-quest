@@ -17,9 +17,10 @@ export type IconButtonProps = {
   onPress: () => void;
   /**
    * 'sky': o quadrado branco a 85% sobre o céu do Entrar (Voltar); 'field': o olho dentro do campo
-   * de senha. Os dois têm 44 no protótipo e chegam a 48 dp pela folga.
+   * de senha; 'surface': o quadrado branco sólido sobre o céu do Criar avatar (Fechar, Sortear
+   * visual). Os três têm 44 no protótipo e chegam a 48 dp pela folga.
    */
-  variant?: 'plain' | 'filled' | 'sky' | 'field';
+  variant?: 'plain' | 'filled' | 'sky' | 'field' | 'surface';
   color?: ColorToken;
   disabled?: boolean;
 };
@@ -41,7 +42,7 @@ export function IconButton({
   const theme = useTheme();
   const colorToken = color ?? (variant === 'filled' ? 'onPrimary' : 'text');
   const iconColor = theme.color[colorToken];
-  const small = variant === 'sky' || variant === 'field';
+  const small = variant === 'sky' || variant === 'field' || variant === 'surface';
   return (
     <Pressable
       accessibilityRole="button"
@@ -56,6 +57,7 @@ export function IconButton({
         variant === 'filled' && styles.filled,
         small && styles.small,
         variant === 'sky' && styles.sky,
+        variant === 'surface' && styles.surface,
         pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
@@ -85,6 +87,7 @@ const useStyles = makeStyles((t) => ({
     height: t.size.headerButton,
   },
   sky: { backgroundColor: t.welcome.onSky, borderRadius: t.radius.button },
+  surface: { backgroundColor: t.color.surface, borderRadius: t.radius.button },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 }));

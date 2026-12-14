@@ -1,48 +1,42 @@
-import { Pressable, View } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { makeStyles } from '../../../theme/makeStyles';
+import { useTheme } from '../../../theme/useTheme';
 
 type Props = {
   color: string;
   selected: boolean;
   accessibilityLabel: string;
   onPress: () => void;
-  shape?: 'circle' | 'square';
 };
 
-// Bolinha de cor (pele, cabelo) ou quadradinho de penteado, com 48 dp e estado selecionado.
-export function OptionSwatch({
-  color,
-  selected,
-  accessibilityLabel,
-  onPress,
-  shape = 'circle',
-}: Props) {
+/**
+ * Bolinha de cor de Avatar.dc.html (pele, cor do cabelo, cor da roupa): 48 dp, borda branca e o
+ * anel marinho na escolhida. É um radio: o leitor de tela diz o nome da cor e se está marcada.
+ */
+export function OptionSwatch({ color, selected, accessibilityLabel, onPress }: Props) {
   const styles = useStyles();
+  const { avatarEditor, size } = useTheme();
+  const ring = selected
+    ? `0px 0px 0px ${size.avatarSwatchBorder}px ${avatarEditor.ring}`
+    : `0px 0px 0px ${size.avatarRingIdle}px ${avatarEditor.ringIdle}`;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole="radio"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected }}
+      accessibilityState={{ checked: selected }}
       onPress={onPress}
-      style={[styles.target, selected && styles.selected]}
-    >
-      <View style={[styles.dot, shape === 'square' && styles.square, { backgroundColor: color }]} />
-    </Pressable>
+      style={[styles.swatch, { backgroundColor: color, boxShadow: ring }]}
+    />
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  target: {
+  swatch: {
     width: t.touchTarget,
     height: t.touchTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
     borderRadius: t.radius.pill,
-    borderWidth: t.size.gameBorder,
-    borderColor: 'transparent',
+    borderWidth: t.size.avatarSwatchBorder,
+    borderColor: t.avatarEditor.swatchBorder,
   },
-  selected: { borderColor: t.color.link },
-  dot: { width: t.space[32], height: t.space[32], borderRadius: t.radius.pill },
-  square: { borderRadius: t.radius.chip },
 }));

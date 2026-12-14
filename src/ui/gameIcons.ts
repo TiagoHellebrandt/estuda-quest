@@ -27,6 +27,11 @@ export const GAME_ICONS = {
   star: ['M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z'],
   check: ['M5 12l5 5L20 7'],
   cross: ['M6 6l12 12M18 6L6 18'],
+  // o dado do Sortear visual (Avatar.dc.html): os pontos são traços de 0,01 com ponta redonda
+  dice: [
+    'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z',
+    'M9 9h.01M15 9h.01M9 15h.01M15 15h.01',
+  ],
   // a lâmpada do botão da dica e o relógio do aviso de saída (PerguntaErrou, PerguntaSaiuDoApp)
   hint: [
     'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z',

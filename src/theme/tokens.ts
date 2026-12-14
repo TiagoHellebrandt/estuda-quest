@@ -395,6 +395,27 @@ const welcome = {
   friend2Skin: palette['avatar.peleClara'],
 } as const;
 
+// Criar avatar (Avatar.dc.html): grama, seletores e o aviso da roupa bloqueada.
+const avatarEditor = {
+  sky: palette['suave.azul'],
+  grass: palette['mapa.arvoreClara'],
+  grassEdge: palette['mapa.arvore'],
+  label: palette['app.ardosia'], // 6,03 sobre branco
+  // anel da bolinha: marinho na escolhida; o cinza do protótipo (#d6dadd, 1,4) vira a borda
+  // acessível (3,69) para o contorno da bolinha clara chegar a 3:1
+  ring: palette['marca.marinho'],
+  ringIdle: palette['acessivel.borda'],
+  swatchBorder: palette['neutro.branco'],
+  chip: palette['app.fundo'],
+  onChip: palette['marca.marinho'],
+  chipOn: palette['marca.marinho'],
+  onChipOn: palette['neutro.branco'], // 15,07
+  chipLocked: palette['neutro.cinza100'],
+  onChipLocked: palette['app.ardosia'], // 5,48 sobre o cinza
+  lockMessage: palette['suave.roxo'],
+  footerBorder: palette['app.borda'], // só decorativo
+} as const;
+
 export type FontWeight = 400 | 600 | 700 | 900;
 
 // No Android, fonte própria não ganha peso nem itálico sintético: cada combinação é uma família.
@@ -536,6 +557,7 @@ export const tokens = {
   pixel,
   lostScene,
   welcome,
+  avatarEditor,
   typography,
   space: { 4: 4, 8: 8, 12: 12, 16: 16, 20: 20, 24: 24, 32: 32 },
   radius: {
@@ -774,6 +796,30 @@ export const tokens = {
     tieStep: 28,
     podiumOverlap: 56,
     awayIconTop: 1,
+    avatarSky: 330,
+    avatarGrass: 52,
+    avatarGrassEdge: 5,
+    avatarSheetTop: 312,
+    avatarCharacter: 144,
+    avatarWalker: 48,
+    avatarWalkerRight: 22,
+    avatarFloor: 44,
+    avatarCloud1X: 24,
+    avatarCloud1Y: 62,
+    avatarCloud1Pixel: 4,
+    avatarCloud2Right: 30,
+    avatarCloud2Y: 110,
+    avatarCloud2Pixel: 3,
+    avatarCloud2Width: 36,
+    avatarBadgeBottom: 14,
+    avatarBadgePaddingH: 10,
+    avatarSwatchGap: 10,
+    avatarSwatchBorder: 3,
+    avatarRingIdle: 1,
+    avatarChipPadding: 14,
+    avatarChipBorder: 2,
+    avatarFooter: 84,
+    avatarLockPaddingV: 10,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

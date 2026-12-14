@@ -16,6 +16,9 @@ export type SkySceneProps = {
   grass: number;
   grassEdge: number;
   clouds: readonly SkyCloud[];
+  /** A grama e a linha de cima, quando não são as das Boas-vindas (Criar avatar). */
+  grassColor?: string;
+  grassEdgeColor?: string;
   /** Prefixo dos testID: `<id>-sky`, `<id>-grass` e `<id>-cloud`. */
   testID?: string;
   /** O que fica sobre o céu e é só desenho (o personagem, os dias). */
@@ -33,6 +36,8 @@ export function SkyScene({
   grass,
   grassEdge,
   clouds,
+  grassColor,
+  grassEdgeColor,
   testID,
   children,
 }: SkySceneProps) {
@@ -50,7 +55,12 @@ export function SkyScene({
       >
         <View
           testID={testID && `${testID}-grass`}
-          style={[styles.grass, { height: grass + grassEdge, borderTopWidth: grassEdge }]}
+          style={[
+            styles.grass,
+            { height: grass + grassEdge, borderTopWidth: grassEdge },
+            grassColor ? { backgroundColor: grassColor } : null,
+            grassEdgeColor ? { borderTopColor: grassEdgeColor } : null,
+          ]}
         />
         {clouds.map((cloud) => (
           <View

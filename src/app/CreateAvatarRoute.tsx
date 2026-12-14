@@ -45,6 +45,8 @@ export function CreateAvatarRoute() {
       initial={user.avatar}
       catalog={AVATAR_CATALOG}
       unlockedItemIds={progress.unlockedItemIds}
+      level={progress.level}
+      xp={progress.xp}
       onSave={async (avatar) => {
         const saved = await putAvatar(http, {
           ...avatar,
