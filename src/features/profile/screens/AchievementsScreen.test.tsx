@@ -67,7 +67,9 @@ describe('Aba Conquistas do aluno novo, como em ConquistasNovo.dc.html (S11)', (
     await open();
     expect(await screen.findByRole('header', { name: 'Conquistas' })).toBeOnTheScreen();
     expect(
-      screen.getByText('Todas bloqueadas por enquanto. O primeiro baú já conta para as três.'),
+      await screen.findByText(
+        'Todas bloqueadas por enquanto. O primeiro baú já conta para as três.',
+      ),
     ).toBeOnTheScreen();
     expect(screen.getByLabelText('0 de 3 conquistas liberadas')).toBeOnTheScreen();
     expect(screen.getByText('0')).toBeOnTheScreen();
@@ -93,7 +95,7 @@ describe('Aba Conquistas do aluno novo, como em ConquistasNovo.dc.html (S11)', (
       ['QUESTIONS_100', '100 questões', 'Responda 100 questões no total.', '0 de 100'],
     ];
     for (const [code, name, goal, count] of rows) {
-      const card = screen.getByLabelText(`Conquista bloqueada: ${name}. ${goal} ${count}.`);
+      const card = await screen.findByLabelText(`Conquista bloqueada: ${name}. ${goal} ${count}.`);
       expect(within(card).getByText(name)).toBeOnTheScreen();
       expect(within(card).getByText(goal)).toBeOnTheScreen();
       expect(within(card).getByText(count)).toBeOnTheScreen();

@@ -115,6 +115,8 @@ describe('tokens', () => {
       rowDivider: 'semantico.borda.linha',
       levelBadge: 'semantico.quest.seloNivel',
       resultAccent: 'semantico.quest.resultado',
+      questionsBadge: 'semantico.quest.seloQuestoes',
+      achievementLockedIcon: 'semantico.icone.conquistaBloqueada',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -254,6 +256,13 @@ describe('tokens', () => {
       streakTile: 'medida.streakIcone',
       achievementTile: 'medida.conquistaIcone',
       achievementBar: 'medida.barraConquista',
+      achievementBadge: 'medida.conquistaSelo',
+      achievementBadgeIcon: 'medida.conquistaSeloIcone',
+      achievementLock: 'medida.conquistaCadeado',
+      achievementLockIcon: 'medida.conquistaCadeadoIcone',
+      achievementChevron: 'medida.conquistaSeta',
+      achievementSheetBadge: 'medida.conquistaDetalhe',
+      achievementSheetIcon: 'medida.conquistaDetalheIcone',
       outfitArt: 'medida.roupaArte',
       outfitBorder: 'medida.bordaRoupa',
       dropPixel: 'medida.pixelGota',
@@ -455,6 +464,9 @@ describe('tokens', () => {
       resultTotal: 'linhaTotal',
       achievementName: 'conquistaNome',
       resultButton: 'botaoResultado',
+      achievementCount: 'conquistaContagem',
+      achievementTotal: 'conquistaTotal',
+      achievementGoal: 'conquistaMeta',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

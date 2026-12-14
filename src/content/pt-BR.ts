@@ -245,6 +245,41 @@ export const texts = {
     },
     unlockedA11y: (name: string) => `Conquista liberada: ${name}`,
     lockedA11y: (name: string) => `Conquista bloqueada: ${name}`,
+    // Aba Conquistas (Conquistas.dc.html e ConquistasNovo.dc.html)
+    total: (total: number) => `/${total}`,
+    countA11y: (n: number, total: number) => `${n} de ${total} conquistas liberadas`,
+    noneYet: 'Todas bloqueadas por enquanto. O primeiro baú já conta para as três.',
+    someYet: 'Cada conquista vale uma vez só e vira um selo no seu perfil. Roupas vêm dos níveis.',
+    goals: {
+      FIRST_PERFECT_BLOCK: 'Acerte as 5 questões de um baú.',
+      STREAK_7: 'Responda pelo menos um baú por 7 dias seguidos. Domingo não quebra.',
+      QUESTIONS_100: 'Responda 100 questões no total.',
+    },
+    rewards: {
+      FIRST_PERFECT_BLOCK: 'Selo dourado no perfil',
+      STREAK_7: 'Selo de fogo no perfil',
+      QUESTIONS_100: 'Selo de livro no perfil',
+    },
+    // o ponto de partida de cada meta; a do bloco perfeito são as 5 questões de um baú
+    zeroOf: {
+      FIRST_PERFECT_BLOCK: '0 de 5',
+      STREAK_7: '0 de 7 dias',
+      QUESTIONS_100: '0 de 100',
+    },
+    unlockedOn: (day: string, month: string) => `Desbloqueada em ${day}/${month}`,
+    progress: (code: AchievementCode, current: number, target: number, left: number) =>
+      code === 'STREAK_7'
+        ? `${current} de ${target} dias. ${left === 1 ? 'Falta 1' : `Faltam ${left}`}.`
+        : `${current} de ${target}`,
+    cardA11y: (state: string, detail: string) => `${state}. ${detail}`,
+    lockedCardA11y: (state: string, goal: string, count: string | null) =>
+      count ? `${state}. ${goal} ${count}.` : `${state}. ${goal}`,
+    sheetUnlocked: (day: string, month: string) =>
+      `Desbloqueada em ${day}/${month}. Ela não se repete.`,
+    sheetProgress: (current: number, target: number) => `Progresso: ${current} de ${target}.`,
+    rewardLabel: 'Libera:',
+    sheetClose: 'Fechar',
+    sheetCloseA11y: 'Fechar os detalhes da conquista',
     celebrationTitle: 'Conquista desbloqueada!',
     badgeHint: 'O selo já está no seu perfil.',
     close: 'Fechar a conquista',

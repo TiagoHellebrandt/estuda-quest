@@ -59,6 +59,7 @@ export const palette = {
   'neutro.cinza300': '#D6DADD',
   'neutro.cinza700': '#3D4B57',
   'neutro.ponto': '#B8C2CC',
+  'neutro.cinzaConquista': '#8A96A3',
   'neutro.brancoCeu': '#FFFFFF',
   'acessivel.azul': '#005C99',
   'acessivel.verde': '#00800F',
@@ -199,6 +200,10 @@ const color = {
   rowDivider: palette['app.fundo'], // só decorativa
   levelBadge: palette['suave.roxo'],
   resultAccent: palette['jogo.lima'],
+  // Aba Conquistas (Conquistas e ConquistasNovo)
+  questionsBadge: palette['jogo.menta'],
+  // só decorativo (2,7 sobre o fundo): o cadeado e o texto da meta levam o sentido
+  achievementLockedIcon: palette['neutro.cinzaConquista'],
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -490,6 +495,9 @@ const typography = {
   resultTotal: textStyle(15, 900, 1.21),
   achievementName: textStyle(17, 700, 1.21),
   resultButton: textStyle(17, 900, 1.21),
+  achievementCount: textStyle(44, 900, 1, true),
+  achievementTotal: textStyle(22, 900, 1, true),
+  achievementGoal: textStyle(13, 400, 1.4),
 } as const;
 
 export const tokens = {
@@ -715,6 +723,13 @@ export const tokens = {
     resultButton: 54,
     achievementCardV: 12,
     achievementCardH: 14,
+    achievementBadge: 64,
+    achievementBadgeIcon: 30,
+    achievementLock: 26,
+    achievementLockIcon: 14,
+    achievementChevron: 20,
+    achievementSheetBadge: 96,
+    achievementSheetIcon: 44,
     stampTilt: -6, // graus
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android

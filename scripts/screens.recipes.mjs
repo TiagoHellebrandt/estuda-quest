@@ -158,6 +158,37 @@ export const RECIPES = {
     prototype: 'SubiuNivelMax',
     steps: [{ xp: 3500 }, ...toMap, { xp: 4400 }, { tap: 'Perfil' }, { wait: 'Vestir agora' }],
   },
+  // S11 do aluno novo: as três bloqueadas, 0/3 e o Abrir o primeiro baú (ConquistasNovo.dc.html)
+  achievements: {
+    prototype: 'ConquistasNovo',
+    steps: [...toMap, { tap: 'Conquistas' }, { wait: 'Abrir o primeiro baú' }],
+  },
+  // S11 com progresso, como em Conquistas.dc.html: o streak aceso (6 dias, 78 questões) e o baú 1
+  // perfeito, que libera o Primeiro bloco perfeito (as mesmas letras da receita result).
+  'achievements-some': {
+    prototype: 'Conquistas',
+    steps: [
+      { streak: 'lit' },
+      // XP zerado: o bloco não sobe de nível, e o Subiu de nível não cobre a aba
+      { xp: 0 },
+      ...toQuestion,
+      ...['C', 'D', 'B', 'B'].flatMap((letter) => [
+        { tap: `Alternativa ${letter}` },
+        confirm,
+        { tap: 'Pegar o próximo pergaminho' },
+        { wait: 'Alternativa A' },
+      ]),
+      { tap: 'Alternativa D' },
+      confirm,
+      { wait: 'Continuar jogando' },
+      { tap: 'Continuar jogando' },
+      { gone: 'Continuar jogando' },
+      { tap: 'Ver resultado do bloco' },
+      { tap: 'Voltar à trilha' },
+      { tap: 'Conquistas' },
+      { wait: 'Conquista liberada: Primeiro bloco perfeito' },
+    ],
+  },
   plan: {
     prototype: 'Plano',
     steps: [

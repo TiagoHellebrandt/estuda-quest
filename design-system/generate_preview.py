@@ -128,6 +128,7 @@ PARES_UI = [
     ("Lâmpada de dica que sobra", "semantico.texto.principal", "semantico.quest.pontos"),
     ("Contorno da barra de XP no azul do perfil", "semantico.texto.principal", "semantico.fundo.cabecalho"),
     ("Contorno da roupa escondida", "semantico.borda.controle", "cor.neutro.cinza50"),
+    ("Ícone no selo de 100 questões", "semantico.texto.principal", "semantico.quest.seloQuestoes"),
     ("Cadeado da conquista", "semantico.texto.secundario", "semantico.fundo.tela"),
     ("Contorno da alternativa no pergaminho", "semantico.borda.controle", "semantico.fundo.pergaminho"),
     ("Contorno do pergaminho sobre o chão", "semantico.borda.jogo", "semantico.fundo.campo"),

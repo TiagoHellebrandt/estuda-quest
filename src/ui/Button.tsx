@@ -154,10 +154,9 @@ const useStyles = makeStyles((t) => ({
   underline: { textDecorationLine: 'underline' },
   primary: { backgroundColor: t.color.primary },
   // "Abrir o primeiro baú" (PerfilNovo.dc.html): o azul com contorno e sombra dura do jogo
+  // "bp tap gm" do protótipo: o border:0 do .bp vem depois do .gm e vence; fica só a sombra dura
   primaryGame: {
     backgroundColor: t.color.primary,
-    borderColor: t.color.gameOutline,
-    borderWidth: t.size.gameBorder,
     boxShadow: t.shadow.game,
   },
   secondary: {
