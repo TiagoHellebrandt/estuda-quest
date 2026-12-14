@@ -2685,7 +2685,7 @@
         "package.json"
       ],
       "priority": 9,
-      "notes": "Conferência de 14/12: 65 dos 223 hashes citados no AI_LOG não estão no devloop/app/main, porque o merge refaz os commits da tarefa sobre a base nova (hash novo). E 5 tarefas entraram com teste e código num commit wip: (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05); os commits vermelhos originais estão nas tags evidence/<tarefa>-red publicadas no GitHub.",
+      "notes": "Conferência de 14/12: 65 dos 223 hashes citados no AI_LOG não estão no devloop/app/main, porque o merge refaz os commits da tarefa sobre a base nova (hash novo). E 5 tarefas entraram com teste e código num commit wip: (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05); os commits vermelhos originais estão nas tags evidence/<tarefa>-red publicadas no GitHub. Feito em 14/12: test c325fd9 (vermelho) antes do código; npm run ailog:hashes trocou 3 de 223; 54 sem par: c7df214, 587ee37, 8d16849, 263ee50, 1aa6327, 7390df1, d9a9e00, 514b387, 17e9c2f, e91b9a2, 6daf091, 849be14, af86e16, 19fd01d, fa06e82, 680d7b8, 3630a80, 110de11, d3ee264, 278e63a, d2c6110, 29e86d3, 9c6d835, 9a4182d, 2a4a134, 99e3e42, 865be5b, aa025c7, 27e6e4b, 31d4e2b, 2029d64, ade0466, 275e3dd, 9b78d00, a665fa2, fe2ffa2, 211c569, fa53cea, 8ed4011, 3130c36, 93f5d87, 87d89b8, f41cea7, 359dbd5, f314170, 2d561de, 58217f2, 7072100, 35a1609, ad51ed5, 3542764, c570f1c, 47e936d, 7a72c52. A frase do devloop 0.20.2 não foi conferida no Mac (0.20.1). verify --quick verde.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Teste primeiro (commit vermelho antes): scripts/ailog-hashes.test.ts testa a função pura que, dada a lista de commits citados e a dos commits do ramo, acha o par de cada hash fora do ramo pela mesma mensagem (assunto) e a mesma data de autor; hash sem par fica como está e é listado.",
@@ -2694,7 +2694,8 @@
         "Parágrafo novo no AI_LOG, em 'Erros do processo': as 5 tarefas (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05) entraram no ramo com teste e código num commit 'wip: <tarefa> - previous work', porque o harness juntava o trabalho anterior ao retomar uma tarefa; o commit vermelho original de cada uma está na tag evidence/<tarefa>-red (e -red-2 onde houve dois); o devloop 0.20.2 passou a refazer cada commit em vez de juntar. Só o que de fato aconteceu.",
         "Não reescrever histórico nem mexer em tags.",
         "Done when: lint, typecheck, prettier e testes verdes; o script roda sem erro e a conferência do item 3 passa."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F14-T00",
