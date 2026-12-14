@@ -22,7 +22,7 @@ O que está aberto fica na [fila](devloop/queue.json).
 - [Spec (SDD)](docs/SDD.md) e [dados e API simulada](docs/DATA-API.md)
 - [Decisões (ADR)](ADR.md)
 - [Registro do uso de IA](AI_LOG.md)
-- [Protótipos](#protótipos)
+- [Protótipos](#protótipos) e [Protótipo × app](#protótipo--app)
 - [Regras para a IA](CLAUDE.md)
 
 ## Requisito → onde está → teste
@@ -91,6 +91,68 @@ privado: não há endereço público. Abaixo, nove telas do fluxo principal, em 
 No resultado, o bloco perfeito com streak soma `(5 × 10 + 3 × 5) × 1,2 = 78`, a fórmula do [ADR](ADR.md) (decisão 2).
 O aviso de desempate do ranking é anterior à decisão final: vale a regra do [ADR](ADR.md) (decisão 3), quem chegou
 primeiro à pontuação.
+
+## Protótipo × app
+
+Cada imagem põe o protótipo à esquerda e o app à direita, na mesma tela. Os prints do app saem de `npm run screens`,
+com a conta de demonstração zerada. Por isso os nomes, os pontos e o personagem mudam. Abaixo de cada imagem está o que
+difere de propósito.
+
+### Mapa do dia
+
+![Mapa do dia: protótipo à esquerda, app à direita](docs/prototype/app/map-compare.png)
+
+De propósito: a trilha tem contorno marrom para dar contraste de 3 na grama, o toque no baú tem 48 dp e os selos usam
+a Inter, porque o app não carrega a Pixelify Sans.
+
+### Questão: errou
+
+![Questão depois de errar: protótipo à esquerda, app à direita](docs/prototype/app/wrong-compare.png)
+
+De propósito: CERTA e SUA RESPOSTA ganharam ícone, e o contorno das alternativas é mais escuro, para dar contraste. O
+protótipo tem a faixa sem internet e a folha de sair abertas por cima.
+
+### Dica da IA, depois de errar
+
+![Dica da IA: protótipo à esquerda, app à direita](docs/prototype/app/hint-compare.png)
+
+De propósito: Parar tem 48 dp (44 no protótipo) e o cursor usa a Inter. O print do protótipo é o mesmo da questão,
+com a folha de sair por cima; a dica dele está em [PerguntaDica](docs/prototype/source/PerguntaDica.dc.html).
+
+### Resultado do bloco
+
+![Resultado do bloco: protótipo à esquerda, app à direita](docs/prototype/app/result-compare.png)
+
+De propósito: o selo mostra o nível no lugar de "+50 XP", porque a API não dá XP por bloco. Não há confete, que é
+animação extra.
+
+### Missões do dia
+
+![Missões do dia: protótipo à esquerda, app à direita](docs/prototype/app/missions-compare.png)
+
+De propósito: o prazo no cartão roxo é branco, para dar contraste de 4,5, e a explicação de cada missão é fixa por
+tipo, porque a IA não manda subtítulo.
+
+### Ranking da semana
+
+![Ranking da semana: protótipo à esquerda, app à direita](docs/prototype/app/ranking-points-compare.png)
+
+De propósito: a lista rola sem fim, no lugar dos botões de página, e não mostra acertos nem "subiu 4", que a API do
+ranking não manda.
+
+### Perfil
+
+![Perfil: protótipo à esquerda, app à direita](docs/prototype/app/profile-compare.png)
+
+De propósito: a engrenagem das configurações aparece também no aluno novo, com 48 dp, e seguidores e seguindo são
+botões de 48 dp. Por isso a faixa azul fica mais alta.
+
+### Plano
+
+![Plano: protótipo à esquerda, app à direita](docs/prototype/app/plan-compare.png)
+
+De propósito: o título "Plano" sai em branco (no protótipo ele some no fundo marinho), e "Quero o Premium" só avisa que
+o Premium não está à venda, porque o app não cobra.
 
 ## Escopo e extras
 
