@@ -1,6 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { mapText } from '@/content/pt-BR.extras';
@@ -146,7 +146,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     expectEveryActionAccessible();
   });
 
-  async function openAlone(route: 'Result' | 'Plan') {
+  async function openAlone(route: 'Result' | 'Plan', perfect = false) {
     const services = createTestServices();
     await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
     await renderWithServices(
@@ -156,17 +156,43 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
           <Stack.Screen
             name="Result"
             component={ResultScreen}
-            initialParams={{ correct: 3, total: 5, points: 45 }}
+            initialParams={{
+              blockId: '3f1c2d4e-5a6b-4c7d-8e9f-000000000003',
+              chest: 1,
+              subject: 'quimica',
+              total: 5,
+              breakdown: {
+                correct: perfect ? 5 : 3,
+                perCorrect: 10,
+                correctPoints: perfect ? 50 : 30,
+                fast: 3,
+                perFast: 5,
+                fastPoints: 15,
+                multiplier: 1,
+                total: perfect ? 65 : 45,
+              },
+              answerIds: [],
+              celebratedBefore: [],
+            }}
           />
         </Stack.Navigator>
       </NavigationContainer>,
       services,
     );
+    return services;
   }
 
   it('resultado do bloco', async () => {
     await openAlone('Result');
-    expect(await screen.findByText('Bloco concluído')).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Bloco concluído!' })).toBeOnTheScreen();
+    expectEveryActionAccessible();
+  });
+
+  it('resultado do bloco perfeito, com o cartão de conquista nova', async () => {
+    const services = await openAlone('Result', true);
+    expect(await screen.findByRole('header', { name: 'Bloco perfeito!' })).toBeOnTheScreen();
+    await act(async () => services.celebrated.getState().receive(['FIRST_PERFECT_BLOCK']));
+    expect(screen.getByLabelText('Conquista nova: Primeiro bloco perfeito')).toBeOnTheScreen();
     expectEveryActionAccessible();
   });
 

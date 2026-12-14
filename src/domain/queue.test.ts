@@ -1,4 +1,5 @@
 import {
+  blockDeliveryOf,
   deliveryOf,
   emptyQueue,
   nextRetryDelayMs,
@@ -102,5 +103,44 @@ describe('deliveryOf', () => {
 
   it('fora da fila sem notícia do servidor: não diz confirmado', () => {
     expect(deliveryOf({ inQueue: false, online: true })).not.toBe('saved');
+  });
+});
+
+describe('blockDeliveryOf (resultado do bloco, S10)', () => {
+  const ids = ['a1', 'a2', 'a3'];
+
+  it('todas confirmadas pelo servidor: confirmado', () => {
+    const outcomes = { a1: 'confirmed', a2: 'confirmed', a3: 'confirmed' } as const;
+    expect(blockDeliveryOf({ answerIds: ids, queued: [], outcomes })).toEqual({
+      state: 'confirmed',
+      rejected: 0,
+    });
+  });
+
+  it('alguma ainda na fila: enviando, mesmo com as outras confirmadas', () => {
+    const outcomes = { a1: 'confirmed', a2: 'confirmed' } as const;
+    expect(blockDeliveryOf({ answerIds: ids, queued: ['a3'], outcomes })).toEqual({
+      state: 'sending',
+      rejected: 0,
+    });
+  });
+
+  it('alguma recusada (409 ou 422): recusado, com quantas, nunca confirmado', () => {
+    const outcomes = { a1: 'confirmed', a2: 'dropped', a3: 'dropped' } as const;
+    expect(blockDeliveryOf({ answerIds: ids, queued: [], outcomes })).toEqual({
+      state: 'rejected',
+      rejected: 2,
+    });
+  });
+
+  it('fora da fila sem notícia do servidor: enviando, não confirmado', () => {
+    expect(blockDeliveryOf({ answerIds: ids, queued: [], outcomes: { a1: 'confirmed' } })).toEqual({
+      state: 'sending',
+      rejected: 0,
+    });
+  });
+
+  it('bloco sem resposta: nada a confirmar, segue enviando', () => {
+    expect(blockDeliveryOf({ answerIds: [], queued: [], outcomes: {} }).state).toBe('sending');
   });
 });

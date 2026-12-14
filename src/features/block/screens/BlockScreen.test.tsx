@@ -189,7 +189,8 @@ describe('Questão (S07)', () => {
       else await takeNext();
     }
 
-    expect(await screen.findByText('5 de 5 acertos')).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Bloco perfeito!' })).toBeOnTheScreen();
+    expect(screen.getByLabelText('Acertos: 5 de 5')).toBeOnTheScreen();
     expect(screen.getByLabelText('75 pontos no bloco')).toBeOnTheScreen();
     expect(services.queue.getState().queue.items).toHaveLength(5);
   });

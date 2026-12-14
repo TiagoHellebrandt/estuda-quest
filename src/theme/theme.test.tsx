@@ -1,7 +1,7 @@
 import { render, renderHook, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
-import { interFonts } from './fonts';
+import { appFonts } from './fonts';
 import { makeStyles } from './makeStyles';
 import { theme, type Theme } from './theme';
 import { ThemeProvider } from './ThemeProvider';
@@ -56,7 +56,13 @@ describe('theme', () => {
 
   it('toda família usada nos estilos de texto está entre as fontes carregadas', () => {
     for (const style of Object.values(tokens.typography)) {
-      expect(Object.keys(interFonts)).toContain(style.fontFamily);
+      expect(Object.keys(appFonts)).toContain(style.fontFamily);
     }
+  });
+
+  it('o app carrega a Pixelify Sans 500 do topo do resultado, além da Inter', () => {
+    expect(Object.keys(appFonts)).toEqual(
+      expect.arrayContaining(['Inter_400Regular', 'Inter_900Black', 'PixelifySans_500Medium']),
+    );
   });
 });

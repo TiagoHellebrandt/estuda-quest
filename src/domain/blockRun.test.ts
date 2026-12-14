@@ -3,6 +3,7 @@ import {
   blockSummary,
   hintUnlocked,
   nextQuestion,
+  pointsBreakdown,
   startBlockRun,
   TIMED_OUT_ALTERNATIVE_ID,
   timeUp,
@@ -110,5 +111,44 @@ describe('blockRun', () => {
 
   it('resumo antes de responder: zero de cinco, zero ponto', () => {
     expect(blockSummary(block, startBlockRun())).toEqual({ correct: 0, total: 5, points: 0 });
+  });
+  it('o detalhe dos pontos do bloco (S10) sai das respostas: acertos, rápidas e streak', () => {
+    let state = startBlockRun();
+    const answers = [
+      { alternativeId: 'q1-B', elapsedMs: 12_000 }, // certa e rápida
+      { alternativeId: 'q2-B', elapsedMs: 12_000 }, // certa e rápida
+      { alternativeId: 'q3-B', elapsedMs: 12_000 }, // certa e rápida
+      { alternativeId: 'q4-B', elapsedMs: 40_000 }, // certa, sem bônus
+      { alternativeId: 'q5-B', elapsedMs: 40_000 }, // certa, sem bônus
+    ];
+    answers.forEach((a) => {
+      state = answerQuestion(block, state, { ...a, streakActive: true, leftApp: false });
+      state = nextQuestion(block, state);
+    });
+    expect(pointsBreakdown(state)).toEqual({
+      correct: 5,
+      perCorrect: 10,
+      correctPoints: 50,
+      fast: 3,
+      perFast: 5,
+      fastPoints: 15,
+      multiplier: 1.2,
+      total: 78,
+    });
+  });
+
+  it('sem acerto, o detalhe fica zerado e sem multiplicador', () => {
+    let state = startBlockRun();
+    state = answerQuestion(block, state, { alternativeId: 'q1-A', ...fast, streakActive: true });
+    expect(pointsBreakdown(state)).toEqual({
+      correct: 0,
+      perCorrect: 10,
+      correctPoints: 0,
+      fast: 0,
+      perFast: 5,
+      fastPoints: 0,
+      multiplier: 1,
+      total: 0,
+    });
   });
 });

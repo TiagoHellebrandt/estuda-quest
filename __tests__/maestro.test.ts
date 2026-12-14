@@ -94,9 +94,9 @@ describe('E2E do fluxo do bloco no Maestro', () => {
       expect.arrayContaining([texts.chest.open, 'Pegar o pergaminho \\d']),
     );
     expect(valuesOf('assertVisible').map(selectorText)).toEqual(
-      expect.arrayContaining([texts.result.title]),
+      expect.arrayContaining([texts.result.totalLabel]),
     );
-    expect(valuesOf('tapOn').at(-1)).toBe(texts.result.backToMap);
+    expect(valuesOf('tapOn').at(-1)).toBe(texts.result.backToTrail);
     expect(valuesOf('assertVisible').at(-1)).toBe(texts.map.title);
   });
 

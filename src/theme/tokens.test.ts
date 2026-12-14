@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-import { fontFamily, palette, tokens } from './tokens';
+import { fontFamily, palette, pixelFontFamily, tokens, type PixelWeight } from './tokens';
 
 // O tokens.ts precisa bater com o design system aprovado (design-system/tokens.json).
 type Json = { [key: string]: unknown };
@@ -112,6 +112,9 @@ describe('tokens', () => {
       onDarkAccent: 'semantico.texto.sobreEscuroDestaque',
       darkBorder: 'semantico.borda.sobreEscuro',
       nextOutfit: 'semantico.fundo.roupaProxima',
+      rowDivider: 'semantico.borda.linha',
+      levelBadge: 'semantico.quest.seloNivel',
+      resultAccent: 'semantico.quest.resultado',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -354,11 +357,30 @@ describe('tokens', () => {
       loginField: 'medida.entrarCampo',
       loginFieldEye: 'medida.entrarCampoOlho',
       bob: 'medida.pulo',
+      resultTop: 'medida.resultadoTopo',
+      resultSide: 'medida.resultadoLado',
+      resultBottom: 'medida.resultadoBase',
+      resultGap: 'medida.resultadoGap',
+      resultCharacter: 'medida.resultadoPersonagem',
+      resultPeek: 'medida.resultadoEspiada',
+      resultRise: 'medida.resultadoSobe',
+      resultRow: 'medida.resultadoLinha',
+      resultChipV: 'medida.resultadoChipVertical',
+      stampTop: 'medida.resultadoCarimboTopo',
+      stampSide: 'medida.resultadoCarimboLado',
+      stampPaddingH: 'medida.resultadoCarimboHorizontal',
+      medal: 'medida.resultadoMedalha',
+      medalStar: 'medida.resultadoEstrela',
+      readyDot: 'medida.resultadoPonto',
+      resultButton: 'medida.resultadoBotao',
+      achievementCardV: 'medida.resultadoConquistaVertical',
+      achievementCardH: 'medida.resultadoConquistaHorizontal',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
     }
     expect(tokens.touchTarget).toBe(dimension('medida.toqueMinimo'));
+    expect(tokens.size.stampTilt).toBe(value('medida.resultadoCarimboGiro'));
   });
 
   it('os estilos de texto usam a Inter no peso, tamanho, altura e itálico do design system', () => {
@@ -427,9 +449,16 @@ describe('tokens', () => {
       welcomeTitle: 'boasVindasTitulo',
       welcomeNumber: 'boasVindasNumero',
       loginTitle: 'entrarTitulo',
+      chestLabel: 'resultadoBau',
+      resultTitle: 'resultadoTitulo',
+      resultRow: 'linhaResultado',
+      resultTotal: 'linhaTotal',
+      achievementName: 'conquistaNome',
+      resultButton: 'botaoResultado',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {
+        fontFamily: string;
         fontSize: { value: number };
         fontWeight: number;
         lineHeight: number;
@@ -439,9 +468,31 @@ describe('tokens', () => {
       const style = tokens.typography[key as keyof typeof styles];
       expect(style.fontSize).toBe(spec.fontSize.value);
       expect(style.lineHeight).toBe(Math.round(spec.fontSize.value * spec.lineHeight));
-      expect(style.fontFamily).toBe(fontFamily(spec.fontWeight, italic));
+      const pixel = spec.fontFamily === '{fonte.familia.pixel}';
+      expect(style.fontFamily).toBe(
+        pixel
+          ? pixelFontFamily(spec.fontWeight as PixelWeight)
+          : fontFamily(spec.fontWeight, italic),
+      );
     }
     expect(tokens.typography.highlight.textTransform).toBe('uppercase');
+  });
+
+  it('o baú do resultado usa a Pixelify Sans 500 do protótipo (.pxf), com .04em de espaço', () => {
+    expect(value('fonte.familia.pixel')).toEqual(['Pixelify Sans', 'sans-serif']);
+    expect(
+      (node('fonte.familia.pixel')['$extensions'] as Json)['br.estudaquest.origem'],
+    ).toMatchObject({ tipo: 'observado' });
+    expect(node('fonte.estilo.resultadoBau')['$value']).toMatchObject({
+      fontFamily: '{fonte.familia.pixel}',
+      fontWeight: 500,
+    });
+    expect(pixelFontFamily(500)).toBe('PixelifySans_500Medium');
+    expect(tokens.typography.chestLabel).toMatchObject({
+      fontFamily: 'PixelifySans_500Medium',
+      fontSize: 16,
+      letterSpacing: 0.64,
+    });
   });
 
   it('a família muda com o peso e o itálico, porque o Android não sintetiza peso de fonte própria', () => {
