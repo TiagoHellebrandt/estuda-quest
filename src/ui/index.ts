@@ -25,6 +25,7 @@ export { PixelCharacter, type PixelCharacterProps } from './PixelCharacter';
 export { CLOUD_ROWS, DROP_ROWS, STAR_ROWS } from './pixelSprites';
 export { OfflineBanner, type OfflineBannerProps } from './OfflineBanner';
 export { LockedItemArt } from './LockedItemArt';
+export { PixelStar, type PixelStarProps } from './PixelStar';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { ProgressRing, type ProgressRingProps } from './ProgressRing';
 export { Screen, type ScreenProps } from './Screen';

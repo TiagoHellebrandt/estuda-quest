@@ -3,12 +3,12 @@ import { useStore } from 'zustand';
 
 import {
   answerQuestion,
-  blockSummary,
   nextQuestion,
+  pointsBreakdown,
   startBlockRun,
   timeUp,
   type BlockRunState,
-  type BlockSummary,
+  type PointsBreakdown,
 } from '@/domain/blockRun';
 import { earnsSpeedBonus } from '@/domain/points';
 import { deliveryOf, type Delivery } from '@/domain/queue';
@@ -34,7 +34,8 @@ export type Bonus = 'on' | 'off' | 'lost';
  */
 export function useBlockRun(
   block: Block,
-  onFinished?: (summary: BlockSummary) => void,
+  /** Depois da quinta: os pontos do bloco e o answerId de cada resposta, na ordem (S10). */
+  onFinished?: (breakdown: PointsBreakdown, answerIds: string[]) => void,
   /** O pergaminho já abriu: antes disso (baú, animação) o timer não corre (F13-T04b). */
   opened = true,
 ) {
@@ -97,13 +98,15 @@ export function useBlockRun(
     submit(current, timeUp(block, current, context));
   });
 
-  /** Vai para a próxima; depois da quinta, avisa uma vez só com o resumo do bloco (S10). */
+  /** Vai para a próxima; depois da quinta, avisa uma vez só com os pontos do bloco (S10). */
   const next = () => {
     const current = stateRef.current;
     const after = nextQuestion(block, current);
     if (after === current) return;
     update(after);
-    if (after.phase === 'finished') onFinished?.(blockSummary(block, after));
+    if (after.phase !== 'finished') return;
+    const ids = block.questions.map((q) => answerIds[q.id]).filter((id) => id !== undefined);
+    onFinished?.(pointsBreakdown(after), ids);
   };
 
   const answerId = answerIds[question.id];

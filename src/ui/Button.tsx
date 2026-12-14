@@ -26,7 +26,9 @@ export type ButtonVariant =
   | 'outlineOnDark'
   | 'link'
   | 'linkSmall'
-  | 'onSky';
+  | 'onSky'
+  | 'result'
+  | 'outlineLight';
 
 export type ButtonProps = {
   label: string;
@@ -65,6 +67,8 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   link: 'link',
   linkSmall: 'link',
   onSky: 'text',
+  result: 'text',
+  outlineLight: 'onCelebration',
 };
 
 // Os botões da dica usam o texto do protótipo (15 e 14 em negrito), não o de 16.
@@ -78,6 +82,9 @@ const LABEL: Partial<Record<ButtonVariant, TypographyToken>> = {
   link: 'rowTitle',
   linkSmall: 'fineBold',
   onSky: 'rowTitle',
+  // os botões do resultado do bloco (17/900 e 15/700)
+  result: 'resultButton',
+  outlineLight: 'priceNote',
 };
 
 // Os links sublinhados do protótipo Entrar (.bl).
@@ -241,6 +248,20 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.pill,
     minHeight: t.touchTarget,
     paddingHorizontal: t.space[16],
+  },
+  // lima do resultado do bloco (Voltar ao mapa), com contorno e sombra dura
+  result: {
+    backgroundColor: t.color.resultAccent,
+    borderColor: t.color.gameOutline,
+    borderWidth: t.size.gameBorder,
+    boxShadow: t.shadow.game,
+    minHeight: t.size.resultButton,
+  },
+  // contorno branco sobre o roxo (Voltar à trilha, Ver ranking): 4,92
+  outlineLight: {
+    backgroundColor: 'transparent',
+    borderColor: t.color.onCelebration,
+    borderWidth: t.size.sealBorder,
   },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },

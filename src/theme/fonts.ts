@@ -6,12 +6,13 @@ import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { Inter_700Bold_Italic } from '@expo-google-fonts/inter/700Bold_Italic';
 import { Inter_900Black } from '@expo-google-fonts/inter/900Black';
 import { Inter_900Black_Italic } from '@expo-google-fonts/inter/900Black_Italic';
+import { PixelifySans_500Medium } from '@expo-google-fonts/pixelify-sans/500Medium';
 import { PixelifySans_700Bold } from '@expo-google-fonts/pixelify-sans/700Bold';
 
-// As oito famílias que o tokens.fontFamily pode devolver, mais a Pixelify Sans do título pixel do
-// Entrar (typography.pixelTitle). O app carrega com useFonts(interFonts) do expo-font antes de
-// mostrar a primeira tela.
-export const interFonts = {
+// As famílias que o tokens.fontFamily e o tokens.pixelFontFamily podem devolver: a Inter e a
+// Pixelify Sans (500 no topo do resultado, 700 no título do Entrar). O app carrega com
+// useFonts(appFonts) do expo-font antes de mostrar a primeira tela.
+export const appFonts = {
   Inter_400Regular,
   Inter_400Regular_Italic,
   Inter_600SemiBold,
@@ -20,5 +21,6 @@ export const interFonts = {
   Inter_700Bold_Italic,
   Inter_900Black,
   Inter_900Black_Italic,
+  PixelifySans_500Medium,
   PixelifySans_700Bold,
 };

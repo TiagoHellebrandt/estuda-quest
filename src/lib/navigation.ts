@@ -1,5 +1,8 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
+import type { PointsBreakdown } from '@/domain/blockRun';
+import type { AchievementCode, Subject } from '@/domain/schemas';
+
 // Rotas do app. Ficam em src/lib porque as telas (features) não importam src/app.
 /** As cinco abas, na ordem da barra. As telas delas navegam entre si pelo nome. */
 export type TabParams = Pick<
@@ -23,8 +26,21 @@ export type RootStackParams = {
   Map: undefined;
   /** Bloco do baú: o que vem depois de afterBlockId (null = o próximo do aluno). */
   Block: { afterBlockId: string | null };
-  /** Resultado do bloco (S10): acertos e pontos otimistas; o servidor corrige o total depois. */
-  Result: { correct: number; total: number; points: number };
+  /**
+   * Resultado do bloco (S10): acertos e pontos otimistas; o servidor corrige o total depois.
+   * answerIds: o answerId de cada resposta do bloco, para a linha do servidor (vale o servidor).
+   * celebratedBefore: as conquistas já celebradas quando o bloco abriu; as que chegarem depois
+   * são as novas deste bloco.
+   */
+  Result: {
+    blockId: string;
+    chest: number;
+    subject: Subject;
+    total: number;
+    breakdown: PointsBreakdown;
+    answerIds: string[];
+    celebratedBefore: AchievementCode[];
+  };
   /** Perfil (S15) com os selos das conquistas, o streak e o streak perdido (S16). */
   Profile: undefined;
   /** Ranking da semana (S14). */

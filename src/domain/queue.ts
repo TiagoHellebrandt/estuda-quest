@@ -75,3 +75,25 @@ export function deliveryOf(input: {
   if (input.outcome === 'dropped') return 'rejected';
   return 'saving';
 }
+
+/** Em que pé estão as respostas de um bloco inteiro, para a linha do servidor no resultado (S10). */
+export type BlockDelivery = { state: 'sending' | 'confirmed' | 'rejected'; rejected: number };
+
+/**
+ * Vale o servidor: o bloco só está confirmado quando ele confirmou cada resposta. Uma recusada
+ * (409 ou 422) também sai da fila, então ela vira aviso próprio e nunca "confirmado"; alguma
+ * ainda na fila ou sem notícia do servidor segue como enviando.
+ */
+export function blockDeliveryOf(input: {
+  answerIds: readonly string[];
+  queued: readonly string[];
+  outcomes: Readonly<Record<string, SendOutcome | undefined>>;
+}): BlockDelivery {
+  const { answerIds, queued, outcomes } = input;
+  const rejected = answerIds.filter((id) => outcomes[id] === 'dropped').length;
+  if (answerIds.some((id) => queued.includes(id))) return { state: 'sending', rejected };
+  if (rejected > 0) return { state: 'rejected', rejected };
+  const allConfirmed =
+    answerIds.length > 0 && answerIds.every((id) => outcomes[id] === 'confirmed');
+  return { state: allConfirmed ? 'confirmed' : 'sending', rejected: 0 };
+}

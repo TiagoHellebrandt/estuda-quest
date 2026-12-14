@@ -103,7 +103,13 @@ PARES = [
     ("Escrevendo… e Restam N de 3", "semantico.texto.secundario", "semantico.fundo.cartao"),
     ("Entender o erro com a IA", "semantico.texto.principal", "semantico.quest.dicaIa"),
     ("Aviso de saída do app", "semantico.texto.principal", "semantico.fundo.aviso"),
+    ("Texto no lima do resultado", "semantico.texto.principal", "semantico.quest.resultado"),
+    ("Selo do nível no resultado", "semantico.texto.principal", "semantico.quest.seloNivel"),
+    ("Confirmado pelo servidor no cartão", "semantico.resposta.certaTexto", "semantico.fundo.cartao"),
+    ("Resposta recusada no cartão", "semantico.resposta.erradaTexto", "semantico.fundo.cartao"),
+    ("Linha do cartão Seus pontos", "semantico.texto.secundario", "semantico.fundo.cartao"),
     # Texto grande (28/900): mínimo 3, também pelo WCAG 1.4.3.
+    ("Pontos do bloco no cartão (grande)", "cor.jogo.roxo", "semantico.fundo.cartao", 3.0),
     ("Destaque no roxo (grande)", "cor.jogo.amarelo", "semantico.fundo.festa", 3.0),
 ]
 
@@ -130,6 +136,7 @@ PARES_UI = [
     ("Cursor da dica da IA", "semantico.quest.cursorDica", "semantico.fundo.cartao"),
     ("Contorno do Parar", "semantico.texto.secundario", "semantico.fundo.cartao"),
     ("Ícone do aviso de saída", "semantico.texto.principal", "semantico.fundo.aviso"),
+    ("Contorno branco dos botões no roxo", "semantico.texto.sobreRoxo", "semantico.fundo.festa"),
 ]
 
 

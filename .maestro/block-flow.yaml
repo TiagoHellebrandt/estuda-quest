@@ -41,8 +41,8 @@ name: Fluxo do bloco
           optional: true
 - tapOn: 'Ver resultado do bloco'
 - extendedWaitUntil:
-    visible: '\d de 5 acertos'
+    visible: 'Seus pontos'
     timeout: 15000
-- assertVisible: 'Bloco concluído'
-- tapOn: 'Voltar ao mapa'
+- assertVisible: 'Total do bloco'
+- tapOn: 'Voltar à trilha'
 - assertVisible: 'Mapa de hoje'

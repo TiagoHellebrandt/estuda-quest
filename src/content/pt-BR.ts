@@ -1,6 +1,15 @@
 import type { AchievementCode, Mission, Subject } from '@/domain/schemas';
 import type { WeekDayState } from '@/domain/streakWeek';
 
+/** Nome de cada disciplina do contrato, em caixa alta como no topo do resultado do bloco. */
+const subjectCaps: Record<Subject, string> = {
+  quimica: 'QUÍMICA',
+  fisica: 'FÍSICA',
+  matematica: 'MATEMÁTICA',
+  biologia: 'BIOLOGIA',
+  portugues: 'PORTUGUÊS',
+};
+
 // Todo texto mostrado ao aluno fica aqui (ARCHITECTURE.md, seção 8).
 
 export const texts = {
@@ -418,11 +427,42 @@ export const texts = {
     retry: 'Tentar de novo',
   },
   result: {
-    title: 'Bloco concluído',
-    correct: (correct: number, total: number) => `${correct} de ${total} acertos`,
+    chest: (chest: number, subject: Subject) => `BAÚ ${chest} · ${subjectCaps[subject]}`,
+    perfect: 'Bloco perfeito!',
+    done: 'Bloco concluído!',
+    stamp: (correct: number, total: number) => `${correct}/${total}`,
+    pointsTitle: 'Seus pontos',
     points: (points: number) => `+${points}`,
     pointsA11y: (points: number) => `${points} pontos no bloco`,
-    backToMap: 'Voltar ao mapa',
+    correctLabel: 'Acertos',
+    correct: (correct: number, total: number) => `${correct} de ${total}`,
+    perCorrectLabel: 'Pontos por acerto',
+    fastLabel: 'Bônus rápido (até 0:30)',
+    times: (count: number, each: number, product: number) => `${count} × ${each} = ${product}`,
+    streakLabel: 'Streak ativo',
+    multiplier: (m: number) => (m > 1 ? `× ${String(m).replace('.', ',')}` : 'sem streak'),
+    totalLabel: 'Total do bloco',
+    total: (points: number) => (points === 1 ? '1 ponto' : `${points} pontos`),
+    rowA11y: (label: string, value: string) => `${label}: ${value}`,
+    confirmed: (week: string) => `Confirmado pelo servidor. Total da semana: ${week}`,
+    sending: 'Enviando ao servidor…',
+    rejected: (count: number) =>
+      count === 1
+        ? 'O servidor não aceitou 1 resposta deste bloco. Os pontos dela não contam.'
+        : `O servidor não aceitou ${count} respostas deste bloco. Os pontos delas não contam.`,
+    level: (level: number) => `Nível ${level}`,
+    xp: (current: number, needed: number, nextOutfit: boolean) =>
+      `${current} de ${needed} XP. Faltam ${needed - current} para ${
+        nextOutfit ? 'a próxima roupa' : 'o próximo nível'
+      }.`,
+    newAchievement: 'CONQUISTA NOVA',
+    newAchievementA11y: (name: string) => `Conquista nova: ${name}`,
+    badgeHint: 'Virou um selo no seu perfil.',
+    nextReady: 'O próximo bloco já está carregado.',
+    backToMap: (nextChest: number | null) =>
+      nextChest === null ? 'Voltar ao mapa' : `Voltar ao mapa: baú ${nextChest} liberado`,
+    backToTrail: 'Voltar à trilha',
+    seeRanking: 'Ver ranking',
   },
   screenError: {
     title: 'Algo deu errado nesta tela',

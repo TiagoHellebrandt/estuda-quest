@@ -100,18 +100,22 @@ export const RECIPES = {
   },
   result: {
     prototype: 'Resultado',
-    // O baú 1 do mock tem 5 questões (mock/core/questions.ts): 4 aqui e a quinta logo depois.
-    // Se o mock mudar o tamanho do bloco, ajustar a contagem.
+    // Acerta as cinco do baú 1 do mock (mock/core/questions.ts), para o "Bloco perfeito!" do
+    // protótipo. A quinta certa traz a conquista do servidor, que anima (S11) por cima da questão:
+    // fecha antes de seguir. Se o mock mudar o gabarito ou o tamanho do bloco, ajustar as letras.
     steps: [
       ...toQuestion,
-      ...[1, 2, 3, 4].flatMap(() => [
-        { tap: 'Alternativa A' },
+      ...['C', 'D', 'B', 'B'].flatMap((letter) => [
+        { tap: `Alternativa ${letter}` },
         confirm,
         { tap: 'Pegar o próximo pergaminho' },
         { wait: 'Alternativa A' },
       ]),
-      { tap: 'Alternativa A' },
+      { tap: 'Alternativa D' },
       confirm,
+      { wait: 'Continuar jogando' },
+      { tap: 'Continuar jogando' },
+      { gone: 'Continuar jogando' },
       { tap: 'Ver resultado do bloco' },
       { wait: 'Voltar ao mapa' },
     ],

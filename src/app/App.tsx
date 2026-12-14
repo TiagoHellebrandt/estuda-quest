@@ -6,13 +6,13 @@ import { asyncStorage } from '@/lib/asyncStorage';
 import { expoSecureStorage } from '@/lib/expoSecureStorage';
 import { createNetInfoNetwork } from '@/lib/netInfoNetwork';
 import { consoleReporter } from '@/lib/reporter';
-import { interFonts } from '@/theme';
+import { appFonts } from '@/theme';
 
 import { AppRoot } from './AppRoot';
 import { createServices } from './services';
 
 export default function App() {
-  const [fontsLoaded] = useFonts(interFonts);
+  const [fontsLoaded] = useFonts(appFonts);
   const [services] = useState(() =>
     createServices({
       fetch: (url, init) => fetch(url, init),

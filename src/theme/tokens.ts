@@ -195,6 +195,10 @@ const color = {
   glassBorder: 'rgba(255, 255, 255, 0.2)', // neutro.brancoVidroBorda: decorativo
   nextOutfit: palette['neutro.cinza150'],
   rays: 'rgba(255, 225, 64, 0.18)', // jogo.raio: #ffe140 a 18%, só decorativo
+  // Resultado do bloco (protótipo)
+  rowDivider: palette['app.fundo'], // só decorativa
+  levelBadge: palette['suave.roxo'],
+  resultAccent: palette['jogo.lima'],
 } as const;
 
 // Cor na faixa ou no ícone; o texto fica em marinho. Nunca nas alternativas.
@@ -385,6 +389,14 @@ export function fontFamily(weight: FontWeight | number, italic: boolean): string
   return italic ? 'Inter_400Regular_Italic' : 'Inter_400Regular';
 }
 
+// Pixelify Sans (fonte.familia.pixel), dos rótulos de jogo do protótipo (.pxf): 500 no topo do
+// resultado e 700 no título do Entrar. Só esses dois pesos são carregados.
+export type PixelWeight = 500 | 700;
+
+export function pixelFontFamily(weight: PixelWeight): string {
+  return weight === 700 ? 'PixelifySans_700Bold' : 'PixelifySans_500Medium';
+}
+
 type TextStyleToken = {
   fontFamily: string;
   fontSize: number;
@@ -466,7 +478,18 @@ const typography = {
   welcomeNumber: textStyle(64, 900, 1.21, true),
   loginTitle: textStyle(26, 900, 1.21),
   // Estuda Quest no céu do Entrar, na Pixelify Sans do protótipo (fonte.familia.pixel)
-  pixelTitle: { fontFamily: 'PixelifySans_700Bold', fontSize: 34, lineHeight: 34 },
+  pixelTitle: { fontFamily: pixelFontFamily(700), fontSize: 34, lineHeight: 34 },
+  chestLabel: {
+    fontFamily: pixelFontFamily(500),
+    fontSize: 16,
+    lineHeight: Math.round(16 * 1.21),
+    letterSpacing: 0.64,
+  },
+  resultTitle: textStyle(40, 900, 1, true),
+  resultRow: textStyle(15, 400, 1.21),
+  resultTotal: textStyle(15, 900, 1.21),
+  achievementName: textStyle(17, 700, 1.21),
+  resultButton: textStyle(17, 900, 1.21),
 } as const;
 
 export const tokens = {
@@ -674,6 +697,25 @@ export const tokens = {
     loginField: 52,
     loginFieldEye: 56,
     bob: 3,
+    resultTop: 28,
+    resultSide: 18,
+    resultBottom: 24,
+    resultGap: 14,
+    resultCharacter: 128,
+    resultPeek: 55,
+    resultRise: 19,
+    resultRow: 9,
+    resultChipV: 2,
+    stampTop: 16,
+    stampSide: 14,
+    stampPaddingH: 8,
+    medal: 58,
+    medalStar: 36,
+    readyDot: 8,
+    resultButton: 54,
+    achievementCardV: 12,
+    achievementCardH: 14,
+    stampTilt: -6, // graus
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

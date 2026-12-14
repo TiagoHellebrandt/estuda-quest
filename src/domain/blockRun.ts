@@ -1,4 +1,4 @@
-import { calculatePoints, clampElapsedMs } from './points';
+import { BASE_POINTS, calculatePoints, clampElapsedMs, SPEED_BONUS } from './points';
 import type { Block, Points } from './schemas';
 
 /** Uma resposta do bloco, decidida na hora pelo gabarito que veio com ele (funciona offline). */
@@ -98,3 +98,33 @@ export const blockSummary = (block: Block, state: BlockRunState): BlockSummary =
   total: block.questions.length,
   points: state.answers.reduce((sum, a) => sum + a.points.total, 0),
 });
+
+/**
+ * As linhas do cartão "Seus pontos" (S10): acertos × pontos por acerto, rápidas × bônus e o
+ * multiplicador do streak. O total é a soma dos pontos de cada resposta, o mesmo do resumo.
+ */
+export type PointsBreakdown = {
+  correct: number;
+  perCorrect: number;
+  correctPoints: number; // correct × perCorrect
+  fast: number;
+  perFast: number;
+  fastPoints: number; // fast × perFast
+  multiplier: number; // 1 sem acerto ou sem streak
+  total: number;
+};
+
+export function pointsBreakdown(state: BlockRunState): PointsBreakdown {
+  const right = state.answers.filter((a) => a.correct);
+  const fast = right.filter((a) => a.points.speedBonus > 0).length;
+  return {
+    correct: right.length,
+    perCorrect: BASE_POINTS,
+    correctPoints: right.length * BASE_POINTS,
+    fast,
+    perFast: SPEED_BONUS,
+    fastPoints: fast * SPEED_BONUS,
+    multiplier: Math.max(1, ...right.map((a) => a.points.multiplier)),
+    total: state.answers.reduce((sum, a) => sum + a.points.total, 0),
+  };
+}

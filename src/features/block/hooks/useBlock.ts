@@ -42,3 +42,12 @@ export function useBlock(afterBlockId: string | null) {
 
   return query;
 }
+
+/**
+ * O bloco que vem depois de blockId já está salvo? Só lê o cache (a pré-carga do useBlock):
+ * não busca nada, e muda sozinho quando a pré-carga termina.
+ */
+export function useNextBlockSaved(blockId: string): boolean {
+  const { http } = useServices();
+  return useQuery({ ...blockQuery(http, blockId), enabled: false }).data !== undefined;
+}

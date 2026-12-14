@@ -7,6 +7,7 @@ import { texts } from '@/content/pt-BR';
 import { hintUnlocked, type BlockAnswer } from '@/domain/blockRun';
 import type { Alternative, Block, HintRequest, Question } from '@/domain/schemas';
 import type { RootStackParams } from '@/lib/navigation';
+import { useServices } from '@/lib/services';
 import { useGameSeals } from '@/store/useGameSeals';
 import { makeStyles, useTheme } from '@/theme';
 import { Button, ConfirmSheet, FieldBackdrop, GameHeader, Screen, ScreenState, Text } from '@/ui';
@@ -174,10 +175,24 @@ function OpenedBlock({
   const styles = useStyles();
   const navigation = useNavigation<NavigationProp<RootStackParams>>();
   const [stage, setStage] = useState<Stage>(renderOpening ? 'chest' : 'question');
+  const { celebrated } = useServices();
+  // As conquistas já celebradas ao abrir o bloco: as que chegarem depois são deste bloco (S10).
+  const [celebratedBefore] = useState(() => celebrated.getState().celebrated);
   // Depois da quinta questão, o resultado toma o lugar do bloco (voltar não reabre a questão).
   const run = useBlockRun(
     block,
-    (summary) => navigation.dispatch(StackActions.replace('Result', summary)),
+    (breakdown, answerIds) =>
+      navigation.dispatch(
+        StackActions.replace('Result', {
+          blockId: block.id,
+          chest: block.index,
+          subject: block.subject,
+          total: block.questions.length,
+          breakdown,
+          answerIds,
+          celebratedBefore,
+        }),
+      ),
     stage === 'question',
   );
   // A escolha antes do Confirmar (PerguntaEscolhida); cada questão começa sem escolha.
