@@ -2577,3 +2577,10 @@ REVIEW: FAIL
 - Gates: verify --quick verde (typecheck, lint, unit, format).
 - Aprendizado: no HTML do protótipo, `<button>` é border-box por padrão do navegador e `<div>`/`<a>` são content-box;
   a mesma classe pode dar alturas diferentes conforme a tag. Conferir a tag antes de ler `min-height`.
+
+## F13-T12c: conflito de merge (srv2170663 w2, 14/12)
+
+- O `wip` da tentativa anterior trazia marcadores no `AI_LOG.md`: a linha da RULE-rebase-restores-stale-ailog (integrada) e a da F13-T12c no mesmo ponto. Ficaram as duas, sem union. Os hashes da F13-T12c passaram aos do ramo (`963e42c`, `62be34a` vermelhos); os verdes antigos (`c3c5292`, `1ec308d`) não estão no ramo, o verde agora é o `wip`.
+- Arquivos: `AI_LOG.md`, `devloop/queue.json` (claimed e notas).
+- Gates: `verify --quick` verde (typecheck, lint, unit, format); `scripts/ailog-merge.test.ts` verde.
+- Aprendizado: depois de resolver conflito no AI_LOG, conferir se os hashes citados ainda estão no ramo (`npm run ailog:hashes` casa pelo assunto, mas não acha par para commits juntados no `wip`).
