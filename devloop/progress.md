@@ -2392,3 +2392,9 @@ REVIEW: PASS
 QA: SKIPPED (QA disabled)
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## 2026-12-14 - F13-T12b - pesquisa, perfil de outro aluno e seguidores (srv2170663/w3), claimed
+- Vermelho `577b2ce` (testes RNTL das três telas e da navegação real) → verde `6c80ce1`.
+- Arquivos: `src/features/social/` (telas, `StudentRow`, `StudentList`, `FollowButton`, `useFollowList` com `total`), `src/app/SocialRoutes.tsx` (seguir na busca, posição pelo `useRanking`, contagens das duas listas, `mine`), `src/ui/` (`SegmentedTabs` novo; `Button` variantes `follow`, `following`, `example`, `followGame`, `followingGame`; `TextField variant="search"`; `Avatar fill`; ícone `people`), tokens (`semantico.texto.streak`, `semantico.icone.vazio`, `fonte.estilo.nomePerfil`, 15 medidas), `pt-BR.extras.ts`, receitas `search`, `search-list`, `student`, `friends` e os prints.
+- Gates: verify --quick GREEN. `npm run screens -- search search-list student friends` ok.
+- Aprendizado: no `Screen density="game"` o `gap` do conteúdo soma com as margens dos blocos; para bater a medida do protótipo, desconte o gap (o "0 ALUNOS" saiu 8 px abaixo). `expectEveryActionAccessible` mede a largura também: `minWidth: 0` num Pressable vira "largura de toque 0".
+- Aprendizado: a receita `wait` procura `aria-label`; um texto sem label (ex.: título do vazio) não serve, use `pause` ou um botão.
