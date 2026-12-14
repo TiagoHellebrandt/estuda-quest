@@ -2260,3 +2260,19 @@ REVIEW: FAIL
 - Arquivos: `__tests__/readme.test.ts`, `README.md`, `AI_LOG.md`, `devloop/queue.json`.
 - Gates: `verify --quick` verde (typecheck, lint, unit, format).
 - Aprendizado: não há `*-compare.png` de "sem internet"; o lado do protótipo em question, wrong e hint é o mesmo quadro (folha de sair por cima). Olhe as imagens antes de copiar a nota do AI_LOG: algumas notas ficaram velhas depois de tarefas seguintes.
+
+## 2026-12-14 - F13-T10b - claimed (srv2170663/w2)
+
+- A revisão anterior barrou só o histórico (o `wip` juntou teste e código). O trabalho foi descartado, mas os commits
+  reais seguiam no repositório local: reaplicados por cherry-pick sobre a base, na ordem `37d8bbe` (vermelho) →
+  `592996a` (verde) → `6827056` (vermelho) → `d0d9662` (verde). Sem `wip`.
+- Conflito no `592996a` só em tokens (`design-system/tokens.json`, `src/theme/tokens.ts`, `tokens.test.ts`): os dois
+  lados só somavam chaves. O JSON foi mesclado chave a chave (base a853c07, nosso HEAD, deles 2c92459) com um script,
+  os TS mantendo os dois blocos; prettier depois. Atenção: o `92b5947` (wip antigo) tem marcadores de conflito no
+  tokens.json, não servia de fonte.
+- `518a6da`: nits da revisão (imports por `@/theme` e `@/ui` em ChoiceChip e OptionSwatch; ADR com o
+  `withinPrototype` gravando a última opção; AI_LOG com os hashes novos; prints avatar de novo). As nuvens já usam
+  24/62 e 30/110 do HTML; o deslocamento no print do protótipo é a animação `floaty`.
+- Gates: `verify --quick` verde (typecheck, lint, unit 52 s, format). `npm run screens -- avatar` ok.
+- Aprendizado: quando a tentativa é descartada, procurar os commits reais com `git log --all --grep=<id>`; o
+  cherry-pick preserva a data de autor e a ordem teste → código.
