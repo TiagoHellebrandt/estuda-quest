@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { texts } from '@/content/pt-BR';
-import { settingsText, socialText } from '@/content/pt-BR.extras';
+import { socialText } from '@/content/pt-BR.extras';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
 import { getMock, resetMock } from '../../mock/msw';
@@ -117,8 +117,8 @@ describe('Cabeçalho do jogo (F13-T01)', () => {
     expect(screen.getByLabelText(texts.points.a11y('1.240'))).toBeOnTheScreen();
 
     await press('Notificações');
-    expect(await header(settingsText.notificationsTitle)).toBeOnTheScreen();
-    await press(settingsText.back);
+    expect(await header('Notificações')).toBeOnTheScreen();
+    await press('Voltar');
     expect(await header('Mapa de hoje')).toBeOnTheScreen();
   });
 
@@ -158,14 +158,14 @@ describe('Cabeçalho do jogo (F13-T01)', () => {
     await header(PROFILE);
 
     await press(texts.profile.settingsA11y);
-    await header(settingsText.title);
+    await header('Configurações');
     expect(screen.queryByText('Voltar')).toBeNull();
     expectEveryActionAccessible();
 
-    await press(settingsText.plan);
+    await press('Freemium. 3 dicas da IA por dia');
     await header(texts.plan.title);
     expect(screen.queryByText(texts.plan.close)).toBeNull();
     await press(texts.plan.closeA11y);
-    expect(await header(settingsText.title)).toBeOnTheScreen();
+    expect(await header('Configurações')).toBeOnTheScreen();
   });
 });

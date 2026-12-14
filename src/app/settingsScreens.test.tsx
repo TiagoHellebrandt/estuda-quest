@@ -3,7 +3,7 @@ import { http, HttpResponse } from 'msw';
 
 import { ME_KEY } from '@/api/me';
 import { texts } from '@/content/pt-BR';
-import { settingsText } from '@/content/pt-BR.extras';
+import { avatarText } from '@/content/pt-BR.extras';
 import { createMemoryStorage } from '@/lib/storage';
 
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../../mock/core/db';
@@ -25,6 +25,12 @@ const press = async (name: string) => fireEvent.press(await button(name));
 const type = (label: string, text: string) =>
   fireEvent.changeText(screen.getByLabelText(label), text);
 const toggle = (name: string) => screen.getByRole('switch', { name });
+const flip = (name: string) => fireEvent.press(toggle(name));
+/** "Sair da conta" pede confirmação (Configuracoes.dc.html). */
+const leave = async () => {
+  await press('Sair da conta');
+  await press('Sair');
+};
 
 async function logIn(email: string) {
   await press('Já tenho conta');
@@ -41,7 +47,7 @@ async function openSettings(services: TestServices = createTestServices()) {
   await fireEvent.press(await screen.findByRole('tab', { name: texts.tabs.profile }));
   await header(PROFILE);
   await press(texts.profile.settingsA11y);
-  await header(settingsText.title);
+  await header('Configurações');
   return view;
 }
 
@@ -63,33 +69,50 @@ describe('Configurações pelo perfil (S21)', () => {
   it('abre pelo perfil, com labels, e volta', async () => {
     await openSettings();
     expectEveryActionAccessible();
-    await press(settingsText.back);
+    await press('Voltar para o perfil');
     expect(await header(PROFILE)).toBeOnTheScreen();
   });
 
   it('a chave desligada continua desligada ao reabrir a tela e o app', async () => {
     const storage = createMemoryStorage();
     const view = await openSettings(createTestServices({ storage }));
-    expect(toggle(settingsText.sounds)).toBeChecked();
-    await fireEvent(toggle(settingsText.sounds), 'valueChange', false);
-    expect(toggle(settingsText.sounds)).not.toBeChecked();
+    expect(toggle('Sons')).toBeChecked();
+    await flip('Sons');
+    expect(toggle('Sons')).not.toBeChecked();
 
-    await press(settingsText.back);
+    await press('Voltar para o perfil');
     await press(texts.profile.settingsA11y);
-    await header(settingsText.title);
-    expect(toggle(settingsText.sounds)).not.toBeChecked();
-    expect(toggle(settingsText.streakReminder)).toBeChecked();
+    await header('Configurações');
+    expect(toggle('Sons')).not.toBeChecked();
+    expect(toggle('Lembrete do streak')).toBeChecked();
 
     await view.unmount();
     await openSettings(createTestServices({ storage }));
-    await waitFor(() => expect(toggle(settingsText.sounds)).not.toBeChecked());
+    await waitFor(() => expect(toggle('Sons')).not.toBeChecked());
   });
 
-  it('"Plano e dicas da IA" abre o plano que o mock manda', async () => {
+  it('o cartão e o plano vêm do GET /me', async () => {
     await openSettings();
-    await press(settingsText.plan);
+    expect(await button('Editar personagem. Você, nível 1')).toBeOnTheScreen();
+    await press('Freemium. 3 dicas da IA por dia');
     expect(await header(texts.plan.title)).toBeOnTheScreen();
     expect(await screen.findByLabelText(texts.plan.current.freemium)).toBeOnTheScreen();
+  });
+
+  it('"Editar" abre o personagem, e o Fechar volta', async () => {
+    await openSettings();
+    await press('Editar personagem. Você, nível 1');
+    expect(await header(avatarText.title)).toBeOnTheScreen();
+    await press(avatarText.close);
+    expect(await header('Configurações')).toBeOnTheScreen();
+  });
+
+  it('"Reduzir movimento" fica guardado no aparelho', async () => {
+    const services = createTestServices();
+    await openSettings(services);
+    await flip('Reduzir movimento');
+    expect(toggle('Reduzir movimento')).toBeChecked();
+    expect(services.settings.getState().values.reduceMotion).toBe(true);
   });
 
   it('"Sair da conta" avisa o mock, e o próximo aluno não vê os dados de quem saiu', async () => {
@@ -104,7 +127,7 @@ describe('Configurações pelo perfil (S21)', () => {
       .setConfirmed({ totalPoints: 999, weekPoints: 999, questionsAnswered: 999 });
     services.queryClient.setQueryData(['block', 'current'], { of: 'quem saiu' });
 
-    await press(settingsText.logout);
+    await leave();
     expect(await button('Já tenho conta')).toBeOnTheScreen();
     expect(calls).toContain('POST /auth/logout');
     expect(services.queryClient.getQueryData(['block', 'current'])).toBeUndefined();
@@ -119,9 +142,9 @@ describe('Configurações pelo perfil (S21)', () => {
     await openSettings(services);
     services.queue.getState().enqueue(pendingAnswer, 10);
 
-    await press(settingsText.logout);
-    expect(await screen.findByRole('alert')).toHaveTextContent(settingsText.logoutPending);
-    expect(screen.getByRole('header', { name: settingsText.title })).toBeOnTheScreen();
+    await leave();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/respostas ainda não enviadas/);
+    expect(screen.getByRole('header', { name: 'Configurações' })).toBeOnTheScreen();
     expect(services.queue.getState().queue.items).toHaveLength(1);
     expect(services.session.getState().status).toBe('signedIn');
   });
@@ -130,20 +153,22 @@ describe('Configurações pelo perfil (S21)', () => {
     await openSettings(services);
     jest.spyOn(services.auth, 'logout').mockRejectedValueOnce(new Error('cofre indisponível'));
 
-    await press(settingsText.logout);
-    expect(await screen.findByRole('alert')).toHaveTextContent(settingsText.logoutFailed);
-    expect(screen.getByRole('header', { name: settingsText.title })).toBeOnTheScreen();
+    await leave();
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Não deu para sair agora. Tente de novo.',
+    );
+    expect(screen.getByRole('header', { name: 'Configurações' })).toBeOnTheScreen();
     expect(services.reporter.report).toHaveBeenCalledWith(expect.any(Error), { where: 'logout' });
   });
 });
 
 describe('Notificações pelas configurações (S22)', () => {
-  it('abre com o estado vazio, porque o contrato não tem avisos, e volta', async () => {
+  it('abre vazia, porque o contrato não tem avisos, e volta', async () => {
     await openSettings();
-    await press(settingsText.openNotifications);
-    expect(await header(settingsText.noNotifications)).toBeOnTheScreen();
+    await press('Notificações. Ver avisos de streak, ranking e conquistas');
+    expect(await header('Tudo em dia')).toBeOnTheScreen();
     expectEveryActionAccessible();
-    await press(settingsText.back);
-    expect(await header(settingsText.title)).toBeOnTheScreen();
+    await press('Voltar');
+    expect(await header('Configurações')).toBeOnTheScreen();
   });
 });
