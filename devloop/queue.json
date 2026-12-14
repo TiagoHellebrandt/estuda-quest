@@ -2346,7 +2346,7 @@
         "scripts/screens.recipes.mjs"
       ],
       "priority": 5,
-      "notes": "Parte b da F13-T04: o baú em pixel art no chão do mapa com o personagem chegando, a folha 'Chegou no baú N' com 'Abrir o baú', o baú aberto com os pergaminhos e 'Pegar o pergaminho N', e o pergaminho que desenrola (com 'Pular animação') e vira o cartão da questão. Reduzir movimento troca a animação por troca direta.",
+      "notes": "Parte b da F13-T04: o baú em pixel art no chão do mapa com o personagem chegando, a folha 'Chegou no baú N' com 'Abrir o baú', o baú aberto com os pergaminhos e 'Pegar o pergaminho N', e o pergaminho que desenrola (com 'Pular animação') e vira o cartão da questão. Reduzir movimento troca a animação por troca direta. | Evidência: 31d4e2b (vermelho) → 0ccac66; quick gates verdes (typecheck, lint, 729 testes, prettier); prints chest, chest-open e question em docs/prototype/app. Volta no meio do bloco só no componente (taken > 0): retomar o bloco é do servidor.",
       "acceptanceCriteria": [
         "Cada estado do protótipo: baú fechado com a folha 'Chegou no baú N', baú aberto com os pergaminhos e 'Pegar o pergaminho N', pergaminho desenrolando com 'Pular animação', e a volta ao baú no meio do bloco (CartaContinuar).",
         "Timer, pontos, fila offline e dica continuam com as mesmas regras e os mesmos testes de regra; o timer só começa quando o pergaminho abre.",
@@ -2361,7 +2361,8 @@
           "name": "chest",
           "prototype": "docs/prototype/screens/Carta.png"
         }
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "QC-04",
