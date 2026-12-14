@@ -2203,3 +2203,9 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-14 - F14-T02b - ADR com três limites (macbook-air-de-tiago/w1)
+- Feito: nos limites conhecidos do ADR, a linha Aparelho cita `.maestro/block-flow.yaml` (nunca rodou num aparelho); novas linhas Dica (`src/api/hintStream.ts` importa o mock no topo, plano B da decisão 6) e Pontos animados (`useAnimatedNumber` troca o número pelo JS via `scheduleOnRN` a cada inteiro; 60 fps não medidos). ADR com 72 linhas, ~740 palavras.
+- Arquivos: `ADR.md`, `AI_LOG.md`, `devloop/queue.json`.
+- Gates rápidos: typecheck, lint e format verdes. Unit: 839/841; `socialScreens` e `settingsScreens` estouraram 5 s com load 6,5 (outros workers rodando); sozinhos passam em 6 s. Mesma causa da MACHINE RED anotada antes.
+- Aprendizado: as duas tentativas anteriores caíram sem commit; em história de documento, commite o texto cedo, antes de rodar o suite inteiro.
