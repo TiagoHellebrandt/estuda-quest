@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "QC-RED-1",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "f1ca7b1",
+  "at": "2026-12-14T07:41:35Z",
+  "wallSeconds": 210,
+  "agent": {
+    "turns": 9,
+    "costUsd": 0.5268936,
+    "durationMs": 89245,
+    "inputTokens": 18,
+    "outputTokens": 2960,
+    "cacheReadTokens": 464108,
+    "cacheWriteTokens": 46850,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 6,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 46,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: repairs a red integration branch, so the root cause may sit across two stories that each passed alone.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 10,
+        "cpuSec": 0.0,
+        "seconds": 0,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 4707,
+        "cpuSec": 106.0,
+        "seconds": 91,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 746,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 718,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 4720,
+        "cpuSec": 104.0,
+        "seconds": 46,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 36,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 197,
+        "cpuSec": 1.0,
+        "seconds": 35,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 4720,
+    "cpuSec": 223.0,
+    "sampleSeconds": 187,
+    "pressureAtStart": {
+      "memAvailMb": 11141,
+      "swapUsedMb": 0,
+      "load1": 1.9,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.21,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 6334,
+      "swapUsedMb": 0,
+      "load1": 3.19,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 19.76
+    }
+  }
+}
