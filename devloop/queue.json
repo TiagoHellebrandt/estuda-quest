@@ -2604,7 +2604,6 @@
         "Limites conhecidos só com o que é verdade hoje: mock em memória (reabrir zera o progresso), fuso fixo de São Paulo, gabarito no bloco, o que pede build próprio.",
         "Continua com no máximo uma página, com o motivo do Expo.",
         "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
-        "Limites conhecidos também com: o fluxo do Maestro (.maestro/block-flow.yaml) nunca rodou num aparelho; src/api/hintStream.ts importa o mock (plano B registrado); useAnimatedNumber atualiza o número pelo JS, sem medida de 60 fps. Conferir cada um no código antes.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ],
       "passes": true,
@@ -2718,6 +2717,32 @@
         "Ajustar o jest.config.js (workerIdleMemoryLimit, sem baixar o maxWorkers local de quem roda o loop abaixo do que já é) e o ci.yml; nenhum teste é pulado, apagado ou enfraquecido.",
         "Não mexer em regra do app nem nos testes existentes.",
         "Done when: lint, typecheck, prettier e testes verdes localmente. Depois do merge, o run do GitHub Actions do devloop/app/main fica verde (a sessão confere com gh run list)."
+      ]
+    },
+    {
+      "id": "F14-T02b",
+      "title": "ADR: três limites achados na conferência do PDF",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F12-T02"
+      ],
+      "dependsOn": [
+        "F14-T02"
+      ],
+      "areas": [
+        "adr"
+      ],
+      "touches": [
+        "ADR.md"
+      ],
+      "priority": 6,
+      "notes": "A F14-T02 já fechou; a conferência do PDF (14/12) achou três limites que não estão no ADR.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Nos limites conhecidos do ADR, se ainda não estiverem: o fluxo do Maestro (.maestro/block-flow.yaml) nunca rodou num aparelho; src/api/hintStream.ts importa o mock (plano B registrado); useAnimatedNumber atualiza o número pelo JS, sem medida de 60 fps. Conferir cada um no código antes de escrever.",
+        "O ADR continua com no máximo uma página.",
+        "Teste: não se aplica (documento); o revisor confere cada afirmação contra o código.",
+        "Done when: lint, typecheck, prettier e testes verdes."
       ]
     }
   ]
