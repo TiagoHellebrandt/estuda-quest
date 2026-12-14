@@ -2999,6 +2999,27 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-14T11:21:53Z"
+    },
+    {
+      "id": "RULE-rebase-restores-stale-ailog",
+      "title": "Rule: Tire o `merge=union` do `AI_LOG.md` e trave isso com um teste, para que reescrever o AI_LOG gere conflito em vez de uma mistura silenciosa.",
+      "feature": "RULE",
+      "spec": "devloop/rules/rebase-restores-stale-ailog.md",
+      "dependsOn": [],
+      "areas": [],
+      "priority": 0,
+      "mayChange": [
+        ".gitattributes",
+        "scripts/ailog-merge.test.ts",
+        "devloop/agent.md",
+        "CLAUDE.md"
+      ],
+      "notes": "",
+      "acceptance": [
+        "Done when: the rule in devloop/rules/rebase-restores-stale-ailog.md is in force as its Apply section says, and every item of its Acceptance holds.",
+        "A check (lint rule or test) proves it fails on the mistake and passes on the fix, where the rule has one.",
+        "Change only what the rule needs; existing code that breaks the new check is fixed in this story."
+      ]
     }
   ]
 }
