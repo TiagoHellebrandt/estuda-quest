@@ -1,0 +1,68 @@
+{
+  "feature": "app",
+  "story": "F13-T10b",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "08de18b",
+  "at": "2026-12-14T04:40:36Z",
+  "wallSeconds": 821,
+  "agent": {
+    "turns": 28,
+    "costUsd": 2.9953252000000004,
+    "durationMs": 747740,
+    "inputTokens": 52,
+    "outputTokens": 16041,
+    "cacheReadTokens": 2500186,
+    "cacheWriteTokens": 115827,
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-fable-5-2",
+    "review": "claude-fable-5-2",
+    "qa": "claude-opus-5-5",
+    "tier": 2,
+    "size": "standard",
+    "why": "standard (rated: UI-fidelity screen (avatar builder) with multiple options; prototype match, lado a lado gate, one area, dependsOn F13-T10 already done.); last attempt before parking: fable (1 used in 24 h)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 253,
+        "cpuSec": 40.2,
+        "seconds": 49,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3783,
+        "cpuSec": 1524.9,
+        "seconds": 757,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3783,
+    "cpuSec": 1565.1,
+    "sampleSeconds": 806,
+    "pressureAtStart": {
+      "memAvailMb": 3522,
+      "swapUsedMb": 1352,
+      "load1": 5.89,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 99,
+      "onAc": false,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2375,
+      "swapUsedMb": 4406,
+      "load1": 13.42
+    }
+  }
+}

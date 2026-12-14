@@ -1923,3 +1923,9 @@ REVIEW: FAIL
   - Domingo não conta no streak: para 7 dias no mock em 12/12/2026 usar 05, 07, 08, 09, 10, 11 e 12.
   - `LevelUpCelebration.test.tsx` ("Vestir agora veste a roupa nova...") falhou uma vez em dez rodadas, com a
     máquina carregada, e não se repetiu. Não é desta tarefa e não achei a causa; fica o aviso para quem vir de novo.
+
+## 2026-12-14T04:40:36Z - F13-T10b - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
