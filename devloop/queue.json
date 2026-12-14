@@ -2458,7 +2458,7 @@
         "src/theme/"
       ],
       "priority": 11,
-      "notes": "Parte do Criar avatar da F13-T10 (dividida). Hoje: Criar avatar com círculos roxos. O protótipo: o personagem grande e pequeno sobre o céu, o selo 'VISUAL BÁSICO', Pele, Cabelo (Curto, Longo, Coque, Cacheado, Boné), Cor do cabelo, Cor da roupa, Parte de baixo, e 'Começar a trilha'.",
+      "notes": "Parte do Criar avatar da F13-T10 (dividida). Hoje: Criar avatar com círculos roxos. O protótipo: o personagem grande e pequeno sobre o céu, o selo 'VISUAL BÁSICO', Pele, Cabelo (Curto, Longo, Coque, Cacheado, Boné), Cor do cabelo, Cor da roupa, Parte de baixo, e 'Começar a trilha'. | Evidência: histórico real reaplicado por cherry-pick, 37d8bbe (vermelho) → 592996a (verde), 6827056 (vermelho) → d0d9662 (verde), 518a6da (nits: alias @/, ADR, prints); verify --quick verde (typecheck, lint, unit, format); avatar-compare.png conferido.",
       "acceptanceCriteria": [
         "Cada parte do protótipo; PUT /me/avatar como hoje.",
         "Referência: docs/prototype/screens/Avatar.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
@@ -2472,7 +2472,8 @@
           "name": "avatar",
           "prototype": "docs/prototype/screens/Avatar.png"
         }
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F13-T06b",
