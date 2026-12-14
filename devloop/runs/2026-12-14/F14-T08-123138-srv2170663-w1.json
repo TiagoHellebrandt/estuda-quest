@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F14-T08",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "22783e1",
+  "at": "2026-12-14T12:31:38Z",
+  "wallSeconds": 575,
+  "agent": {
+    "turns": 25,
+    "costUsd": 0.9703116,
+    "durationMs": 405893,
+    "inputTokens": 36,
+    "outputTokens": 22625,
+    "cacheReadTokens": 1943496,
+    "cacheWriteTokens": 137410,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 66,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: documentation-only fixes to one log file, with mechanical checks (hashes, counts, table), but no acceptance criteria yet, so the test-first step has to define t); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 998,
+        "cpuSec": 18.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2554,
+        "cpuSec": 323.0,
+        "seconds": 409,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 778,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 705,
+        "cpuSec": 7.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1773,
+        "cpuSec": 97.0,
+        "seconds": 67,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 420,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 211,
+        "cpuSec": 1.0,
+        "seconds": 55,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2554,
+    "cpuSec": 457.0,
+    "sampleSeconds": 556,
+    "pressureAtStart": {
+      "memAvailMb": 10784,
+      "swapUsedMb": 0,
+      "load1": 0.1,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.53,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8522,
+      "swapUsedMb": 0,
+      "load1": 3.35,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 12.41
+    }
+  }
+}

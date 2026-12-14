@@ -2976,7 +2976,9 @@
         "Tirar a linha em branco entre M4 e M5 na tabela dos erros do Mac.",
         "ADR: decisão 1 e o 'Como trabalhei' do README em 1ª pessoa ('Usei...'), sem mudar fatos; uma linha 'Social' em Extras do ADR. O ADR continua com até uma página.",
         "Done when: lint, typecheck, prettier e testes verdes, com o teste novo passando."
-      ]
+      ],
+      "passes": true,
+      "verifiedAt": "2026-12-14T12:31:37Z"
     },
     {
       "id": "F14-T09",
