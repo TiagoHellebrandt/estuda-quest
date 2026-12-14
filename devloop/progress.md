@@ -2545,3 +2545,15 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+## 2026-12-14 - RULE-rebase-restores-stale-ailog (worker 2, srv2170663)
+
+- Feito: `scripts/ailog-merge.test.ts` (commit vermelho 016ee60: falhou pelo `AI_LOG.md merge=union` e por uma linha de
+  tabela repetida no AI_LOG). Correção em 85c3c18: saiu a linha 9 do `.gitattributes`; o cabeçalho da tabela de erros do
+  Mac (igual ao da VPS) virou `| # (Mac) |`, anotado em "Erros do processo"; frase da regra no `CLAUDE.md`.
+- Não feito: a linha do item MERGE CONFLICT em `devloop/agent.md`. O arquivo tem checksum e a regra diz que ela vem do
+  autor. Falta o autor acrescentar: "No `AI_LOG.md`, mantenha a estrutura da base (colunas, seções, anexo) e acrescente
+  só a linha da sua tarefa; nunca reponha linhas que a base tirou."
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: o teste de linha repetida pega cabeçalhos iguais de tabelas diferentes; cada tabela do AI_LOG precisa de
+  um cabeçalho próprio. Ao reescrever o AI_LOG num rebase, agora sai conflito explícito; resolver à mão guardando a base.
+- Arquivos temporários em /tmp são barrados pelo hook do projeto ao apagar: editar com python direto no arquivo.
