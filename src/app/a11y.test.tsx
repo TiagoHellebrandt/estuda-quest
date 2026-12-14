@@ -140,7 +140,9 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     await fireEvent.press(await button(`Alternativa ${wrong.label}: ${wrong.text}`));
     expectEveryActionAccessible(); // escolhida, com o Confirmar (F13-T04)
     await fireEvent.press(await button('Confirmar resposta'));
-    expect(await button('Ver uma dica para esta questão')).toBeOnTheScreen();
+    expect(
+      await screen.findByRole('button', { name: /^Entender o erro com a IA/ }),
+    ).toBeOnTheScreen();
     expectEveryActionAccessible();
   });
 

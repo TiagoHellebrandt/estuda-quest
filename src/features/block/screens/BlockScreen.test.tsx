@@ -67,6 +67,10 @@ async function answer(alternative: { label: string; text: string }) {
   await fireEvent.press(screen.getByRole('button', { name: CONFIRM }));
 }
 
+/** O aviso neutro de PerguntaSaiuDoApp.dc.html. */
+const AWAY_TEXT = (seconds: number) =>
+  `Você saiu do app por ${seconds} s. O tempo continuou correndo, e o bônus de rapidez não vale nesta questão.`;
+
 /** O cronômetro redondo mostra m:ss, como no protótipo (0:45, 1:00, 1:30). */
 const clockLabel = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -440,24 +444,68 @@ describe('Troca de bloco na mesma tela', () => {
 describe('Anti-cola (S09)', () => {
   afterEach(() => jest.restoreAllMocks()); // devolve o AppState mesmo se uma asserção falhar
 
+  /** Guarda os ouvintes do AppState para o teste mandar o app ao fundo e trazer de volta. */
+  function appStateListeners() {
+    const listeners: ((state: AppStateStatus) => void)[] = [];
+    jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
+      listeners.push(listener as (state: AppStateStatus) => void);
+      return { remove: () => undefined };
+    });
+    return (state: AppStateStatus) => act(async () => listeners.forEach((l) => l(state)));
+  }
+
+  it('o aviso amarelo diz quanto tempo o aluno ficou fora e fecha no X (PerguntaSaiuDoApp)', async () => {
+    const emit = appStateListeners();
+    let now = Date.parse('2026-12-12T15:00:00.000Z');
+    const services = createTestServices({ clock: { now: () => now } });
+    await openBlock(services);
+    expect(screen.queryByTestId('away-notice')).toBeNull();
+
+    await emit('background');
+    now += 5_000;
+    await emit('active');
+    expect(screen.getByText(AWAY_TEXT(5))).toBeOnTheScreen();
+    expect(screen.getByTestId('away-notice-icon')).toBeOnTheScreen(); // o relógio do protótipo
+
+    // saiu de novo: o aviso fala da última saída
+    await emit('background');
+    now += 14_000;
+    await emit('active');
+    expect(screen.getByText(AWAY_TEXT(14))).toBeOnTheScreen();
+    expect(screen.queryByText(AWAY_TEXT(5))).toBeNull();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Fechar aviso' }));
+    expect(screen.queryByTestId('away-notice')).toBeNull();
+    // fechar o aviso não devolve o bônus
+    expect(screen.getByText('Sem bônus nesta questão')).toBeOnTheScreen();
+  });
+
+  it('o inactive do iOS não abre o aviso', async () => {
+    const emit = appStateListeners();
+    await openBlock(createTestServices());
+    await emit('inactive');
+    await emit('active');
+    expect(screen.queryByTestId('away-notice')).toBeNull();
+  });
+
   it('sair do app na questão tira o bônus de rapidez, mostra o aviso neutro e o servidor registra', async () => {
     const listeners: ((state: AppStateStatus) => void)[] = [];
     jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {
       listeners.push(listener as (state: AppStateStatus) => void);
       return { remove: () => undefined };
     });
-    const services = createTestServices();
+    let now = Date.parse('2026-12-12T15:00:00.000Z');
+    const services = createTestServices({ clock: { now: () => now } });
     const block = await openBlock(services);
     const q1 = block.questions[0];
     const right = q1.alternatives.find((a) => a.id === q1.correctAlternativeId)!;
 
     await act(async () => listeners.forEach((l) => l('background')));
+    now += 14_000; // 14 s fora do app (PerguntaSaiuDoApp)
     await act(async () => listeners.forEach((l) => l('active')));
-    const notice = screen.getByText(
-      'Você saiu do app durante a questão. Ela vale sem o bônus de rapidez.',
-    );
+    const notice = screen.getByText(AWAY_TEXT(14));
     expect(notice).toBeOnTheScreen();
-    expect(notice).toHaveProp('accessibilityLiveRegion', 'polite'); // o leitor de tela anuncia
+    expect(screen.getByTestId('away-notice')).toHaveProp('accessibilityLiveRegion', 'polite');
 
     expect(screen.getByText('Sem bônus nesta questão')).toBeOnTheScreen();
 
