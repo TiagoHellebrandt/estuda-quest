@@ -2525,12 +2525,13 @@
       "dependsOn": [],
       "areas": [],
       "priority": -1,
-      "notes": "",
+      "notes": "ad51ed5 (vermelho: falta o mapa) → 6bccfb2 (verde); verify --quick GREEN; num worktree dentro de .git o Jest acha 113 arquivos de teste",
       "acceptance": [
         "Done when: every gate (unit) passes in full on the integration branch; the latest PERIODIC GATES RED entry in devloop/progress.md has the failures.",
         "Fix the cause at its root, in the code or the test that is wrong; never weaken, skip or retry a test.",
         "If the failure comes from two stories that each passed alone, keep both intents."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
