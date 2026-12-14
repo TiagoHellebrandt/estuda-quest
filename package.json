@@ -65,20 +65,5 @@
     "typescript-eslint": "^8.75.0",
     "yaml": "^2.9.1"
   },
-  "private": true,
-  "jest": {
-    "preset": "jest-expo",
-    "maxWorkers": "50%",
-    "setupFilesAfterEnv": [
-      "<rootDir>/jest.setup.ts"
-    ],
-    "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1",
-      "^msw/node$": "<rootDir>/node_modules/msw/lib/node/index.js",
-      "^yaml$": "<rootDir>/node_modules/yaml/dist/index.js"
-    },
-    "transform": {
-      "\\.mjs$": "babel-jest"
-    }
-  }
+  "private": true
 }
