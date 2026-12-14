@@ -2657,6 +2657,35 @@
         "Não gerar prints novos nem mudar telas.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ]
+    },
+    {
+      "id": "F14-T05",
+      "title": "AI_LOG com os hashes do ramo de entrega e o registro honesto das 5 tarefas sem teste antes no histórico",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F12-T02"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "ai-log"
+      ],
+      "touches": [
+        "AI_LOG.md",
+        "scripts/ailog-hashes.mjs",
+        "scripts/ailog-hashes.test.ts",
+        "package.json"
+      ],
+      "priority": 9,
+      "notes": "Conferência de 14/12: 65 dos 223 hashes citados no AI_LOG não estão no devloop/app/main, porque o merge refaz os commits da tarefa sobre a base nova (hash novo). E 5 tarefas entraram com teste e código num commit wip: (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05); os commits vermelhos originais estão nas tags evidence/<tarefa>-red publicadas no GitHub.",
+      "acceptanceCriteria": [
+        "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
+        "Teste primeiro (commit vermelho antes): scripts/ailog-hashes.test.ts testa a função pura que, dada a lista de commits citados e a dos commits do ramo, acha o par de cada hash fora do ramo pela mesma mensagem (assunto) e a mesma data de autor; hash sem par fica como está e é listado.",
+        "scripts/ailog-hashes.mjs (npm run ailog:hashes) troca no AI_LOG.md cada hash citado que não é ancestral de HEAD pelo hash curto do par no ramo; não toca em hash que já está no ramo nem nas tags evidence/*.",
+        "Rodar o script: depois dele, todo hash citado no AI_LOG é ancestral de HEAD ou está numa tag evidence/*; os que não tiverem par são citados na nota da tarefa.",
+        "Parágrafo novo no AI_LOG, em 'Erros do processo': as 5 tarefas (F13-T04, F13-T02, F13-T11, F08-T02, F08-T05) entraram no ramo com teste e código num commit 'wip: <tarefa> - previous work', porque o harness juntava o trabalho anterior ao retomar uma tarefa; o commit vermelho original de cada uma está na tag evidence/<tarefa>-red (e -red-2 onde houve dois); o devloop 0.20.2 passou a refazer cada commit em vez de juntar. Só o que de fato aconteceu.",
+        "Não reescrever histórico nem mexer em tags.",
+        "Done when: lint, typecheck, prettier e testes verdes; o script roda sem erro e a conferência do item 3 passa."
+      ]
     }
   ]
 }

@@ -301,6 +301,7 @@ rodar o app. Nada muda nas regras nem nas telas.
 | F14-T02 ADR em dia, em até uma página | Não se aplica | P0 |
 | F14-T03 Cobertura no CI, com limite em `src/domain` | O CI roda com `--coverage` e o limite existe | P0 |
 | F14-T04 Galeria protótipo × app no README | Toda imagem da galeria existe | P1 |
+| F14-T05 AI_LOG com os hashes do ramo de entrega e o registro das 5 tarefas com teste e código num commit `wip:` | O par de cada hash sai pela mensagem e pela data | P0 |
 
 ### F12 Entrega
 
