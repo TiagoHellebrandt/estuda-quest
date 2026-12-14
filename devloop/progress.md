@@ -2276,3 +2276,12 @@ REVIEW: FAIL
 - Gates: `verify --quick` verde (typecheck, lint, unit 52 s, format). `npm run screens -- avatar` ok.
 - Aprendizado: quando a tentativa é descartada, procurar os commits reais com `git log --all --grep=<id>`; o
   cherry-pick preserva a data de autor e a ordem teste → código.
+
+## 2026-12-14 - F13-T12 (parte a: F13-T12a) - 3ª tentativa (srv2170663/w1)
+- O trabalho verde estava só em `origin/devloop/app/F13-T12`; a branch partiu da base (88bb4d3). Reaplicado por cherry-pick, na ordem: `7cde97e` (vermelho) → `c555950` (verde) → `c0b367d` (vermelho) → `385b941` (verde); depois `6d943bf` (receitas, prints, AI_LOG, fila).
+- Conflitos: `tokens.json` mesclado por script JSON (chaves novas da T12a aplicadas sobre a base, sem colisão); `tokens.ts`/`tokens.test.ts`/`Button.tsx` união; `TextField` ficou com a variante `form` da base (F13-T10) + `hint` e `reveal` da T12a, e o Criar conta/Recuperar senha usam `variant="form"` (o padrão `app` voltou ao da base); `eye`/`eyeOff` duplicados em `gameIcons.ts` saíram.
+- Fila: F13-T12 dividida de novo em T12a (claimed), T12b e T12c, sem o critério de print combinado e com o "Done when" em cada parte (nit da revisão), todas com a área `ui-kit`.
+- Receitas `signup`/`recover`: "Ir para a tela de entrar" não existe mais nas Boas-vindas; agora "Já tenho conta".
+- `src/app/welcomeLogin.test.tsx` (F13-T10) tocava "Já tem conta?"; passou a `accountText.loginA11y`.
+- Gates: verify --quick GREEN (typecheck, lint, unit 898, format). `npm run screens -- signup recover` ok.
+- Aprendizado: para mesclar `design-system/tokens.json` em conflito, aplique a diferença pai→filho do commit sobre o JSON da base (json.load/dump com indent 2 e ensure_ascii=False reproduz o arquivo byte a byte) em vez de resolver marcador por marcador.
