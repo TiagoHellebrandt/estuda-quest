@@ -2217,3 +2217,10 @@ REVIEW: FAIL
 - Gates: `verify --quick` verde (typecheck, lint, unit, format). O comando do CI rodado aqui: 114 arquivos, 848 testes, pico de 1,3 GB, exit 0.
 - Aprendizado: o hook de Bash aponta para `$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py`, que está no .gitignore e não vem no worktree; sem ele, todo comando de shell é bloqueado. Copiar o `guard.py` do checkout principal para o worktree (fica fora do git) resolve.
 - Falta: depois do merge, conferir com `gh run list` que o run do devloop/app/main ficou verde.
+## 2026-12-14 - F14-T01 - claimed (srv2170663/w2)
+- Feito do zero sobre a base, aproveitando o texto da tentativa descartada (`0730728`, `7e1a84b`): teste vermelho próprio, depois o README, depois o AI_LOG.
+- Conserto do bloqueio da revisão: o "Como demonstrar" diz que o painel abre no título do passo das boas-vindas (o primeiro é "Cada pergunta vem num pergaminho") ou no "Mapa de hoje"; o teste confere isso contra `texts.welcome.steps[0].title` e `texts.map.title` e barra `"Estuda Quest"` no parágrafo. O critério da fila não foi mexido.
+- Nits: parágrafo de privacidade quebrado em 120 colunas.
+- Arquivos: `__tests__/readme.test.ts`, `README.md`, `AI_LOG.md`, `devloop/queue.json`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: título citado no README precisa ficar numa linha só, senão o `toContain` não acha; o teste de texto pega o título do `pt-BR.ts` para não divergir do app.
