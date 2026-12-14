@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F14-T03",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: unit lint typecheck",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "e294f26",
+  "at": "2026-12-14T10:12:35Z",
+  "wallSeconds": 401,
+  "agent": {
+    "turns": 19,
+    "costUsd": 0.8712092,
+    "durationMs": 332167,
+    "inputTokens": 38,
+    "outputTokens": 7570,
+    "cacheReadTokens": 1136166,
+    "cacheWriteTokens": 61553,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: cross-cutting CI change touching areas and coverage gating; coverage threshold on src/domain can fail and needs a red-then-green gate, plus a CI run to verify.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 970,
+        "cpuSec": 19.3,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 4153,
+        "cpuSec": 742.0,
+        "seconds": 334,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 17,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 249,
+        "cpuSec": 0.9,
+        "seconds": 22,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 4153,
+    "cpuSec": 762.2,
+    "sampleSeconds": 372,
+    "pressureAtStart": {
+      "memAvailMb": 6307,
+      "swapUsedMb": 886,
+      "load1": 1.82,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2457,
+      "swapUsedMb": 2661,
+      "load1": 9.13
+    }
+  }
+}
