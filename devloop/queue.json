@@ -2286,20 +2286,17 @@
     },
     {
       "id": "F13-T09b",
-      "title": "Subiu de nível, coleção completa e streak perdido iguais ao protótipo (S13, S16), e a semana do streak no perfil",
+      "title": "Subiu de nível e coleção completa iguais ao protótipo (S13)",
       "spec": "docs/SDD.md",
       "covers": [
-        "F08-T02",
         "F08-T06",
-        "S13",
-        "S16"
+        "S13"
       ],
       "dependsOn": [
         "F13-T09a"
       ],
       "areas": [
-        "level",
-        "streak"
+        "level"
       ],
       "touches": [
         "src/features/profile/",
@@ -2309,17 +2306,27 @@
         "src/theme/"
       ],
       "priority": 10,
-      "notes": "Split de F13-T09 (o Perfil foi a F13-T09a). Falta: SubiuNivel e SubiuNivelMax (tela cheia marinha com o personagem, 'Você ganhou: <roupa>', coleção N de 7, próxima roupa, Vestir agora e Voltar às missões), StreakPerdido (cena com chuva e o cartão com recorde e 'Começar um novo streak hoje') e, no perfil, a semana do streak (S T Q Q S S D) de Perfil.dc.html se der para derivar do servidor.",
+      "notes": "Split de F13-T09b: aqui o S13; StreakPerdido e a semana do streak na F13-T09c. Evidência: teste vermelho ade0466, código 9c9c8bd, verify --quick verde (typecheck, lint, unit, format), npm run screens -- level-up level-up-max gerou os dois lado a lado; AI_LOG diz o que difere.",
       "acceptanceCriteria": [
-        "Subiu de nível, coleção completa e streak perdido com os dados reais.",
-        "Subiu de nível, coleção completa e streak perdido como nos protótipos.",
-        "Referência: docs/prototype/screens/SubiuNivel.png, docs/prototype/screens/SubiuNivelMax.png, docs/prototype/screens/StreakPerdido.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Subiu de nível e coleção completa com os dados reais.",
+        "Subiu de nível e coleção completa como nos protótipos.",
+        "Referência: docs/prototype/screens/SubiuNivel.png, docs/prototype/screens/SubiuNivelMax.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
         "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
         "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
-        "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Print: npm run screens -- level-up level-up-max gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para level-up e level-up-max; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "prototypes": []
+      "prototypes": [
+        {
+          "name": "level-up",
+          "prototype": "docs/prototype/screens/SubiuNivel.png"
+        },
+        {
+          "name": "level-up-max",
+          "prototype": "docs/prototype/screens/SubiuNivelMax.png"
+        }
+      ],
+      "claimed": true
     },
     {
       "id": "F13-T04b",
@@ -2385,6 +2392,40 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-14T02:31:22Z"
+    },
+    {
+      "id": "F13-T09c",
+      "title": "Streak perdido igual ao protótipo (S16) e a semana do streak no perfil",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T02",
+        "S16"
+      ],
+      "dependsOn": [
+        "F13-T09b"
+      ],
+      "areas": [
+        "streak"
+      ],
+      "touches": [
+        "src/features/profile/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 10,
+      "notes": "Split de F13-T09b. Falta: StreakPerdido (cena com chuva e o cartão com recorde e \"Começar um novo streak hoje\"; o contrato não tem recorde) e, no perfil, a semana do streak (S T Q Q S S D) de Perfil.dc.html se der para derivar do servidor.",
+      "acceptanceCriteria": [
+        "Streak perdido com os dados reais.",
+        "Streak perdido como nos protótipos.",
+        "Referência: docs/prototype/screens/StreakPerdido.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": []
     }
   ]
 }
