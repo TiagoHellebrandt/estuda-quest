@@ -75,3 +75,4 @@
 - [075 F13-T06 — FAILED: red (work discarded)](075-F13-T06.md)
 - [076 F13-T05 — PASSED](076-F13-T05.md)
 - [077 F13-T09b — PASSED](077-F13-T09b.md)
+- [078 F13-T09c — PASSED](078-F13-T09c.md)

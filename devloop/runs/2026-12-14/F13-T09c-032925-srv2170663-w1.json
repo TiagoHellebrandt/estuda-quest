@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T09c",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "7cb7224",
+  "at": "2026-12-14T03:29:25Z",
+  "wallSeconds": 912,
+  "agent": {
+    "turns": 95,
+    "costUsd": 5.378394600000001,
+    "durationMs": 727445,
+    "inputTokens": 180,
+    "outputTokens": 60101,
+    "cacheReadTokens": 13079913,
+    "cacheWriteTokens": 194959,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 37,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: visual fidelity to S16 with a rain scene, a contract gap (no recorde field), timezone-sensitive week derivation from the server, and acceptance criteria still n)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 959,
+        "cpuSec": 8.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5794,
+        "cpuSec": 271.0,
+        "seconds": 731,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 594,
+        "cpuSec": 3.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 593,
+        "cpuSec": 4.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 5675,
+        "cpuSec": 92.0,
+        "seconds": 36,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 197,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 203,
+        "cpuSec": 2.0,
+        "seconds": 91,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5794,
+    "cpuSec": 380.0,
+    "sampleSeconds": 878,
+    "pressureAtStart": {
+      "memAvailMb": 4483,
+      "swapUsedMb": 0,
+      "load1": 3.94,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 34.08,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4220,
+      "swapUsedMb": 0,
+      "load1": 4.2,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 40.44
+    }
+  }
+}

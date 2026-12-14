@@ -1,0 +1,125 @@
+{
+  "feature": "app",
+  "story": "F13-T08",
+  "outcome": "conflict",
+  "why": "design-system/preview.html design-system/tokens.json src/theme/tokens.test.ts src/theme/tokens.ts src/ui/Button.tsx ",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "683a6ed",
+  "at": "2026-12-14T03:15:43Z",
+  "wallSeconds": 240,
+  "agent": {
+    "turns": 15,
+    "costUsd": 0.6947738000000001,
+    "durationMs": 97055,
+    "inputTokens": 28,
+    "outputTokens": 5313,
+    "cacheReadTokens": 807969,
+    "cacheWriteTokens": 53351,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 32,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 4,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "hard",
+    "why": "hard (rated: visual fidelity to the prototype across two states, pixel art, and no acceptance criteria`)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 979,
+        "cpuSec": 13.0,
+        "seconds": 11,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 5864,
+        "cpuSec": 107.0,
+        "seconds": 101,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 679,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:lint": {
+        "peakRssMb": 698,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 5310,
+        "cpuSec": 83.0,
+        "seconds": 31,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 246,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 2257,
+        "cpuSec": 4.0,
+        "seconds": 66,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 5864,
+    "cpuSec": 217.0,
+    "sampleSeconds": 224,
+    "pressureAtStart": {
+      "memAvailMb": 9388,
+      "swapUsedMb": 0,
+      "load1": 2.33,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 3.44,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4182,
+      "swapUsedMb": 0,
+      "load1": 4.72,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 35.11
+    }
+  }
+}
