@@ -2,8 +2,9 @@
 //
 // O merge do devloop refaz os commits da tarefa sobre a base nova, e o hash citado no AI_LOG.md deixa de estar
 // no ramo. Este script troca cada um pelo hash curto do par no ramo: o commit com o mesmo assunto e a mesma
-// data de autor. Não mexe em hash que já é ancestral de HEAD nem em hash das tags evidence/*. Hash sem par
-// fica como está e é listado. Só lê o git e reescreve o AI_LOG.md.
+// data de autor ou, se a data mudou, o único commit do ramo com aquele assunto. Não mexe em hash que já é
+// ancestral de HEAD nem em hash das tags evidence/*. Hash sem par fica como está e é listado. Só lê o git e
+// reescreve o AI_LOG.md.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,9 +23,9 @@ export function pairHashes(cited, branch) {
   const unpaired = [];
   for (const { hash, subject, authorDate, tagged } of cited) {
     if (tagged || branch.some((commit) => commit.full.startsWith(hash))) continue;
-    const pairs = branch.filter(
-      (commit) => commit.subject === subject && commit.authorDate === authorDate,
-    );
+    const sameSubject = subject ? branch.filter((commit) => commit.subject === subject) : [];
+    const sameDate = sameSubject.filter((commit) => commit.authorDate === authorDate);
+    const pairs = sameDate.length ? sameDate : sameSubject;
     if (pairs.length === 1) replacements[hash] = pairs[0].hash;
     else unpaired.push(hash);
   }

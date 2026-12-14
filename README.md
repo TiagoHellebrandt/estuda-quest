@@ -193,7 +193,8 @@ que saiu de tempos em tempos.
 
 Nem tudo saiu em linha reta. A junção dos PRs do Mac e o conserto do CI foram feitos na sessão, fora do loop. Em algumas
 tarefas, um commit `wip:` juntou o que devia estar separado; quando isso misturou teste e código, houve casos desfeitos
-com `revert` e refeitos na ordem. O registro dos prompts, dos erros da IA e do que foi recusado está no
+com `revert` e refeitos na ordem. Em seis tarefas, teste e código ficaram num commit `wip` na entrega; os commits
+vermelhos originais estão nas tags `evidence/*`. O registro dos prompts, dos erros da IA e do que foi recusado está no
 [AI_LOG](AI_LOG.md).
 
 ## Plano de qualidade com SonarQube
