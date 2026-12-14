@@ -2660,7 +2660,7 @@
         "__tests__/readme.test.ts"
       ],
       "priority": 8,
-      "notes": "Mostra a fidelidade ao protótipo sem o avaliador rodar o app.",
+      "notes": "Mostra a fidelidade ao protótipo sem o avaliador rodar o app. Evidência: __tests__/readme.test.ts (galeria: 6 a 9 *-compare.png que existem, cada um com 'De propósito:') verde; quick gates verdes (typecheck, lint, unit, format).",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts passa a conferir que toda imagem citada na galeria existe em docs/prototype/app/.",
@@ -2668,7 +2668,8 @@
         "Não gerar prints novos nem mudar telas.",
         "Se o README ainda disser que o painel de falhas abre no título 'Estuda Quest', corrigir: o toque longo é no título do passo das boas-vindas (WelcomeScreen.tsx); conferir no código.",
         "Done when: lint, typecheck, prettier e testes verdes."
-      ]
+      ],
+      "claimed": true
     },
     {
       "id": "F14-T05",
