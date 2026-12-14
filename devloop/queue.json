@@ -2156,74 +2156,6 @@
       "verifiedAt": "2026-12-13T22:28:13Z"
     },
     {
-      "id": "F13-T12",
-      "title": "Telas P2 iguais ao protótipo: criar conta, recuperar senha, pesquisa, seguidores, configurações e notificações",
-      "spec": "docs/SDD.md",
-      "covers": [
-        "F11-T01",
-        "F11-T02",
-        "F11-T03",
-        "S03",
-        "S04",
-        "S18",
-        "S19",
-        "S20",
-        "S21",
-        "S22"
-      ],
-      "dependsOn": [
-        "F13-T01",
-        "F11-T01",
-        "F11-T02",
-        "F11-T03"
-      ],
-      "areas": [
-        "settings",
-        "social",
-        "ui-kit"
-      ],
-      "touches": [
-        "src/features/auth/screens/SignUpScreen.tsx",
-        "src/features/auth/screens/RecoverPasswordScreen.tsx",
-        "src/features/social/",
-        "src/features/settings/",
-        "src/ui/",
-        "src/content/pt-BR.extras.ts",
-        "design-system/tokens.json",
-        "src/theme/"
-      ],
-      "priority": 13,
-      "notes": "P2: só depois das telas P0 da F13 e da F11.",
-      "acceptanceCriteria": [
-        "Cada tela e estado vazio do protótipo.",
-        "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
-        "Referência: docs/prototype/screens/CriarConta.png, docs/prototype/screens/RecuperarSenha.png, docs/prototype/screens/Pesquisar.png, docs/prototype/screens/PesquisarVazio.png, docs/prototype/screens/PerfilAluno.png, docs/prototype/screens/Seguindo.png, docs/prototype/screens/SeguindoVazio.png, docs/prototype/screens/Configuracoes.png, docs/prototype/screens/Notificacoes.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
-        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
-        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
-        "Print: npm run screens -- signup recover search settings gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para signup, recover, search, settings; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
-        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
-      ],
-      "passes": false,
-      "prototypes": [
-        {
-          "name": "signup",
-          "prototype": "docs/prototype/screens/CriarConta.png"
-        },
-        {
-          "name": "recover",
-          "prototype": "docs/prototype/screens/RecuperarSenha.png"
-        },
-        {
-          "name": "search",
-          "prototype": "docs/prototype/screens/PesquisarVazio.png"
-        },
-        {
-          "name": "settings",
-          "prototype": "docs/prototype/screens/Configuracoes.png"
-        }
-      ]
-    },
-    {
       "id": "QC-03",
       "title": "Quality cleanup: open review nits",
       "feature": "QC",
@@ -2828,6 +2760,154 @@
         "Tirar a coluna 'Recusado' quando ela só disser 'Nada'; as recusas reais ficam na seção de recusas.",
         "Todo hash que sair do AI_LOG para o anexo continua ancestral de HEAD ou alvo de tag evidence/*.",
         "Done when: lint, typecheck, prettier e testes verdes; o AI_LOG fica abaixo de 250 linhas."
+      ]
+    },
+    {
+      "id": "F13-T12a",
+      "title": "Telas P2 iguais ao protótipo (parte a): criar conta e recuperar senha",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F11-T01",
+        "S03",
+        "S04"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F11-T01"
+      ],
+      "areas": [
+        "auth",
+        "ui-kit"
+      ],
+      "touches": [
+        "src/features/auth/",
+        "src/app/RootNavigator.tsx",
+        "src/app/accountScreens.test.tsx",
+        "src/ui/",
+        "src/content/pt-BR.extras.ts",
+        "design-system/tokens.json",
+        "design-system/generate_preview.py",
+        "src/theme/",
+        "scripts/screens.recipes.mjs",
+        "docs/prototype/app/"
+      ],
+      "priority": 13,
+      "notes": "P2, parte a da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte). Evidência: 7cde97e (vermelho) → c555950 (verde), c0b367d (vermelho) → 385b941 (verde); verify --quick verde; npm run screens -- signup recover ok.",
+      "acceptanceCriteria": [
+        "Cada tela e estado vazio do protótipo.",
+        "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
+        "Referência: docs/prototype/screens/CriarConta.png, docs/prototype/screens/RecuperarSenha.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- signup recover gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para signup, recover; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "signup",
+          "prototype": "docs/prototype/screens/CriarConta.png"
+        },
+        {
+          "name": "recover",
+          "prototype": "docs/prototype/screens/RecuperarSenha.png"
+        }
+      ],
+      "claimed": true
+    },
+    {
+      "id": "F13-T12b",
+      "title": "Telas P2 iguais ao protótipo (parte b): pesquisa, perfil de outro aluno e seguidores",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F11-T02",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F11-T02",
+        "F13-T12a"
+      ],
+      "areas": [
+        "social",
+        "ui-kit"
+      ],
+      "touches": [
+        "src/features/social/",
+        "src/app/SocialRoutes.tsx",
+        "src/app/socialScreens.test.tsx",
+        "src/ui/",
+        "src/content/pt-BR.extras.ts",
+        "design-system/tokens.json",
+        "design-system/generate_preview.py",
+        "src/theme/",
+        "scripts/screens.recipes.mjs",
+        "docs/prototype/app/"
+      ],
+      "priority": 13,
+      "notes": "P2, parte b da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte).",
+      "acceptanceCriteria": [
+        "Cada tela e estado vazio do protótipo.",
+        "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
+        "Referência: docs/prototype/screens/Pesquisar.png, docs/prototype/screens/PesquisarVazio.png, docs/prototype/screens/PerfilAluno.png, docs/prototype/screens/Seguindo.png, docs/prototype/screens/SeguindoVazio.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- search gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para search; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "search",
+          "prototype": "docs/prototype/screens/PesquisarVazio.png"
+        }
+      ]
+    },
+    {
+      "id": "F13-T12c",
+      "title": "Telas P2 iguais ao protótipo (parte c): configurações e notificações",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F11-T03",
+        "S21",
+        "S22"
+      ],
+      "dependsOn": [
+        "F13-T01",
+        "F11-T03",
+        "F13-T12b"
+      ],
+      "areas": [
+        "settings",
+        "ui-kit"
+      ],
+      "touches": [
+        "src/features/settings/",
+        "src/app/settingsScreens.test.tsx",
+        "src/ui/",
+        "src/content/pt-BR.extras.ts",
+        "design-system/tokens.json",
+        "design-system/generate_preview.py",
+        "src/theme/",
+        "scripts/screens.recipes.mjs",
+        "docs/prototype/app/"
+      ],
+      "priority": 13,
+      "notes": "P2, parte c da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte).",
+      "acceptanceCriteria": [
+        "Cada tela e estado vazio do protótipo.",
+        "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
+        "Referência: docs/prototype/screens/Configuracoes.png, docs/prototype/screens/Notificacoes.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- settings gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para settings; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "settings",
+          "prototype": "docs/prototype/screens/Configuracoes.png"
+        }
       ]
     }
   ]
