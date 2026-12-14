@@ -2417,7 +2417,7 @@
         "src/theme/"
       ],
       "priority": 10,
-      "notes": "Split de F13-T09b. Falta: StreakPerdido (cena com chuva e o cartão com recorde e \"Começar um novo streak hoje\"; o contrato não tem recorde) e, no perfil, a semana do streak (S T Q Q S S D) de Perfil.dc.html se der para derivar do servidor.",
+      "notes": "Split de F13-T09b. Falta: StreakPerdido (cena com chuva e o cartão com recorde e \"Começar um novo streak hoje\"; o contrato não tem recorde) e, no perfil, a semana do streak (S T Q Q S S D) de Perfil.dc.html se der para derivar do servidor. Evidência: teste vermelho 275e3dd, código c58c93d, verify --quick verde (typecheck, lint, unit, format), npm run screens -- profile profile-streak streak-lost gerou os três lado a lado; AI_LOG diz o que difere (sem recorde no contrato).",
       "acceptanceCriteria": [
         "Streak perdido com os dados reais.",
         "Streak perdido como nos protótipos.",
@@ -2427,7 +2427,8 @@
         "Print: npm run screens -- profile gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para profile; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "prototypes": []
+      "prototypes": [],
+      "claimed": true
     }
   ]
 }
