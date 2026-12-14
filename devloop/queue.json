@@ -2901,7 +2901,8 @@
         "docs/prototype/app/"
       ],
       "priority": 13,
-      "notes": "P2, parte c da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte).",
+      "claimed": true,
+      "notes": "P2, parte c da F13-T12 (dividida por tamanho em 13/12; refeita em 14/12 sem o critério de print combinado e com o Done when em cada parte). Evidência: 963e42c e 62be34a (vermelho) → commit wip refeito sobre a base (verde, com a correção das linhas div/a com 72 da revisão 118); conflito do AI_LOG resolvido mantendo as duas linhas; verify --quick verde (typecheck, lint, unit, format); npm run screens -- settings ok, lado a lado conferido.",
       "acceptanceCriteria": [
         "Cada tela e estado vazio do protótipo.",
         "Adicionar as receitas novas ao scripts/screens.recipes.mjs.",
