@@ -2141,3 +2141,9 @@ Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures
 FLAKY: gate(s) unit failed, then passed on a second run of the same commit. The story is not green from a re-run; this attempt does not count toward parking, and the next attempt must find and fix the flake's root cause.
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-14T10:20:32Z - F14-T02b - VERIFY, REVIEW OR QA FAILED (srv2170663/w3, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.

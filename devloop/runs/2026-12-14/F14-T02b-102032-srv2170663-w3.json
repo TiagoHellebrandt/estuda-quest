@@ -1,0 +1,70 @@
+{
+  "feature": "app",
+  "story": "F14-T02b",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w3",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "db8634d",
+  "at": "2026-12-14T10:20:32Z",
+  "wallSeconds": 93,
+  "agent": {
+    "turns": 25,
+    "costUsd": 0.6573070999999998,
+    "durationMs": 51092,
+    "inputTokens": 26,
+    "outputTokens": 6753,
+    "cacheReadTokens": 955451,
+    "cacheWriteTokens": 123545,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "simple",
+    "why": "simple (rated: documentation-only edit to ADR.md, adding three limits already listed in the repo's conference notes; no app code or UI gates apply.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 947,
+        "cpuSec": 7.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 206,
+        "cpuSec": 1.0,
+        "seconds": 56,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 947,
+    "cpuSec": 8.0,
+    "sampleSeconds": 61,
+    "pressureAtStart": {
+      "memAvailMb": 5967,
+      "swapUsedMb": 0,
+      "load1": 4.54,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 21.25,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 5968,
+      "swapUsedMb": 0,
+      "load1": 5.0,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 28.66
+    }
+  }
+}
