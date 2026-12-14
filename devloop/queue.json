@@ -1905,7 +1905,7 @@
         "src/theme/"
       ],
       "priority": 6,
-      "notes": "Hoje a dica aparece num cartão branco com 'Ver dica' e '0 de 3 dicas hoje'. Seguir o protótipo em cada estado: IA escrevendo com Parar, dica padrão quando a IA falha, dicas de hoje acabaram com o caminho para o Plano, e o aviso neutro de saída do app.",
+      "notes": "Hoje a dica aparece num cartão branco com 'Ver dica' e '0 de 3 dicas hoje'. Seguir o protótipo em cada estado: IA escrevendo com Parar, dica padrão quando a IA falha, dicas de hoje acabaram com o caminho para o Plano, e o aviso neutro de saída do app. | Evidência (2ª tentativa): quick gates verdes (typecheck, lint, 283 testes das áreas, prettier); hint.png e hint-compare.png com a dica pela metade, cursor ▌, Escrevendo… e Parar, como o estado inicial de PerguntaDica.dc.html.",
       "acceptanceCriteria": [
         "Cada estado do protótipo, com os textos dele.",
         "A dica continua só depois de errar, com as mesmas regras de cota, 429 e offline.",
@@ -1915,13 +1915,14 @@
         "Print: npm run screens -- hint gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para hint; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "hint",
           "prototype": "docs/prototype/screens/PerguntaDica.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T06",
