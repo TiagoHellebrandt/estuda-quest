@@ -3,6 +3,9 @@ const expoPreset = require('jest-expo/jest-preset');
 module.exports = {
   preset: 'jest-expo',
   maxWorkers: '50%',
+  // Recicla o worker que passa deste uso de memória entre um arquivo de teste e outro. Sem isso, a memória
+  // acumulada pelos testes de tela estourou o heap no CI (exit 134, 14/12/2026).
+  workerIdleMemoryLimit: '512MB',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',

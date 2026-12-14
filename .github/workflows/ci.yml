@@ -25,4 +25,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npx prettier --check .
-      - run: npm test -- --ci --coverage
+      # O runner tem pouca memória: dois workers e heap maior para o Node evitam o 'heap out of memory'.
+      - run: npm test -- --ci --coverage --maxWorkers=2
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
