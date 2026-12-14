@@ -2090,3 +2090,54 @@ O branch não tem o commit de teste antes do commit da regra. Essa é a única f
 REVIEW: FAIL
 ```
 - Next attempt: continues from the submission on the story branch. Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-14T10:20:25Z - F14-T01 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, flaky, work kept on devloop/app/F14-T01 for a fix-forward)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 34s)
+PASS  lint              7s  npx eslint . --max-warnings 0  (queued 3s)
+FAIL  unit             46s  npx jest --ci  (log: ~/devloop-app-w1/.devloop/logs/gate-unit.log)  (queued 0s)
+PASS src/domain/points.test.ts
+PASS src/features/map/logic/board.test.ts
+PASS src/features/map/logic/grid.test.ts
+PASS src/domain/achievements.test.ts
+PASS src/domain/queue.test.ts
+PASS src/domain/streakWeek.test.ts
+PASS src/domain/level.test.ts
+PASS src/lib/expoSecureStorage.web.test.ts
+PASS src/domain/away.test.ts
+PASS src/domain/schemas.test.ts
+PASS src/features/social/cache.test.ts
+PASS src/store/queue.test.ts
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Summary of all failing tests
+FAIL src/features/profile/components/LevelUpCelebration.test.tsx
+  ● Subiu de nível (S13, SubiuNivel.dc.html) › se o servidor recusa a roupa, avisa e a tela continua aberta
+
+    Unable to find an element with role: button, name: Vestir agora
+
+    [36m<RNCSafeAreaProvider />[39m
+
+      123 |     await reachLevel(services, 2);
+      124 |     demo().xp = 0; // no servidor, a roupa ainda está bloqueada: PUT /me/avatar devolve 422
+    > 125 |     await fireEvent.press(await screen.findByRole('button', { name: 'Vestir agora' }));
+          |                                        ^
+      126 |     expect(await screen.findByText('Não deu para vestir agora. Tente de novo.')).toBeOnTheScreen();
+      127 |     expect(screen.getByText(TITLE)).toBeOnTheScreen();
+      128 |     expect(demo().avatar.equippedItemIds).toEqual([]);
+
+      at Object.findByRole (src/features/profile/components/LevelUpCelebration.test.tsx:125:40)
+      at asyncGeneratorStep (node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+
+Test Suites: 1 failed, 114 passed, 115 total
+Tests:       1 failed, 844 passed, 845 total
+Snapshots:   0 total
+Time:        45.868 s, estimated 46 s
+Ran all test suites.
+PASS  format            3s  npx prettier --check .  (queued 6s)
+Evidence (story): full gate logs and artifacts in .git/devloop/app/loop/failures/20261214T101924Z-F14-T01-w1-story
+FLAKY: gate(s) unit failed, then passed on a second run of the same commit. The story is not green from a re-run; this attempt does not count toward parking, and the next attempt must find and fix the flake's root cause.
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
