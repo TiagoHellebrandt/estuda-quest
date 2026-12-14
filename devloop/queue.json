@@ -2055,25 +2055,21 @@
     },
     {
       "id": "F13-T10",
-      "title": "Boas-vindas, Entrar e Criar avatar iguais ao protótipo (S01, S02, S05)",
+      "title": "Boas-vindas e Entrar iguais ao protótipo (S01, S02)",
       "spec": "docs/SDD.md",
       "covers": [
         "F04-T03",
-        "F09-T01",
         "S01",
-        "S02",
-        "S05"
+        "S02"
       ],
       "dependsOn": [
         "F13-T02"
       ],
       "areas": [
-        "auth",
-        "avatar"
+        "auth"
       ],
       "touches": [
         "src/features/auth/",
-        "src/features/avatar/",
         "src/app/",
         "src/ui/",
         "src/content/pt-BR.ts",
@@ -2081,16 +2077,15 @@
         "src/theme/"
       ],
       "priority": 11,
-      "notes": "Hoje: 'Estuda Quest' e um botão 'Entrar' num fundo cinza; Criar avatar com círculos roxos. O protótipo: céu com nuvens, grama e o personagem; três passos com pontos, 'Pular', 'Continuar' e 'Já tenho conta'; em Entrar, o personagem tapa os olhos quando o campo de senha está em foco; em Criar avatar, o personagem grande e pequeno sobre o céu, o selo 'VISUAL BÁSICO', Pele, Cabelo (Curto, Longo, Coque, Cacheado, Boné), Cor do cabelo, Cor da roupa, Parte de baixo, e 'Começar a trilha'.",
+      "notes": "Hoje: 'Estuda Quest' e um botão 'Entrar' num fundo cinza. O protótipo: céu com nuvens, grama e o personagem; três passos com pontos, 'Pular', 'Continuar' e 'Já tenho conta'; em Entrar, o personagem tapa os olhos quando o campo de senha está em foco. Dividida: o Criar avatar (S05) foi para a F13-T10b. Claimed: 9b78d00 (vermelho) → 70c8e90 (verde); verify --quick GREEN (784 testes); npm run screens -- welcome login com o lado a lado conferido.",
       "acceptanceCriteria": [
-        "Cada parte do protótipo; login, refresh e PUT /me/avatar como hoje.",
-        "Referência: docs/prototype/screens/BoasVindas.png, docs/prototype/screens/Entrar.png, docs/prototype/screens/Avatar.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Cada parte do protótipo; login e refresh como hoje.",
+        "Referência: docs/prototype/screens/BoasVindas.png, docs/prototype/screens/Entrar.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
         "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
         "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
-        "Print: npm run screens -- welcome login avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para welcome, login, avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Print: npm run screens -- welcome login gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para welcome, login; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "welcome",
@@ -2099,12 +2094,10 @@
         {
           "name": "login",
           "prototype": "docs/prototype/screens/Entrar.png"
-        },
-        {
-          "name": "avatar",
-          "prototype": "docs/prototype/screens/Avatar.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T11",
@@ -2431,6 +2424,45 @@
       "claimed": true,
       "passes": true,
       "verifiedAt": "2026-12-14T03:29:24Z"
+    },
+    {
+      "id": "F13-T10b",
+      "title": "Criar avatar igual ao protótipo (S05)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F09-T01",
+        "S05"
+      ],
+      "dependsOn": [
+        "F13-T10"
+      ],
+      "areas": [
+        "avatar"
+      ],
+      "touches": [
+        "src/features/avatar/",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "src/theme/"
+      ],
+      "priority": 11,
+      "notes": "Parte do Criar avatar da F13-T10 (dividida). Hoje: Criar avatar com círculos roxos. O protótipo: o personagem grande e pequeno sobre o céu, o selo 'VISUAL BÁSICO', Pele, Cabelo (Curto, Longo, Coque, Cacheado, Boné), Cor do cabelo, Cor da roupa, Parte de baixo, e 'Começar a trilha'.",
+      "acceptanceCriteria": [
+        "Cada parte do protótipo; PUT /me/avatar como hoje.",
+        "Referência: docs/prototype/screens/Avatar.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- avatar gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para avatar; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "avatar",
+          "prototype": "docs/prototype/screens/Avatar.png"
+        }
+      ]
     }
   ]
 }
