@@ -1905,3 +1905,21 @@ O estado com pontos (`ranking-points` × `Ranking`) também está fiel. As difer
 REVIEW: FAIL
 ```
 - Next attempt: continues from the submission on the story branch. Fix exactly what failed; do not weaken tests or gates.
+## 2026-12-14 - F13-T06b - terceira tentativa (srv2170663/w1), claimed
+- O que barrou antes: só o histórico (testes e código juntos no `wip` `2d561de`). A tela já estava aprovada.
+- O que fiz: parti da base nova e reapliquei com cherry-pick, um a um e na ordem, os commits reais das tentativas
+  anteriores (ainda estavam no repositório, sem branch): `8ed4011` (vermelho) → `3130c36` (verde) → `93f5d87`
+  (vermelho) → `87d89b8` (verde). Conferi o vermelho depois do primeiro: 10 falhas por falta da tela e das receitas.
+- Avisos da revisão, com teste antes: `f41cea7` e `359dbd5` (vermelho) → `f314170`. Streak em 7 sem a conquista
+  liberada mostra "7 de 7 dias."; ícone da recompensa na folha pelo token `medida.conquistaRecompensaIcone`.
+- Arquivos: `src/features/profile/` (AchievementCard, AchievementDetails, useAchievements, AchievementsScreen e
+  teste), `src/content/pt-BR.ts`, `src/theme/tokens.ts`, `design-system/tokens.json`, `scripts/screens.recipes.mjs`,
+  `src/ui/Button.tsx`, prints em `docs/prototype/app/`, `AI_LOG.md`.
+- Gates: verify --quick GREEN (typecheck, lint, unit 822 testes, format). `npm run screens -- achievements` e
+  `achievements-some` geram os mesmos PNG; lado a lado conferido (só muda 83 no lugar de 78, dado da conta demo).
+- Aprendizados:
+  - Trabalho descartado pelo loop ainda fica no repositório por um tempo: `git cherry-pick <hash>` de cada commit
+    real, na ordem, mantém teste antes do código sem `wip`. Não copiar o diff inteiro num commit só.
+  - Domingo não conta no streak: para 7 dias no mock em 12/12/2026 usar 05, 07, 08, 09, 10, 11 e 12.
+  - `LevelUpCelebration.test.tsx` ("Vestir agora veste a roupa nova...") falhou uma vez em dez rodadas, com a
+    máquina carregada, e não se repetiu. Não é desta tarefa e não achei a causa; fica o aviso para quem vir de novo.
