@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F14-T06",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w2",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "08baf37",
+  "at": "2026-12-14T11:07:30Z",
+  "wallSeconds": 94,
+  "agent": {
+    "turns": 24,
+    "costUsd": 1.1221756999999999,
+    "durationMs": 292272,
+    "inputTokens": 36,
+    "outputTokens": 26778,
+    "cacheReadTokens": 2320677,
+    "cacheWriteTokens": 155564,
+    "models": [
+      "claude-sonnet-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 25
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 8,
+      "queuedSeconds": 5
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 59,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-sonnet-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 0,
+    "size": "standard",
+    "why": "standard (rated: docs-only, but it needs a hash-matching script with tests and a fact-checked rewrite of a 461-line log.); trying sonnet to learn this area"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1049,
+        "cpuSec": 15.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2541,
+        "cpuSec": 128.0,
+        "seconds": 293,
+        "peakDockerMb": null
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 25,
+        "peakDockerMb": 0
+      },
+      "gate:typecheck": {
+        "peakRssMb": 718,
+        "cpuSec": 6.0,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 714,
+        "cpuSec": 6.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "gate:unit": {
+        "peakRssMb": 1576,
+        "cpuSec": 87.0,
+        "seconds": 61,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 511,
+        "cpuSec": 5.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 207,
+        "cpuSec": 2.0,
+        "seconds": 91,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2541,
+    "cpuSec": 249.0,
+    "sampleSeconds": 501,
+    "pressureAtStart": {
+      "memAvailMb": 10811,
+      "swapUsedMb": 0,
+      "load1": 0.65,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.79,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8353,
+      "swapUsedMb": 0,
+      "load1": 4.41,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 22.21
+    }
+  }
+}

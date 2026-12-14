@@ -2732,7 +2732,9 @@
         "Juntar as linhas duplicadas de F11-T03 e QC-03 na tabela do devloop.",
         "README: onde fala dos casos desfeitos com revert, dizer que em seis tarefas teste e código ficaram num commit wip e que os vermelhos originais estão nas tags evidence/* (ver AI_LOG).",
         "Done when: lint, typecheck, prettier e testes verdes; todo hash citado no AI_LOG é ancestral de HEAD ou alvo de tag evidence/*."
-      ]
+      ],
+      "passes": true,
+      "verifiedAt": "2026-12-14T11:07:29Z"
     },
     {
       "id": "F14-T07",
