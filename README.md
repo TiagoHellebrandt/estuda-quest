@@ -199,7 +199,9 @@ vermelhos originais estão nas tags `evidence/*`. O registro dos prompts, dos er
 
 ## Cobertura dos testes
 
-Medida em 14/12/2026, no commit `ee2345b`, com `npx jest --ci --coverage`: 900 testes, todos verdes.
+Medida em 14/12/2026, no commit `ee2345b`, com `npx jest --ci --coverage --coverageReporters=json-summary
+--coverageReporters=text-summary`: 900 testes, todos verdes. Esse commit só pôs uma tarefa na fila; o código medido é o
+do último commit de código antes dele, `820a12b`.
 
 | Escopo | Linhas | Ramos | Funções |
 |---|---|---|---|

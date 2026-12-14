@@ -3,8 +3,8 @@
 // O merge do devloop refaz os commits da tarefa sobre a base nova, e o hash citado no AI_LOG.md deixa de estar
 // no ramo. Este script troca cada um pelo hash curto do par no ramo: o commit com o mesmo assunto e a mesma
 // data de autor ou, se a data mudou, o único commit do ramo com aquele assunto. Não mexe em hash que já é
-// ancestral de HEAD nem em hash das tags evidence/*. Hash sem par fica como está e é listado. Só lê o git e
-// reescreve o AI_LOG.md.
+// ancestral de HEAD nem em hash das tags evidence/*. Hash sem par fica como está e é listado, e também os
+// citados diferentes que viram o mesmo hash do ramo, para alguém conferir. Só lê o git e reescreve o AI_LOG.md.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,7 +22,8 @@ export function pairHashes(cited, branch) {
   const replacements = {};
   const unpaired = [];
   for (const { hash, subject, authorDate, tagged } of cited) {
-    if (tagged || branch.some((commit) => commit.full.startsWith(hash))) continue;
+    // primeiro o ramo, depois a tag: assim a contagem "no ramo / em tag" do AI_LOG sai na mesma ordem
+    if (branch.some((commit) => commit.full.startsWith(hash)) || tagged) continue;
     const sameSubject = subject ? branch.filter((commit) => commit.subject === subject) : [];
     const sameDate = sameSubject.filter((commit) => commit.authorDate === authorDate);
     const pairs = sameDate.length ? sameDate : sameSubject;
@@ -30,6 +31,17 @@ export function pairHashes(cited, branch) {
     else unpaired.push(hash);
   }
   return { replacements, unpaired };
+}
+
+/** Os hashes do ramo que recebem mais de um hash citado: o casamento pelo assunto pode juntar dois. */
+export function sharedPairs(replacements) {
+  const byTarget = new Map();
+  for (const [cited, hash] of Object.entries(replacements)) {
+    byTarget.set(hash, [...(byTarget.get(hash) ?? []), cited]);
+  }
+  return [...byTarget]
+    .filter(([, cited]) => cited.length > 1)
+    .map(([hash, cited]) => ({ hash, cited }));
 }
 
 export const replaceHashes = (text, replacements) =>
@@ -71,6 +83,9 @@ function main() {
   writeFileSync(file, replaceHashes(text, replacements));
   console.log(`${cited.length} hashes citados, ${Object.keys(replacements).length} trocados.`);
   if (unpaired.length) console.log(`Sem par no ramo (${unpaired.length}): ${unpaired.join(', ')}`);
+  for (const { hash, cited: from } of sharedPairs(replacements)) {
+    console.log(`Conferir: ${from.join(', ')} viraram o mesmo ${hash}`);
+  }
 }
 
 if (process.argv[1]?.endsWith('ailog-hashes.mjs')) main();

@@ -832,8 +832,6 @@ export const tokens = {
     avatarChipBorder: 2,
     avatarFooter: 84,
     avatarLockPaddingV: 10,
-    fieldHeight: 52,
-    fieldPadding: 14,
     fieldBorder: 2,
     formGap: 14,
     formCardPaddingV: 14,

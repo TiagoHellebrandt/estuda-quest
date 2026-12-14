@@ -11,9 +11,10 @@ type Workflow = {
 const workflow = parse(
   readFileSync(join(__dirname, '..', '.github', 'workflows', 'ci.yml'), 'utf8'),
 ) as Workflow;
-const runs = Object.values(workflow.jobs)
-  .flatMap((job) => job.steps)
-  .map((step) => step.run ?? '');
+const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);
+const runs = steps.map((step) => step.run ?? '');
+/** O passo `npm test`, usado pelos testes de cobertura e de memória. */
+const testStep = steps.find((step) => (step.run ?? '').startsWith('npm test'));
 
 describe('CI no GitHub Actions', () => {
   it('roda em push e em pull request', () => {
@@ -32,15 +33,11 @@ describe('CI no GitHub Actions', () => {
   });
 
   it('roda os testes com cobertura, para o relatório sair no log', () => {
-    const testStep = runs.find((run) => run.startsWith('npm test'));
     expect(testStep).toBeDefined();
-    expect(testStep?.split(' ')).toEqual(expect.arrayContaining(['--ci', '--coverage']));
+    expect(testStep?.run?.split(' ')).toEqual(expect.arrayContaining(['--ci', '--coverage']));
   });
 
   // O runner do GitHub tem pouca memória: sem limite, o npm test estourou o heap (exit 134).
-  const testStep = Object.values(workflow.jobs)
-    .flatMap((job) => job.steps)
-    .find((step) => (step.run ?? '').startsWith('npm test'));
 
   it('limita os workers do Jest no passo de testes', () => {
     const match = /--maxWorkers[= ](\d+)/.exec(testStep?.run ?? '');
@@ -76,6 +73,10 @@ describe('Limite de cobertura no jest.config.js', () => {
       expect(domain?.[key]).toBeGreaterThanOrEqual(80);
     }
   });
+
+  it('o limite de src/domain é 95% em cada métrica, para uma baixa ser notada', () => {
+    expect(domain).toEqual({ statements: 95, branches: 95, functions: 95, lines: 95 });
+  });
 });
 
 describe('Memória dos workers no jest.config.js', () => {
@@ -86,7 +87,10 @@ describe('Memória dos workers no jest.config.js', () => {
   };
 
   it('define workerIdleMemoryLimit, para reciclar o worker que acumula memória', () => {
-    expect(config.workerIdleMemoryLimit).toBeDefined();
+    const limit = config.workerIdleMemoryLimit;
+    // um número positivo (bytes ou fração da memória) ou um texto como '512MB'
+    if (typeof limit === 'number') expect(limit).toBeGreaterThan(0);
+    else expect(limit).toMatch(/^[1-9]\d*(KB|MB|GB|%)$/);
   });
 
   it('mantém o maxWorkers local em 50%', () => {

@@ -44,7 +44,9 @@ envelope, porque o conteúdo é revisado no lote.
 ## Limites conhecidos
 
 - **Mock em memória:** ao reabrir o app com rede, ele pede login e o progresso volta ao começo.
-- **Offline:** além da fila, só o bloco atual, o próximo e a flag ficam salvos; reaberto sem rede, o Mapa mostra erro.
+- **Offline:** dos dados do servidor, além da fila, só o bloco atual, o próximo e a flag ficam salvos (do aparelho,
+  também as configurações, quem já criou o personagem e as conquistas celebradas); reaberto sem rede, o Mapa mostra
+  erro.
 - **Trapaça:** o gabarito vai no bloco (resposta na hora, sem rede), e um aparelho adulterado pode mentir o tempo
   dentro do limite da questão.
 - **Fuso:** São Paulo fixo em UTC−3; se o horário de verão voltar, muda uma função.
@@ -52,7 +54,7 @@ envelope, porque o conteúdo é revisado no lote.
   que se repete no bloco ou no resultado só sai reabrindo o app.
 - **Aparelho:** o app abriu no Expo Go em 13/12; o fluxo do Maestro (`.maestro/block-flow.yaml`) nunca rodou num
   aparelho. Os prints do protótipo × app são do navegador.
-- **Dica:** `src/api/hintStream.ts` importa o mock (plano B da decisão 6), então o mock vai junto no app.
+- **Dica:** `src/api/hintStream.ts` importa o mock (ver decisão 6), então o mock vai junto no app.
 - **Pontos animados:** a animação corre na thread de UI, mas o `useAnimatedNumber` troca o número na tela pelo JS, a
   cada inteiro. Os 60 fps não foram medidos.
 - **Protótipo:** falta acertar Criar avatar, criar conta, recuperar senha, pesquisa, seguidores, configurações e
@@ -62,10 +64,12 @@ envelope, porque o conteúdo é revisado no lote.
 - **Primeiro login:** o contrato não diz se é o primeiro acesso; o aparelho guarda quem já criou o personagem. O Criar
   avatar só abre depois do login digitado, nunca ao reabrir o app com a sessão salva.
 - **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.
-- **Criar avatar:** cor da roupa e parte de baixo mudam só a prévia, porque o contrato `Avatar` não as guarda. O selo do
-  visual leva contorno preto e sombra dura como no protótipo, exceção à regra de usar isso só na gamificação.
-  Pele, cabelo e cor do cabelo salvos acima da 5ª opção abrem na última (`withinPrototype`) e são gravados assim
-  em "Começar a trilha"; isso só acontece no primeiro login.
+- **Criar avatar:** cor da roupa e parte de baixo mudam só a prévia, porque o contrato `Avatar` não as guarda. Pele,
+  cabelo e cor do cabelo salvos acima da 5ª opção abrem na última (`withinPrototype`) e são gravados assim em "Começar
+  a trilha"; isso só acontece no primeiro login. Fechar segue para a trilha sem salvar e marca, no aparelho, o
+  personagem como criado.
+- **Contorno de jogo fora da gamificação:** o selo do Criar avatar e o cadeado e o envelope do Recuperar senha levam
+  contorno preto e sombra dura, como no protótipo.
 
 ## Extras, fora da entrega obrigatória
 

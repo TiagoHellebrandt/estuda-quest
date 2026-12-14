@@ -83,5 +83,6 @@ describe('fireBadgeDaysLeft (o selo de fogo da tela do streak perdido)', () => {
   it('com o selo já liberado, não há o que mostrar', () => {
     expect(fireBadgeDaysLeft(['STREAK_7'], 2)).toBeNull();
     expect(fireBadgeDaysLeft(['QUESTIONS_100'], 2)).toBe(5);
+    expect(fireBadgeDaysLeft(['FIRST_PERFECT_BLOCK', 'STREAK_7', 'QUESTIONS_100'], 2)).toBeNull();
   });
 });

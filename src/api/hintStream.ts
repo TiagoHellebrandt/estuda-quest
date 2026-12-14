@@ -212,8 +212,9 @@ function mockResultError({ status, body }: { status: number; body?: unknown }): 
 }
 
 /**
- * Plano B do DATA-API: o expo/fetch não passa pelo MSW e o Hermes não tem ReadableStream, então no
- * app a porta chama direto o gerador hintLines do mock/core. A leitura das linhas é a mesma.
+ * Plano B do DATA-API: o expo/fetch não passa pelo MSW (o ReadableStream existe, pelo polyfill que o
+ * Expo injeta em expo/virtual/streams.js), então no app a porta chama direto o gerador hintLines do
+ * mock/core. A leitura das linhas é a mesma.
  */
 export function createMockLines(deps: { getAccessToken: () => string | null }): LinesOpener {
   return async (req, signal) => {

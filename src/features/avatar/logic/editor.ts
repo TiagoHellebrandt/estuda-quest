@@ -21,24 +21,6 @@ export const HAIR_COLORS = 6;
 export const isUnlocked = (item: OutfitItem, unlockedIds: readonly string[]) =>
   unlockedIds.includes(item.id);
 
-// Toque numa roupa: veste ou tira, uma por lugar (o catálogo diz o lugar das já vestidas).
-// Bloqueada, ou passando do máximo, devolve o mesmo rascunho.
-export function toggleItem(
-  draft: AvatarDraft,
-  item: OutfitItem,
-  unlockedIds: readonly string[],
-  catalog: readonly OutfitItem[],
-): AvatarDraft {
-  if (!isUnlocked(item, unlockedIds)) return draft;
-  if (draft.equippedItemIds.includes(item.id)) {
-    return { ...draft, equippedItemIds: draft.equippedItemIds.filter((id) => id !== item.id) };
-  }
-  const slotOf = (id: string) => catalog.find((i) => i.id === id)?.slot;
-  const kept = draft.equippedItemIds.filter((id) => slotOf(id) !== item.slot);
-  if (kept.length >= MAX_EQUIPPED) return draft;
-  return { ...draft, equippedItemIds: [...kept, item.id] };
-}
-
 const clamp = (value: number, count: number) => Math.min(count - 1, Math.max(0, Math.round(value)));
 
 // Personagem que chega do servidor ou de uma versão antiga: índices nos limites e só roupa liberada.

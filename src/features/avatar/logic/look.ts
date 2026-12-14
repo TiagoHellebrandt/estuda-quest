@@ -56,14 +56,23 @@ export function badgeOf(draft: AvatarDraft): string {
 /** Só a roupa do nível seguinte diz quanto XP falta. */
 export const nextLevelItem = (itemLevel: number, level: number): boolean => itemLevel === level + 1;
 
+/** O visual sorteado: os índices das escolhas do protótipo e a parte de baixo. */
+export type RandomLook = {
+  skinTone: number;
+  hairColor: number;
+  shirtColor: number;
+  hairStyle: number;
+  bottom: Bottom;
+};
+
 /** Sortear visual: pele, cores de cabelo e roupa, cabelo e parte de baixo, como no protótipo. */
-export function randomLook(random: () => number) {
+export function randomLook(random: () => number): RandomLook {
   const pick = (count: number) => Math.min(count - 1, Math.floor(random() * count));
   return {
     skinTone: pick(PROTOTYPE_CHOICES),
     hairColor: pick(PROTOTYPE_CHOICES),
     shirtColor: pick(PROTOTYPE_CHOICES),
     hairStyle: pick(PROTOTYPE_CHOICES),
-    bottom: (pick(2) === 1 ? 'saia' : 'calca') as Bottom,
+    bottom: pick(2) === 1 ? 'saia' : 'calca',
   };
 }

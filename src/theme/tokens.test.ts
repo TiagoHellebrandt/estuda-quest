@@ -449,8 +449,6 @@ describe('tokens', () => {
       avatarChipBorder: 'medida.avatarBotaoBorda',
       avatarFooter: 'medida.avatarRodape',
       avatarLockPaddingV: 'medida.avatarAvisoVertical',
-      fieldHeight: 'medida.campoAltura',
-      fieldPadding: 'medida.campoRecuo',
       fieldBorder: 'medida.bordaCampo',
       formGap: 'medida.formGap',
       formCardPaddingV: 'medida.cartaoFormVertical',

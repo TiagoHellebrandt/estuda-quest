@@ -364,7 +364,7 @@ describe('Tela do streak perdido (StreakPerdido.dc.html)', () => {
     expect(screen.queryAllByTestId('lost-smoke', hidden)).toHaveLength(0);
   });
 
-  it('não abre com o streak aceso nem para quem nunca respondeu', async () => {
+  it('não abre para quem nunca respondeu', async () => {
     setUser([], 0);
     await open();
     expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();

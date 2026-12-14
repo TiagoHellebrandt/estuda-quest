@@ -1,4 +1,4 @@
-import { Pressable } from 'react-native';
+import { Pressable, type ViewStyle } from 'react-native';
 
 import type { TypographyToken } from '../theme/tokens';
 import { makeStyles } from '../theme/makeStyles';
@@ -29,7 +29,7 @@ export function TextLink({
       accessibilityLabel={accessibilityLabel ?? label}
       onPress={onPress}
       hitSlop={{ top: slop, bottom: slop }}
-      style={{ minHeight: line }}
+      style={styles[variant]}
     >
       <Text variant={variant} color="link" style={styles.underline}>
         {label}
@@ -38,6 +38,11 @@ export function TextLink({
   );
 }
 
-const useStyles = makeStyles(() => ({
-  underline: { textDecorationLine: 'underline' },
-}));
+// Uma altura mínima por variante: a linha do texto, para o toque não ficar menor que ela.
+const useStyles = makeStyles((theme) => {
+  const variants = Object.keys(theme.typography) as TypographyToken[];
+  const lines = Object.fromEntries(
+    variants.map((variant) => [variant, { minHeight: theme.typography[variant].lineHeight }]),
+  ) as Record<TypographyToken, ViewStyle>;
+  return { underline: { textDecorationLine: 'underline' as const }, ...lines };
+});

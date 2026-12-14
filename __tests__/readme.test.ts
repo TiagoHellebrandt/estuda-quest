@@ -37,11 +37,14 @@ function tableRows(markdown: string): string[][] {
     );
 }
 
-/** Caminhos citados numa célula: entre crases ou como destino de link. */
+/** Arquivo da raiz citado só pelo nome, como `ADR.md` ou `jest.config.js`. */
+const ROOT_FILE = /^[\w.-]+\.[a-z]{2,4}$/i;
+
+/** Caminhos citados numa célula: entre crases ou como destino de link, em pasta ou na raiz. */
 const paths = (cell: string): string[] =>
   [...cell.matchAll(/`([^`]+)`|\]\(([^)#]+)\)/g)]
     .map((match) => match[1] ?? match[2] ?? '')
-    .filter((text) => text.includes('/'));
+    .filter((text) => text.includes('/') || ROOT_FILE.test(text));
 
 const missingPaths = (rows: string[][]): string[] =>
   rows.flatMap((row) => row.flatMap(paths)).filter((path) => !existsSync(join(root, path)));
@@ -75,6 +78,13 @@ describe('README de entrega: tabela requisito → código → teste', () => {
     );
     expect(missingPaths(fake)).toEqual(['src/nao-existe.ts', 'src/nada.test.ts']);
   });
+
+  it('a conferência também vê um arquivo da raiz citado só pelo nome', () => {
+    const fake = tableRows(
+      `${TITLE}\n\n| a | b | c |\n|---|---|---|\n| X | \`ADR.md\` e \`NAO-EXISTE.md\` | \`uuid\` |\n`,
+    );
+    expect(missingPaths(fake)).toEqual(['NAO-EXISTE.md']);
+  });
 });
 
 /** Trecho da seção "Como demonstrar", até a próxima seção. */
@@ -101,6 +111,7 @@ describe('README de entrega: Como demonstrar', () => {
       'Dica para no meio',
       'Dica com JSON quebrado',
       'Simular sem internet',
+      'Troca de posição no ranking',
     ].forEach((key) => expect(demoSection).toContain(key));
   });
 });
@@ -113,10 +124,10 @@ const gallerySection = (markdown: string): string =>
 const galleryImages = (section: string): { path: string; next: string }[] => {
   const lines = section.split('\n');
   return lines.flatMap((line, index) => {
-    const match = /^!\[[^\]]*\]\(([^)]+)\)$/.exec(line.trim());
-    if (!match) return [];
+    const path = /^!\[[^\]]*\]\(([^)]+)\)$/.exec(line.trim())?.[1];
+    if (path === undefined) return [];
     const next = lines.slice(index + 1).find((after) => after.trim() !== '') ?? '';
-    return [{ path: match[1] ?? '', next: next.trim() }];
+    return [{ path, next: next.trim() }];
   });
 };
 
