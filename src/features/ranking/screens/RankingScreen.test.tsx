@@ -124,6 +124,28 @@ describe('Ranking, aluno com pontos na semana (Ranking)', () => {
     expect(within(list).queryByLabelText('1º lugar, Aluno 6, 120 pontos')).toBeNull();
   });
 
+  it('no pódio, o aluno entre os três primeiros aparece como Você', async () => {
+    fourOnTop();
+    demo().weekPoints = 200;
+    demo().displayName = 'Tiago'; // o nome do servidor; o pódio diz Você como a lista
+    await open();
+    const podium = await screen.findByLabelText('Pódio');
+    expect(within(podium).getByLabelText('1º lugar, Você, 200 pontos')).toBeOnTheScreen();
+    expect(within(podium).getByText('Você')).toBeOnTheScreen();
+    expect(within(podium).getByLabelText('2º lugar, Aluno 6, 120 pontos')).toBeOnTheScreen();
+  });
+
+  it('com menos de três alunos pontuando, o pódio mostra só quem pontuou', async () => {
+    getMock().db.users()[5]!.weekPoints = 120;
+    demo().weekPoints = 10;
+    demo().displayName = 'Tiago';
+    await open();
+    const podium = await screen.findByLabelText('Pódio');
+    expect(within(podium).getByLabelText('1º lugar, Aluno 6, 120 pontos')).toBeOnTheScreen();
+    expect(within(podium).getByLabelText('2º lugar, Você, 10 pontos')).toBeOnTheScreen();
+    expect(within(podium).queryByText('3º')).toBeNull();
+  });
+
   it('a minha linha fica fixa com a posição que o servidor mandou', async () => {
     fourOnTop();
     demo().weekPoints = 10;

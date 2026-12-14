@@ -53,7 +53,9 @@ describe('Boas-vindas (S01) como BoasVindas.dc.html', () => {
     expect(screen.getByTestId('welcome-character', hidden)).toBeOnTheScreen();
     expect(screen.getByTestId('welcome-grass', hidden)).toBeOnTheScreen();
     expect(screen.getAllByTestId('welcome-cloud', hidden)).toHaveLength(2);
-    expect(screen.getByRole('tablist', { name: 'Apresentação' })).toBeOnTheScreen();
+    // a lista de abas não é accessible: no iOS isso juntaria as três abas num item só
+    expect(screen.getByLabelText('Apresentação')).toHaveProp('accessibilityRole', 'tablist');
+    expect(screen.getByLabelText('Apresentação')).not.toHaveProp('accessible', true);
     expect(screen.getByRole('tab', { name: 'Tela 1 de 3', selected: true })).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'Tela 2 de 3', selected: false })).toBeOnTheScreen();
     expect(screen.getByRole('tab', { name: 'Tela 3 de 3', selected: false })).toBeOnTheScreen();

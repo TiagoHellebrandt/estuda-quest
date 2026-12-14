@@ -119,6 +119,16 @@ describe('Aba Conquistas do aluno novo, como em ConquistasNovo.dc.html (S11)', (
     expect(screen.queryByTestId(bar('STREAK_7'))).toBeNull();
   });
 
+  it('quem já respondeu sem bloco perfeito vê o perfeito bloqueado sem o "0 de 5"', async () => {
+    getMock().db.findUserByEmail(DEMO_EMAIL)!.questionsAnswered = 10;
+    await open();
+    const card = await screen.findByLabelText(
+      'Conquista bloqueada: Primeiro bloco perfeito. Acerte as 5 questões de um baú.',
+    );
+    expect(within(card).getByTestId('achievement-lock-FIRST_PERFECT_BLOCK')).toBeOnTheScreen();
+    expect(within(card).queryByText('0 de 5')).toBeNull();
+  });
+
   it('o botão "Abrir o primeiro baú" leva ao mapa', async () => {
     await open();
     const button = await screen.findByRole('button', { name: 'Abrir o primeiro baú' });

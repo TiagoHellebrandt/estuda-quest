@@ -393,29 +393,32 @@ describe('Voltar do Android no baú (S07, F13-T04)', () => {
         handlers.push(handler);
         return { remove: () => void handlers.splice(handlers.indexOf(handler), 1) };
       });
-    const services = createTestServices();
-    await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
-    await renderWithServices(
-      <NavigationContainer ref={navigationRef}>
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="Tabs" component={MapStub} />
-          <Stack.Screen name="Block" component={BlockScreen} />
-        </Stack.Navigator>
-      </NavigationContainer>,
-      services,
-    );
-    await act(async () => navigationRef.navigate('Block', { afterBlockId: null }));
-    const block = getMock().data.blocks.find((b) => b.index === 1)!;
-    await screen.findByText(block.questions[0].statement);
+    try {
+      const services = createTestServices();
+      await services.auth.login(DEMO_EMAIL, DEMO_PASSWORD);
+      await renderWithServices(
+        <NavigationContainer ref={navigationRef}>
+          <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="Tabs" component={MapStub} />
+            <Stack.Screen name="Block" component={BlockScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>,
+        services,
+      );
+      await act(async () => navigationRef.navigate('Block', { afterBlockId: null }));
+      const block = getMock().data.blocks.find((b) => b.index === 1)!;
+      await screen.findByText(block.questions[0].statement);
 
-    let handled: boolean | null | undefined;
-    await act(async () => {
-      handled = handlers[handlers.length - 1]?.();
-    });
-    expect(handled).toBe(true);
-    expect(screen.getByText('Sair do baú agora?')).toBeOnTheScreen();
-    expect(screen.queryByText('Mapa de teste')).toBeNull();
-    spy.mockRestore();
+      let handled: boolean | null | undefined;
+      await act(async () => {
+        handled = handlers[handlers.length - 1]?.();
+      });
+      expect(handled).toBe(true);
+      expect(screen.getByText('Sair do baú agora?')).toBeOnTheScreen();
+      expect(screen.queryByText('Mapa de teste')).toBeNull();
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 
@@ -507,6 +510,8 @@ describe('Anti-cola (S09)', () => {
     const notice = screen.getByText(AWAY_TEXT(14));
     expect(notice).toBeOnTheScreen();
     expect(screen.getByTestId('away-notice')).toHaveProp('accessibilityLiveRegion', 'polite');
+    // neutro, como o role=status do protótipo: avisa sem interromper como um alerta
+    expect(screen.getByTestId('away-notice').props.accessibilityRole).toBeUndefined();
 
     expect(screen.getByText('Sem bônus nesta questão')).toBeOnTheScreen();
 

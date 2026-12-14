@@ -65,6 +65,9 @@ beforeEach(() => {
   resetMock({ seed: 2026, now: NOW, faults: 'off' });
   setDeviceOnline(true);
 });
+afterEach(() => {
+  jest.restoreAllMocks();
+});
 afterAll(() => setDeviceOnline(true));
 
 describe('Cabeçalho do perfil como em PerfilNovo.dc.html (S15)', () => {
@@ -359,13 +362,19 @@ describe('Tela do streak perdido (StreakPerdido.dc.html)', () => {
     const hidden = { includeHiddenElements: true };
     expect(screen.getAllByTestId('rain-drop', hidden)).toHaveLength(7);
     expect(screen.queryAllByTestId('lost-smoke', hidden)).toHaveLength(0);
-    jest.restoreAllMocks();
   });
 
   it('não abre com o streak aceso nem para quem nunca respondeu', async () => {
     setUser([], 0);
     await open();
     expect(await screen.findByText('0 dias de streak')).toBeOnTheScreen();
+    expect(screen.queryByText('Seu streak acabou')).toBeNull();
+  });
+
+  it('não abre com o streak aceso', async () => {
+    setUser(['2026-12-10', '2026-12-11', '2026-12-12'], 15);
+    await open();
+    expect(await screen.findByLabelText('Sáb 12, feito hoje')).toBeOnTheScreen();
     expect(screen.queryByText('Seu streak acabou')).toBeNull();
   });
 });

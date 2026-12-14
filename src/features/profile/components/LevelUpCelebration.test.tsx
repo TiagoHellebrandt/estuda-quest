@@ -61,6 +61,22 @@ describe('Subiu de nível (S13, SubiuNivel.dc.html)', () => {
     expect(screen.queryByText(TITLE)).toBeNull();
   });
 
+  it('quando o /me some (saiu da conta), o próximo aluno não vê a subida do nível dele', async () => {
+    demo().xp = xpForLevel(2);
+    const services = await open();
+    await waitFor(() =>
+      expect(services.queryClient.getQueryData<MeResponse>(ME_KEY)?.progress.level).toBe(2),
+    );
+    demo().xp = xpForLevel(6);
+    await act(async () => {
+      await services.queryClient.resetQueries({ queryKey: ME_KEY });
+    });
+    await waitFor(() =>
+      expect(services.queryClient.getQueryData<MeResponse>(ME_KEY)?.progress.level).toBe(6),
+    );
+    expect(screen.queryByText(TITLE)).toBeNull();
+  });
+
   it('tela cheia com o nível, a roupa ganha, a coleção e a próxima roupa em sombra', async () => {
     demo().xp = xpForLevel(4);
     const services = await open();
