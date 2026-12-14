@@ -2254,3 +2254,9 @@ A F13-T10b foi reprovada (REVIEW: FAIL). A tela e o código estão bons; o probl
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-14 - F14-T04 - claimed (srv2170663/w1)
+- Feito: teste vermelho `f91f4d0` em `__tests__/readme.test.ts` (seção "## Protótipo × app" com 6 a 9 imagens `docs/prototype/app/*-compare.png` que existem, cada uma seguida de "De propósito: …", e um caso que acusa imagem inexistente). Depois a seção no README com 8 lados a lados (mapa, errou, dica, resultado, missões, ranking com pontos, perfil, plano), link no índice do topo, e a linha no AI_LOG.
+- Painel de falhas: o README já dizia o título do passo das boas-vindas (onLongPress em `WelcomeScreen.tsx:101`); nada a mudar.
+- Arquivos: `__tests__/readme.test.ts`, `README.md`, `AI_LOG.md`, `devloop/queue.json`.
+- Gates: `verify --quick` verde (typecheck, lint, unit, format).
+- Aprendizado: não há `*-compare.png` de "sem internet"; o lado do protótipo em question, wrong e hint é o mesmo quadro (folha de sair por cima). Olhe as imagens antes de copiar a nota do AI_LOG: algumas notas ficaram velhas depois de tarefas seguintes.
