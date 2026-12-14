@@ -6,4 +6,3 @@ devloop/flaky.jsonl merge=union
 devloop/patterns.jsonl merge=union
 devloop/learnings.md merge=union
 devloop/reports/README.md merge=union
-AI_LOG.md merge=union

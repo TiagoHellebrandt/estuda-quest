@@ -72,6 +72,8 @@ Antes de fechar cada tarefa, além de lint, typecheck e testes, conferir (seçã
 ## Registro e limites
 
 - `AI_LOG.md` durante o trabalho: prompts principais, erros da IA e o que foi recusado. Só o que de fato aconteceu
+- O `AI_LOG.md` não usa merge union: conflito nele se resolve à mão, guardando a estrutura da base;
+  `scripts/ailog-merge.test.ts` confere
 - `ADR.md` com até uma página, incluindo o motivo do Expo. Decisões de produto vão no ADR, não no AI_LOG
 - Escopo: primeiro o MVP do `docs/REQUIREMENTS.md`. Extras (social, mapa, roupas, animações) ficam separados do núcleo
   e fora da entrega obrigatória; ver o README
