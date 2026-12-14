@@ -64,5 +64,5 @@ describe('Mapa do dia com toque para andar (S06, F09)', () => {
     // o personagem anda, o baú abre e o pergaminho sobe antes da questão (F09-T03, F13-T04b)
     await takeFirstScroll();
     expect(await screen.findByText(statement(1), {}, CHEST_REVEAL_WAIT)).toBeOnTheScreen();
-  });
+  }, 15_000); // anda e abre o baú em tempo real (~2,5 s sozinho): sob carga e com --coverage passa dos 5 s padrão
 });
