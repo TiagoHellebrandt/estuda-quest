@@ -2812,7 +2812,9 @@
           "prototype": "docs/prototype/screens/RecuperarSenha.png"
         }
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T11:05:47Z"
     },
     {
       "id": "F13-T12b",
