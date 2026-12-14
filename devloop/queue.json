@@ -2981,7 +2981,7 @@
         "__tests__/readme.test.ts"
       ],
       "priority": 2,
-      "notes": "Decisão do Tiago (14/12): o Sonar fica só como plano no README; em vez dele, mostrar a cobertura que o CI já mede.",
+      "notes": "Decisão do Tiago (14/12): o Sonar fica só como plano no README; em vez dele, mostrar a cobertura que o CI já mede. Feito: cobertura medida em ee2345b (src/domain 100% linhas, 98,38% ramos, 100% funções; total 97,97/91,72/96,14); teste vermelho commitado antes; verify --quick verde.",
       "acceptanceCriteria": [
         "Ler antes: README.md, jest.config.js, .github/workflows/ci.yml e CLAUDE.md. Texto em português simples, frases curtas. Nenhum número inventado.",
         "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts confere que o README tem a seção de cobertura e que o limite de src/domain citado nela é o mesmo do coverageThreshold do jest.config.js.",
@@ -2989,7 +2989,8 @@
         "Não versionar a pasta coverage/ (conferir o .gitignore).",
         "A seção do Sonar continua como plano, sem mudar.",
         "Done when: lint, typecheck, prettier e testes verdes."
-      ]
+      ],
+      "claimed": true
     }
   ]
 }
