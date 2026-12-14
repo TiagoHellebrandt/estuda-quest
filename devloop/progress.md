@@ -2403,3 +2403,72 @@ QA: SKIPPED (QA disabled)
 - Arquivos: `scripts/ailog-hashes.mjs`, `src/features/avatar/logic/{editor,look}.ts`, `src/ui/TextLink.tsx`, `src/api/hintStream.ts` (comentário), tokens (`design-system/tokens.json`, `src/theme/tokens.ts`), testes (`BlockScreen`, `ProfileScreen`, `achievements`, `createAvatar`, `__tests__/ci`, `__tests__/readme`), `ADR.md`, `README.md`, `AI_LOG.md` (só a linha da QC-06), `devloop/nits.jsonl`.
 - Gates: `verify --quick` verde (typecheck, lint, unit, format).
 - Aprendizado: o AI_LOG está sendo mexido pela F14-T07/F14-T08; numa limpeza de nits, só acrescentar a linha da tarefa e deixar as nits do AI_LOG para elas (a tentativa anterior caiu por um merge que enxertou trechos velhos). Para provar "sem piscar" no BlockScreen, `jest.mock('@/ui')` com um `FieldBackdrop` que registra o `dimFrom` de cada quadro e `holdApiReads('/blocks/next')` para separar os quadros de carregando dos do bloco.
+
+## 2026-12-14T11:39:32Z - F14-T07 - VERIFY, REVIEW OR QA FAILED (srv2170663/w2, red after rebase, work kept on devloop/app/F14-T07 for a fix-forward)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 0s)
+PASS  lint              8s  npx eslint . --max-warnings 0  (queued 0s)
+FAIL  unit             64s  npx jest --ci  (log: ~/devloop-app-w2/.devloop/logs/gate-unit.log)  (queued 0s)
+  ● AI_LOG.md enxuto, com o detalhe no anexo › a tabela não tem a coluna Recusado
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not "Recusado"
+    Received array:     ["Tarefa", "Teste primeiro", "O que a IA errou ou inventou", "Recusado"]
+
+      155 |
+      156 |   it('a tabela não tem a coluna Recusado', () => {
+    > 157 |     expect(devloopRows()[0].map((cell) => cell.trim())).not.toContain('Recusado');
+          |                                                             ^
+      158 |   });
+      159 |
+      160 |   it('o AI_LOG fica abaixo de 250 linhas', () => {
+
+      at Object.toContain (scripts/ailog-hashes.test.ts:157:61)
+
+  ● AI_LOG.md enxuto, com o detalhe no anexo › o AI_LOG fica abaixo de 250 linhas
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 250
+    Received:   350
+
+      159 |
+      160 |   it('o AI_LOG fica abaixo de 250 linhas', () => {
+    > 161 |     expect(aiLog.trimEnd().split('\n').length).toBeLessThan(250);
+          |                                                ^
+      162 |   });
+      163 | });
+      164 |
+
+      at Object.toBeLessThan (scripts/ailog-hashes.test.ts:161:48)
+
+
+Test Suites: 1 failed, 116 passed, 117 total
+Tests:       3 failed, 924 passed, 927 total
+Snapshots:   0 total
+Time:        62.818 s
+Ran all test suites.
+PASS  format            4s  npx prettier --check .  (queued 6s)
+Evidence (merge): full gate logs and artifacts in .git/devloop/app/loop/failures/20261214T113608Z-F14-T07-w2-merge
+**Revisão do F14-T07: passa, sem nada que bloqueie.** Não consegui rodar o Jest nem a conferência de todos os hashes de uma vez, porque esses comandos pediam permissão. Então os testes ficaram sem rodar aqui, e a parte dos hashes só foi conferida por amostra.
+
+**O que confere com a história:**
+- **Teste primeiro:** o commit do teste (`0761913`, vermelho) vem antes do código (`c6a27d3`).
+- **O que o teste cobre:** células da tabela do devloop até 300 caracteres, links para âncoras que existem no anexo, tabela sem a coluna "Recusado" e AI_LOG abaixo de 250 linhas. Ele também tem guardas para não passar à toa: mais de 50 linhas e mais de 50 links.
+- **Tamanho:** o `AI_LOG.md` tem 249 linhas, então passa no limite, mas por pouco.
+- **Âncoras:** o `docs/ai-log-details.md` tem uma seção por tarefa linkada, e também `#prompt-1` a `#prompt-14` e `#trabalho-no-mac`.
+- **Nota dos prompts:** o parágrafo sobre a edição dos prompts saiu do AI_LOG e está no anexo.
+- **Recusas:** as duas recusas reais da antiga coluna "Recusado" estão na seção de recusas do AI_LOG: ampliar o `touches` (F07-T01) e usar `--passWithNoTests` (QC-RED-1).
+- **Hashes trocados:** os da F13-T12a mudaram de `7cde97e` para `c94fe1e`, e com razão. O hash antigo não é ancestral de HEAD e o novo é, com o mesmo assunto. O AI_LOG registra a troca.
+
+**Detalhes pequenos (não bloqueiam):**
+- A nota da tarefa em `devloop/queue.json` cita o vermelho como `3301539`, mas o vermelho no ramo é `0761913`.
+- A linha da F14-T07 no AI_LOG não traz os hashes do seu commit vermelho e do verde, ao contrário das outras linhas.
+- O teste da coluna "Recusado" olha só a primeira linha da tabela. Isso basta enquanto essa linha for o cabeçalho.
+
+{"blocking": [], "nits": [{"file": "devloop/queue.json", "line": 2759, "rule": "registro fiel", "fix": "A nota cita o vermelho como 3301539, mas o commit vermelho no ramo é 0761913; usar o hash do ramo."}, {"file": "AI_LOG.md", "line": 249, "rule": "consistência da tabela", "fix": "A linha da F14-T07 diz 'commit de teste (vermelho) → commit seguinte'; poderia citar 0761913 → c6a27d3 como as outras linhas."}, {"file": "scripts/ailog-hashes.test.ts", "line": 157, "rule": "teste robusto", "fix": "O teste da coluna Recusado olha só devloopRows()[0]; conferir também que nenhuma linha tem mais colunas que o cabeçalho."}]}
+REVIEW: PASS
+QA: SKIPPED (QA disabled)
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
