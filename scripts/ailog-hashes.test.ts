@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -171,5 +172,35 @@ describe('AI_LOG.md enxuto, com o detalhe no anexo', () => {
 
   it('o AI_LOG fica abaixo de 250 linhas', () => {
     expect(aiLog.trimEnd().split('\n').length).toBeLessThan(250);
+  });
+});
+
+// O que o AI_LOG e o anexo citam tem de existir para quem clona o repositório. No CI, isso pede o histórico
+// inteiro (fetch-depth: 0).
+describe('hashes e tabelas do AI_LOG e do anexo', () => {
+  const ROOT = join(__dirname, '..');
+  const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
+  const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
+  const lines = (output: string) => output.split('\n').filter(Boolean);
+
+  it('todo hash citado é ancestral de HEAD ou alvo de uma tag evidence/*', () => {
+    const reachable = lines(git('rev-list', 'HEAD'));
+    const targets = lines(git('tag', '--list', 'evidence/*')).map((tag) =>
+      git('rev-parse', `${tag}^{commit}`).trim(),
+    );
+    const known = [...reachable, ...targets];
+    const hashes = citedHashes(`${read('AI_LOG.md')}\n${read('docs/ai-log-details.md')}`);
+
+    expect(hashes.length).toBeGreaterThan(100);
+    expect(hashes.filter((hash) => !known.some((full) => full.startsWith(hash)))).toEqual([]);
+  });
+
+  it('a tabela dos erros do Mac não tem linha em branco no meio', () => {
+    // uma linha em branco encerra a tabela em Markdown: o que vem depois dela vira texto solto
+    const table = read('docs/ai-log-details.md')
+      .split(/\n\s*\n/)
+      .find((block) => block.startsWith('| # (Mac) |'));
+
+    expect(table?.match(/^\| M\d+/gm)).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `| M${n}`));
   });
 });

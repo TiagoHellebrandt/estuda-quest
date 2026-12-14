@@ -2,7 +2,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 
-type Step = { run?: string; uses?: string; env?: Record<string, string> };
+type Step = {
+  run?: string;
+  uses?: string;
+  env?: Record<string, string>;
+  with?: Record<string, unknown>;
+};
 type Workflow = {
   on: Record<string, unknown>;
   jobs: Record<string, { steps: Step[] }>;
@@ -19,6 +24,12 @@ const testStep = steps.find((step) => (step.run ?? '').startsWith('npm test'));
 describe('CI no GitHub Actions', () => {
   it('roda em push e em pull request', () => {
     expect(Object.keys(workflow.on)).toEqual(expect.arrayContaining(['push', 'pull_request']));
+  });
+
+  it('baixa o histórico inteiro e as tags, que o teste dos hashes do AI_LOG lê', () => {
+    const checkout = steps.find((step) => step.uses?.startsWith('actions/checkout@'));
+
+    expect(checkout?.with?.['fetch-depth']).toBe(0);
   });
 
   it('instala pelo lockfile e roda lint, typecheck, formatação e testes', () => {
