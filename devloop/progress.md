@@ -1512,3 +1512,39 @@ agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
   Teste que espera a animação em tempo real (mapa + 1,5 s do pergaminho) precisa de timeout próprio (15 s).
   Nome de receita do `npm run screens` só em minúsculas e hífen (`chest-open`).
 - Fica de fora: retomar o bloco no meio (CartaContinuar com o app) depende do servidor; o componente já desenha o estado.
+
+## 2026-12-14T02:53:56Z - F13-T05 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work discarded)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 23s)
+PASS  lint              6s  npx eslint . --max-warnings 0  (queued 2s)
+PASS  unit             35s  npx jest --ci  (queued 0s)
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**REVIEW: FAIL.** The hint screenshot shows the wrong state. The code itself is fine, and both problems are in the capture and its note.
+
+**What blocks (visual check)**
+
+The prototype PNG `PerguntaDica.png` is a broken capture. It shows the leave sheet and the offline banner, with `{offText}` and `{leaveText}` left unfilled. So the story's rule applies and the HTML is the reference. The HTML's starting state (`PerguntaDica.dc.html:122`) shows the hint while the AI is still writing: scroll 3 of 5, answer B wrong, half a sentence of text with the purple ▌ cursor at the end, "Escrevendo…" and the "Parar" button.
+
+The app capture (`docs/prototype/app/hint.png`) shows the hint already finished. Compared with the HTML:
+
+1. There is no "Parar" button.
+2. There is no purple ▌ cursor at the end of the text.
+3. The status line says "Restam 2 de 3 dicas hoje" where the HTML says "Escrevendo…".
+
+The cause is in `scripts/screens.recipes.mjs:92-93`: the recipe waits for "Parar a dica", then pauses 1000 ms, and the mock finishes the stream during that pause. The AI_LOG note says the capture "pega a IA escrevendo" and that the only remaining difference is the prototype's first frame. The image shows otherwise, so the note is wrong too.
+
+Some differences are fine: a different question, 4 alternatives instead of 5, "Baú 1" and the streak and points values all come from the mock data. The 48 dp buttons and the icons on right and wrong answers follow CLAUDE.md.
+
+**Code review (nothing blocking)**
+
+- The hint panel matches the HTML in every state: button with hints left, AI box, default hint for "failed" and "offline", hints used up with "Ver o Premium", and the 429 case.
+- The quota, 429 and offline rules are unchanged, and the tests were updated to the prototype's texts.
+- `awaySeconds` is a pure domain function with tests.
+- The away notice (S09) has a polite live region, a labelled X button and a test that closing it doesn't give the speed bonus back.
+- New tokens state their origin, and all texts are in `pt-BR.ts`.
+
+{"blocking": [{"file": "docs/prototype/app/hint.png", "line": 0, "rule": "VISUAL CHECK / CLAUDE.md Design: toda tela extremamente fiel ao protótipo; onde PNG e HTML divergem vale o HTML", "problem": "The capture shows the hint already finished: no 'Parar' button, no purple ▌ cursor at the end of the text, and the status line says 'Restam 2 de 3 dicas hoje'. The reference state in PerguntaDica.dc.html (INIT streaming:true, hintText half written) shows the AI writing: 'Escrevendo…', the cursor and Parar. The prototype PNG itself is a broken frame (leave sheet with unfilled {leaveText}/{offText}), so the HTML is the reference.", "fix": "In scripts/screens.recipes.mjs, take the shot while the stream is still open: remove the 1000 ms pause after waiting for 'Parar a dica', or slow or hold the mock stream for the capture. Run npm run screens -- hint again and commit the new hint.png and hint-compare.png."}, {"file": "AI_LOG.md", "line": 431, "rule": "CLAUDE.md: AI_LOG só o que de fato aconteceu", "problem": "The F13-T05 note says the recipe 'pega a IA escrevendo' and that the side by side only differs in the prototype's first frame, but the committed capture shows the hint already finished.", "fix": "Correct the note after capturing again, and record that the prototype PNG PerguntaDica.png is a broken frame (unfilled placeholders, leave sheet open)."}], "nits": [{"file": "docs/prototype/screens/PerguntaDica.png", "line": 0, "rule": "protótipo", "fix": "The prototype PNG shows {offText} and {leaveText} unfilled (single-brace bindings in the HTML at lines 105-115); capture it again from the HTML so the side by side can actually be compared."}, {"file": "src/features/block/screens/BlockScreen.test.tsx", "line": 70, "rule": "legibilidade", "fix": "The cronômetro docblock now sits above AWAY_TEXT instead of clockLabel; move AWAY_TEXT above that comment."}, {"file": "src/features/hint/components/HintPanel.tsx", "line": 103, "rule": "acessibilidade", "fix": "While streaming with empty text, accessibilityLabel='' on the text holding the hidden cursor can leave an empty focusable node; skip the label when the text is empty."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
