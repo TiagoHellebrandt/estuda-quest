@@ -97,3 +97,4 @@
 - [097 F14-T03 — FAILED: red (the submission stays on devloop/app/F14-T03)](097-F14-T03.md)
 - [098 F14-T01 — FAILED: red, flaky (work kept on devloop/app/F14-T01 for a fix-forward)](098-F14-T01.md)
 - [099 F14-T02b — FAILED: red (work discarded)](099-F14-T02b.md)
+- [100 F14-T02b — FAILED: red (work discarded)](100-F14-T02b.md)

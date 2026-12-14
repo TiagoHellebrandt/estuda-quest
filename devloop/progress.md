@@ -2147,3 +2147,9 @@ FLAKY: gate(s) unit failed, then passed on a second run of the same commit. The 
 agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-14T10:21:41Z - F14-T02b - VERIFY, REVIEW OR QA FAILED (srv2170663/w3, red, work discarded)
+```
+agent: FAIL — the story was not committed and claimed (0 commits, claimed=).
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.

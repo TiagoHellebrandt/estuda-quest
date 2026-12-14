@@ -1,0 +1,70 @@
+{
+  "feature": "app",
+  "story": "F14-T02b",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "srv2170663/w3",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "3046f9e",
+  "at": "2026-12-14T10:21:41Z",
+  "wallSeconds": 60,
+  "agent": {
+    "turns": 8,
+    "costUsd": 0.469873,
+    "durationMs": 23704,
+    "inputTokens": 16,
+    "outputTokens": 2169,
+    "cacheReadTokens": 390385,
+    "cacheWriteTokens": 43544,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "simple",
+    "why": "simple (rated: documentation-only edit to ADR.md, adding three limits already listed in the repo's conference notes; no app code or UI gates apply.); 1 red(s) before: opus"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 996,
+        "cpuSec": 13.0,
+        "seconds": 16,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 188,
+        "cpuSec": 1.0,
+        "seconds": 25,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 996,
+    "cpuSec": 14.0,
+    "sampleSeconds": 41,
+    "pressureAtStart": {
+      "memAvailMb": 6231,
+      "swapUsedMb": 0,
+      "load1": 4.76,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 17.66,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 4540,
+      "swapUsedMb": 0,
+      "load1": 6.12,
+      "psiMemSome10": 5.36,
+      "psiCpuSome10": 59.2
+    }
+  }
+}
