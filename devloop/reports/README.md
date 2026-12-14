@@ -84,3 +84,4 @@
 - [084 F13-T06b — FAILED: red (work kept on devloop/app/F13-T06b for a fix-forward)](084-F13-T06b.md)
 - [085 F13-T08 — FAILED: red (the submission stays on devloop/app/F13-T08)](085-F13-T08.md)
 - [086 F13-T10b — FAILED: red (work discarded)](086-F13-T10b.md)
+- [087 F13-T06b — FAILED: red (work discarded)](087-F13-T06b.md)
