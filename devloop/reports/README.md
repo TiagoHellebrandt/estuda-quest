@@ -72,3 +72,4 @@
 - [072 QC-04 — PASSED](072-QC-04.md)
 - [073 F13-T04b — PASSED](073-F13-T04b.md)
 - [074 F13-T05 — FAILED: red (work discarded)](074-F13-T05.md)
+- [075 F13-T06 — FAILED: red (work discarded)](075-F13-T06.md)
