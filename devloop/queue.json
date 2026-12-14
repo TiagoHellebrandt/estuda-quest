@@ -2669,7 +2669,9 @@
         "Se o README ainda disser que o painel de falhas abre no título 'Estuda Quest', corrigir: o toque longo é no título do passo das boas-vindas (WelcomeScreen.tsx); conferir no código.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ],
-      "claimed": true
+      "claimed": true,
+      "passes": true,
+      "verifiedAt": "2026-12-14T10:45:34Z"
     },
     {
       "id": "F14-T05",

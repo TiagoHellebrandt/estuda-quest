@@ -1,0 +1,131 @@
+{
+  "feature": "app",
+  "story": "F14-T04",
+  "outcome": "green",
+  "why": "",
+  "failedGates": [],
+  "worker": "srv2170663/w1",
+  "machine": "srv2170663",
+  "fingerprint": "6f2e321ffaa4ffe1",
+  "integrationHead": "7d006ce",
+  "at": "2026-12-14T10:45:34Z",
+  "wallSeconds": 87,
+  "agent": {
+    "turns": 4,
+    "costUsd": 1.2537099999999999,
+    "durationMs": 18221,
+    "inputTokens": 10,
+    "outputTokens": 1947,
+    "cacheReadTokens": 366179,
+    "cacheWriteTokens": 3961,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "typecheck",
+      "result": "PASS",
+      "seconds": 5,
+      "queuedSeconds": 0
+    },
+    {
+      "gate": "lint",
+      "result": "PASS",
+      "seconds": 7,
+      "queuedSeconds": 6
+    },
+    {
+      "gate": "unit",
+      "result": "PASS",
+      "seconds": 55,
+      "queuedSeconds": 7
+    },
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 3,
+      "queuedSeconds": 56
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-sonnet-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: documenta\u00e7\u00e3o com galeria de imagens reaproveitando `npm run screens`, sem c\u00f3digo de app, mas exige conferir o lado a lado e checar links e imagens.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1053,
+        "cpuSec": 18.0,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2034,
+        "cpuSec": 88.0,
+        "seconds": 237,
+        "peakDockerMb": null
+      },
+      "gate:typecheck": {
+        "peakRssMb": 728,
+        "cpuSec": 6.0,
+        "seconds": 10,
+        "peakDockerMb": 0
+      },
+      "gate:lint": {
+        "peakRssMb": 711,
+        "cpuSec": 6.0,
+        "seconds": 15,
+        "peakDockerMb": 0
+      },
+      "gate:unit": {
+        "peakRssMb": 1702,
+        "cpuSec": 75.0,
+        "seconds": 77,
+        "peakDockerMb": 0
+      },
+      "checks": {
+        "peakRssMb": 14,
+        "cpuSec": 0.0,
+        "seconds": 31,
+        "peakDockerMb": 0
+      },
+      "gate:format": {
+        "peakRssMb": 267,
+        "cpuSec": 1.0,
+        "seconds": 5,
+        "peakDockerMb": null
+      },
+      "review": {
+        "peakRssMb": 195,
+        "cpuSec": 1.0,
+        "seconds": 30,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2034,
+    "cpuSec": 195.0,
+    "sampleSeconds": 415,
+    "pressureAtStart": {
+      "memAvailMb": 10755,
+      "swapUsedMb": 0,
+      "load1": 1.99,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 0.7,
+      "batteryPct": null,
+      "onAc": null,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 8941,
+      "swapUsedMb": 0,
+      "load1": 3.6,
+      "psiMemSome10": 0.0,
+      "psiCpuSome10": 12.73
+    }
+  }
+}
