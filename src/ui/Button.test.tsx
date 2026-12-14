@@ -42,6 +42,35 @@ describe('Button', () => {
     expect(screen.getByText('Ir')).toHaveStyle({ color: tokens.color.onPrimary });
   });
 
+  it('primário de jogo é azul com sombra dura, como no Ranking e no Perfil', async () => {
+    await render(
+      <Button label="Abrir" accessibilityLabel="Abrir" variant="primaryGame" onPress={jest.fn()} />,
+    );
+    expect(screen.getByRole('button')).toHaveStyle({
+      backgroundColor: tokens.color.primary,
+      boxShadow: tokens.shadow.game,
+    });
+    expect(screen.getByText('Abrir')).toHaveStyle({ color: tokens.color.onPrimary });
+  });
+
+  it('primário com sombra é azul com sombra dura e sem contorno, como no Ranking', async () => {
+    await render(
+      <Button
+        label="Abrir"
+        accessibilityLabel="Abrir"
+        variant="primaryShadow"
+        onPress={jest.fn()}
+      />,
+    );
+    const button = screen.getByRole('button');
+    expect(button).toHaveStyle({
+      backgroundColor: tokens.color.primary,
+      boxShadow: tokens.shadow.game,
+    });
+    expect(button).not.toHaveStyle({ borderWidth: tokens.size.gameBorder });
+    expect(screen.getByText('Abrir')).toHaveStyle({ color: tokens.color.onPrimary });
+  });
+
   it('secundário é branco com contorno de controle', async () => {
     await render(
       <Button label="Voltar" accessibilityLabel="Voltar" variant="secondary" onPress={jest.fn()} />,

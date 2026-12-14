@@ -193,6 +193,7 @@ describe('tokens', () => {
       tile: 'raio.icone',
       tag: 'raio.etiqueta',
       sheet: 'raio.folha',
+      rankRow: 'raio.linhaRanking',
     } as const;
     for (const [key, path] of Object.entries(radius)) {
       expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
@@ -387,6 +388,21 @@ describe('tokens', () => {
       resultButton: 'medida.resultadoBotao',
       achievementCardV: 'medida.resultadoConquistaVertical',
       achievementCardH: 'medida.resultadoConquistaHorizontal',
+      inviteCharacter: 'medida.personagemConvite',
+      topAvatar: 'medida.avatarTopo',
+      topPosition: 'medida.posicaoTopo',
+      topRow: 'medida.linhaTopo',
+      rankRow: 'medida.linhaRanking',
+      rankPosition: 'medida.posicaoLinha',
+      rankAvatar: 'medida.avatarLinha',
+      rankPoints: 'medida.pontosLinha',
+      myRankRow: 'medida.minhaLinha',
+      podiumFirst: 'medida.podio1',
+      podiumSecond: 'medida.podio2',
+      podiumThird: 'medida.podio3',
+      infoDot: 'medida.bolinhaInfo',
+      tieStep: 'medida.passoDesempate',
+      podiumOverlap: 'medida.podioSobreposto',
     } as const;
     for (const [key, path] of Object.entries(size)) {
       expect(tokens.size[key as keyof typeof size]).toBe(dimension(path));
@@ -470,6 +486,14 @@ describe('tokens', () => {
       achievementCount: 'conquistaContagem',
       achievementTotal: 'conquistaTotal',
       achievementGoal: 'conquistaMeta',
+      inviteTitle: 'tituloConvite',
+      invite: 'convite',
+      overline: 'sobretitulo',
+      topPoints: 'pontosTopo',
+      rowName: 'nomeLinha',
+      rowNameStrong: 'nomeLinhaForte',
+      podiumFirst: 'podio1',
+      podiumSecond: 'podio2',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {
@@ -491,6 +515,11 @@ describe('tokens', () => {
       );
     }
     expect(tokens.typography.highlight.textTransform).toBe('uppercase');
+    expect(tokens.typography.overline.textTransform).toBe('uppercase');
+    expect(tokens.typography.overline.letterSpacing).toBe(
+      (value('fonte.estilo.sobretitulo') as { letterSpacing: { value: number } }).letterSpacing
+        .value,
+    );
   });
 
   it('o baú do resultado usa a Pixelify Sans 500 do protótipo (.pxf), com .04em de espaço', () => {

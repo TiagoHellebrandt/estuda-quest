@@ -108,7 +108,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
     expectEveryActionAccessible();
 
     await openTab('Ranking');
-    await screen.findByLabelText('Lista do ranking da semana');
+    await screen.findByLabelText('Topo da semana');
     expectEveryActionAccessible();
 
     await openTab('Missões');
@@ -144,7 +144,7 @@ describe('Toda ação tem label e 48 dp (R13)', () => {
       await screen.findByRole('button', { name: /^Entender o erro com a IA/ }),
     ).toBeOnTheScreen();
     expectEveryActionAccessible();
-  });
+  }, 15_000); // duas esperas de até 4 s (CHEST_REVEAL_WAIT) não cabem nos 5 s padrão sob carga
 
   async function openAlone(route: 'Result' | 'Plan', perfect = false) {
     const services = createTestServices();
