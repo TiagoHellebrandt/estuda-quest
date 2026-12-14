@@ -1927,50 +1927,53 @@
     },
     {
       "id": "F13-T06",
-      "title": "Resultado do bloco e conquistas iguais ao protótipo (S10, S11)",
+      "title": "Resultado do bloco igual ao protótipo (S10)",
       "spec": "docs/SDD.md",
       "covers": [
         "F06-T04",
-        "F08-T03",
-        "S10",
-        "S11"
+        "S10"
       ],
       "dependsOn": [
         "F13-T01",
         "F13-T02"
       ],
       "areas": [
-        "block-result",
-        "achievements"
+        "block-result"
       ],
       "touches": [
         "src/features/block/screens/ResultScreen.tsx",
         "src/features/block/",
-        "src/features/profile/",
+        "src/domain/blockRun.ts",
+        "src/domain/queue.ts",
+        "src/lib/navigation.ts",
         "src/app/",
         "src/ui/",
         "src/content/pt-BR.ts",
         "design-system/tokens.json",
-        "src/theme/"
+        "design-system/generate_preview.py",
+        "src/theme/",
+        "scripts/screens.recipes.mjs",
+        ".maestro/block-flow.yaml",
+        "__tests__/maestro.test.ts"
       ],
       "priority": 7,
-      "notes": "Hoje o resultado é um cartão branco 'Bloco concluído · 1 de 5 acertos · +15' e um botão. O protótipo: fundo roxo, 'BAÚ N · DISCIPLINA', título grande ('Bloco perfeito!' quando 5 de 5), personagem espiando, cartão 'Seus pontos' com Acertos, Pontos por acerto, Bônus rápido, Streak ativo e Total do bloco, linha 'Confirmado pelo servidor', linha de XP e nível, cartão amarelo da conquista nova, 'O próximo bloco já está carregado', botão lima 'Voltar ao mapa: baú N liberado' e os botões 'Voltar à trilha' e 'Ver ranking'.",
+      "notes": "Hoje o resultado é um cartão branco 'Bloco concluído · 1 de 5 acertos · +15' e um botão. O protótipo: fundo roxo, 'BAÚ N · DISCIPLINA', título grande ('Bloco perfeito!' quando 5 de 5), personagem espiando, cartão 'Seus pontos' com Acertos, Pontos por acerto, Bônus rápido, Streak ativo e Total do bloco, linha 'Confirmado pelo servidor', linha de XP e nível, cartão amarelo da conquista nova, 'O próximo bloco já está carregado', botão lima 'Voltar ao mapa: baú N liberado' e os botões 'Voltar à trilha' e 'Ver ranking'. Dividida em 14/12 (de novo; a divisão de 13/12 se perdeu com o trabalho descartado): a aba Conquistas (S11) foi para a F13-T06b. Claimed 14/12 (srv2170663/w1): a665fa2 (vermelho, 28 falhas) → fe2ffa2 (verde); linha do servidor por blockDeliveryOf (recusada não diz confirmado); verify --quick GREEN (typecheck, lint, unit 807, format); npm run screens -- result gerado e conferido.",
       "acceptanceCriteria": [
         "Títulos e linhas do protótipo com os valores reais do bloco (mesmas funções puras de pontos).",
-        "Aba Conquistas igual a Conquistas.png e ConquistasNovo.png; a conquista nova anima uma vez só, como hoje.",
-        "Referência: docs/prototype/screens/Resultado.png, docs/prototype/screens/Conquistas.png, docs/prototype/screens/ConquistasNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Referência: docs/prototype/screens/Resultado.png e a fonte em docs/prototype/source/Resultado.dc.html (medidas, cores, textos e pixel art em SVG). Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
         "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
         "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
         "Print: npm run screens -- result gera docs/prototype/app/<nome>.png e docs/prototype/app/<nome>-compare.png (protótipo à esquerda, app à direita) para result; os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
         "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
       ],
-      "passes": false,
       "prototypes": [
         {
           "name": "result",
           "prototype": "docs/prototype/screens/Resultado.png"
         }
-      ]
+      ],
+      "claimed": true,
+      "passes": false
     },
     {
       "id": "F13-T07",
@@ -2462,6 +2465,47 @@
         {
           "name": "avatar",
           "prototype": "docs/prototype/screens/Avatar.png"
+        }
+      ]
+    },
+    {
+      "id": "F13-T06b",
+      "title": "Aba Conquistas igual ao protótipo (S11)",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F08-T03",
+        "S11"
+      ],
+      "dependsOn": [
+        "F13-T06"
+      ],
+      "areas": [
+        "achievements"
+      ],
+      "touches": [
+        "src/features/profile/",
+        "src/app/",
+        "src/ui/",
+        "src/content/pt-BR.ts",
+        "design-system/tokens.json",
+        "design-system/generate_preview.py",
+        "src/theme/",
+        "scripts/screens.recipes.mjs"
+      ],
+      "priority": 7,
+      "notes": "Parte b da F13-T06 (dividida em 13/12). Hoje a aba mostra os selos do perfil num cartão. O protótipo: cartão de contagem (1/3 ou 0/3 com texto), três cartões com o selo redondo (estrela, bandeira, documento), nome, data ou progresso e barra; bloqueados com cadeado e texto da meta; com nenhuma, o botão \"Abrir o primeiro baú\".",
+      "acceptanceCriteria": [
+        "Aba Conquistas igual a Conquistas.png e ConquistasNovo.png, com os valores reais do servidor; a conquista nova anima uma vez só, como hoje.",
+        "Referência: docs/prototype/screens/Conquistas.png e ConquistasNovo.png, e a fonte de cada um em docs/prototype/source/<Nome>.dc.html. Onde o PNG e o HTML divergirem, vale o HTML. Ler docs/prototype/README.md antes.",
+        "Extremamente fiel ao protótipo: mesma estrutura, ordem, textos, cores, contornos, sombras, raios, ícones e pixel art. Cores e medidas pelos tokens do theme; o que faltar vira token novo com a origem 'protótipo' (design-system/tokens.json e generate_preview.py). Diferença só onde o protótipo contradiz o CLAUDE.md (contraste, 48 dp, labels), anotada no AI_LOG.",
+        "Teste primeiro (commit vermelho antes): testes RNTL que conferem o que o protótipo mostra nesta tela (textos, labels, partes e estados), sem mudar as regras de negócio nem os testes de regra já existentes.",
+        "Print: npm run screens -- achievements gera docs/prototype/app/achievements.png e achievements-compare.png (receita nova em scripts/screens.recipes.mjs); os PNG entram no commit, e a nota da tarefa no AI_LOG diz o que ainda difere, se algo diferir.",
+        "Done when: lint, typecheck, prettier e testes verdes; os prints gerados; o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art."
+      ],
+      "prototypes": [
+        {
+          "name": "achievements",
+          "prototype": "docs/prototype/screens/ConquistasNovo.png"
         }
       ]
     }
