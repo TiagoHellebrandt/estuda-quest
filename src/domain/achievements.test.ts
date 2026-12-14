@@ -1,4 +1,9 @@
-import { achievementProgress, newAchievements, toCelebrate } from './achievements';
+import {
+  achievementProgress,
+  fireBadgeDaysLeft,
+  newAchievements,
+  toCelebrate,
+} from './achievements';
 import type { AchievementCode } from './schemas';
 
 const none = new Set<AchievementCode>();
@@ -65,5 +70,18 @@ describe('achievementProgress', () => {
     expect(achievementProgress('FIRST_PERFECT_BLOCK', now)).toEqual({ current: 1, target: 1 });
     expect(achievementProgress('STREAK_7', now)).toEqual({ current: 7, target: 7 });
     expect(achievementProgress('QUESTIONS_100', now)).toEqual({ current: 100, target: 100 });
+  });
+});
+
+describe('fireBadgeDaysLeft (o selo de fogo da tela do streak perdido)', () => {
+  it('diz quantos dias faltam para o STREAK_7 a partir do streak atual', () => {
+    expect(fireBadgeDaysLeft([], 0)).toBe(7);
+    expect(fireBadgeDaysLeft([], 5)).toBe(2);
+    expect(fireBadgeDaysLeft([], 9)).toBe(0);
+  });
+
+  it('com o selo já liberado, não há o que mostrar', () => {
+    expect(fireBadgeDaysLeft(['STREAK_7'], 2)).toBeNull();
+    expect(fireBadgeDaysLeft(['QUESTIONS_100'], 2)).toBe(5);
   });
 });
