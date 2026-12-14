@@ -2660,6 +2660,7 @@
         "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts passa a conferir que toda imagem citada na galeria existe em docs/prototype/app/.",
         "Seção 'Protótipo × app' no README com 6 a 9 dos *-compare.png que já existem em docs/prototype/app/ (mapa, questão, dica, resultado, missões, ranking, perfil, sem internet), cada um com uma linha do que ainda difere de propósito, tirada da nota da tarefa no AI_LOG.",
         "Não gerar prints novos nem mudar telas.",
+        "Se o README ainda disser que o painel de falhas abre no título 'Estuda Quest', corrigir: o toque longo é no título do passo das boas-vindas (WelcomeScreen.tsx); conferir no código.",
         "Done when: lint, typecheck, prettier e testes verdes."
       ]
     },
