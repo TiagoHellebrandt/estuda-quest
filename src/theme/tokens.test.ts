@@ -320,6 +320,7 @@ describe('tokens', () => {
       miniBold: 'miniForte',
       miniBlack: 'miniNegrito',
       sheetText: 'apoioFolha',
+      chestTag: 'seloBau',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

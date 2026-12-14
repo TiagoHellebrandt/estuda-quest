@@ -18,8 +18,17 @@ const login = { login: true };
 /** Do login ao Mapa: o primeiro login abre o Criar avatar, que é salvo como veio. */
 const toMap = [login, { tap: 'Salvar personagem' }, { wait: 'Baú 1' }];
 
-/** Do Mapa à primeira questão do primeiro baú. */
-const toQuestion = [...toMap, { tap: 'Baú 1' }, { wait: 'Alternativa A' }];
+/** Do Mapa ao baú 1, com o personagem já parado na frente dele (Carta, F13-T04b). */
+const toChest = [...toMap, { tap: 'Baú 1' }, { wait: 'Abrir o baú' }, { pause: 2500 }];
+
+/** Do baú à primeira questão: abre, pega o pergaminho 1 e pula a animação. */
+const toQuestion = [
+  ...toChest,
+  { tap: 'Abrir o baú' },
+  { tap: 'Pegar o pergaminho 1' },
+  { tap: 'Pular animação' },
+  { wait: 'Alternativa A' },
+];
 
 /** Responde como no pergaminho (F13-T04): o toque escolhe e o Confirmar responde. */
 const confirm = { tap: 'Confirmar resposta' };
@@ -44,6 +53,15 @@ export const RECIPES = {
   map: {
     prototype: 'Trilha',
     steps: toMap,
+  },
+  chest: {
+    prototype: 'Carta',
+    steps: toChest,
+  },
+  // o baú aberto com os pergaminhos; o CartaContinuar é o mesmo estado no meio do bloco (3 de 5)
+  'chest-open': {
+    prototype: 'CartaContinuar',
+    steps: [...toChest, { tap: 'Abrir o baú' }, { wait: 'Pegar o pergaminho 1' }, { pause: 500 }],
   },
   question: {
     prototype: 'PerguntaAberta',

@@ -29,7 +29,6 @@ export const mapText = {
   missionsTitle: 'Missões de hoje',
   missionsCount: (done: number, total: number) => `· ${done} de ${total}`,
   missionsLink: 'Ver missões e recompensas',
-  opening: (index: number) => `Abrindo o baú ${index}`,
 };
 
 export const avatarText = {

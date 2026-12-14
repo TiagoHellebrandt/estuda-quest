@@ -54,7 +54,8 @@ describe('Baú que vira questão na abertura do bloco (S07, F09-T03, F13-T04b)',
     // sem pular, a questão toma o lugar quando o pergaminho termina de abrir
     expect(await screen.findByText(firstStatement(), {}, CHEST_REVEAL_WAIT)).toBeOnTheScreen();
     expect(screen.queryByLabelText('Abrindo o pergaminho')).toBeNull();
-  });
+    // tempo real: o personagem anda até o baú no mapa e o pergaminho leva 1,5 s para abrir
+  }, 15_000);
 
   it('com "reduzir movimento", pegar o pergaminho abre a questão direto', async () => {
     jest.spyOn(motion, 'useReduceMotion').mockReturnValue(true);

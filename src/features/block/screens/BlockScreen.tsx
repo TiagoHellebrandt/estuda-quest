@@ -15,17 +15,29 @@ import { AlternativeButton, type AlternativeState } from '../components/Alternat
 import { AnswerFeedback } from '../components/AnswerFeedback';
 import { BlockSkeleton } from '../components/BlockSkeleton';
 import { ParchmentCard } from '../components/ParchmentCard';
+import { ScrollUnroll } from '../components/ScrollUnroll';
 import { useBlock } from '../hooks/useBlock';
 import { useBlockRun } from '../hooks/useBlockRun';
 
 /** Encaixe da dica (S08): o src/app passa o painel da feature hint, que o bloco não importa. */
 export type RenderHint = (request: HintRequest) => ReactNode;
 
+/** O que o baú precisa para se desenhar: a folha só aparece com onTake. */
+export type OpeningRequest = {
+  blockIndex: number;
+  total: number;
+  /** Pergaminhos que já saíram do baú. */
+  taken: number;
+  subjectName: string;
+  /** Pegar o próximo pergaminho; sem ele, o baú fica de fundo atrás do pergaminho que desenrola. */
+  onTake?: () => void;
+};
+
 /**
- * Encaixe da abertura do baú (F09-T03): o src/app passa o baú da feature map, que o bloco não
- * importa. A questão (e o timer) só começa quando a abertura chama onDone.
+ * Encaixe do baú (F09-T03, F13-T04b): o src/app passa o baú da feature map, que o bloco não
+ * importa. Pegar o pergaminho desenrola o pergaminho, e a questão (e o timer) só começa depois.
  */
-export type RenderOpening = (request: { blockIndex: number; onDone: () => void }) => ReactNode;
+export type RenderOpening = (request: OpeningRequest) => ReactNode;
 
 type Props = NativeStackScreenProps<RootStackParams, 'Block'> & {
   renderHint?: RenderHint;
@@ -43,6 +55,7 @@ export function BlockScreen({ route, navigation, renderHint, renderOpening }: Pr
   const seals = useGameSeals();
   const [leaving, setLeaving] = useState(false);
   const [answered, setAnswered] = useState(0);
+  const [stage, setStage] = useState<Stage>('question');
   const block = query.data;
   const status = block ? 'ready' : query.isError ? 'error' : 'loading';
   // Antes de o bloco chegar não há o que perder: a seta volta direto.
@@ -62,7 +75,12 @@ export function BlockScreen({ route, navigation, renderHint, renderOpening }: Pr
   return (
     <Screen
       background="field"
-      backdrop={<FieldBackdrop dimFrom={theme.size.headerHeight} />}
+      // o chão só escurece atrás do pergaminho; o baú fica no chão claro (Carta)
+      backdrop={
+        <FieldBackdrop
+          dimFrom={!block || stage === 'question' ? theme.size.headerHeight : undefined}
+        />
+      }
       contentStyle={styles.content}
       header={
         <GameHeader
@@ -91,6 +109,7 @@ export function BlockScreen({ route, navigation, renderHint, renderOpening }: Pr
             renderHint={renderHint}
             renderOpening={renderOpening}
             onAnsweredChange={setAnswered}
+            onStageChange={setStage}
           />
         ) : null}
       </ScreenState>
@@ -117,21 +136,8 @@ export function BlockScreen({ route, navigation, renderHint, renderOpening }: Pr
   );
 }
 
-type OpenedBlockProps = {
-  block: Block;
-  renderHint?: RenderHint;
-  renderOpening?: RenderOpening;
-  onAnsweredChange: (answered: number) => void;
-};
-
-/** O baú abre primeiro; a questão monta depois, para o timer não correr durante a animação. */
-function OpenedBlock({ block, renderHint, renderOpening, onAnsweredChange }: OpenedBlockProps) {
-  const [opened, setOpened] = useState(!renderOpening);
-  if (!opened && renderOpening) {
-    return renderOpening({ blockIndex: block.index, onDone: () => setOpened(true) });
-  }
-  return <BlockRun block={block} renderHint={renderHint} onAnsweredChange={onAnsweredChange} />;
-}
+/** Baú no chão, pergaminho desenrolando ou a questão aberta. */
+type Stage = 'chest' | 'unroll' | 'question';
 
 function alternativeState(
   alternative: Alternative,
@@ -144,25 +150,58 @@ function alternativeState(
   return alternative.id === given.alternativeId ? 'wrong' : 'locked';
 }
 
-type BlockRunProps = {
+type OpenedBlockProps = {
   block: Block;
   renderHint?: RenderHint;
+  renderOpening?: RenderOpening;
   onAnsweredChange: (answered: number) => void;
+  onStageChange: (stage: Stage) => void;
 };
 
-function BlockRun({ block, renderHint, onAnsweredChange }: BlockRunProps) {
+/**
+ * O bloco aberto (Carta e Pergunta*): o baú vem primeiro, pegar o pergaminho o desenrola e só
+ * então a questão abre, com o timer. Cada pergaminho seguinte também desenrola antes.
+ */
+function OpenedBlock({
+  block,
+  renderHint,
+  renderOpening,
+  onAnsweredChange,
+  onStageChange,
+}: OpenedBlockProps) {
   const styles = useStyles();
   const navigation = useNavigation<NavigationProp<RootStackParams>>();
+  const [stage, setStage] = useState<Stage>(renderOpening ? 'chest' : 'question');
   // Depois da quinta questão, o resultado toma o lugar do bloco (voltar não reabre a questão).
-  const run = useBlockRun(block, (summary) =>
-    navigation.dispatch(StackActions.replace('Result', summary)),
+  const run = useBlockRun(
+    block,
+    (summary) => navigation.dispatch(StackActions.replace('Result', summary)),
+    stage === 'question',
   );
   // A escolha antes do Confirmar (PerguntaEscolhida); cada questão começa sem escolha.
   const [pick, setPick] = useState<{ index: number; id: string } | null>(null);
   const answeredCount = run.index + (run.given ? 1 : 0);
   useEffect(() => onAnsweredChange(answeredCount), [answeredCount, onAnsweredChange]);
+  useEffect(() => onStageChange(stage), [stage, onStageChange]);
 
   if (run.phase === 'finished') return <Text variant="title">{texts.block.finished}</Text>;
+  const chest = (onTake?: () => void) =>
+    renderOpening?.({
+      blockIndex: block.index,
+      total: block.questions.length,
+      taken: answeredCount,
+      subjectName: texts.block.subjects[block.subject],
+      onTake,
+    });
+  if (stage === 'chest') return chest(() => setStage('unroll'));
+  if (stage === 'unroll') {
+    return (
+      <>
+        {chest()}
+        <ScrollUnroll onDone={() => setStage('question')} />
+      </>
+    );
+  }
   const { question, given, answerId, remainingMs } = run;
   const picked = pick?.index === run.index ? pick.id : null;
   const isLast = run.index === block.questions.length - 1;
@@ -176,7 +215,11 @@ function BlockRun({ block, renderHint, onAnsweredChange }: BlockRunProps) {
     <Button
       label={isLast ? texts.block.toResult : texts.block.next}
       accessibilityLabel={isLast ? texts.block.toResult : texts.block.next}
-      onPress={run.next}
+      onPress={() => {
+        run.next();
+        // o próximo pergaminho também desenrola antes; depois do último, vem o resultado
+        if (!isLast) setStage('unroll');
+      }}
     />
   ) : picked ? (
     <Button

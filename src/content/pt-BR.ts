@@ -254,8 +254,22 @@ export const texts = {
     stay: 'Continuar respondendo',
     leave: 'Voltar ao mapa',
     finished: 'Bloco concluído',
+    // pergaminho que sobe e desenrola antes da questão (Carta.dc.html)
+    unrolling: 'Abrindo o pergaminho',
+    skipAnimation: 'Pular animação',
     loadError: 'Não deu para abrir o bloco',
     retry: 'Tentar de novo',
+  },
+  // O baú no chão do mapa antes do bloco (Carta.dc.html e CartaContinuar.dc.html)
+  chest: {
+    arrived: (index: number) => `Chegou no baú ${index}`,
+    inside: (total: number, subject: string) =>
+      `Tem ${total} pergaminhos aqui dentro. Cada um é uma questão de ${subject}.`,
+    open: 'Abrir o baú',
+    left: (count: number) => (count === 1 ? '1 pergaminho no baú' : `${count} pergaminhos no baú`),
+    leftTag: (count: number) => (count === 1 ? '1 PERGAMINHO' : `${count} PERGAMINHOS`),
+    takeHint: 'Pegue um pergaminho para ver a questão. O tempo começa quando ele abre.',
+    take: (n: number) => `Pegar o pergaminho ${n}`,
   },
   hint: {
     ask: 'Ver dica',

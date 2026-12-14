@@ -38,16 +38,15 @@ const Stack = createNativeStackNavigator<RootStackParams>();
  * só se juntam aqui.
  */
 export function BlockRoute(props: NativeStackScreenProps<RootStackParams, 'Block'>) {
-  useMe(); // a cota já vem com o bloco: o botão da dica não aparece para depois sumir
+  // a cota já vem com o bloco: o botão da dica não aparece para depois sumir; o avatar vai ao baú
+  const avatar = useMe((me) => me.user.avatar).data;
   return (
     <BlockScreen
       {...props}
       renderHint={(request) => (
         <HintPanel request={request} onOpenPlan={() => props.navigation.navigate('Plan')} />
       )}
-      renderOpening={({ blockIndex, onDone }) => (
-        <ChestReveal blockIndex={blockIndex} onDone={onDone} />
-      )}
+      renderOpening={(request) => <ChestReveal {...request} avatar={avatar} />}
     />
   );
 }

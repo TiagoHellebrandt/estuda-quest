@@ -32,7 +32,12 @@ export type Bonus = 'on' | 'off' | 'lost';
  * esperar a rede, e a resposta entra na fila com uuid v4 antes de qualquer envio. Se o timer zera
  * antes do toque, a questão conta como errada e entra na fila do mesmo jeito.
  */
-export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) => void) {
+export function useBlockRun(
+  block: Block,
+  onFinished?: (summary: BlockSummary) => void,
+  /** O pergaminho já abriu: antes disso (baú, animação) o timer não corre (F13-T04b). */
+  opened = true,
+) {
   const { clock, queue, sender } = useServices();
   // O ×1,2 do otimista vem do último streak do servidor; sem /me ainda, sem multiplicador.
   const streakActive = useMe((me) => me.progress.streak.activeForMultiplier).data;
@@ -41,14 +46,12 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
   // answerId de cada questão respondida: a dica (S08) é pedida sobre essa resposta.
   const [answerIds, setAnswerIds] = useState<Partial<Record<string, string>>>({});
   const question = block.questions[state.index];
-  const questionKey = `${block.id}:${state.index}`;
-  const countdown = useCountdown(
-    question.timeLimitSec * 1000,
-    questionKey,
-    state.phase === 'question',
-  );
+  // A questão só começa quando o pergaminho abre: a chave muda e o timer recomeça cheio.
+  const questionKey = `${block.id}:${state.index}:${opened ? 'open' : 'closed'}`;
+  const running = state.phase === 'question' && opened;
+  const countdown = useCountdown(question.timeLimitSec * 1000, questionKey, running);
   // Anti-cola (F06-T06): sair do app na questão tira o bônus de rapidez e vai para o servidor.
-  const leftApp = useLeftApp(questionKey, state.phase === 'question');
+  const leftApp = useLeftApp(questionKey, running);
 
   const update = (next: BlockRunState) => {
     stateRef.current = next;
@@ -87,7 +90,7 @@ export function useBlockRun(block: Block, onFinished?: (summary: BlockSummary) =
 
   // Timer zerado sem toque: errada, gabarito na tela e dica liberada (F06-T03). Sem lista de
   // dependências de propósito: submit muda a cada render, e o stateRef impede a resposta dobrada.
-  const timeIsUp = state.phase === 'question' && countdown.remainingMs <= 0;
+  const timeIsUp = running && countdown.remainingMs <= 0;
   useEffect(() => {
     if (!timeIsUp) return;
     const current = stateRef.current;

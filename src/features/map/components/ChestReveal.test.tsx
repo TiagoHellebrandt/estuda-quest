@@ -7,9 +7,9 @@ import { ChestReveal } from './ChestReveal';
 
 const LOOK = { skinTone: 1, hairStyle: 0, hairColor: 0 };
 
-function renderChest(props: Partial<Parameters<typeof ChestReveal>[0]> = {}) {
+async function renderChest(props: Partial<Parameters<typeof ChestReveal>[0]> = {}) {
   const onTake = jest.fn();
-  const view = render(
+  await render(
     <ChestReveal
       blockIndex={3}
       total={5}
@@ -20,7 +20,7 @@ function renderChest(props: Partial<Parameters<typeof ChestReveal>[0]> = {}) {
       {...props}
     />,
   );
-  return { onTake, view };
+  return { onTake };
 }
 
 describe('Baú do bloco (Carta, S07)', () => {

@@ -31,6 +31,12 @@ export const palette = {
   'jogo.lampadaGastaTraco': '#86A8BC',
   'jogo.pergaminhoClaro': '#E7C98A',
   'jogo.pergaminhoEscuro': '#C49A52',
+  'jogo.pergaminhoPapel': '#F7E9C4',
+  'jogo.pergaminhoBastao': '#D8B56F',
+  'jogo.pergaminhoTinta': '#B89A5C',
+  'jogo.pergaminhoLinha': '#E2CD97',
+  'jogo.pergaminhoCampo': '#FFF8E4',
+  'jogo.brilhoBau': '#FFF6C2',
   'suave.azul': '#E1F0FF',
   'suave.verde': '#EAFFF2',
   'suave.vermelho': '#FFEAEA',
@@ -267,6 +273,13 @@ const parchment = {
   rollLight: palette['jogo.pergaminhoClaro'],
   rollDark: palette['jogo.pergaminhoEscuro'],
   rollOutline: palette['pixel.contorno'],
+  // o pergaminho que desenrola e os do baú aberto (Carta)
+  paper: palette['jogo.pergaminhoPapel'],
+  rod: palette['jogo.pergaminhoBastao'],
+  ink: palette['jogo.pergaminhoTinta'],
+  line: palette['jogo.pergaminhoLinha'],
+  field: palette['jogo.pergaminhoCampo'],
+  chestGlow: palette['jogo.brilhoBau'],
 } as const;
 
 // Pixel art dos ícones do jogo (o fogo do streak), das cores do protótipo.
@@ -362,6 +375,7 @@ const typography = {
   miniBold: textStyle(12, 700, 1.21),
   miniBlack: textStyle(12, 900, 1.21),
   sheetText: textStyle(15, 400, 1.45),
+  chestTag: textStyle(13, 900, 1.21, true),
 } as const;
 
 export const tokens = {
@@ -484,6 +498,7 @@ export const tokens = {
     gameSmall: '2px 2px 0px 0px #000000',
     mapCoach: '0px 4px 12px 0px rgba(0, 0, 0, 0.2)',
     mapCard: '0px 2px 16px 0px rgba(0, 0, 0, 0.08)',
+    sheetUp: '0px -2px 16px 0px rgba(0, 0, 0, 0.08)',
   },
   textShadow: {
     highlight: {
@@ -496,6 +511,9 @@ export const tokens = {
     fast: 150,
     medium: 300,
     celebration: 600,
+    scrollUnroll: 1600,
+    scrollSwap: 1500,
+    heroArrive: 2100,
     easing: [0.25, 0.1, 0.25, 1] as const,
   },
   touchTarget: 48,

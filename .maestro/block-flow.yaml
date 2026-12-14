@@ -20,6 +20,12 @@ name: Fluxo do bloco
     visible: 'Mapa de hoje'
     timeout: 15000
 - openLink: 'estudaquest://block'
+# O baú do protótipo Carta (F13-T04b): abrir, pegar o pergaminho 1; ele desenrola e vira a questão.
+- extendedWaitUntil:
+    visible: 'Abrir o baú'
+    timeout: 15000
+- tapOn: 'Abrir o baú'
+- tapOn: 'Pegar o pergaminho \d'
 # No pergaminho (F13-T04), o toque escolhe e o Confirmar responde; na quinta, o rodapé leva ao
 # resultado em vez do próximo pergaminho.
 - repeat:
