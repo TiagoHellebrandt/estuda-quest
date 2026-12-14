@@ -40,17 +40,17 @@ afterAll(() => setDeviceOnline(true));
 describe('Criar avatar no primeiro login (S05)', () => {
   it('o primeiro login abre Criar avatar antes do mapa', async () => {
     await signIn(firstLoginServices());
-    expect(await screen.findByRole('header', { name: avatarText.title })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Seu personagem' })).toBeOnTheScreen();
     expect(screen.queryByRole('header', { name: MAP })).toBeNull();
   });
 
   it('salvar manda PUT /me/avatar ao mock e segue para o mapa', async () => {
     await signIn(firstLoginServices());
     await screen.findByRole('header', { name: avatarText.title });
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.skin(3) }));
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.hairStyle(5) }));
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.hairColor(2) }));
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.save }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Pele média' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Boné' }));
+    await fireEvent.press(screen.getByRole('radio', { name: 'Castanho' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Começar a trilha' }));
     expect(await screen.findByRole('header', { name: MAP })).toBeOnTheScreen();
     expect(demoUser().avatar).toEqual({
       skinTone: 2,
@@ -60,25 +60,25 @@ describe('Criar avatar no primeiro login (S05)', () => {
     });
   });
 
-  it('as roupas vêm do catálogo com o nível do aluno: no nível 1, todas bloqueadas', async () => {
+  it('as roupas vêm do catálogo com o nível do aluno: no nível 1, bloqueadas e sem vestir', async () => {
     await signIn(firstLoginServices());
     await screen.findByRole('header', { name: avatarText.title });
-    const cap = screen.getByRole('button', {
-      name: avatarText.lockedItem(OUTFIT_NAMES['outfit-1']!, 2),
+    const bag = screen.getByRole('radio', {
+      name: `${OUTFIT_NAMES['outfit-2']!}, bloqueada até o nível 3`,
     });
-    expect(cap).toBeDisabled();
+    await fireEvent.press(bag);
+    expect(bag).not.toBeChecked();
+    expect(screen.getByText('A bolsa de explorador chega no nível 3.')).toBeOnTheScreen();
   });
 
-  it('com nível 2, a roupa liberada é vestida e salva', async () => {
-    demoUser().xp = 200; // nível 2: libera outfit-1
+  it('com nível 3, a roupa liberada é vestida e salva', async () => {
+    demoUser().xp = 500; // nível 3: libera outfit-1 e outfit-2
     await signIn(firstLoginServices());
     await screen.findByRole('header', { name: avatarText.title });
-    await fireEvent.press(
-      await screen.findByRole('button', { name: avatarText.item(OUTFIT_NAMES['outfit-1']!) }),
-    );
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.save }));
+    await fireEvent.press(await screen.findByRole('radio', { name: 'Explorador' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Começar a trilha' }));
     await screen.findByRole('header', { name: MAP });
-    expect(demoUser().avatar.equippedItemIds).toEqual(['outfit-1']);
+    expect(demoUser().avatar.equippedItemIds).toEqual(['outfit-2']);
   });
 
   it('se o servidor recusa, avisa e continua na tela', async () => {
@@ -92,7 +92,7 @@ describe('Criar avatar no primeiro login (S05)', () => {
     );
     await signIn(firstLoginServices());
     await screen.findByRole('header', { name: avatarText.title });
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.save }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Começar a trilha' }));
     expect(await screen.findByRole('alert')).toHaveAccessibleName(avatarText.saveError);
     expect(screen.queryByRole('header', { name: MAP })).toBeNull();
   });
@@ -102,7 +102,7 @@ describe('Criar avatar no primeiro login (S05)', () => {
     const storage = createMemoryStorage();
     const first = await signIn(firstLoginServices({ secure, storage }));
     await screen.findByRole('header', { name: avatarText.title });
-    await fireEvent.press(screen.getByRole('button', { name: avatarText.save }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Começar a trilha' }));
     await screen.findByRole('header', { name: MAP });
     await first.unmount();
 
