@@ -3,9 +3,14 @@ import {
   itemsBetween,
   levelFromXp,
   levelProgress,
+  nextItem,
   OUTFITS,
+  ownedCount,
   unlockedItems,
+  withEquipped,
+  xpForLevel,
   xpToNext,
+  xpUntil,
 } from './level';
 
 describe('xpToNext', () => {
@@ -69,5 +74,47 @@ describe('itemsBetween', () => {
   it('depois do nível 8 não há roupa nova', () => {
     expect(itemsBetween(8, 10, OUTFITS)).toEqual([]);
     expect(itemsBetween(7, 10, OUTFITS)).toEqual([OUTFITS[6].id]);
+  });
+});
+
+describe('xpForLevel e xpUntil (S13: "Faltam N XP" até a próxima roupa)', () => {
+  it('soma o XP de todos os níveis abaixo', () => {
+    expect(xpForLevel(1)).toBe(0);
+    expect(xpForLevel(2)).toBe(200);
+    expect(xpForLevel(5)).toBe(1400);
+    expect(xpForLevel(6)).toBe(2000);
+    expect(xpForLevel(9)).toBe(4400);
+  });
+
+  it('é o que falta do XP de agora até o nível, nunca negativo', () => {
+    expect(xpUntil(1400, 6)).toBe(600);
+    expect(xpUntil(1450, 6)).toBe(550);
+    expect(xpUntil(2500, 6)).toBe(0);
+  });
+});
+
+describe('nextItem', () => {
+  it('é a primeira roupa acima do nível', () => {
+    expect(nextItem(1, OUTFITS)).toEqual({ id: 'outfit-1', level: 2 });
+    expect(nextItem(5, OUTFITS)).toEqual({ id: 'outfit-5', level: 6 });
+  });
+
+  it('acaba no nível 8', () => {
+    expect(nextItem(8, OUTFITS)).toBeNull();
+    expect(nextItem(12, OUTFITS)).toBeNull();
+  });
+});
+
+describe('ownedCount', () => {
+  it('conta só as roupas do catálogo que o servidor liberou', () => {
+    expect(ownedCount(['outfit-1', 'outfit-2', 'outro'], OUTFITS)).toBe(2);
+    expect(ownedCount([], OUTFITS)).toBe(0);
+  });
+});
+
+describe('withEquipped', () => {
+  it('veste as roupas novas sem repetir as que já estavam', () => {
+    expect(withEquipped(['outfit-1'], ['outfit-1', 'outfit-4'])).toEqual(['outfit-1', 'outfit-4']);
+    expect(withEquipped([], ['outfit-7'])).toEqual(['outfit-7']);
   });
 });
