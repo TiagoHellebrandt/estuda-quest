@@ -2964,6 +2964,32 @@
         "ADR: decisão 1 e o 'Como trabalhei' do README em 1ª pessoa ('Usei...'), sem mudar fatos; uma linha 'Social' em Extras do ADR. O ADR continua com até uma página.",
         "Done when: lint, typecheck, prettier e testes verdes, com o teste novo passando."
       ]
+    },
+    {
+      "id": "F14-T09",
+      "title": "README com a cobertura real dos testes (src/domain e total), medida numa execução de verdade",
+      "spec": "docs/SDD.md",
+      "covers": [
+        "F14-T03"
+      ],
+      "dependsOn": [],
+      "areas": [
+        "readme"
+      ],
+      "touches": [
+        "README.md",
+        "__tests__/readme.test.ts"
+      ],
+      "priority": 2,
+      "notes": "Decisão do Tiago (14/12): o Sonar fica só como plano no README; em vez dele, mostrar a cobertura que o CI já mede.",
+      "acceptanceCriteria": [
+        "Ler antes: README.md, jest.config.js, .github/workflows/ci.yml e CLAUDE.md. Texto em português simples, frases curtas. Nenhum número inventado.",
+        "Teste primeiro (commit vermelho antes): __tests__/readme.test.ts confere que o README tem a seção de cobertura e que o limite de src/domain citado nela é o mesmo do coverageThreshold do jest.config.js.",
+        "Rodar uma vez npx jest --ci --coverage --coverageReporters=json-summary --coverageReporters=text-summary e copiar para o README, sem arredondar para cima: a cobertura de src/domain (linhas, ramos, funções) e a total, com a data e o hash curto do commit medido, e a frase de que o CI barra abaixo do limite de src/domain.",
+        "Não versionar a pasta coverage/ (conferir o .gitignore).",
+        "A seção do Sonar continua como plano, sem mudar.",
+        "Done when: lint, typecheck, prettier e testes verdes."
+      ]
     }
   ]
 }

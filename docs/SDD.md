@@ -306,6 +306,7 @@ rodar o app. Nada muda nas regras nem nas telas.
 | F14-T06 AI_LOG legível e verdadeiro: hashes pelo assunto, resumo no topo, 1ª pessoa e o 6º commit `wip:` | Hash com assunto único no ramo é trocado mesmo com outra data | P0 |
 | F14-T07 AI_LOG: tabela do devloop enxuta, com o detalhe em `docs/ai-log-details.md` | Nenhuma célula da tabela passa de 300 caracteres | P1 |
 | F14-T08 AI_LOG conferido de ponta a ponta: hashes, contagem dos `wip:`, números do resumo, tabela do Mac e voz do ADR | Todo hash citado está no ramo ou numa tag `evidence/*` | P0 |
+| F14-T09 README com a cobertura real dos testes, medida numa execução de verdade | O limite de `src/domain` no README é o do `jest.config.js` | P1 |
 
 ### F12 Entrega
 
