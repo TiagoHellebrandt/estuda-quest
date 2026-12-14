@@ -47,7 +47,12 @@ export function AchievementDetails({ card, onClose }: AchievementDetailsProps) {
             : t.sheetProgress(card.current, card.target)}
         </Text>
         <View style={styles.reward}>
-          <GameIcon name="profile" size={22} color="text" strokeWidth={2.1} />
+          <GameIcon
+            name="profile"
+            size={theme.size.achievementRewardIcon}
+            color="text"
+            strokeWidth={2.1}
+          />
           <View style={styles.rewardText}>
             <Text variant="captionStrong">{t.rewardLabel}</Text>
             <Text variant="caption">{t.rewards[card.code]}</Text>

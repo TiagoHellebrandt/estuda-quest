@@ -735,6 +735,7 @@ export const tokens = {
     achievementChevron: 20,
     achievementSheetBadge: 96,
     achievementSheetIcon: 44,
+    achievementRewardIcon: 22,
     stampTilt: -6, // graus
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android

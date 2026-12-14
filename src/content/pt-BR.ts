@@ -269,7 +269,7 @@ export const texts = {
     unlockedOn: (day: string, month: string) => `Desbloqueada em ${day}/${month}`,
     progress: (code: AchievementCode, current: number, target: number, left: number) =>
       code === 'STREAK_7'
-        ? `${current} de ${target} dias. ${left === 1 ? 'Falta 1' : `Faltam ${left}`}.`
+        ? `${current} de ${target} dias.${left <= 0 ? '' : left === 1 ? ' Falta 1.' : ` Faltam ${left}.`}`
         : `${current} de ${target}`,
     cardA11y: (state: string, detail: string) => `${state}. ${detail}`,
     lockedCardA11y: (state: string, goal: string, count: string | null) =>
