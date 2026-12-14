@@ -1929,3 +1929,18 @@ REVIEW: FAIL
 agent: FAIL — the story was not committed and claimed (1 commits, claimed=).
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+## 2026-12-14T04:40:55Z - PERIODIC GATES RED on the integration branch (every gate)
+```
+PASS  typecheck         5s  npx tsc --noEmit  (queued 0s)
+PASS  lint              7s  npx eslint . --max-warnings 0  (queued 0s)
+FAIL  unit              1s  npx jest --ci  (log: .git/devloop/app/periodic-wt/.devloop/logs/gate-unit.log)  (queued 0s)
+No tests found, exiting with code 1
+Run with `--passWithNoTests` to exit with code 0
+No files found in .git/devloop/app/periodic-wt.
+Make sure Jest's configuration does not exclude this directory.
+To set up Jest, make sure a package.json file exists.
+Jest Documentation: https://jestjs.io/docs/configuration
+Pattern:  - 0 matches
+PASS  format            3s  npx prettier --check .  (queued 0s)
+```
+- For a human: per-story runs skip these gates unless their paths change.
