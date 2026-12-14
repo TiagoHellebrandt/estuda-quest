@@ -15,11 +15,22 @@ export type ConfirmSheetProps = {
   stay: SheetAction;
   /** O botão de contorno: sair. */
   leave: SheetAction;
+  /** Sair é o botão vermelho, em cima (Sair da conta, em Configuracoes.dc.html). */
+  danger?: boolean;
 };
+
+const actionProps = (a: SheetAction) => ({ accessibilityLabel: a.label, onPress: a.onPress });
 
 // Folha de confirmação por cima da tela, como "Sair do baú agora?" (PerguntaAberta): título, texto
 // e duas escolhas, sem o X, porque "ficar" já é a primeira escolha.
-export function ConfirmSheet({ visible, title, text, stay, leave }: ConfirmSheetProps) {
+export function ConfirmSheet({
+  visible,
+  title,
+  text,
+  stay,
+  leave,
+  danger = false,
+}: ConfirmSheetProps) {
   const styles = useStyles();
   const reduceMotion = useReduceMotion();
   return (
@@ -39,13 +50,17 @@ export function ConfirmSheet({ visible, title, text, stay, leave }: ConfirmSheet
           <Text variant="sheetText" color="textSecondary">
             {text}
           </Text>
-          <Button label={stay.label} accessibilityLabel={stay.label} onPress={stay.onPress} />
-          <Button
-            variant="outline"
-            label={leave.label}
-            accessibilityLabel={leave.label}
-            onPress={leave.onPress}
-          />
+          {danger ? (
+            <>
+              <Button variant="destructive" label={leave.label} {...actionProps(leave)} />
+              <Button variant="outline" label={stay.label} {...actionProps(stay)} />
+            </>
+          ) : (
+            <>
+              <Button label={stay.label} {...actionProps(stay)} />
+              <Button variant="outline" label={leave.label} {...actionProps(leave)} />
+            </>
+          )}
         </View>
       </View>
     </Modal>

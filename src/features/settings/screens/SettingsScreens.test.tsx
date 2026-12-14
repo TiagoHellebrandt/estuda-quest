@@ -135,8 +135,38 @@ describe('SettingsScreen (S21)', () => {
     await setup();
     const knob = toggle('Sons');
     const style = StyleSheet.flatten(knob.props.style);
-    const slop = knob.props.hitSlop as { top: number; bottom: number };
-    expect(Number(style.height) + slop.top + slop.bottom).toBeGreaterThanOrEqual(48);
+    const slop = Number(knob.props.hitSlop);
+    expect(Number(style.height) + 2 * slop).toBeGreaterThanOrEqual(48);
+  });
+
+  it('linhas em div e a têm 72 de altura; as que são botão no protótipo, 56', async () => {
+    await setup();
+    // Sobe da peça até a linha: o primeiro pai com altura mínima.
+    const rowHeight = (node: ReturnType<typeof screen.getByText>) => {
+      let current: typeof node | null = node;
+      while (current) {
+        const minHeight = StyleSheet.flatten(current.props.style)?.minHeight;
+        if (typeof minHeight === 'number') return minHeight;
+        current = current.parent;
+      }
+      return undefined;
+    };
+    for (const name of ['Reduzir movimento', 'Sons', 'Lembrete do streak', 'Aparecer no ranking']) {
+      expect(rowHeight(toggle(name).parent ?? toggle(name))).toBe(72);
+    }
+    expect(rowHeight(button(/^Notificações/))).toBe(72);
+    expect(rowHeight(button(/^Freemium/))).toBe(72);
+    expect(rowHeight(screen.getByText('Versão'))).toBe(72);
+    for (const name of [
+      /^Nome e apelido/,
+      /^E-mail/,
+      /^Alterar senha/,
+      /^Contas bloqueadas/,
+      /^Ajuda/,
+      /^Termos/,
+    ]) {
+      expect(rowHeight(button(name))).toBe(56);
+    }
   });
 
   it('notificações, plano e voltar chamam quem está de fora', async () => {

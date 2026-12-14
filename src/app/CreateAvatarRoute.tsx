@@ -1,3 +1,4 @@
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { useStore } from 'zustand';
 
 import { putAvatar } from '@/api/avatar';
@@ -18,6 +19,9 @@ import { AVATAR_CATALOG } from './avatarCatalog';
  */
 export function CreateAvatarRoute() {
   const { http, queryClient, avatarSetup } = useServices();
+  const navigation = useNavigation();
+  // aberto pelo Editar das Configurações, salvar ou fechar volta para lá
+  const editing = useRoute().name === 'EditAvatar';
   const me = useMe();
   const markDone = useStore(avatarSetup, (s) => s.markDone);
 
@@ -56,7 +60,10 @@ export function CreateAvatarRoute() {
           old ? { ...old, user: saved } : old,
         );
       }}
-      onDone={() => markDone(user.id)}
+      onDone={() => {
+        markDone(user.id);
+        if (editing) navigation.goBack();
+      }}
     />
   );
 }

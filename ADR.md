@@ -57,10 +57,9 @@ envelope, porque o conteúdo é revisado no lote.
 - **Dica:** `src/api/hintStream.ts` importa o mock (ver decisão 6), então o mock vai junto no app.
 - **Pontos animados:** a animação corre na thread de UI, mas o `useAnimatedNumber` troca o número na tela pelo JS, a
   cada inteiro. Os 60 fps não foram medidos.
-- **Protótipo:** falta acertar Criar avatar, criar conta, recuperar senha, pesquisa, seguidores, configurações e
-  notificações (F13-T10b e F13-T12, na [fila](devloop/queue.json)).
-- **Só tela:** sem rota no contrato, cadastro e senha não enviam nada e Notificações abre vazia. Configurações só
-  guardam a escolha (sem push nem som).
+- **Só tela:** sem rota no contrato, cadastro e senha não enviam nada e Notificações abre vazia. Nas Configurações,
+  "Reduzir movimento" vale de verdade; lembrete e sons só guardam a escolha (sem push nem som), e conta, privacidade,
+  ajuda, termos e excluir conta avisam que ainda não estão disponíveis.
 - **Primeiro login:** o contrato não diz se é o primeiro acesso; o aparelho guarda quem já criou o personagem. O Criar
   avatar só abre depois do login digitado, nunca ao reabrir o app com a sessão salva.
 - **Logo:** o protótipo não tem logotipo; o toque longo do painel de falhas fica no título das Boas-vindas e do Mapa.

@@ -1,6 +1,6 @@
 import { Pressable, type ViewStyle } from 'react-native';
 
-import type { TypographyToken } from '../theme/tokens';
+import type { ColorToken, TypographyToken } from '../theme/tokens';
 import { makeStyles } from '../theme/makeStyles';
 import { useTheme } from '../theme/useTheme';
 import { Text } from './Text';
@@ -10,6 +10,7 @@ export type TextLinkProps = {
   accessibilityLabel?: string;
   onPress: () => void;
   variant?: TypographyToken;
+  color?: ColorToken;
 };
 
 /** Link sublinhado no meio do texto (o <a> dos protótipos); o toque chega a 48 dp pela folga. */
@@ -18,6 +19,7 @@ export function TextLink({
   accessibilityLabel,
   onPress,
   variant = 'leadStrong',
+  color = 'link',
 }: TextLinkProps) {
   const styles = useStyles();
   const theme = useTheme();
@@ -31,7 +33,7 @@ export function TextLink({
       hitSlop={{ top: slop, bottom: slop }}
       style={styles[variant]}
     >
-      <Text variant={variant} color="link" style={styles.underline}>
+      <Text variant={variant} color={color} style={styles.underline}>
         {label}
       </Text>
     </Pressable>

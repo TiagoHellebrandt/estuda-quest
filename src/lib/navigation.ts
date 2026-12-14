@@ -23,6 +23,8 @@ export type RootStackParams = {
   RecoverPassword: undefined;
   /** Criar avatar (S05), no primeiro login do aluno no aparelho. */
   CreateAvatar: undefined;
+  /** O mesmo Criar avatar, aberto pelo Editar das Configurações. */
+  EditAvatar: undefined;
   Map: undefined;
   /** Bloco do baú: o que vem depois de afterBlockId (null = o próximo do aluno). */
   Block: { afterBlockId: string | null };

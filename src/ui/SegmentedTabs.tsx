@@ -11,6 +11,8 @@ export type SegmentedTabsProps<K extends string> = {
   selected: K;
   onChange: (key: K) => void;
   accessibilityLabel: string;
+  /** 'pill': a pílula do filtro das Notificações, da largura dos textos. */
+  variant?: 'bar' | 'pill';
 };
 
 /**
@@ -22,11 +24,17 @@ export function SegmentedTabs<K extends string>({
   selected,
   onChange,
   accessibilityLabel,
+  variant = 'bar',
 }: SegmentedTabsProps<K>) {
   const styles = useStyles();
   const theme = useTheme();
+  const pill = variant === 'pill';
   return (
-    <View accessibilityRole="tablist" accessibilityLabel={accessibilityLabel} style={styles.bar}>
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={accessibilityLabel}
+      style={[styles.bar, pill && styles.pillBar]}
+    >
       {tabs.map((tab) => {
         const on = tab.key === selected;
         return (
@@ -36,10 +44,12 @@ export function SegmentedTabs<K extends string>({
             accessibilityLabel={tab.label}
             accessibilityState={{ selected: on }}
             onPress={() => onChange(tab.key)}
-            hitSlop={(theme.touchTarget - theme.size.headerButton) / 2}
-            style={[styles.tab, on && styles.selected]}
+            hitSlop={
+              (theme.touchTarget - (pill ? theme.size.segmentHeight : theme.size.headerButton)) / 2
+            }
+            style={[styles.tab, pill ? styles.pillTab : styles.wide, on && styles.selected]}
           >
-            <Text variant="rowTitle" color={on ? 'onDark' : 'text'}>
+            <Text variant={pill ? 'noteBold' : 'rowTitle'} color={on ? 'onDark' : 'text'}>
               {tab.label}
             </Text>
           </Pressable>
@@ -58,12 +68,18 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.color.divider,
     padding: t.space[4],
   },
+  wide: { flex: 1 },
   tab: {
-    flex: 1,
     minHeight: t.size.headerButton,
     borderRadius: t.radius.button,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  pillBar: { borderRadius: t.radius.pill, borderWidth: 0, boxShadow: t.shadow.card },
+  pillTab: {
+    minHeight: t.size.segmentHeight,
+    borderRadius: t.radius.pill,
+    paddingHorizontal: t.size.panelPaddingV,
   },
   selected: { backgroundColor: t.color.dark },
 }));

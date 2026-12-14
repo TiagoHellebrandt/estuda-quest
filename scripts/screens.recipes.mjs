@@ -238,7 +238,7 @@ export const RECIPES = {
       ...toMap,
       { tap: 'Perfil' },
       { tap: 'Abrir as configurações' },
-      { tap: 'Plano e dicas da IA' },
+      { tap: 'Freemium' },
       { wait: 'Seu plano: Freemium' },
     ],
   },
@@ -290,5 +290,20 @@ export const RECIPES = {
       { tap: 'Ver os 0 alunos que você segue' },
       { pause: 1500 },
     ],
+  },
+  settings: {
+    prototype: 'Configuracoes',
+    steps: [
+      ...toMap,
+      { tap: 'Perfil' },
+      { tap: 'Abrir as configurações' },
+      { wait: 'Freemium' },
+      { pause: 800 },
+    ],
+  },
+  // o contrato não tem avisos: o app mostra o "Tudo em dia" do mesmo protótipo
+  notifications: {
+    prototype: 'Notificacoes',
+    steps: [...toMap, { tap: 'Notificações' }, { pause: 1200 }],
   },
 };

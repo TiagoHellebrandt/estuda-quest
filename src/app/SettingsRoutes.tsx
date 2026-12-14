@@ -6,6 +6,9 @@ import { NotificationsScreen } from '@/features/settings/screens/NotificationsSc
 import { SettingsScreen } from '@/features/settings/screens/SettingsScreen';
 import type { RootStackParams } from '@/lib/navigation';
 import { useServices } from '@/lib/services';
+import { useMe } from '@/lib/useMe';
+
+import appConfig from '../../app.json';
 
 import { logout } from './logout';
 
@@ -14,6 +17,7 @@ export function SettingsRoute({ navigation }: NativeStackScreenProps<RootStackPa
   const services = useServices();
   const values = useStore(services.settings, (s) => s.values);
   const change = useStore(services.settings, (s) => s.change);
+  const me = useMe().data;
   const [logoutBlocked, setLogoutBlocked] = useState(false);
   const [logoutFailed, setLogoutFailed] = useState(false);
 
@@ -33,6 +37,12 @@ export function SettingsRoute({ navigation }: NativeStackScreenProps<RootStackPa
     <SettingsScreen
       values={values}
       onChange={change}
+      profile={
+        me && { name: me.user.displayName, level: me.progress.level, avatar: me.user.avatar }
+      }
+      plan={me && { name: me.user.plan, hintsPerDay: me.hintQuota.limit }}
+      version={appConfig.expo.version}
+      onEditProfile={() => navigation.navigate('EditAvatar')}
       onOpenPlan={() => navigation.navigate('Plan')}
       onOpenNotifications={() => navigation.navigate('Notifications')}
       onLogout={() => void onLogout()}
@@ -47,10 +57,13 @@ export function SettingsRoute({ navigation }: NativeStackScreenProps<RootStackPa
 export function NotificationsRoute({
   navigation,
 }: NativeStackScreenProps<RootStackParams, 'Notifications'>) {
+  const me = useMe().data;
   return (
     <NotificationsScreen
       items={[]}
+      look={me?.user.avatar}
       onMarkAllRead={() => undefined}
+      onOpenSettings={() => navigation.popTo('Settings')}
       onBack={() => navigation.goBack()}
     />
   );

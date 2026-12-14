@@ -23,6 +23,8 @@ export type GameHeaderProps = {
   spacer?: boolean;
   bell?: HeaderButton;
   search?: HeaderButton;
+  /** A engrenagem das Notificações. */
+  settings?: HeaderButton;
   /** Dias de streak do servidor; sem valor (ainda carregando), o selo não aparece. */
   streak?: { days: number; accessibilityLabel: string };
   points?: { value: number; accessibilityLabel: (formatted: string) => string };
@@ -40,6 +42,7 @@ export function GameHeader({
   spacer = false,
   bell,
   search,
+  settings,
   streak,
   points,
   trailing,
@@ -66,6 +69,7 @@ export function GameHeader({
       </Text>
       {bell ? <SquareButton icon="bell" {...bell} /> : null}
       {search ? <SquareButton icon="search" {...search} /> : null}
+      {settings ? <SquareButton icon="settings" {...settings} /> : null}
       {streak ? (
         <View
           accessible
@@ -92,7 +96,12 @@ export function GameHeader({
   );
 }
 
-const ICON_SIZE: Partial<Record<GameIconName, number>> = { bell: 20, back: 22, search: 22 };
+const ICON_SIZE: Partial<Record<GameIconName, number>> = {
+  bell: 20,
+  back: 22,
+  search: 22,
+  settings: 22,
+};
 
 function SquareButton({
   icon,

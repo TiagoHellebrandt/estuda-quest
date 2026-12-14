@@ -121,6 +121,8 @@ describe('tokens', () => {
       achievementIdleIcon: 'semantico.icone.seloInativo',
       streakText: 'semantico.texto.streak',
       emptyIcon: 'semantico.icone.vazio',
+      follower: 'semantico.quest.seguidor',
+      noticeRead: 'semantico.fundo.avisoLido',
     };
     for (const [key, path] of Object.entries(map)) {
       const actual = (tokens.color as Record<string, string>)[key];
@@ -204,6 +206,23 @@ describe('tokens', () => {
       expect(tokens.radius[key as keyof typeof radius]).toBe(dimension(path));
     }
     const size = {
+      settingAvatar: 'medida.configAvatar',
+      settingCharacter: 'medida.configPersonagem',
+      settingCharacterLeft: 'medida.configPersonagemRecuo',
+      settingCharacterTop: 'medida.configPersonagemTopo',
+      rowIcon: 'medida.linhaIcone',
+      rowHeight: 'medida.linhaAltura',
+      rowBlockHeight: 'medida.linhaBlocoAltura',
+      switchWidth: 'medida.chaveLargura',
+      switchHeight: 'medida.chaveAltura',
+      switchKnob: 'medida.chaveBolinha',
+      switchInset: 'medida.chaveFolga',
+      segmentHeight: 'medida.filtroAltura',
+      noticeIcon: 'medida.avisoIcone',
+      noticeDot: 'medida.avisoPonto',
+      noticeDotTop: 'medida.avisoPontoTopo',
+      noticeEmptyTop: 'medida.avisoVazioTopo',
+      noticeCharacter: 'medida.avisoPersonagem',
       screenMargin: 'medida.margemTela',
       alternativeHeight: 'medida.alternativaAltura',
       alternativeGap: 'medida.alternativaGap',
@@ -555,6 +574,8 @@ describe('tokens', () => {
       lead: 'chamada',
       leadStrong: 'chamadaForte',
       profileName: 'nomePerfil',
+      noticeNew: 'avisoNovo',
+      noticeRead: 'avisoLido',
     } as const;
     for (const [key, name] of Object.entries(styles)) {
       const spec = value(`fonte.estilo.${name}`) as {

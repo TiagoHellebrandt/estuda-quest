@@ -15,6 +15,7 @@ export type ButtonVariant =
   | 'primaryShadow'
   | 'secondary'
   | 'outline'
+  | 'destructive'
   | 'ghost'
   | 'game'
   | 'claim'
@@ -62,6 +63,7 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   primaryShadow: 'onPrimary',
   secondary: 'text',
   outline: 'text',
+  destructive: 'onAnswer',
   ghost: 'link',
   game: 'text',
   claim: 'text',
@@ -187,6 +189,7 @@ const useStyles = makeStyles((t) => ({
     borderColor: t.color.border,
     borderWidth: t.size.cardBorder,
   },
+  destructive: { backgroundColor: t.color.danger },
   // contorno marinho de 2 (Voltar ao mapa, na folha de sair do baú)
   outline: {
     backgroundColor: 'transparent',

@@ -215,6 +215,9 @@ const color = {
   // perfil de outro aluno e busca (F13-T12b)
   streakText: palette['marca.laranja'], // 3,52 no branco: texto grande
   emptyIcon: palette['neutro.ponto'], // só decorativo: o texto ao lado leva o sentido
+  // Configurações e Notificações (F13-T12c)
+  follower: palette['jogo.rosa'],
+  noticeRead: palette['neutro.cinza50'],
   // Ranking com pontos (protótipo): o cabeçalho roxo e o que fica por cima dele
   onCelebrationButton: 'rgba(255, 255, 255, 0.18)', // neutro.brancoBotaoRoxo
   onCelebrationPanel: 'rgba(255, 255, 255, 0.16)', // neutro.brancoPainelRoxo
@@ -553,6 +556,8 @@ const typography = {
   lead: textStyle(15, 400, 1.5),
   leadStrong: textStyle(15, 700, 1.21),
   profileName: textStyle(24, 900, 1.21),
+  noticeNew: textStyle(15, 700, 1.35),
+  noticeRead: textStyle(15, 400, 1.35),
 } as const;
 
 export const tokens = {
@@ -857,6 +862,23 @@ export const tokens = {
     emptyCircle: 120,
     emptyCircleIcon: 56,
     gameIcon: 56,
+    settingAvatar: 60,
+    settingCharacter: 64,
+    settingCharacterLeft: 2,
+    settingCharacterTop: 5,
+    rowIcon: 36,
+    rowHeight: 56,
+    rowBlockHeight: 72,
+    switchWidth: 52,
+    switchHeight: 32,
+    switchKnob: 26,
+    switchInset: 3,
+    segmentHeight: 40,
+    noticeIcon: 40,
+    noticeDot: 10,
+    noticeDotTop: 6,
+    noticeEmptyTop: 70,
+    noticeCharacter: 96,
   },
   // boxShadow do RN 0.81 (nova arquitetura) desenha a sombra dura igual no iOS e no Android
   shadow: {

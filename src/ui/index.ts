@@ -45,4 +45,5 @@ export { Timer, type TimerProps } from './Timer';
 export { Toast, type ToastProps, type ToastTone } from './Toast';
 export { useAnimatedNumber } from './useAnimatedNumber';
 export { useBob } from './useBob';
-export { useReduceMotion } from './useReduceMotion';
+export { ReduceMotionPreference, useReduceMotion } from './useReduceMotion';
+export { ToggleSwitch, type ToggleSwitchProps } from './ToggleSwitch';

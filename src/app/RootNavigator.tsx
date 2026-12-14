@@ -165,6 +165,11 @@ export function RootNavigator() {
                   options={{ presentation: 'modal' }}
                 />
                 <Stack.Screen
+                  name="EditAvatar"
+                  component={CreateAvatarRoute}
+                  options={{ presentation: 'modal' }}
+                />
+                <Stack.Screen
                   name="Notifications"
                   component={NotificationsRoute}
                   options={{ presentation: 'modal' }}

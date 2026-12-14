@@ -67,6 +67,8 @@ def contraste(a, b):
 
 PARES = [
     ("Texto na tela", "semantico.texto.principal", "semantico.fundo.tela"),
+    ("Aviso lido", "semantico.texto.principal", "semantico.fundo.avisoLido"),
+    ("Aviso de seguidor (ícone)", "semantico.texto.principal", "semantico.quest.seguidor"),
     ("Apoio na tela", "semantico.texto.secundario", "semantico.fundo.tela"),
     ("Link no cartão", "semantico.texto.link", "semantico.fundo.cartao"),
     ("Texto no azul", "semantico.texto.sobreAzul", "semantico.acao.primaria"),

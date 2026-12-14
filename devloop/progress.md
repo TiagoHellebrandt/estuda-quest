@@ -2557,3 +2557,23 @@ REVIEW: FAIL
 - Aprendizado: o teste de linha repetida pega cabeçalhos iguais de tabelas diferentes; cada tabela do AI_LOG precisa de
   um cabeçalho próprio. Ao reescrever o AI_LOG num rebase, agora sai conflito explícito; resolver à mão guardando a base.
 - Arquivos temporários em /tmp são barrados pelo hook do projeto ao apagar: editar com python direto no arquivo.
+## 2026-12-14 - F13-T12c - configurações e notificações (macbook-air-de-tiago/w1), claimed
+- Vermelho `7f93e46` e `02bd82b` → verde `43b8fc5`.
+- Arquivos: `src/features/settings/` (telas, `SettingRow`, `SettingsSection`, `PrivacySection`), `src/ui/` (`ToggleSwitch` novo; `SegmentedTabs variant="pill"`; `ConfirmSheet danger`; `Button destructive`; `GameHeader settings`; `useReduceMotion` com a preferência do app), `src/app/` (rota `EditAvatar`, providers), `src/store/settings.ts`, tokens, `ADR.md`, receitas `settings` e `notifications` com os prints.
+- Gates: verify --quick GREEN. `npm run screens -- settings notifications` ok.
+- Aprendizado: no react-native-web, `flex: 0` num Pressable vira base 0% e esmaga o texto; separe o `flex: 1` num estilo próprio em vez de anular.
+- Aprendizado: para ver abaixo da dobra, rode uma cópia do `scripts/screens.mjs` com `HEIGHT` maior e rode de novo o normal depois (os PNG são sobrescritos).
+
+## 2026-12-14 - F13-T12c - fix-forward da revisão 118 (macbook-air-de-tiago/w1), claimed
+
+- O que falhou: linhas em `<div>`/`<a>` do Configuracoes.dc.html (chaves, Notificações, Plano, Versão) têm 72 de altura
+  no protótipo (`.row` sem `box-sizing`: min-height 56 + padding 8+8 em content-box) e o app usava 56 em todas.
+- Feito: teste vermelho `4dfbd66` (altura de cada linha + mapa do token); verde `1ec308d`: token derivado
+  `medida.linhaBlocoAltura` (72) em tokens.json e `size.rowBlockHeight`, `SettingRow` com `block` (padrão: linha sem
+  toque; Notificações e Plano passam `block`); imports de `src/features/settings` pelo alias `@/` (nit); print
+  `settings-compare.png` refeito e conferido. AI_LOG com hashes e o erro da IA (`184a835`).
+- Arquivos: SettingRow.tsx, SettingsScreen.tsx, PrivacySection.tsx, SettingsSection.tsx, NotificationsScreen.tsx,
+  SettingsScreens.test.tsx, tokens.json, tokens.ts, tokens.test.ts, docs/prototype/app/settings*.png, AI_LOG.md.
+- Gates: verify --quick verde (typecheck, lint, unit, format).
+- Aprendizado: no HTML do protótipo, `<button>` é border-box por padrão do navegador e `<div>`/`<a>` são content-box;
+  a mesma classe pode dar alturas diferentes conforme a tag. Conferir a tag antes de ler `min-height`.
