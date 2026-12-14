@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T12c",
+  "outcome": "submitted",
+  "why": "left to a verifying peer: unit lint typecheck",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "84b258d",
+  "at": "2026-12-14T11:48:58Z",
+  "wallSeconds": 322,
+  "agent": {
+    "turns": 32,
+    "costUsd": 1.4241764000000001,
+    "durationMs": 215669,
+    "inputTokens": 62,
+    "outputTokens": 11183,
+    "cacheReadTokens": 2538342,
+    "cacheWriteTokens": 86575,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: two screens on the existing UI kit, with pixel-match gate against prototypes; part b already green.); trying sonnet to learn this area; 1 red(s) before: opus"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1026,
+        "cpuSec": 19.3,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 2780,
+        "cpuSec": 215.0,
+        "seconds": 214,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 270,
+        "cpuSec": 1.2,
+        "seconds": 11,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 1782,
+        "cpuSec": 5.9,
+        "seconds": 62,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 2780,
+    "cpuSec": 241.4,
+    "sampleSeconds": 297,
+    "pressureAtStart": {
+      "memAvailMb": 5652,
+      "swapUsedMb": 894,
+      "load1": 4.2,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": true,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 3276,
+      "swapUsedMb": 894,
+      "load1": 8.29
+    }
+  }
+}
