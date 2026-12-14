@@ -2594,7 +2594,8 @@
         "ADR.md"
       ],
       "priority": 6,
-      "notes": "ADR.md:56 ainda diz que as telas não são fiéis ao protótipo (F13).",
+      "claimed": true,
+      "notes": "Claimed (14/12): ADR.md com os limites conferidos no código; saíram 3 afirmações velhas (telas não fiéis, falta abrir no celular, Hermes sem ReadableStream). verify --quick verde. Sem teste: é documento.",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais.",
         "Tirar do ADR o que deixou de ser verdade (ex.: 'as telas ainda não são fiéis ao protótipo'); conferir cada limite citado contra o código antes de manter.",
