@@ -1802,3 +1802,26 @@ Detalhes que não bloqueiam:
 REVIEW: FAIL
 ```
 - Next attempt: continues from the submission on the story branch. Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-14T04:26:36Z - F13-T10b - VERIFY, REVIEW OR QA FAILED (macbook-air-de-tiago/w1, red, work discarded)
+```
+PASS  format            2s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+Revisei a F13-T10b e **reprovei**: há dois problemas de bloqueio.
+
+**1. O teste não veio antes no histórico.** Entre a base e o HEAD há só três commits: `d274b73 wip: F13-T10b - previous work`, a resolução do conflito e o claim. O `wip` junta os testes (`look.test.ts`, `CreateAvatarScreen.test.tsx`, `createAvatar.test.tsx`) e o código, num commit só. O AI_LOG e o `progress.md` citam `50ef8aa` (vermelho) e `4dc3f55` (código), mas nenhum dos dois está no histórico deste HEAD. É a mesma falha que já derrubou uma tentativa da F13-T06.
+
+**2. O lado a lado mostra diferenças visíveis.**
+- **Personagem:** o app desenha cabelo Coque, pele escura e cabelo dourado; o protótipo, cabelo Curto, pele clara (a 2ª bolinha) e cabelo castanho. Vale para o personagem grande e para o pequeno.
+- **Nenhuma bolinha marcada em Pele e Cor do cabelo:** o protótipo marca a 2ª de cada. O aluno de demonstração tem pele e cor de cabelo de índice 5, mas a tela só mostra os índices 0 a 4. O AI_LOG anota isso, mas a regra da tarefa é não ter diferença visível de estrutura, cor ou pixel art.
+- **Ícone do dado (Sortear visual):** os quatro pontos quase não aparecem no app.
+- **Fileiras de botões de texto mais altas e anel das bolinhas mais escuro:** isso vem dos 48 dp e do contraste, está explicado no AI_LOG e não bloqueia.
+
+O fundo do segundo ponto também é um defeito de lógica. O schema aceita pele e cor de cabelo de 0 a 5 e penteado de 0 a 7, mas a tela só oferece 0 a 4. O aluno com valor fora disso vê o grupo sem nada escolhido, e o leitor de tela também.
+
+Não roda lint, typecheck nem testes nesta revisão; li o diff e os prints.
+
+{"blocking": [{"file": "src/features/avatar/screens/CreateAvatarScreen.test.tsx", "line": 1, "rule": "CLAUDE.md: Teste primeiro: o commit do teste vem antes do commit da regra. Histórico real, sem squash", "problem": "Testes e código entraram juntos no commit d274b73 'wip: F13-T10b - previous work'. Os commits 50ef8aa (vermelho) e 4dc3f55 (código), citados no AI_LOG e no progress.md, não estão no histórico do HEAD.", "fix": "Refazer o histórico em dois commits: primeiro só os testes (vermelho), depois o código. Corrigir os hashes no AI_LOG e no progress.md."}, {"file": "docs/prototype/app/avatar-compare.png", "line": 0, "rule": "Story F13-T10b: o lado a lado não mostra diferença visível de estrutura, cor, texto ou pixel art", "problem": "Personagem grande e pequeno com cabelo Coque, pele escura e cabelo dourado; o protótipo tem cabelo Curto, pele 1 e cabelo castanho (1). Pele e Cor do cabelo sem bolinha marcada; o protótipo marca a 2ª de cada. Os quatro pontos do dado do Sortear visual quase não aparecem.", "fix": "Deixar o estado capturado igual ao do protótipo: avatar de demonstração do mock em skinTone 1, hairStyle 0 e hairColor 1, ou um passo na receita que escolha isso. Desenhar os pontos do dado com tamanho visível (círculos ou traço maior), não traços de 0,01. Gerar os prints de novo."}, {"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 196, "rule": "Bug e acessibilidade: o valor salvo precisa aparecer escolhido", "problem": "O schema aceita skinTone e hairColor de 0 a 5 e hairStyle de 0 a 7 (src/domain/schemas.ts:23-25), mas a tela só oferece 0 a 4. Com valor fora disso, o radiogroup fica sem nada marcado, para a vista e para o leitor de tela; é o que acontece com o aluno de demonstração.", "fix": "Levar o valor fora da faixa para a opção mais próxima ao abrir (sanitize com PROTOTYPE_CHOICES), ou mostrar a opção salva. Cobrir com um teste RNTL que abre com skinTone 5 e espera um radio marcado."}], "nits": [{"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 69, "rule": "Clareza", "fix": "Cor da roupa e parte de baixo começam sempre em 0 e em 'calca' e se perdem ao salvar. Está anotado como decisão para o autor; vale um aviso no ADR."}, {"file": "src/features/avatar/screens/CreateAvatarScreen.tsx", "line": 302, "rule": "CLAUDE.md: contorno preto e sombra dura só em pontos, streak, missões, conquistas e ranking", "fix": "O selo 'VISUAL BÁSICO' usa contorno de jogo e sombra dura fora dessa lista. Está anotado no AI_LOG; falta registrar a exceção no ADR."}]}
+REVIEW: FAIL
+```
+- Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.

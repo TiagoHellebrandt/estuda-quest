@@ -1,0 +1,87 @@
+{
+  "feature": "app",
+  "story": "F13-T10b",
+  "outcome": "red",
+  "why": "red",
+  "failedGates": [],
+  "worker": "macbook-air-de-tiago/w1",
+  "machine": "macbook-air-de-tiago",
+  "fingerprint": "38ab71ea78b719c1",
+  "integrationHead": "768155e",
+  "at": "2026-12-14T04:26:36Z",
+  "wallSeconds": 393,
+  "agent": {
+    "turns": 18,
+    "costUsd": 0.8216092000000003,
+    "durationMs": 285408,
+    "inputTokens": 36,
+    "outputTokens": 6084,
+    "cacheReadTokens": 1115166,
+    "cacheWriteTokens": 59594,
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "gates": [
+    {
+      "gate": "format",
+      "result": "PASS",
+      "seconds": 2,
+      "queuedSeconds": 0
+    }
+  ],
+  "models": {
+    "agent": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "qa": "claude-opus-5-5",
+    "tier": 1,
+    "size": "standard",
+    "why": "standard (rated: UI-fidelity screen (avatar builder) with multiple options; prototype match, lado a lado gate, one area, dependsOn F13-T10 already done.)"
+  },
+  "resources": {
+    "phases": {
+      "setup": {
+        "peakRssMb": 1018,
+        "cpuSec": 19.6,
+        "seconds": 10,
+        "peakDockerMb": null
+      },
+      "agent": {
+        "peakRssMb": 3718,
+        "cpuSec": 559.7,
+        "seconds": 288,
+        "peakDockerMb": null
+      },
+      "gate:format": {
+        "peakRssMb": 16,
+        "cpuSec": 0.0,
+        "seconds": 5,
+        "peakDockerMb": 0
+      },
+      "review": {
+        "peakRssMb": 2401,
+        "cpuSec": 11.2,
+        "seconds": 68,
+        "peakDockerMb": null
+      }
+    },
+    "peakRssMb": 3718,
+    "cpuSec": 590.5,
+    "sampleSeconds": 371,
+    "pressureAtStart": {
+      "memAvailMb": 6225,
+      "swapUsedMb": 1131,
+      "load1": 2.49,
+      "psiMemSome10": null,
+      "psiCpuSome10": null,
+      "batteryPct": 100,
+      "onAc": false,
+      "cpuSpeedLimitPct": null
+    },
+    "worstPressure": {
+      "memAvailMb": 2457,
+      "swapUsedMb": 3843,
+      "load1": 12.78
+    }
+  }
+}
