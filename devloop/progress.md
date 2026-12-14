@@ -1998,3 +1998,15 @@ verify: ALL GREEN (4 gates)
 REVIEW: FAIL
 ```
 - Next attempt: same story, fresh from the base. Fix the failing gates first; do not weaken tests or gates.
+
+## 2026-12-14 - QC-RED-1 - segunda tentativa (srv2170663/w1), claimed
+- O que barrou antes: só o histórico (teste, código e registros num `wip`). O conserto estava aprovado.
+- O que fiz: parti da base `e58b1a4`; reapliquei com cherry-pick o teste vermelho original `e9819ca` → `ad51ed5`
+  e conferi o vermelho (falta `scripts/jest-haste-map.js`). Depois o código em `6bccfb2`: mapa próprio do Jest,
+  `jest.config.js` com `maxWorkers: '50%'` da F13-T08, `package.json` sem a chave `jest`, linha no AI_LOG.
+- Avisos da revisão tratados: comentário do mapa cita o `jest.config.js`; o padrão do usuário e o `node_modules`
+  seguem no caminho absoluto, e só o filtro de `.git/.hg/.sl` usa o caminho relativo ao projeto.
+- Gates: `verify --quick` GREEN (typecheck, lint, unit, format). Conferido também num worktree criado em
+  `<git-common-dir>/devloop/app/...`: `jest --listTests` acha 113 arquivos (antes: "No tests found").
+- Aprendizado: para provar o conserto do gate periódico, criar um `git worktree add` dentro do `.git` comum, com
+  link para o `node_modules`, e rodar o Jest lá; remover o worktree no fim.
