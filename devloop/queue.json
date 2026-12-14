@@ -2965,7 +2965,8 @@
         "scripts/ailog-hashes.test.ts"
       ],
       "priority": 1,
-      "notes": "Segunda revisão isolada do AI_LOG (14/12, nota 6,5): 21 hashes das últimas linhas (F13-T06b, F13-T10b, F13-T12a, F14-T04) já não estão no ramo, porque cada tarefa que entra depois cita os hashes de antes do merge; a frase 'todos os hashes conferem' ficou falsa. Há 11 commits wip no ramo, e o texto fala de seis. Números do resumo desatualizados; tabela M4/M5 quebrada; linhas repetidas.",
+      "claimed": true,
+      "notes": "Segunda revisão isolada do AI_LOG (14/12, nota 6,5): 21 hashes das últimas linhas (F13-T06b, F13-T10b, F13-T12a, F14-T04) já não estão no ramo, porque cada tarefa que entra depois cita os hashes de antes do merge; a frase 'todos os hashes conferem' ficou falsa. Há 11 commits wip no ramo, e o texto fala de seis. Números do resumo desatualizados; tabela M4/M5 quebrada; linhas repetidas. Feito (14/12): vermelho 3883395 (3 hashes fora do ramo; CI sem fetch-depth), código 1d6ed2a; 13 wip no ramo, 233 hashes (225 no ramo, 8 em tag); jest 140/140 em scripts e __tests__, verify --quick verde. Fora do touches: .github/workflows/ci.yml e __tests__/ci.test.ts (o teste lê o git).",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais. Só o que de fato aconteceu; não inventar erro, pedido ou recusa; não reescrever histórico nem mexer em tags.",
         "Teste primeiro (commit vermelho antes): um teste lê AI_LOG.md e docs/ai-log-details.md e falha se algum hash citado não for ancestral de HEAD nem alvo de tag evidence/* (aceita o texto 'commit não publicado' no lugar do hash), e se a tabela dos erros do Mac tiver linha em branco no meio.",
