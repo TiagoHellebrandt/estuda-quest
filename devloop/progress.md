@@ -2510,3 +2510,38 @@ Então HTML e PNG concordam, e o app está errado.
 REVIEW: FAIL
 ```
 - Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
+
+## 2026-12-14T11:45:59Z - F14-T07 - VERIFY, REVIEW OR QA FAILED (srv2170663/w1, red, work kept on devloop/app/F14-T07 for a rescue)
+```
+PASS  typecheck         6s  npx tsc --noEmit  (queued 0s)
+PASS  lint              8s  npx eslint . --max-warnings 0  (queued 0s)
+PASS  unit             60s  npx jest --ci  (queued 0s)
+PASS  format            3s  npx prettier --check .  (queued 0s)
+verify: ALL GREEN (4 gates)
+**REVIEW: FAIL.** O conteúdo da F14-T07 está certo, mas a própria tarefa entrou sem o commit vermelho separado, e o AI_LOG diz que entrou com ele.
+
+**O que está certo**
+- O teste novo em `scripts/ailog-hashes.test.ts` cobre o que a tarefa pede: células de até 300 caracteres, âncoras do anexo, sem a coluna "Recusado" e AI_LOG abaixo de 250 linhas.
+- O AI_LOG tem 242 linhas. A tabela do devloop está curta, com o detalhe em `docs/ai-log-details.md`.
+- Conferi só três hashes do anexo, por amostra (`eee647e`, `45c56a6`, `9da14d8`), e os três estão no histórico. Não conferi todos.
+- Não consegui rodar o Jest aqui (o comando pediu aprovação), então não vi os testes verdes. A contagem "16/16" é da nota da fila, não minha.
+
+**O problema que bloqueia**
+- No ramo, a tarefa ficou num commit só, `c00ee71 wip: F14-T07 - previous work`, com teste e código juntos. Os commits `c1ae2d8` (teste vermelho) e `715fef6` (código) não estão no histórico de HEAD. Eles existem só em `origin/devloop/app/F14-T07`, que vai ser sobrescrito no merge, e não há tag `evidence/F14-T07-red`.
+- A nota da fila cita o vermelho `3301539`, que não está em nenhum ramo nem tag.
+- Mesmo assim, a linha da F14-T07 no AI_LOG (`AI_LOG.md:242`) diz "commit de teste (vermelho) → commit seguinte". Isso vai contra a regra "só o que de fato aconteceu" e contra o próprio AI_LOG: a seção "Erros do processo" registra os seis casos anteriores de `wip`, cada um com tag de evidência.
+
+**O que fazer**
+- Na sessão, criar a tag `evidence/F14-T07-red` em `c1ae2d8`. A tarefa proíbe mexer em tags dentro do loop.
+- Em "Erros do processo", contar a F14-T07 como sétimo caso de `wip`, citando `c00ee71` e a tag.
+- Trocar a célula "Teste primeiro" da F14-T07 por `c00ee71` (wip) com o vermelho original na tag.
+- Tirar `3301539` da nota da fila ou trocar pelo hash certo.
+
+**Pontos menores (não bloqueiam)**
+- A linha da F14-T09 no anexo (`docs/ai-log-details.md:763`) está sem hashes, embora os commits existam no ramo: `8716fd9` → `87b9e83`.
+- O teste usa `__dirname` para achar a raiz. Funciona no Jest; `git rev-parse` ou `process.cwd()` deixaria isso mais claro.
+
+{"blocking": [{"file": "AI_LOG.md", "line": 242, "rule": "Teste primeiro com histórico real (CLAUDE.md) e critério 'commit vermelho antes'; 'Só o que de fato aconteceu'", "problem": "No histórico de HEAD, a F14-T07 está num commit só (c00ee71 'wip: F14-T07 - previous work', com teste e código juntos). O vermelho original c1ae2d8 e o verde 715fef6 só existem em origin/devloop/app/F14-T07, que vai ser sobrescrito, e não há tag evidence/F14-T07-red. Mesmo assim, a linha do AI_LOG diz 'commit de teste (vermelho) → commit seguinte', e a nota da fila cita o vermelho 3301539, que não está em nenhum ramo nem tag.", "fix": "Pedir à sessão a tag evidence/F14-T07-red em c1ae2d8. Em 'Erros do processo', contar a F14-T07 como sétimo caso de wip, com c00ee71 e a tag. Trocar a célula 'Teste primeiro' da F14-T07 por `c00ee71` (wip; vermelho original na tag evidence/F14-T07-red). Corrigir o hash 3301539 na nota da fila."}], "nits": [{"file": "docs/ai-log-details.md", "line": 763, "rule": "Hashes da tabela do devloop", "fix": "A F14-T09 aparece como 'commit de teste (vermelho) → commit seguinte' sem hashes, mas 8716fd9 → 87b9e83 estão no ramo; citar os dois."}, {"file": "scripts/ailog-hashes.test.ts", "line": 122, "rule": "Clareza do teste", "fix": "A raiz vem de __dirname; funciona no Jest, mas git rev-parse ou process.cwd() deixaria mais claro de onde ela sai."}]}
+REVIEW: FAIL
+```
+- Next attempt: continues from this attempt (FIX-FORWARD). Fix exactly what failed; do not weaken tests or gates.
