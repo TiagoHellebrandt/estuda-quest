@@ -2720,7 +2720,8 @@
         "scripts/ailog-hashes.test.ts"
       ],
       "priority": 1,
-      "notes": "Revisão isolada do AI_LOG (14/12, nota 6): 60 dos 228 hashes citados não estão no ramo (7 estão nas tags evidence/*); 50 deles têm no ramo um commit com o mesmo assunto, mas o script só casava assunto e data de autor. Texto em 3ª pessoa, sem resumo no topo, 461 linhas. Houve um 6º wip: F09-T01 (6311b1f), com o vermelho original af86e16 fora do ramo. O README (linhas 132-135) não cita os wip nem as tags.",
+      "claimed": true,
+      "notes": "Revisão isolada do AI_LOG (14/12, nota 6): 60 dos 228 hashes citados não estão no ramo (7 estão nas tags evidence/*); 50 deles têm no ramo um commit com o mesmo assunto, mas o script só casava assunto e data de autor. Texto em 3ª pessoa, sem resumo no topo, 461 linhas. Houve um 6º wip: F09-T01 (6311b1f), com o vermelho original af86e16 fora do ramo. O README (linhas 132-135) não cita os wip nem as tags. || F14-T06 (14/12): vermelho cb10f46 (1 falha em scripts/ailog-hashes.test.ts) -> script casa pelo assunto único; 52 hashes trocados, 8 viraram 'commit não publicado'; 217 citados = 209 ancestrais + 8 alvos de evidence/*; verify --quick verde. Não há linha duplicada de QC-03 (só uma no arquivo); juntadas F11-T03 e F13-T06b (também duplicada).",
       "acceptanceCriteria": [
         "Ler antes: docs/REQUIREMENTS.md, README.md, ADR.md e CLAUDE.md. Texto em português simples, frases curtas, sem citar outros projetos nem dados pessoais. Só o que de fato aconteceu; não reescrever histórico nem mexer em tags.",
         "Teste primeiro (commit vermelho antes): scripts/ailog-hashes.test.ts ganha o caso em que a data de autor difere mas o assunto é único no ramo: o hash é trocado; assunto repetido no ramo não é trocado e é listado.",
