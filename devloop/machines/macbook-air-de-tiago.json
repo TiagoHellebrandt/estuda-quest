@@ -2,20 +2,19 @@
   "id": "macbook-air-de-tiago",
   "os": "darwin",
   "arch": "arm64",
-  "distro": "macOS 26.3",
+  "distro": "macOS 27.3",
   "cpuModel": "Apple M1",
   "cpus": 8,
   "ramGb": 8,
-  "diskFreeGb": 13,
+  "diskFreeGb": 15,
   "node": "v24.22.3",
-  "docker": true,
-  "dockerMemGb": 3.8,
+  "docker": false,
+  "dockerMemGb": null,
   "playwright": null,
-  "fontsHash": "71cd6f043ea6d0548312b01c510aa9e0f75da5fa04900f60451e49105e6363eb",
-  "fingerprint": "38ab71ea78b719c1",
+  "fontsHash": "f7963a4179753cdab2d2d06b0a54cc90c32c79e80adb3a2f8c84acb7e11fb12e",
+  "fingerprint": "07c88306da0a9d0c",
   "capabilities": [
-    "build",
-    "docker"
+    "build"
   ],
   "speed": {
     "method": "node-sha256-1KiB",
@@ -25,5 +24,5 @@
     "load1AtBench": 2.41748046875,
     "at": "2026-12-13T00:05:51Z"
   },
-  "profiledAt": "2026-12-13T01:51:50Z"
+  "profiledAt": "2026-12-15T14:21:01Z"
 }
